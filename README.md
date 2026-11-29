@@ -2312,15 +2312,15 @@ El diagrama representa el diseño objetivo del bounded context **Commercial Enga
 
 ##### Commercial Engagement Frontend Class Diagram
 
-El diagrama representa el diseño objetivo del bounded context **Commercial Engagement** para el frontend Angular. `CommercialStore` mantiene mediante Signals el catálogo de planes, la propuesta de valor y el estado de la consulta comercial. `CommercialApi` coordina las solicitudes HTTP y los assemblers traducen los recursos REST al modelo frontend.
-
-`CommercialInquiry` es el único Aggregate Root transaccional y encapsula la información de contacto, el mensaje y la fecha de envío mediante Value Objects. Su identificador y el de los planes encapsulan un `number`, en correspondencia con identificadores `Long` y columnas `BIGINT`. `Plan` y `ValueProposition` permanecen como modelos de lectura, ya que el alcance actual no incorpora contratación ni activación de suscripciones.
+`CommercialStore` mantiene el catálogo y las consultas comerciales. `PlanPurchaseStore` y `PlanPurchaseApi` coordinan la reserva y el checkout. `SubscriptionStore` y `SubscriptionAccessStore` mantienen la información de suscripción y sus beneficios para el molino.
 
 <p align="center">
   <img src="assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/frontend-commercial-engagement-class-diagram.svg" alt="Commercial Engagement Frontend Class Diagram" width="100%">
 </p>
 
 **Figura: Commercial Engagement Frontend Class Diagram. Fuente: elaboración propia en PlantUML.**
+
+[Fuente PlantUML](assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/frontend-commercial-engagement-class-diagram.puml)
 
 #### Reporting and Analytics Bounded Context
 
