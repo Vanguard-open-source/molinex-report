@@ -2222,15 +2222,15 @@ El diagrama representa el diseño objetivo del bounded context **Production Mana
 
 ##### Quality and Yield Control Backend Class Diagram
 
-El diagrama representa el diseño objetivo del bounded context **Quality and Yield Control** para el backend Java con Spring Boot. Las operaciones REST se traducen a comandos y consultas en `application`; el modelo de dominio permanece libre de anotaciones JPA; y la infraestructura utiliza entidades de persistencia paralelas, mappers, repositorios Spring Data y adapters para implementar los contratos del dominio.
-
-`QualityAssessment`, `WasteRecord` y `QualityDeviation` protegen invariantes distintas y permanecen como Aggregates separados. El `ProductionRecordId` mostrado pertenece al lenguaje local de Quality; no importa la clase homónima de Production Management. Los identificadores se expresan con `Long` en Java y se persisten como `BIGINT` en MySQL. El diagrama incluye la ACL `ExternalProductionService`, sus tres servicios consumidores implementados y las referencias al contrato publicado de Production. El consumidor transforma los snapshots a identificadores locales antes de operar con su modelo.
+`QualityAssessment` y `WasteRecord` contienen las reglas para las evaluaciones y la merma. Las interfaces REST exponen las operaciones de registro y las consultas de rendimiento y composición. `QualityMetricsEventHandler` publica métricas a partir de los eventos del módulo.
 
 <p align="center">
   <img src="assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/backend-quality-yield-control-class-diagram.svg" alt="Quality and Yield Control Backend Class Diagram" width="100%">
 </p>
 
 **Figura: Quality and Yield Control Backend Class Diagram. Fuente: elaboración propia en PlantUML.**
+
+[Fuente PlantUML](assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/backend-quality-yield-control-class-diagram.puml)
 
 ##### Quality and Yield Control Frontend Class Diagram
 
