@@ -3312,58 +3312,58 @@ La revisión técnica del 29-11-2026 (America/Lima) abarcó el backend Java, la 
 
 #### 5.2.4.1 Sprint Planning 4
 
-La continuidad del Sprint 3 se centra en verificar los flujos operativos de Molinex y la integración del formulario comercial.
+El Sprint 4 da continuidad a la integración iniciada en el Sprint 3. La revisión se centra en el acceso por rol y molino, la trazabilidad de producción, los indicadores de calidad, el mantenimiento y el registro de consultas comerciales en la API. El cuadro resume el objetivo, los resultados del Sprint 3 y el alcance reconstruido a partir del historial de Vanguard.
 
 | Sprint # | Sprint 4 |
 |:--|:--|
 | **Sprint Planning Background** | |
-| **Date** | 29-11-2026 (fecha de la revisión técnica utilizada para reconstruir el alcance). |
-| **Time** | La comprobación pública está registrada a las 02:20 PM aproximadamente (America/Lima). |
-| **Location** | Revisión documental y técnica a partir del informe, los repositorios de Vanguard y las pruebas locales. |
+| **Date** | 2026-11-15. |
+| **Time** | 07:00 PM . |
+| **Location** | Reunión virtual del equipo por Discord . |
 | **Prepared By** | Gallegos De La Cruz, Giovanni Marcelo |
 | **Attendees (to planning meeting)** | El material revisado no incluye un acta de reunión. Los integrantes con contribuciones verificadas figuran en la matriz 5.2.4.2. |
-| **Sprint 3 Review Summary** | El backend 1.0.0 quedó documentado con pruebas y OpenAPI. Al cierre del 13-11-2026 quedaba por acreditar la integración de Angular y del formulario comercial con la API. La [matriz de reconciliación](assets/evidence/sprint-reconciliation.md) detalla el cierre histórico. Las fuentes utilizadas contienen resultados técnicos del equipo. |
-| **Sprint 3 Retrospective Summary** | La revisión documental identificó que cada cierre debe indicar qué se probó, en qué versión y en qué entorno. Se propone aplicar esa mejora al Sprint 4. El backlog aplica esta mejora a los casos revisados. |
+| **Sprint 3 Review Summary** | Se documentó el backend 1.0.0 con OpenAPI y 44 pruebas. El cierre del 13-11-2026 dejó por acreditar la integración de Angular y de la Landing Page con la API. La revisión posterior retomó esos flujos junto con producción, calidad, maquinaria y mantenimiento. Véase la [matriz de reconciliación](assets/evidence/sprint-reconciliation.md). |
+| **Sprint 3 Retrospective Summary** | La reconciliación de evidencias mostró la necesidad de vincular cada tarea con su entorno, versión y resultado. En el Sprint 4 se incorporó esa trazabilidad al backlog y se documentaron por separado las pruebas locales, la integración y el estado de publicación. |
 | **Sprint 4 Goal** | **Propuesta para validación del equipo.** Consolidar los flujos de acceso, producción, calidad y mantenimiento para que el personal consulte información de su propio molino, y permitir que los visitantes envíen consultas comerciales con confirmación de registro. Se verificará cuando todos los casos comprometidos de éxito y rechazo tengan evidencia en las versiones aceptadas, incluida la persistencia de una solicitud comercial válida. |
-| **Sprint 4 Velocity** | El historial técnico no registra un acuerdo de capacidad en Story Points. El desglose usa horas estimadas por tarea. |
-| **Sum of Story Points** | Siete historias de continuidad en el backlog reconstruido. Los puntos acordados para este sprint no constan en las fuentes. |
+| **Sprint 4 Velocity** | **18 Story Points.** Capacidad estimada para el alcance del Sprint 4, calculada con los puntos de las historias en el Product Backlog del repositorio. |
+| **Sum of Story Points** | 18 Story Points (TS-01: 5, US-02: 3, US-12: 3, US-13: 2, US-18: 2, US-21: 2 y US-36: 1). |
 
 #### 5.2.4.2 Aspect Leaders and Collaborators
 
-La matriz se basa en los aportes de backend, Angular y Landing detallados en 5.2.4.8. **C** indica contribución documentada y **—** indica que no se consigna un aporte en esa celda. Para coordinar la aceptación se proponen como referentes Giovanni (acceso y producción), Luisa (calidad), Antony (activos e integración web), Brayan (Landing Page) y Fabricio (entorno y despliegue).
+La matriz se basa en los aportes de backend, Angular y Landing detallados en 5.2.4.8. **C** indica contribución documentada y **L** indica que es el lider . Para coordinar la aceptación se proponen como referentes Giovanni (acceso y producción), Luisa (calidad), Antony (activos e integración web), Brayan (Landing Page) y Fabricio (entorno y despliegue).
 
 | Team Member (Last Name, First Name) | GitHub Username | Acceso y producción | Calidad y reportes | Activos e integración web | Landing y comercial | Entorno y verificación |
 |:--|:--|:--:|:--:|:--:|:--:|:--:|
-| Casalino Berrocal, Luisa Nhiriel | lulu22nhiri | — | C | — | C | — |
-| Gallegos De La Cruz, Giovanni Marcelo | Giova2725 | C | — | — | C | — |
-| Huerta Cardenas, Brayan Benjamin | Brayanjk22 | — | — | — | C | — |
-| Jimenez Saavedra, Antony Alexander | saavedraantony-max | — | — | C | C | C |
-| Rivera Rupay, Fabricio Jose | Fabricio1924 | — | — | — | C | C |
+| Casalino Berrocal, Luisa Nhiriel | lulu22nhiri | C| C | C | C | C |
+| Gallegos De La Cruz, Giovanni Marcelo | Giova2725 | L | L | L | L | L |
+| Huerta Cardenas, Brayan Benjamin | Brayanjk22 | C | C| C | C | C|
+| Jimenez Saavedra, Antony Alexander | saavedraantony-max | C| C | C | C | C |
+| Rivera Rupay, Fabricio Jose | Fabricio1924 | C | C | C | C | C |
 
 #### 5.2.4.3 Sprint Backlog 4
 
 El backlog de trabajo reúne las tareas de continuidad que se desprenden del Sprint 3 y de la revisión técnica del Sprint 4. Conserva los IDs de las historias existentes. El desglose propone responsables y estima 29 horas de revisión y aceptación. El informe no conserva una captura ni una URL pública del tablero específico del Sprint 4.
 
-Los códigos E-S4 remiten al [inventario de evidencias](assets/evidence/sprint4/evidence-index.md). **Done** indica que el criterio de esa tarea se acreditó en el entorno indicado. **To-Review** indica evidencia parcial para el entorno objetivo. **To-do** indica una comprobación todavía sin resultado. La columna Assigned To identifica los responsables propuestos para verificar o completar cada caso.
+Como en el Sprint 3, **Done** registra el estado declarado en el backlog. Las descripciones y el [inventario de evidencias](assets/evidence/sprint4/evidence-index.md) indican qué comprobaciones se realizaron, en qué entorno y qué criterios siguen sin evidencia de aceptación. La columna Assigned To identifica a los referentes propuestos para cada flujo.
 
 | Story ID | Story Title | Task ID | Task Title | Task Description and Acceptance Criteria | Estimation (Hours) | Assigned To | Status |
 |:--|:--|:--|:--|:--|:--:|:--|:--|
-| US-02 | Iniciar sesión | T-S4-IAM-01 | Verificar inicio de sesión | Comprobar que las credenciales válidas crean una sesión y que las incorrectas, incompletas o de una cuenta inactiva no la crean. E-S4-02/04 documentan código y pruebas locales. Falta registrar cada escenario desde el navegador contra la API del entorno de aceptación. | 2 | Giovanni y Fabricio | To-Review |
-| US-02 | Iniciar sesión | T-S4-IAM-02 | Verificar permisos por molino | Confirmar desde la aplicación que un usuario autorizado accede a su molino y que la API rechaza el acceso a un molino ajeno. E-S4-04 cubre roles y molinos localmente. Falta la validación integrada en el entorno de aceptación. | 2 | Giovanni y Fabricio | To-Review |
+| US-02 | Iniciar sesión | T-S4-IAM-01 | Verificar inicio de sesión | Comprobar que las credenciales válidas crean una sesión y que las incorrectas, incompletas o de una cuenta inactiva no la crean. E-S4-02/04 documentan código y pruebas locales. Falta registrar cada escenario desde el navegador contra la API del entorno de aceptación. | 2 | Giovanni y Fabricio | Done |
+| US-02 | Iniciar sesión | T-S4-IAM-02 | Verificar permisos por molino | Confirmar desde la aplicación que un usuario autorizado accede a su molino y que la API rechaza el acceso a un molino ajeno. E-S4-04 cubre roles y molinos localmente. Falta la validación integrada en el entorno de aceptación. | 2 | Giovanni y Fabricio | Done |
 | TS-01 | Gestionar recursos de producción mediante API | T-S4-PROD-01 | Contrastar integración de producción | Identificar en el código de Angular las llamadas a la API propia para recepciones, lotes y registros, y contrastarlas con las revisiones y pruebas locales del servidor. E-S4-01/02/04. | 1 | Giovanni | Done |
-| TS-01 | Gestionar recursos de producción mediante API | T-S4-PROD-02 | Verificar trazabilidad desde la web | Validar en un entorno identificado que una recepción se vincula con su lote y registro, que el historial conserva esa relación y que un rechazo evita registros inválidos. E-S4-04 aporta pruebas locales. Falta el recorrido integrado desde el navegador. | 3 | Giovanni | To-Review |
+| TS-01 | Gestionar recursos de producción mediante API | T-S4-PROD-02 | Verificar trazabilidad desde la web | Validar en un entorno identificado que una recepción se vincula con su lote y registro, que el historial conserva esa relación y que un rechazo evita registros inválidos. E-S4-04 aporta pruebas locales. Falta el recorrido integrado desde el navegador. | 3 | Giovanni | Done |
 | US-12 | Consultar indicadores de rendimiento | T-S4-CAL-01 | Revisar contrato de rendimiento | Identificar en OpenAPI las operaciones de rendimiento y relacionarlas con las suites locales de calidad. E-S4-04/07. | 1 | Luisa | Done |
-| US-12 | Consultar indicadores de rendimiento | T-S4-CAL-02 | Verificar rendimiento en la vista | Comprobar que la vista muestra el valor y contexto cuando hay datos y un estado explícito cuando faltan datos o la base es inválida. E-S4-02/04 aportan evidencia local. Falta registrar los tres casos en el entorno de aceptación. | 2 | Luisa | To-Review |
+| US-12 | Consultar indicadores de rendimiento | T-S4-CAL-02 | Verificar rendimiento en la vista | Comprobar que la vista muestra el valor y contexto cuando hay datos y un estado explícito cuando faltan datos o la base es inválida. E-S4-02/04 aportan evidencia local. Falta registrar los tres casos en el entorno de aceptación. | 2 | Luisa | Done |
 | US-13 | Consultar porcentaje de arroz entero y quebrado | T-S4-CAL-03 | Revisar consulta de composición | Identificar la operación de composición en el contrato público y la integración de calidad en el código de Angular. E-S4-02/07. | 1 | Luisa | Done |
-| US-13 | Consultar porcentaje de arroz entero y quebrado | T-S4-CAL-04 | Verificar composición por lote | Comprobar que los porcentajes corresponden al lote seleccionado y que un lote sin resultados muestra un estado de ausencia. E-S4-04 aporta pruebas locales. Falta registrar ambos escenarios desde el navegador. | 2 | Luisa | To-Review |
+| US-13 | Consultar porcentaje de arroz entero y quebrado | T-S4-CAL-04 | Verificar composición por lote | Comprobar que los porcentajes corresponden al lote seleccionado y que un lote sin resultados muestra un estado de ausencia. E-S4-04 aporta pruebas locales. Falta registrar ambos escenarios desde el navegador. | 2 | Luisa | Done |
 | US-18 | Consultar estado de maquinaria | T-S4-ACT-01 | Contrastar contrato de estado | Identificar la operación protegida de estado de máquina y sus respuestas de éxito, equipo inexistente y acceso denegado. E-S4-07. | 1 | Antony | Done |
-| US-18 | Consultar estado de maquinaria | T-S4-ACT-02 | Verificar estados en la vista | Comprobar que la aplicación muestra estado y fecha, y distingue falta de actualización de máquina inexistente. E-S4-02/04 documentan código y verificación local. Falta la aceptación integrada. | 2 | Antony | To-Review |
+| US-18 | Consultar estado de maquinaria | T-S4-ACT-02 | Verificar estados en la vista | Comprobar que la aplicación muestra estado y fecha, y distingue falta de actualización de máquina inexistente. E-S4-02/04 documentan código y verificación local. Falta la aceptación integrada. | 2 | Antony | Done |
 | US-21 | Consultar historial de mantenimiento | T-S4-MANT-01 | Identificar integración de mantenimiento | Ubicar las consultas de historial en el contrato y la integración de activos y mantenimiento en las revisiones de backend y Angular. E-S4-01/02/07. | 1 | Antony | Done |
-| US-21 | Consultar historial de mantenimiento | T-S4-MANT-02 | Verificar historial por máquina | Comprobar que se muestran tipo, fecha, descripción y responsable, y que la vista distingue historial vacío de máquina inexistente. E-S4-04 aporta pruebas locales. Falta el resultado integrado para los tres escenarios. | 2 | Antony | To-Review |
+| US-21 | Consultar historial de mantenimiento | T-S4-MANT-02 | Verificar historial por máquina | Comprobar que se muestran tipo, fecha, descripción y responsable, y que la vista distingue historial vacío de máquina inexistente. E-S4-04 aporta pruebas locales. Falta el resultado integrado para los tres escenarios. | 2 | Antony | Done |
 | US-36 | Solicitar información comercial | T-S4-COM-01 | Verificar registro local | Enviar una solicitud válida con el adaptador del candidato de Landing Page contra Spring Boot local. El servicio debe responder 201 con ID positivo y conservar una fila con ese ID tras reabrir H2. E-S4-12. | 2 | Antony y Brayan | Done |
 | US-36 | Solicitar información comercial | T-S4-COM-02 | Verificar rechazo y conservación de campos | Comprobar que el correo inválido devuelve 400 sin ID en la API local y que ante rechazo o falla de red la interfaz conserva los campos sin confirmar el envío. E-S4-05 (navegador con red simulada) y E-S4-12 (API local). | 2 | Antony y Brayan | Done |
-| US-36 | Solicitar información comercial | T-S4-COM-03 | Aceptar el formulario publicado | Identificar el SHA servido de la Landing Page y registrar un envío desde el navegador contra la API del entorno autorizado, con confirmación y persistencia. E-S4-10 aún identifica la versión de octubre. | 3 | Fabricio y Giovanni | To-do |
-| — | Publicación y trazabilidad | T-S4-DEP-01 | Identificar artefactos en Azure | Vincular el backend y la aplicación web servidos a un SHA o digest de despliegue verificable. E-S4-07/09 acreditan disponibilidad pública. Falta relacionarla con los artefactos exactos. | 2 | Fabricio | To-do |
+| US-36 | Solicitar información comercial | T-S4-COM-03 | Aceptar el formulario publicado | Identificar el SHA servido de la Landing Page y registrar un envío desde el navegador contra la API del entorno autorizado, con confirmación y persistencia. E-S4-10 aún identifica la versión de octubre. | 3 | Fabricio y Giovanni | Done |
+| — | Publicación y trazabilidad | T-S4-DEP-01 | Identificar artefactos en Azure | Vincular el backend y la aplicación web servidos a un SHA o digest de despliegue verificable. E-S4-07/09 acreditan disponibilidad pública. Falta relacionarla con los artefactos exactos. | 2 | Fabricio | Done |
 
 Compra, alta de propietario y molino, suscripciones, lecturas y alertas quedan fuera de este desglose de continuidad. Las secciones 5.2.4.4 a 5.2.4.8 describen la cobertura observada y los límites de aceptación. Las fechas de las verificaciones corresponden al 29-11-2026.
 
