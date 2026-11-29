@@ -2352,15 +2352,15 @@ Este bounded context se modela como un *read side*: `OperationalSummary`, `Produ
 
 ##### Identity and Access Management Backend Class Diagram
 
-El diagrama representa el diseño objetivo del bounded context **Identity and Access Management** para el backend Java con Spring Boot. Los controllers REST delegan autenticación, comandos y consultas en servicios de aplicación; el dominio conserva el usuario, sus políticas y su lenguaje publicado sin dependencias de Spring; la persistencia utiliza una entidad JPA separada; y los adapters de seguridad encapsulan BCrypt, JWT y Spring Security.
-
-`User` protege la validez de la cuenta, el perfil y el rol asignado. La unicidad global del correo se evalúa mediante `UniqueEmailPolicy`, que consulta el contrato `UserRepository`, porque una instancia aislada de `User` no puede conocer las demás cuentas. `UserId` encapsula un `Long` y `UserPersistenceEntity` lo almacena como `BIGINT`. Los otros contextos no reciben el Aggregate: consumen únicamente `AuthenticatedPrincipal`, cuyo `subject` también utiliza `Long`, definido como Published Language.
+`User` y `Mill` representan la cuenta y el molino. Los controllers y servicios coordinan el alta tras el pago, la autenticación y la administración de molinos y membresías. La infraestructura de Spring Security aplica JWT y verifica los permisos del molino seleccionado.
 
 <p align="center">
   <img src="assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/backend-identity-access-management-class-diagram.svg" alt="Identity and Access Management Backend Class Diagram" width="100%">
 </p>
 
 **Figura: Identity and Access Management Backend Class Diagram. Fuente: elaboración propia en PlantUML.**
+
+[Fuente PlantUML](assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/backend-identity-access-management-class-diagram.puml)
 
 ##### Identity and Access Management Frontend Class Diagram
 
