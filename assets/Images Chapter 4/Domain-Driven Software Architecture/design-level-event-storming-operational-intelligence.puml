@@ -1,11 +1,10 @@
 @startuml
-title Operational Intelligence — Detailed Design-Level Event Storming
-left to right direction
+title Operational Intelligence - Detailed Design-Level Event Storming
+top to bottom direction
 skinparam backgroundColor #F7FAFC
 skinparam defaultFontName Arial
 skinparam defaultFontSize 12
 skinparam shadowing false
-skinparam linetype ortho
 skinparam ArrowColor #334E68
 skinparam ArrowThickness 1.3
 skinparam packageStyle rectangle
@@ -14,73 +13,67 @@ skinparam rectangle {
   Padding 8
 }
 
-rectangle "Operational\nData Source" as dataSource #FFF3A6
-rectangle "Maintenance\nTechnician" as technician #FFF3A6
-
-package "Operational Intelligence · Core Subdomain" #E6F4EA {
-  rectangle "Register Operational\nReading" as cmdReading #A9C7F7
-  rectangle "OperationalReading" as aggReading #FFE27A
-  rectangle "OperationalReading\nRecorded" as evtReading #FFB26B
-
-  rectangle "When a reading is recorded,\nevaluate the applicable criterion" as policyEvaluate #C9A7E8
-  rectangle "Detect Operational\nAnomaly" as cmdDetect #A9C7F7
-  rectangle "OperationalAnomaly" as aggAnomaly #FFE27A
-  rectangle "OperationalAnomaly\nDetected" as evtAnomaly #FFB26B
-
-  rectangle "When an anomaly requires attention,\ngenerate an operational alert" as policyAlert #C9A7E8
-  rectangle "Generate Operational\nAlert" as cmdAlert #A9C7F7
-  rectangle "Alert" as aggAlert #FFE27A
-  rectangle "OperationalAlert\nGenerated" as evtAlert #FFB26B
-
-  rectangle "Operational Readings" as readReadings #B9D98A
-  rectangle "Anomaly History" as readAnomalies #B9D98A
-  rectangle "Alerts" as readAlerts #B9D98A
-  rectangle "Maintenance\nRecommendations" as readRecommendations #B9D98A
+package "Operational Intelligence - Core" as bc_intelligence #F1F5F9 {
+  rectangle "Maintenance technician" as technician #FFF3A6
+  rectangle "Sensor client / demo script" as sensor #DCE4EE
+  rectangle "RegisterOperational\nReadingCommand" as readingCmd #A9C7F7
+  rectangle "OperationalReading" as reading #FFE27A
+  rectangle "OperationalReadingRecorded" as readingRecorded #FFB26B
+  rectangle "OperationalIntelligencePolicies\nafter commit" as rules #D9C3F0
+  rectangle "DetectOperational\nAnomalyCommand" as detect #A9C7F7
+  rectangle "OperationalAnomaly" as anomaly #FFE27A
+  rectangle "OperationalAnomalyDetected" as anomalyDetected #FFB26B
+  rectangle "OperationalIntelligencePolicies\nafter commit" as alertPolicy #D9C3F0
+  rectangle "GenerateOperational\nAlertCommand" as generate #A9C7F7
+  rectangle "Alert" as alert #FFE27A
+  rectangle "OperationalAlertGenerated" as alertGenerated #FFB26B
+  rectangle "AcknowledgeAnomalyCommand\n/ ResolveAnomalyCommand" as handleAnomaly #A9C7F7
+  rectangle "OperationalAnomalyStatusChanged" as anomalyChanged #FFB26B
+  rectangle "AttendAlertCommand" as attendAlert #A9C7F7
+  rectangle "OperationalAlertStatusChanged" as alertChanged #FFB26B
+  rectangle "OperationalAlertNotificationHandler" as notify #D9C3F0
+  rectangle "Configured HTTP alert receiver\n(local demo receiver available)" as receiver #DCE4EE
+  rectangle "IntelligenceMetricsEventHandler" as intelMetrics #D9C3F0
+  rectangle "Readings, anomalies, alerts\nand recommendations" as operationalRead #B9D98A
 }
 
-dataSource --> cmdReading
-cmdReading --> aggReading
-aggReading --> evtReading
-
-evtReading --> policyEvaluate
-policyEvaluate --> cmdDetect : automatically triggers
-cmdDetect --> aggAnomaly
-aggAnomaly --> evtAnomaly
-
-evtAnomaly --> policyAlert
-policyAlert --> cmdAlert : automatically triggers
-cmdAlert --> aggAlert
-aggAlert --> evtAlert
-
-technician ..> readReadings : queries
-technician ..> readAnomalies : queries
-technician ..> readAlerts : queries
-technician ..> readRecommendations : queries
-
-cmdReading -[hidden]down-> policyEvaluate
-policyEvaluate -[hidden]down-> policyAlert
-policyAlert -[hidden]down-> readReadings
-readReadings -[hidden]right-> readAnomalies
-readAnomalies -[hidden]right-> readAlerts
-readAlerts -[hidden]right-> readRecommendations
-
-note bottom of policyEvaluate
-  A Policy reacts to the recorded Domain Event and
-  automatically issues DetectOperationalAnomaly.
-end note
-
-note bottom of policyAlert
-  This Policy only issues GenerateOperationalAlert
-  when the detected anomaly requires attention.
-end note
+sensor --> readingCmd : authenticated REST
+readingCmd --> reading
+reading --> readingRecorded
+readingRecorded --> rules
+rules --> detect
+detect --> anomaly : only if rule matches
+anomaly --> anomalyDetected
+anomalyDetected --> alertPolicy
+alertPolicy --> generate
+generate --> alert
+alert --> alertGenerated
+technician --> handleAnomaly
+handleAnomaly --> anomaly
+anomaly --> anomalyChanged : state update
+technician --> attendAlert
+attendAlert --> alert
+alert --> alertChanged : state update
+alertGenerated --> notify : after commit
+notify --> receiver : HTTP POST if configured
+readingRecorded --> intelMetrics : before commit
+anomalyDetected --> intelMetrics : before commit
+alertGenerated --> intelMetrics : before commit
+anomalyChanged --> intelMetrics : before commit
+alertChanged --> intelMetrics : before commit
+technician --> operationalRead : queries
 
 legend bottom
-|= Color |= EventStorming element |
+|= Color |= Event Storming element |
 |<#FFF3A6>| Actor |
 |<#A9C7F7>| Command |
-|<#FFE27A>| Aggregate Root |
-|<#FFB26B>| Domain Event |
-|<#C9A7E8>| Policy: Event → Command |
-|<#B9D98A>| Read Model |
+|<#FFE27A>| Aggregate |
+|<#FFB26B>| Published domain event |
+|<#D9C3F0>| Application policy / coordinator |
+|<#B9D98A>| Read model / query result |
+|<#DCE4EE>| External system |
 endlegend
+
+' OperationalIntelligencePolicies, OperationalAlertNotificationHandler and NotificationDeliveryAdapter
+' Anomaly detection uses the configured rules. The notification adapter sends HTTP when configured.
 @enduml
