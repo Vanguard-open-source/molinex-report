@@ -61,7 +61,9 @@ Proyecto<br>
 
 ## Registro de Versiones del Informe
 
-| Versión | Fecha | Autor | Descripción de la modificación |
+El registro identifica la incorporación de cada cambio y sus aportes principales. La autoría del contenido incluye la elaboración y revisión conjunta del equipo; la cuenta que realiza un commit o integra una sección identifica esa operación de Git. Las contribuciones de los cinco integrantes se describen en [Participación del equipo por apartado](#participación-del-equipo-por-apartado).
+
+| Versión | Fecha | Responsable del registro o aporte | Descripción de la modificación |
 |:--:|:--:|:--|:--|
 | AV1 |  |  ||
 |0.1|12-09-2026|Luisa Casalino|Se desarrollaron los segmentos objetivo y el análisis competitivo de Molinex.|
@@ -88,6 +90,8 @@ Proyecto<br>
 |1.10|29-11-2026|Brayan Benjamin Huerta Cardenas|Se registraron sus aportes a los servicios, al adaptador del formulario comercial y a la configuración y los medios de la Landing Page. Véase [colaboración del Sprint 4](#5248-team-collaboration-insights-during-sprint).|
 |1.11|29-11-2026|Fabricio Jose Rivera Rupay|Se registraron sus aportes a pagos y verificaciones integradas, configuración de API, compilación y preparación de versiones, y revisión de la Landing Page. Véase [colaboración del Sprint 4](#5248-team-collaboration-insights-during-sprint).|
 |1.12|29-11-2026|Luisa Nhiriel Casalino Berrocal|Se actualizaron el índice, las referencias cruzadas y los pies de figura del Sprint 4.|
+|1.13|29-11-2026|Equipo Vanguard; integración documental: Antony Jimenez Saavedra|Se precisaron los aportes de los cinco integrantes por apartado, el trabajo conjunto en los cuatro sprints y la diferencia entre contribución al informe y autoría de commits. Se mantiene el liderazgo de Giovanni en los aspectos del Sprint 4.|
+|1.14|29-11-2026|Equipo Vanguard; integración documental: Antony Jimenez Saavedra|Se añadió Entrega TB2 al inicio con los aportes de Luisa, Giovanni, Brayan, Antony y Fabricio, seis capturas reales de commits y merges y sus fuentes. Las capturas complementan las contribuciones de contenido del equipo.|
 
 <div style="page-break-after: always;"></div>
 
@@ -95,9 +99,25 @@ Proyecto<br>
 
 ## Project Report Collaboration Insights
 
+### Participación del equipo por apartado
+
+Los cinco integrantes de Vanguard contribuyen al informe mediante elaboración de contenido, análisis y revisión conjunta. Esta participación se declara por el equipo en la revisión del 29-11-2026 y se relaciona con las responsabilidades ya descritas en el documento. Una cuenta puede integrar cambios preparados por varias personas; por ello, el número o el autor de los commits no determina la autoría exclusiva de un apartado ni un porcentaje de esfuerzo personal.
+
+| Integrante | Aporte específico al contenido y revisión del informe |
+| --- | --- |
+| **Casalino Berrocal, Luisa Nhiriel** | Segmentos, análisis competitivo, personas, recorridos, empatía y lenguaje; planificación y criterios; calidad, indicadores, reportes, traducciones y catálogo. Colabora en la revisión de los demás apartados. |
+| **Gallegos De La Cruz, Giovanni Marcelo** | Diseño de la Web Application, flujos de acceso y producción, contratos comerciales y consolidación del informe. Lidera los aspectos del Sprint 4 y coordina las contribuciones de los cinco integrantes. |
+| **Huerta Cardenas, Brayan Benjamin** | Requisitos, historias de usuario, contenido y diseño de la landing, claridad del lenguaje, servicios y transporte del formulario comercial. Colabora en el análisis y la revisión del informe. |
+| **Jimenez Saavedra, Antony Alexander** | Entrevistas, análisis de tareas, Lean UX Canvas, Product Backlog e Impact Mapping; activos, mantenimiento e integración web; organización y trazabilidad de las evidencias. Colabora en la revisión conjunta. |
+| **Rivera Rupay, Fabricio Jose** | Arquitectura, Event Storming, estructura de código, diagramas y datos; configuración, integración y documentación de despliegue; coherencia técnica de versiones, entornos y referencias. Colabora en la revisión conjunta. |
+
+La [matriz completa de contribuciones](assets/evidence/collaboration/team-contributions.md) incluye cada apartado numerado de los capítulos I–V y los ocho puntos de cada uno de los cuatro sprints, con una columna para cada integrante. Describe el aporte a la elaboración y revisión del informe desde el área de cada miembro. Las tablas de tareas conservan sus responsables técnicos y las evidencias conservan sus ejecutores originales; participar en la documentación de un resultado no significa haber ejecutado personalmente todas las pruebas o despliegues.
+
+Las contribuciones de las entregas se detallan a continuación. Los datos de GitHub se presentan como evidencia complementaria de integración.
+
 ## AV1
 
-Para el desarrollo del informe correspondiente a la entrega AV1, se distribuyeron las diferentes secciones y actividades del proyecto Molinex entre los integrantes del equipo. La distribución presentada a continuación se basa en las actividades registradas mediante ramas y commits en el repositorio del proyecto.
+Para el informe de AV1, el equipo distribuyó responsabilidades de contenido y trabajó conjuntamente en su elaboración y revisión. Las contribuciones siguientes recogen el reparto descrito en el propio informe y la participación colectiva declarada por el equipo. Las ramas, commits y Pull Requests aportan trazabilidad de integración, pero no representan por sí solos todo el trabajo de cada integrante.
 
 | Integrante | Tareas Designadas |
 | --- | --- |
@@ -167,7 +187,7 @@ Las siguientes capturas corresponden al repositorio `Vanguard-app-web/molinex-we
 
 Para AV2, el equipo implementó y publicó la primera versión del backend RESTful de Molinex. La colaboración se realizó en el repositorio `molinex-platform-backend` mediante ramas `feature/*`, integraciones en `develop`, una rama `release/1.0.0`, merges `--no-ff` hacia `main` y `develop`, y el tag anotado `v1.0.0`.
 
-| Integrante | Usuario de GitHub | Commits registrados | Participación |
+| Integrante | Usuario de GitHub | Commits registrados | Proporción de los commits registrados |
 | --- | --- | ---: | ---: |
 | Gallegos De La Cruz, Giovanni Marcelo | `Giova2725` | 8 | 33.3 % |
 | Huerta Cardenas, Brayan Benjamin | `brayanjk22` | 5 | 20.8 % |
@@ -175,16 +195,63 @@ Para AV2, el equipo implementó y publicó la primera versión del backend RESTf
 | Jimenez Saavedra, Antony Alexander | `saavedraantony-max` | 3 | 12.5 % |
 | Casalino Berrocal, Luisa Nhiriel | `lulu22nhiri` | 3 | 12.5 % |
 
-El conteo refleja los commits que GitHub atribuye a cada colaborador en el backend y no sustituye la evaluación de responsabilidades, revisiones, pruebas y coordinación descritas en Aspect Leaders and Collaborators.
+Estos porcentajes describen exclusivamente la distribución de los 24 commits registrados por GitHub. El aporte del equipo también comprende análisis, elaboración y revisión del informe, coordinación y responsabilidades funcionales; esas actividades se describen por integrante en la matriz de contribuciones y en Aspect Leaders and Collaborators. No se interpreta el porcentaje de commits como porcentaje de participación académica.
 
 ![GitHub Insights de colaboradores del backend durante AV2](assets/evidence/collaboration/av2-backend-github-insights.png)
 
 **Figura.** GitHub Insights del repositorio `Vanguard-open-source/molinex-platform-backend` durante AV2. Fuente: GitHub, 14-11-2026.
 
+### Entrega TB2
+
+La elaboración del informe de TB2 y la revisión de sus apartados corresponden a los cinco integrantes. El reparto operativo de redacción e integración entre Antony y Luisa permite consolidar el contenido del grupo; no limita la autoría académica a las cuentas que registraron esos cambios. Giovanni conserva el liderazgo de los aspectos del Sprint 4.
+
+| Integrante | Contribución de contenido en TB2 y revisión conjunta |
+| --- | --- |
+| Casalino Berrocal, Luisa Nhiriel | Calidad, indicadores, reportes, traducciones y planes; elaboración de la planificación y el backlog, y revisión de criterios, navegación y referencias. |
+| Gallegos De La Cruz, Giovanni Marcelo | Liderazgo de los aspectos, acceso, producción y flujos de compra; coordinación de responsabilidades y consolidación del contenido técnico con el equipo. |
+| Huerta Cardenas, Brayan Benjamin | Servicios, landing y formulario comercial; claridad de requisitos, contrato de transporte y contenido de medios; revisión de correspondencia entre historias y funcionalidades. |
+| Jimenez Saavedra, Antony Alexander | Activos, mantenimiento, inteligencia e integración web; reconciliación de estados y preparación de evidencias, versiones, resultados y trazabilidad. |
+| Rivera Rupay, Fabricio Jose | Arquitectura, entorno, pagos, configuración e integración; documentación de compilación, versiones y despliegue, y revisión de consistencia técnica. |
+
+Cada integrante contribuye a la revisión de los demás apartados desde su área. Las limitaciones de pruebas, publicación y aceptación siguen indicadas en las evidencias; el reconocimiento de contribuciones no acredita por sí mismo un criterio pendiente.
+
+#### Capturas de commits y merges de TB2
+
+Las siguientes capturas se tomaron directamente de GitHub el 29-11-2026. Muestran commits, mensajes, cuentas y merges reales; complementan el reparto de contribuciones descrito arriba. Las cuentas que registran estas operaciones no representan por sí solas a todos los autores del contenido del informe. Los historiales pueden evolucionar después de la captura; el SHA visible fija el estado observado.
+
+![Historial del informe en develop](assets/evidence/collaboration/tb2-report-commits.jpg)
+
+**Figura TB2-01.** Historial del informe en develop, revisión visible `170b169`. Integración de planificación, backlog y referencias; la vista muestra las operaciones registradas por la cuenta de Luisa. Fuente: [GitHub](https://github.com/Vanguard-open-source/molinex-report/commits/develop/), captura del 29-11-2026.
+
+![Merge de evidencias del Sprint 4](assets/evidence/collaboration/tb2-report-antony-commits.jpg)
+
+**Figura TB2-02.** Merge de evidencias del Sprint 4, revisión visible `707fe82`. Merge de Antony con los archivos de evidencia y dos padres, conservando los commits individuales. Fuente: [GitHub](https://github.com/Vanguard-open-source/molinex-report/commit/707fe82aeecd12733668ce702559cc921ffc602e), captura del 29-11-2026.
+
+![Historial del backend en develop](assets/evidence/collaboration/tb2-backend-commits.jpg)
+
+**Figura TB2-03.** Historial del backend en develop, revisión visible `4161c8a`. Preparación de versión y entorno del backend; GitHub redirige el nombre histórico molinex-platform-backend a molinex-platform. Fuente: [GitHub](https://github.com/Vanguard-open-source/molinex-platform/commits/develop), captura del 29-11-2026.
+
+![Historial de la Web Application en develop](assets/evidence/collaboration/tb2-webapp-commits.jpg)
+
+**Figura TB2-04.** Historial de la Web Application en develop, revisión visible `011e1ff`. Integración de la versión 3.0.0 y ajustes del acceso registrados por Fabricio. Fuente: [GitHub](https://github.com/Vanguard-open-source/molinex-webapp/commits/develop/), captura del 29-11-2026.
+
+![Historial de la Landing Page en develop](assets/evidence/collaboration/tb2-landing-commits.jpg)
+
+**Figura TB2-05.** Historial de la Landing Page en develop, revisión visible `3c5505f`. Integración de portada y cambios posteriores del video del producto registrados por Giovanni. Esta vista es posterior a la recopilación técnica E-S4-03 de las 14:20; no modifica su revisión histórica. Fuente: [GitHub](https://github.com/Vanguard-open-source/molinex-website/commits/develop/), captura del 29-11-2026.
+
+![Commit del transporte comercial de la landing](assets/evidence/collaboration/tb2-landing-api-commit.jpg)
+
+**Figura TB2-06.** Commit del transporte comercial de la landing, revisión visible `787b433`. Adaptador del formulario comercial registrado por Brayan. El detalle muestra index.html y landing-api.js. Fuente: [GitHub](https://github.com/Vanguard-open-source/molinex-website/commit/787b433), captura del 29-11-2026.
+
+
 <div style="page-break-after: always;"></div>
 
 ## Contenido
 
+- [Participación del equipo por apartado](#participación-del-equipo-por-apartado)
+- [Matriz completa de contribuciones](assets/evidence/collaboration/team-contributions.md)
+- [Entrega TB2](#entrega-tb2)
+- [Capturas de commits y merges de TB2](#capturas-de-commits-y-merges-de-tb2)
 - [Student Outcome](#student-outcome)
 - [Capítulo I Introducción](#capítulo-i-introducción)
 - [1.1 Startup Profile](#11-startup-profile)
@@ -315,7 +382,15 @@ En el siguiente cuadro se describe las acciones realizadas y enunciados de concl
 | :--- | :--- | :--- |
 | **Comunica oralmente con efectividad a diferentes rangos de audiencia.** | **Casalino Berrocal, Luisa Nhiriel**<br>**AV1:** Presenté y expliqué la distribución de roles del equipo en la llamada grupal y participé activamente en la grabación del video "About The Team", exponiendo la visión general del proyecto Molinex a una audiencia académica.<br>**TB1:** Participé en el Sprint Planning 2 realizado por videollamada en Discord, donde expuse mi propuesta para el módulo de Quality & Waste Control (US-11 y US-14) y asumí el liderazgo de ese aspecto. Durante la implementación coordiné verbalmente con mis compañeros la integración de los formularios de recepción, lotes y calidad con los módulos de producción.<br>**AV2:** Participé en la videollamada de planificación del Sprint 3, donde el equipo revisó el alcance de los servicios de mantenimiento y el inicio de sesión.<br><br>**Gallegos De La Cruz, Giovanni Marcelo**<br>**AV1:** Me mantuve activo en la comunicación oral durante las reuniones virtuales, exponiendo los aspectos técnicos de la arquitectura del software y proponiendo ideas de mejora para la Landing Page.<br>**TB1:** Conduje el Sprint Planning 2 en Discord, presentando al equipo el Sprint Goal, la velocity de 23 Story Points y las historias de usuario comprometidas, y expliqué el diseño del módulo de Production Management (US-05, US-06 y US-07) que lideré para que los demás integrantes pudieran conectar sus módulos.<br>**AV2:** Preparé el Sprint Planning 3 y participé en la videollamada en la que el equipo revisó el objetivo del sprint y el alcance de los servicios de producción y calidad.<br><br>**Huerta Cardenas, Brayan Benjamin**<br>**AV1:** Participé en las llamadas de planificación comunicando mis propuestas sobre el alcance del dominio y la gestión de materia prima, además de intervenir oralmente en la presentación del video del grupo.<br>**TB1:** Participé en el Sprint Planning 2 y en la retrospectiva del Sprint 1, comunicando mis observaciones sobre la coordinación del equipo y explicando mi alcance en la merma (US-14), la maquinaria (US-17) y el mantenimiento preventivo (US-19), así como los puntos que debía coordinar con los módulos de mis compañeros.<br>**AV2:** Participé en la videollamada de planificación del Sprint 3, donde el equipo revisó el alcance del formulario comercial de la Landing Page y los videos de la entrega.<br><br>**Jimenez Saavedra, Antony Alexander**<br>**AV1:** Comuniqué mis ideas y dudas durante las sesiones grupales para la definición del Product Backlog, coordinando verbalmente con mis compañeros el desglose de historias de usuario del Sprint 1.<br>**TB1:** En el Sprint Planning 2 expuse el alcance del módulo de Asset & Maintenance (US-17, US-19 y US-20), que lideré, y expliqué verbalmente los endpoints de mantenimiento al equipo cuando fue necesario ajustarlos para la integración con la API.<br>**AV2:** Conduje una entrevista de validación con un administrador de molino. Guié la conversación para conocer su experiencia y sus necesidades de gestión. El registro, la captura y el enlace de la sesión están en la sección 5.3.2.<br><br>**Rivera Rupay, Fabricio Jose**<br>**AV1:** Apoyé la conducción de las reuniones de planificación, explicando oralmente los objetivos de negocio y la propuesta de valor del sistema frente al grupo y en la presentación en video.<br>**TB1:** Expliqué al equipo la estructura base del repositorio, la arquitectura por bounded contexts, el sistema de internacionalización ES/EN y el proceso de despliegue en Azure, de modo que todos pudieran integrar sus módulos siguiendo GitFlow, y lideré el aspecto de base compartida, API e integración.<br>**AV2:** Participé en la videollamada de planificación del Sprint 3, donde el equipo revisó el alcance de la base de datos y del despliegue. | Como conclusión para este primer avance del proyecto, hemos confirmado que la comunicación oral grupal desde el inicio del proyecto es fundamental para un buen inicio de trabajo. No solo nos ha permitido conocernos entre nosotros, sino que también ha servido como plataforma para expresar nuestras ideas, dudas y consultas de manera efectiva, lo cual ha contribuido significativamente a la organización y la claridad en el desarrollo del proyecto. Al participar activamente en las llamadas grupales, hemos establecido una base sólida de comprensión mutua y confianza, lo que facilita la asignación de tareas y la colaboración en equipo. Además, estas interacciones nos han permitido identificar áreas clave que requieren atención y enfoque, asegurando que abordemos los desafíos de manera proactiva y eficiente. En resumen, la comunicación oral grupal no solo es esencial para compartir información, sino que también es fundamental para construir relaciones sólidas y establecer una estructura organizativa efectiva que guiará nuestro progreso en las siguientes etapas del proyecto.<br><br>**TB1:** Durante el Sprint 2 la comunicación oral pasó de la presentación de ideas a la coordinación técnica. En el Sprint Planning 2 cada integrante expuso el alcance de su aspecto (Production Management, Quality & Waste Control, Asset & Maintenance y base compartida, API e integración) y la retrospectiva del Sprint 1 permitió acordar mejoras concretas: fortalecer la coordinación entre los integrantes y precisar los criterios de aceptación antes de desarrollar cada historia de usuario. Explicar oralmente las decisiones de diseño y las dependencias entre módulos redujo los conflictos de integración y permitió que los nueve Pull Requests del repositorio molinex-webapp se integraran en `develop` sin quedar ninguno abierto.<br><br>**AV2:** La entrevista muestra cómo adaptamos la conversación a un usuario del producto. La exposición del equipo ante el docente podrá documentarse con el video de AV2 cuando esté disponible. |
 | **Comunica por escrito con efectividad a diferentes rangos de audiencia.** | **Casalino Berrocal, Luisa Nhiriel**<br>**AV1:** Realicé la redacción y estructuración formal del Sprint Planning 1 y del Sprint Backlog en formato Markdown, asegurando el uso correcto de estándares técnicos y la precisión del lenguaje escrito.<br>**TB1:** Integré el módulo de Quality & Waste Control mediante el Pull Request #7 (`feature/sprint2-quality-waste-control`), con commits redactados según Conventional Commits, y documenté las tareas T-05-02, T-06-02 y T-11-02 del Sprint Backlog 2 con descripciones claras de cada formulario y sus validaciones.<br>**AV2:** Documenté el diseño de las entrevistas de validación y dejé en el historial del backend los cambios de las consultas de rendimiento y composición del arroz (informe: `147a1f4`; backend: `6ded52b`).<br><br>**Gallegos De La Cruz, Giovanni Marcelo**<br>**AV1:** Me encargué de la redacción de las tareas técnicas (Work-Items) del primer Sprint y de la documentación de los requisitos del sistema, manteniendo informados a mis compañeros por WhatsApp.<br>**TB1:** Preparé la documentación del Sprint Planning 2 (Sprint Goal, velocity y resumen de las revisiones del Sprint 1) y redacté las tareas de modelo y API de recepción, lote y merma (T-05-01, T-06-01 y T-14-01). Integré el módulo de Production Management mediante el Pull Request #3 (`feature/sprint2-production-management`), con 47 archivos y el commit `feat(production): integrate production management module structure`.<br>**AV2:** Registré en el informe el repositorio del backend y documenté con commits separados el modelo, el servicio y las pruebas del registro de lotes (informe: `e8ee89d`; backend: `2ba3639`, `da43525`, `46a2b20`).<br><br>**Huerta Cardenas, Brayan Benjamin**<br>**AV1:** Elaboré las descripciones formales de las Historias de Usuario (US-01 a US-04 y US-31 a US-36) y redacté los objetivos del Sprint en inglés y español con rigor técnico.<br>**TB1:** Redacté la descripción de las tareas T-14-02, T-17-01 y T-19-01 del Sprint Backlog 2, detallando las entidades de maquinaria y mantenimiento preventivo, sus campos y los endpoints de registro y consulta, y mantuve la consistencia de los términos con el Ubiquitous Language del proyecto.<br>**AV2:** Unifiqué el formato de fechas, nombres y encabezados, y documenté las decisiones de diseño y su relación con las historias de usuario (informe: `86fa71e`, `41118c6`).<br><br>**Jimenez Saavedra, Antony Alexander**<br>**AV1:** Redacté las secciones del informe vinculadas a la propuesta de valor y planes de suscripción de la Landing Page, e incluí referencias bibliográficas relevantes que respaldan la investigación.<br>**TB1:** Integré el módulo de Asset & Maintenance mediante el Pull Request #5 (`feature/sprint2-asset-maintenance`, 34 archivos) y el ajuste de endpoints del Pull Request #6, y documenté las tareas T-07-01, T-11-01 y T-20-01 con las entidades de producción, calidad y mantenimiento correctivo.<br>**AV2:** Documenté el Sprint Backlog 3 y registré la entrevista de validación con su resumen y evidencia (informe: `20c904b`, `5d23a80`).<br><br>**Rivera Rupay, Fabricio Jose**<br>**AV1:** Me encargué de consolidar la documentación textual en el repositorio Git, revisando la ortografía, coherencia y formato general del informe para el envío del avance 1.<br>**TB1:** Documenté la base del repositorio (Pull Requests #1, #2, #4, #8 y #9): dependencias, entornos, API simulada con JSON Server, estructura de bounded contexts, i18n ES/EN y configuración de despliegue en Azure. Además registré las versiones `v0.1.0` y `v0.1.1` en el `CHANGELOG.md` y redacté las tareas T-07-02, T-17-02 y T-19-02 del Sprint Backlog 2.<br>**AV2:** Completé los diagramas detallados de Event Storming y simplifiqué el Context Map para explicar las relaciones entre módulos (informe: `abb041f`, `6fd6ac9`). | La comunicación escrita desempeña un papel insustituible en nuestro equipo, actuando como un medio vital para mantenernos informados de manera constante sobre los progresos y las inquietudes que surgen en el transcurso del proyecto. A través de la documentación escrita, no solo consolidamos y compartimos nuestras investigaciones y aprendizajes, sino que también creamos un registro detallado y accesible de nuestro trabajo. Esta transcripción minuciosa no solo refleja nuestro compromiso con la transparencia y la organización interna, sino que también se erige como un recurso invaluable para cualquier individuo interesado en comprender los detalles y las razones detrás de nuestras decisiones y acciones. En última instancia, esta práctica no solo fortalece la cohesión y la eficacia de nuestro equipo, sino que también garantiza que nuestro proyecto sea accesible y comprensible para una audiencia más amplia, lo que amplifica su impacto y su alcance potencial.<br><br>**TB1:** En el Sprint 2 la comunicación escrita se aplicó a públicos distintos: el docente, que evalúa el informe; los compañeros, que integran módulos ajenos; y los futuros mantenedores del código. Para el docente se documentaron el Sprint Planning 2, el Sprint Backlog 2, las evidencias de ejecución, los servicios y el despliegue, aclarando que JSON Server es una solución temporal y no el backend definitivo. Para el equipo se usaron GitFlow, Conventional Commits y Pull Requests con alcance definido, y para quienes mantendrán el producto se registraron las versiones `v0.1.0` y `v0.1.1` en el `CHANGELOG.md` y las convenciones de código. Esta documentación permitió trazar quién implementó cada historia de usuario y fortaleció la claridad y la trazabilidad del trabajo.<br><br>**AV2:** El informe permite al docente relacionar los cambios con las historias de usuario y consultar la evidencia de validación. Los diagramas y los mensajes de commit ayudan al equipo a revisar las decisiones de arquitectura y a ubicar los cambios del backend. |
+## Aportes del equipo al Student Outcome en TB2
+
+La contribución escrita de los cinco integrantes se refleja en las tablas de [participación por apartado](#participación-del-equipo-por-apartado) y en la entrega TB2. Luisa aporta la claridad de criterios y contenido de calidad; Giovanni articula los flujos y coordina los aspectos; Brayan precisa requisitos y comunicación comercial; Antony organiza la evidencia y las tareas; Fabricio explica arquitectura, integración y entornos. La revisión conjunta adapta el informe al docente y a quienes deben mantener el producto. Esta declaración se basa en el reparto del informe y en la participación comunicada por el equipo, sin deducirla del autor del commit.
+
+Las acciones orales de TB2 deben acompañarse de su registro de exposición o reunión cuando esté disponible. Se conservan los testimonios y evidencias históricas de AV1, TB1 y AV2, sin atribuir una nueva presentación oral únicamente por haber participado en la edición del documento.
+
 # Capítulo I Introducción 
+
+**Participación en este capítulo:** Luisa, Giovanni, Brayan, Antony y Fabricio. Sus contribuciones a cada punto se detallan en la [matriz del capítulo 1](assets/evidence/collaboration/team-contributions.md#capítulo-1), junto con los responsables de contenido descritos en el informe.
 
 ## 1.1 Startup Profile
 
@@ -500,6 +575,8 @@ En conjunto, estos segmentos permitirán que Molinex atienda las necesidades de 
 <div style="page-break-after: always;"></div>
 
 # Capítulo II Requirements Elicitation & Analysis
+
+**Participación en este capítulo:** Luisa, Giovanni, Brayan, Antony y Fabricio. Sus contribuciones a cada punto se detallan en la [matriz del capítulo 2](assets/evidence/collaboration/team-contributions.md#capítulo-2), junto con los responsables de contenido descritos en el informe.
 
 ## 2.1 Competidores
 
@@ -1034,6 +1111,8 @@ El presente glosario reúne los términos y conceptos utilizados en el dominio d
 
 # Capítulo III Requirements Specification
 
+**Participación en este capítulo:** Luisa, Giovanni, Brayan, Antony y Fabricio. Sus contribuciones a cada punto se detallan en la [matriz del capítulo 3](assets/evidence/collaboration/team-contributions.md#capítulo-3), junto con los responsables de contenido descritos en el informe.
+
 ## 3.1 User Stories
 
 | Epic / Story ID | Título | Descripción | Criterios de Aceptación | Relacionado con (Epic ID) |
@@ -1151,6 +1230,8 @@ _URL pública del Impact Map en UXPressia:_ `https://uxpressia.com/w/7lSlk/i/xmN
 **Link** `https://trello.com/invite/b/6aa9c4fdfc659047df591de0/ATTI907effe44c9315a41519954d192d71f48A54EF45/molinex`
 
 # Capítulo IV Product Design
+
+**Participación en este capítulo:** Luisa, Giovanni, Brayan, Antony y Fabricio. Sus contribuciones a cada punto se detallan en la [matriz del capítulo 4](assets/evidence/collaboration/team-contributions.md#capítulo-4), junto con los responsables de contenido descritos en el informe.
 
 ## 4.1 Style Guidelines
 
@@ -2560,7 +2641,11 @@ El esquema almacena consultas comerciales, compras, suscripciones, checkouts y r
 
 # Capítulo V Product Implementation, Validation & Deployment
 
+**Participación en este capítulo:** Luisa, Giovanni, Brayan, Antony y Fabricio. Sus contribuciones a cada punto se detallan en la [matriz del capítulo 5](assets/evidence/collaboration/team-contributions.md#capítulo-5), junto con los responsables de contenido descritos en el informe.
+
 ## 5.1 Software Configuration Management
+
+**Contribución al apartado:** Luisa, Giovanni, Brayan, Antony y Fabricio, mediante elaboración y revisión conjunta desde sus áreas; véase el [detalle por integrante](assets/evidence/collaboration/team-contributions.md#capítulo-5).
 
 ### 5.1.1 Software Development Environment Configuration
 
@@ -2677,6 +2762,8 @@ La Web Application, la RESTful API y la base de datos no forman parte del despli
 ### 5.2.1 Sprint 1
 
 #### 5.2.1.1 Sprint Planning 1
+
+**Trabajo conjunto:** Luisa, Giovanni, Brayan, Antony y Fabricio. El aporte de cada integrante a este punto se detalla en la [matriz de colaboración del Sprint 1](#5218-team-collaboration-insights-during-sprint).
 El Sprint 1 abre el desarrollo de Molinex con dos frentes. El primero es la Landing Page, que presenta a los visitantes la propuesta de valor, las funcionalidades, los beneficios y los planes de suscripción Básico, Profesional y Empresarial, y les permite solicitar información comercial (EP-07). El segundo es la gestión de acceso y usuarios (EP-01), base de seguridad sobre la que se construirán los demás módulos de la plataforma.
 
 A continuación se presenta el cuadro resumen del Sprint Planning Meeting, con el Sprint Goal, el velocity establecido y las historias de usuario comprometidas.
@@ -2697,6 +2784,8 @@ A continuación se presenta el cuadro resumen del Sprint Planning Meeting, con e
 
 #### 5.2.1.2 Aspect Leaders and Collaborators
 
+**Trabajo conjunto:** Luisa, Giovanni, Brayan, Antony y Fabricio. El aporte de cada integrante a este punto se detalla en la [matriz de colaboración del Sprint 1](#5218-team-collaboration-insights-during-sprint).
+
 | Team Member (Last Name, First Name) | GitHub Username | Aspecto 1: Landing Page | Aspecto 2: Usuarios y Acceso | Aspecto 3: Documentación e Integración |
 |:--|:--:|:--:|:--:|:--:|
 | Casalino Berrocal, Luisa Nhiriel |lulu22nhiri | C|C |C |
@@ -2706,6 +2795,10 @@ A continuación se presenta el cuadro resumen del Sprint Planning Meeting, con e
 | Rivera Rupay, Fabricio Jose |Fabricio1924 |C |C |C |
 
 #### 5.2.1.3 Sprint Backlog 1
+
+La asignación individual identifica la responsabilidad técnica o de coordinación descrita en la tabla. Los cinco integrantes colaboran en el análisis y revisión documental de las tareas; esa colaboración se distingue de la ejecución personal de cada cambio o prueba.
+
+**Trabajo conjunto:** Luisa, Giovanni, Brayan, Antony y Fabricio. El aporte de cada integrante a este punto se detalla en la [matriz de colaboración del Sprint 1](#5218-team-collaboration-insights-during-sprint).
 
 La tabla conserva el alcance comprometido y los estados declarados por el equipo; utiliza `To-do`, `In-Process`, `To-Review` y `Done`. La revisión documental del 29-11-2026 distingue ese registro de la evidencia disponible en cada entrega. AV1 presentó una Landing Page y un prototipo local: las tareas que describen persistencia, JWT o servicios propios no deben interpretarse como servicios desplegados en Sprint 1. Su implementación posterior se contrasta con Sprint 3 y con la continuidad documentada en Sprint 4. La [matriz de reconciliación](assets/evidence/sprint-reconciliation.md) identifica evidencia, alcance y datos pendientes por flujo.
 
@@ -2762,6 +2855,8 @@ La tabla conserva el alcance comprometido y los estados declarados por el equipo
 
 #### 5.2.1.4 Development Evidence for Sprint Review
 
+**Trabajo conjunto:** Luisa, Giovanni, Brayan, Antony y Fabricio. El aporte de cada integrante a este punto se detalla en la [matriz de colaboración del Sprint 1](#5218-team-collaboration-insights-during-sprint).
+
 La participación en el desarrollo se evidencia mediante el historial de commits registrados en GitHub.
 
 ![Commits del repositorio](assets/Images%20Chapter%205/github-commits.png)
@@ -2770,6 +2865,8 @@ La participación en el desarrollo se evidencia mediante el historial de commits
 
 #### 5.2.1.5 Execution Evidence for Sprint Review
 
+**Trabajo conjunto:** Luisa, Giovanni, Brayan, Antony y Fabricio. El aporte de cada integrante a este punto se detalla en la [matriz de colaboración del Sprint 1](#5218-team-collaboration-insights-during-sprint).
+
 La evidencia principal del AV1 corresponde a la primera versión de la Landing Page ejecutada y publicada mediante GitHub Pages. Como mejora aplicada para TB1, la versión actual incorpora un selector EN/ES, utiliza inglés como idioma predeterminado y carga las traducciones desde `i18n/en.json` e `i18n/es.json`. Esta implementación se encuentra en el repositorio `https://github.com/Vanguard-open-source/molinex-website`.
 
 ![Landing Page de Molinex ejecutada en navegador](assets/Images%20Chapter%205/landing-deployed.png)
@@ -2777,6 +2874,8 @@ La evidencia principal del AV1 corresponde a la primera versión de la Landing P
 **Figura:** Landing Page de Molinex ejecutada y publicada mediante GitHub Pages. Fuente: elaboración propia.
 
 #### 5.2.1.6 Services Documentation Evidence for Sprint Review
+
+**Trabajo conjunto:** Luisa, Giovanni, Brayan, Antony y Fabricio. El aporte de cada integrante a este punto se detalla en la [matriz de colaboración del Sprint 1](#5218-team-collaboration-insights-during-sprint).
 
 Durante el AV1 no se implementó una RESTful API ni servicios backend. La entrega se concentra en la primera versión de la Landing Page y en el prototipo de la Web Application.
 
@@ -2792,6 +2891,8 @@ La Web Application presentada como prototipo utiliza datos locales y no realiza 
 
 #### 5.2.1.7 Software Deployment Evidence for Sprint Review
 
+**Trabajo conjunto:** Luisa, Giovanni, Brayan, Antony y Fabricio. El aporte de cada integrante a este punto se detalla en la [matriz de colaboración del Sprint 1](#5218-team-collaboration-insights-during-sprint).
+
 La versión actualizada de la Landing Page fue desplegada mediante GitHub Pages e incluye soporte i18n en inglés y español.
 
 URL pública:
@@ -2803,6 +2904,24 @@ URL pública:
 **Figura:** Primera versión de la Landing Page desplegada mediante GitHub Pages. Fuente: elaboración propia.
 
 #### 5.2.1.8 Team Collaboration Insights during Sprint
+
+##### Contribución de los cinco integrantes a los ocho puntos
+
+La siguiente matriz recoge la contribución documental declarada por el equipo para el Sprint 1. Cada integrante aporta desde su área y participa en la revisión conjunta. Las pruebas, despliegues y resultados conservan el ejecutor y entorno indicados en sus evidencias; esta matriz describe el trabajo sobre el informe.
+
+| Punto del sprint | Luisa | Giovanni | Brayan | Antony | Fabricio |
+| --- | --- | --- | --- | --- | --- |
+| 1 · Planning | Aporta el análisis de personas, experiencia y planificación. | Aporta el análisis de diseño de landing, acceso y consolidación. | Aporta el análisis de requisitos, contenido y diseño de landing. | Aporta el análisis de entrevistas, backlog, planes y evidencias. | Aporta el análisis de arquitectura, configuración y coherencia técnica. |
+| 2 · Líderes y colaboradores | Contribuye desde personas, experiencia y planificación. | Contribuye desde diseño de landing, acceso y consolidación. | Contribuye desde requisitos, contenido y diseño de landing. | Contribuye desde entrevistas, backlog, planes y evidencias. | Contribuye desde arquitectura, configuración y coherencia técnica. |
+| 3 · Backlog | Revisa tareas y criterios de personas, experiencia y planificación. | Revisa tareas y criterios de diseño de landing, acceso y consolidación. | Revisa tareas y criterios de requisitos, contenido y diseño de landing. | Revisa tareas y criterios de entrevistas, backlog, planes y evidencias. | Revisa tareas y criterios de arquitectura, configuración y coherencia técnica. |
+| 4 · Desarrollo | Explica el alcance de personas, experiencia y planificación. | Explica el alcance de diseño de landing, acceso y consolidación. | Explica el alcance de requisitos, contenido y diseño de landing. | Explica el alcance de entrevistas, backlog, planes y evidencias. | Explica el alcance de arquitectura, configuración y coherencia técnica. |
+| 5 · Ejecución | Revisa los resultados documentados de personas, experiencia y planificación. | Revisa los resultados documentados de diseño de landing, acceso y consolidación. | Revisa los resultados documentados de requisitos, contenido y diseño de landing. | Revisa los resultados documentados de entrevistas, backlog, planes y evidencias. | Revisa los resultados documentados de arquitectura, configuración y coherencia técnica. |
+| 6 · Servicios | Revisa los contratos aplicables a personas, experiencia y planificación. | Revisa los contratos aplicables a diseño de landing, acceso y consolidación. | Revisa los contratos aplicables a requisitos, contenido y diseño de landing. | Revisa los contratos aplicables a entrevistas, backlog, planes y evidencias. | Revisa los contratos aplicables a arquitectura, configuración y coherencia técnica. |
+| 7 · Despliegue | Revisa alcance y límites de publicación de personas, experiencia y planificación. | Revisa alcance y límites de publicación de diseño de landing, acceso y consolidación. | Revisa alcance y límites de publicación de requisitos, contenido y diseño de landing. | Revisa alcance y límites de publicación de entrevistas, backlog, planes y evidencias. | Revisa alcance y límites de publicación de arquitectura, configuración y coherencia técnica. |
+| 8 · Colaboración | Describe y revisa el aporte de personas, experiencia y planificación. | Describe y revisa el aporte de diseño de landing, acceso y consolidación. | Describe y revisa el aporte de requisitos, contenido y diseño de landing. | Describe y revisa el aporte de entrevistas, backlog, planes y evidencias. | Describe y revisa el aporte de arquitectura, configuración y coherencia técnica. |
+
+Los nombres completos figuran en [Participación del equipo por apartado](#participación-del-equipo-por-apartado). Assigned To conserva al responsable principal de una tarea; la colaboración documental de los demás integrantes queda expresada aquí.
+
 
 Durante el Sprint 1, el equipo utilizó GitHub para organizar el desarrollo colaborativo y registrar la participación de sus integrantes.
 
@@ -2819,6 +2938,8 @@ Se aplicó GitFlow mediante las ramas `main`, `develop` y `feature/*`. Cada inte
 ### 5.2.2 Sprint 2
 
 #### 5.2.2.1 Sprint Planning 2
+
+**Trabajo conjunto:** Luisa, Giovanni, Brayan, Antony y Fabricio. El aporte de cada integrante a este punto se detalla en la [matriz de colaboración del Sprint 2](#5228-team-collaboration-insights-during-sprint).
 
 El Sprint 2 continúa el desarrollo de Molinex enfocándose en las funcionalidades operativas de la plataforma. En este Sprint se implementan las historias relacionadas con el registro de la recepción y los lotes de materia prima, la gestión de maquinaria, el registro de producción y resultados de calidad, la gestión de la merma y el mantenimiento preventivo y correctivo.
 
@@ -2840,6 +2961,8 @@ A continuación se presenta el cuadro resumen del Sprint Planning Meeting, con e
 
 #### 5.2.2.2 Aspect Leaders and Collaborators
 
+**Trabajo conjunto:** Luisa, Giovanni, Brayan, Antony y Fabricio. El aporte de cada integrante a este punto se detalla en la [matriz de colaboración del Sprint 2](#5228-team-collaboration-insights-during-sprint).
+
 | Team Member (Last Name, First Name) | GitHub Username | Aspecto 1: Production Management (US-05, US-06, US-07) | Aspecto 2: Quality & Waste Control (US-11, US-14) | Aspecto 3: Asset & Maintenance (US-17, US-19, US-20) | Aspecto 4: Base compartida, API e Integración |
 |:--|:--:|:--:|:--:|:--:|:--:|
 | Casalino Berrocal, Luisa Nhiriel | lulu22nhiri | C | L | C | C |
@@ -2851,6 +2974,10 @@ A continuación se presenta el cuadro resumen del Sprint Planning Meeting, con e
 L = Líder del aspecto, C = Colaborador.
 
 #### 5.2.2.3 Sprint Backlog 2
+
+La asignación individual identifica la responsabilidad técnica o de coordinación descrita en la tabla. Los cinco integrantes colaboran en el análisis y revisión documental de las tareas; esa colaboración se distingue de la ejecución personal de cada cambio o prueba.
+
+**Trabajo conjunto:** Luisa, Giovanni, Brayan, Antony y Fabricio. El aporte de cada integrante a este punto se detalla en la [matriz de colaboración del Sprint 2](#5228-team-collaboration-insights-during-sprint).
 El Sprint Product Backlog del Sprint 2 está conformado por las User Stories seleccionadas del Product Backlog para implementar las funcionalidades operativas iniciales de Molinex. Las historias fueron priorizadas considerando su relación con el registro y gestión de información necesaria para las operaciones de un molino de arroz.
 
 Los estados utilizan `To-do`, `In-Process`, `To-Review` y `Done`. Se conserva el Done declarado para el alcance de JSON Server, con vistas, recursos simulados, compilación y despliegue documentados en 5.2.2.4 a 5.2.2.7. Esta evidencia no certifica reglas de un servidor Java ni todas las variantes de aceptación descritas posteriormente. La [matriz de reconciliación](assets/evidence/sprint-reconciliation.md) separa ese alcance histórico de las pruebas e integración propias de Sprints 3 y 4.
@@ -2906,6 +3033,8 @@ Los estados utilizan `To-do`, `In-Process`, `To-Review` y `Done`. Se conserva el
 
 #### 5.2.2.4 Development Evidence for Sprint Review
 
+**Trabajo conjunto:** Luisa, Giovanni, Brayan, Antony y Fabricio. El aporte de cada integrante a este punto se detalla en la [matriz de colaboración del Sprint 2](#5228-team-collaboration-insights-during-sprint).
+
 La participación en el desarrollo del Sprint 2 se evidencia mediante las ramas `feature/*`, los commits y los Pull Requests registrados en el repositorio [molinex-webapp](https://github.com/Vanguard-open-source/molinex-webapp) de la organización Vanguard-open-source. Se aplicó GitFlow: cada responsabilidad se desarrolló en una rama `feature/*` creada desde `develop` y se integró mediante un Pull Request hacia `develop`. Los commits siguen Conventional Commits. La arquitectura respeta Domain-Driven Design y Clean Architecture, con las capas Domain, Application, Infrastructure y Presentation por bounded context.
 
 | PR | Rama | Responsable (GitHub) | Historias de usuario / alcance | Commits principales | Capas / archivos integrados | Merge a `develop` |
@@ -2927,6 +3056,8 @@ Sobre la rama `main`, se publicaron las versiones `v0.1.0` (04-10-2026) y `v0.1.
 **Figura:** Pull Requests cerrados en el repositorio molinex-webapp (0 abiertos, 9 integrados en `develop`). Fuente: elaboración propia a partir de GitHub, 05-10-2026.
 
 #### 5.2.2.5 Execution Evidence for Sprint Review
+
+**Trabajo conjunto:** Luisa, Giovanni, Brayan, Antony y Fabricio. El aporte de cada integrante a este punto se detalla en la [matriz de colaboración del Sprint 2](#5228-team-collaboration-insights-during-sprint).
 
 La evidencia de ejecución corresponde a la Web Application desplegada en Azure Static Web Apps, que consume la API simulada publicada en Azure. Las pantallas se revisaron el 05-10-2026 en `https://lemon-meadow-06ea8a41e.1.azurestaticapps.net` y muestran datos obtenidos de la API, no datos escritos en el código de la vista.
 
@@ -2984,6 +3115,8 @@ La evidencia de ejecución corresponde a la Web Application desplegada en Azure 
 
 #### 5.2.2.6 Services Documentation Evidence for Sprint Review
 
+**Trabajo conjunto:** Luisa, Giovanni, Brayan, Antony y Fabricio. El aporte de cada integrante a este punto se detalla en la [matriz de colaboración del Sprint 2](#5228-team-collaboration-insights-during-sprint).
+
 Durante el Sprint 2 se utilizó una **API simulada con JSON Server** para integrar y validar la Web Application. Esta API permitió disponer de datos de prueba y comprobar el funcionamiento de los módulos desarrollados durante el Sprint.
 
 La **RESTful API definitiva**, implementada con los servicios correspondientes y documentada mediante **Swagger/OpenAPI**, será desarrollada en un sprint posterior. Por lo tanto, la implementación presentada en este Sprint corresponde únicamente a una solución temporal de integración y validación, y no representa la API definitiva del producto.
@@ -3009,6 +3142,8 @@ Los siete recursos mínimos se consultaron el 05-10-2026 sobre la API desplegada
 **Figura:** Respuesta JSON del endpoint `/api/v1/production-records` en la API desplegada. Fuente: elaboración propia.
 
 #### 5.2.2.7 Software Deployment Evidence for Sprint Review
+
+**Trabajo conjunto:** Luisa, Giovanni, Brayan, Antony y Fabricio. El aporte de cada integrante a este punto se detalla en la [matriz de colaboración del Sprint 2](#5228-team-collaboration-insights-during-sprint).
 
 La Web Application se desplegó en Azure Static Web Apps y la API simulada se publicó en Azure. El despliegue de la Web Application se realiza con GitHub Actions: el flujo de trabajo `.github/workflows/azure-static-web-apps-lemon-meadow-06ea8a41e.yml` compila la aplicación y publica el contenido de `dist/molinex-webapp/browser` cada vez que se integra un cambio en `main`.
 
@@ -3036,14 +3171,33 @@ El archivo `public/staticwebapp.config.json` define la regla `navigationFallback
 
 #### 5.2.2.8 Team Collaboration Insights during Sprint
 
+##### Contribución de los cinco integrantes a los ocho puntos
+
+La siguiente matriz recoge la contribución documental declarada por el equipo para el Sprint 2. Cada integrante aporta desde su área y participa en la revisión conjunta. Las pruebas, despliegues y resultados conservan el ejecutor y entorno indicados en sus evidencias; esta matriz describe el trabajo sobre el informe.
+
+| Punto del sprint | Luisa | Giovanni | Brayan | Antony | Fabricio |
+| --- | --- | --- | --- | --- | --- |
+| 1 · Planning | Aporta el análisis de calidad, merma y formularios. | Aporta el análisis de producción y coordinación de integración. | Aporta el análisis de historias de usuario y tareas técnicas. | Aporta el análisis de maquinaria, mantenimiento y endpoints. | Aporta el análisis de base compartida, API simulada e integración. |
+| 2 · Líderes y colaboradores | Contribuye desde calidad, merma y formularios. | Contribuye desde producción y coordinación de integración. | Contribuye desde historias de usuario y tareas técnicas. | Contribuye desde maquinaria, mantenimiento y endpoints. | Contribuye desde base compartida, API simulada e integración. |
+| 3 · Backlog | Revisa tareas y criterios de calidad, merma y formularios. | Revisa tareas y criterios de producción y coordinación de integración. | Revisa tareas y criterios de historias de usuario y tareas técnicas. | Revisa tareas y criterios de maquinaria, mantenimiento y endpoints. | Revisa tareas y criterios de base compartida, API simulada e integración. |
+| 4 · Desarrollo | Explica el alcance de calidad, merma y formularios. | Explica el alcance de producción y coordinación de integración. | Explica el alcance de historias de usuario y tareas técnicas. | Explica el alcance de maquinaria, mantenimiento y endpoints. | Explica el alcance de base compartida, API simulada e integración. |
+| 5 · Ejecución | Revisa los resultados documentados de calidad, merma y formularios. | Revisa los resultados documentados de producción y coordinación de integración. | Revisa los resultados documentados de historias de usuario y tareas técnicas. | Revisa los resultados documentados de maquinaria, mantenimiento y endpoints. | Revisa los resultados documentados de base compartida, API simulada e integración. |
+| 6 · Servicios | Revisa los contratos aplicables a calidad, merma y formularios. | Revisa los contratos aplicables a producción y coordinación de integración. | Revisa los contratos aplicables a historias de usuario y tareas técnicas. | Revisa los contratos aplicables a maquinaria, mantenimiento y endpoints. | Revisa los contratos aplicables a base compartida, API simulada e integración. |
+| 7 · Despliegue | Revisa alcance y límites de publicación de calidad, merma y formularios. | Revisa alcance y límites de publicación de producción y coordinación de integración. | Revisa alcance y límites de publicación de historias de usuario y tareas técnicas. | Revisa alcance y límites de publicación de maquinaria, mantenimiento y endpoints. | Revisa alcance y límites de publicación de base compartida, API simulada e integración. |
+| 8 · Colaboración | Describe y revisa el aporte de calidad, merma y formularios. | Describe y revisa el aporte de producción y coordinación de integración. | Describe y revisa el aporte de historias de usuario y tareas técnicas. | Describe y revisa el aporte de maquinaria, mantenimiento y endpoints. | Describe y revisa el aporte de base compartida, API simulada e integración. |
+
+Los nombres completos figuran en [Participación del equipo por apartado](#participación-del-equipo-por-apartado). Assigned To conserva al responsable principal de una tarea; la colaboración documental de los demás integrantes queda expresada aquí.
+
+
 Durante el Sprint 2 el equipo mantuvo GitFlow en el repositorio molinex-webapp. Cada responsabilidad se trabajó en una rama `feature/*` creada desde `develop` y se integró mediante un Pull Request. Al 05-10-2026 los 9 Pull Requests del repositorio estaban integrados y no quedaba ninguno abierto. Las ramas `feature/*` se eliminaron después de cada integración, por lo que el historial de cada una se conserva en su Pull Request (sección 5.2.2.4). En el repositorio permanecen las ramas `main` y `develop`.
 
-| Responsable (GitHub) | Pull Requests integrados | Alcance |
+| Integrante / usuario GitHub | Pull Requests integrados | Contribución al sprint y su documentación |
 |:--|:--|:--|
-| Giova2725 | #3 | Módulo Production Management. |
-| lulu22nhiri | #7 | Módulo Quality & Waste Control. |
-| saavedraantony-max | #5, #6 | Módulo Asset & Maintenance y ajuste de sus endpoints. |
-| Fabricio1924 | #1, #2, #4, #8, #9 | Base del repositorio, base compartida con i18n, integración de la API y despliegue. |
+| Giovanni / Giova2725 | #3 | Production Management; coordinación y revisión de los apartados del sprint. |
+| Luisa / lulu22nhiri | #7 | Quality & Waste Control; contenido y revisión de criterios y formularios. |
+| Antony / saavedraantony-max | #5, #6 | Asset & Maintenance, ajuste de endpoints y organización de tareas y evidencias. |
+| Brayan / Brayanjk22 | Sin PR propio identificado en esta tabla | Historias de usuario y tareas técnicas del Sprint 2, con colaboración y revisión conjunta descritas en Student Outcome. |
+| Fabricio / Fabricio1924 | #1, #2, #4, #8, #9 | Base compartida, i18n, integración de API, despliegue y documentación del entorno. |
 
 El gráfico de contribuciones de GitHub registra los commits del repositorio molinex-webapp en la rama `main`, sin contar los commits de merge. La documentación del Sprint 2 en este informe se registra en el repositorio molinex-report mediante la rama `feature/sprint2-report-evidence`.
 
@@ -3057,6 +3211,8 @@ El gráfico de contribuciones de GitHub registra los commits del repositorio mol
 
 ### 5.2.3 Sprint 3
 #### 5.2.3.1 Sprint Planning 3
+
+**Trabajo conjunto:** Luisa, Giovanni, Brayan, Antony y Fabricio. El aporte de cada integrante a este punto se detalla en la [matriz de colaboración del Sprint 3](#5238-team-collaboration-insights-during-sprint).
 El Sprint 3 reemplaza la API simulada con JSON Server por la primera versión de los Web Services RESTful de Molinex, implementados con Spring Boot y Spring Data JPA y documentados con OpenAPI/Swagger, e integra la Web Application con ellos. Además, incorpora las historias de consulta de indicadores y de estado de maquinaria, el inicio de sesión y la persistencia de las solicitudes comerciales de la Landing Page.
 
 A continuación se presenta el cuadro resumen del Sprint Planning Meeting, con el Sprint Goal, el velocity establecido y las historias comprometidas.
@@ -3076,6 +3232,8 @@ A continuación se presenta el cuadro resumen del Sprint Planning Meeting, con e
 | **Sum of Story Points** | 24 Story Points (TS-01, TS-02, TS-03, US-02, US-12, US-13, US-18, US-21 y US-36) |
 
 #### 5.2.3.2 Aspect Leaders and Collaborators
+
+**Trabajo conjunto:** Luisa, Giovanni, Brayan, Antony y Fabricio. El aporte de cada integrante a este punto se detalla en la [matriz de colaboración del Sprint 3](#5238-team-collaboration-insights-during-sprint).
 Los aspectos del Sprint 3 son los Web Services (producción y calidad; mantenimiento y acceso), la integración de la Web Application, la Landing Page con los videos, y la base de datos con el despliegue.
 
 | Team Member (Last Name, First Name) | GitHub Username | Aspecto 1: Web Services – Producción y calidad (TS-01, TS-02) | Aspecto 2: Web Services – Mantenimiento y acceso (TS-03, US-02) | Aspecto 3: Integración Web Application (US-12, US-13, US-18, US-21) | Aspecto 4: Landing Page y videos (US-36) | Aspecto 5: Base de datos y despliegue |
@@ -3086,6 +3244,10 @@ Los aspectos del Sprint 3 son los Web Services (producción y calidad; mantenimi
 | Jimenez Saavedra, Antony Alexander | saavedraantony-max | C | C| L | C | C |
 | Rivera Rupay, Fabricio Jose | Fabricio1924 | C | C | C | C | L |
 #### 5.2.3.3 Sprint Backlog 3
+
+La asignación individual identifica la responsabilidad técnica o de coordinación descrita en la tabla. Los cinco integrantes colaboran en el análisis y revisión documental de las tareas; esa colaboración se distingue de la ejecución personal de cada cambio o prueba.
+
+**Trabajo conjunto:** Luisa, Giovanni, Brayan, Antony y Fabricio. El aporte de cada integrante a este punto se detalla en la [matriz de colaboración del Sprint 3](#5238-team-collaboration-insights-during-sprint).
 Los estados Done se conservan como declaración del equipo. El cierre técnico del backend `v1.0.0` se respalda con las evidencias de 5.2.3.4 a 5.2.3.7; las pruebas H2/MockMvc, las capturas del frontend y la disponibilidad HTTP tienen alcances diferentes. La integración Angular y Landing Page que no estaba acreditada al cierre del 13-11-2026 se documenta con sus commits reales del 29-11-2026 en las evidencias de [desarrollo](#5244-development-evidence-for-sprint-review) y [ejecución](#5245-execution-evidence-for-sprint-review), sin retrotraer su fecha. Véase la [matriz por flujo](assets/evidence/sprint-reconciliation.md).
 
 | Story Id | Story Title | Task Id | Task Title | Task Description | Estimation (Hours) | Assigned To | Status |
@@ -3139,6 +3301,8 @@ Link:https://trello.com/invite/b/6aa9c4fdfc659047df591de0/ATTI907effe44c9315a415
 
 #### 5.2.3.4 Development Evidence for Sprint Review
 
+**Trabajo conjunto:** Luisa, Giovanni, Brayan, Antony y Fabricio. El aporte de cada integrante a este punto se detalla en la [matriz de colaboración del Sprint 3](#5238-team-collaboration-insights-during-sprint).
+
 La revisión del Sprint 3 toma como punto de partida la planificación del 1 de noviembre de 2026. Al cierre del 13 de noviembre, los 24 commits no-merge registrados en esta tabla pertenecen al backend Java de Molinex e integran la base Spring Boot, el registro de recepciones, lotes y producción (TS-01), las consultas de rendimiento y composición del arroz (TS-02), los servicios de maquinaria y mantenimiento (TS-03), la autenticación (US-02), la persistencia de solicitudes comerciales (US-36), la configuración por entornos y el despliegue con Docker y Azure. El historial final corresponde a la [release `v1.0.0`](https://github.com/Vanguard-open-source/molinex-platform-backend/releases/tag/v1.0.0).
 
 La rama indica la rama de origen cuando el merge permite identificarla. Para los cambios visibles directamente en el historial de `develop` se consigna esa rama; el commit inicial está presente en `main` y `develop`. Se omiten los commits de merge. El guion indica que el commit carece de cuerpo y las fechas conservan el desplazamiento horario registrado por Git.
@@ -3186,6 +3350,8 @@ La revisión del 29-11-2026 conserva los estados Done comunicados por el equipo 
 T-36-02/03 y T-S3-COM-01 deben leerse con esa continuidad: implementación del servicio, pruebas del contrato, integración local y publicación son hitos distintos. No se ha reescrito la fecha histórica del Sprint 3 ni se ha creado una solicitud en producción para obtener evidencia. La matriz completa permanece en [reconciliación de estados](assets/evidence/sprint-reconciliation.md). Las tareas T-S4-COM-01, T-S4-COM-02 y T-S4-COM-03 del [Sprint Backlog 4](#5243-sprint-backlog-4) trazan el registro local, el rechazo y la aceptación de la versión publicada, respectivamente.
 
 #### 5.2.3.5 Execution Evidence for Sprint Review
+
+**Trabajo conjunto:** Luisa, Giovanni, Brayan, Antony y Fabricio. El aporte de cada integrante a este punto se detalla en la [matriz de colaboración del Sprint 3](#5238-team-collaboration-insights-during-sprint).
 
 La evidencia de ejecución del Sprint 3 corresponde a la suite final del backend Java de Molinex, ejecutada el 13 de noviembre de 2026 durante la preparación de la [release `v1.0.0`](https://github.com/Vanguard-open-source/molinex-platform-backend/releases/tag/v1.0.0). Se utilizó Maven Wrapper 3.9.11 con JDK 27.0.1. Las pruebas de integración utilizaron Spring MockMvc y H2 en memoria para aislar los escenarios del dominio.
 
@@ -3243,6 +3409,8 @@ El formulario comercial se inspeccionó en la Web Application y quedó sin envia
 
 #### 5.2.3.6 Services Documentation Evidence for Sprint Review
 
+**Trabajo conjunto:** Luisa, Giovanni, Brayan, Antony y Fabricio. El aporte de cada integrante a este punto se detalla en la [matriz de colaboración del Sprint 3](#5238-team-collaboration-insights-during-sprint).
+
 Se verificaron **Swagger UI** y **OpenAPI 3.1** tanto en la ejecución local como en la release `v1.0.0` desplegada en Azure. El 14 de noviembre de 2026 respondieron con HTTP 200 el [Swagger UI del backend](https://molinex-platform-backend-vanguard.azurewebsites.net/swagger-ui/index.html) y el [documento OpenAPI](https://molinex-platform-backend-vanguard.azurewebsites.net/v3/api-docs). La [especificación OpenAPI conservada como evidencia](assets/Images%20Chapter%205/Sprint%203/5.2.3.6-openapi.json) contiene 21 rutas y 29 operaciones del alcance revisado.
 
 | Alcance | Operaciones representativas | Datos de entrada |
@@ -3288,6 +3456,8 @@ Las capturas corresponden al backend Java de Molinex ejecutado en `localhost:808
 
 #### 5.2.3.7 Software Deployment Evidence for Sprint Review
 
+**Trabajo conjunto:** Luisa, Giovanni, Brayan, Antony y Fabricio. El aporte de cada integrante a este punto se detalla en la [matriz de colaboración del Sprint 3](#5238-team-collaboration-insights-during-sprint).
+
 La primera API propia de Molinex se publicó como un contenedor Linux en Azure App Service. El artefacto desplegado corresponde a la release `v1.0.0` del repositorio `molinex-platform-backend` y se conecta a una instancia administrada de Azure Database for MySQL. Las credenciales y el secreto de firma se configuraron como variables de entorno del App Service y no forman parte del repositorio ni de la imagen.
 
 El flujo de despliegue aplicado fue el siguiente:
@@ -3311,6 +3481,24 @@ El contenedor necesita varios minutos para completar Spring Data, Hibernate y la
 
 #### 5.2.3.8 Team Collaboration Insights during Sprint
 
+##### Contribución de los cinco integrantes a los ocho puntos
+
+La siguiente matriz recoge la contribución documental declarada por el equipo para el Sprint 3. Cada integrante aporta desde su área y participa en la revisión conjunta. Las pruebas, despliegues y resultados conservan el ejecutor y entorno indicados en sus evidencias; esta matriz describe el trabajo sobre el informe.
+
+| Punto del sprint | Luisa | Giovanni | Brayan | Antony | Fabricio |
+| --- | --- | --- | --- | --- | --- |
+| 1 · Planning | Aporta el análisis de calidad, indicadores, mantenimiento y acceso. | Aporta el análisis de servicios de producción y coordinación. | Aporta el análisis de servicios, validación y comunicación comercial. | Aporta el análisis de activos, integración web y evidencias. | Aporta el análisis de persistencia, entornos y despliegue. |
+| 2 · Líderes y colaboradores | Contribuye desde calidad, indicadores, mantenimiento y acceso. | Contribuye desde servicios de producción y coordinación. | Contribuye desde servicios, validación y comunicación comercial. | Contribuye desde activos, integración web y evidencias. | Contribuye desde persistencia, entornos y despliegue. |
+| 3 · Backlog | Revisa tareas y criterios de calidad, indicadores, mantenimiento y acceso. | Revisa tareas y criterios de servicios de producción y coordinación. | Revisa tareas y criterios de servicios, validación y comunicación comercial. | Revisa tareas y criterios de activos, integración web y evidencias. | Revisa tareas y criterios de persistencia, entornos y despliegue. |
+| 4 · Desarrollo | Explica el alcance de calidad, indicadores, mantenimiento y acceso. | Explica el alcance de servicios de producción y coordinación. | Explica el alcance de servicios, validación y comunicación comercial. | Explica el alcance de activos, integración web y evidencias. | Explica el alcance de persistencia, entornos y despliegue. |
+| 5 · Ejecución | Revisa los resultados documentados de calidad, indicadores, mantenimiento y acceso. | Revisa los resultados documentados de servicios de producción y coordinación. | Revisa los resultados documentados de servicios, validación y comunicación comercial. | Revisa los resultados documentados de activos, integración web y evidencias. | Revisa los resultados documentados de persistencia, entornos y despliegue. |
+| 6 · Servicios | Revisa los contratos aplicables a calidad, indicadores, mantenimiento y acceso. | Revisa los contratos aplicables a servicios de producción y coordinación. | Revisa los contratos aplicables a servicios, validación y comunicación comercial. | Revisa los contratos aplicables a activos, integración web y evidencias. | Revisa los contratos aplicables a persistencia, entornos y despliegue. |
+| 7 · Despliegue | Revisa alcance y límites de publicación de calidad, indicadores, mantenimiento y acceso. | Revisa alcance y límites de publicación de servicios de producción y coordinación. | Revisa alcance y límites de publicación de servicios, validación y comunicación comercial. | Revisa alcance y límites de publicación de activos, integración web y evidencias. | Revisa alcance y límites de publicación de persistencia, entornos y despliegue. |
+| 8 · Colaboración | Describe y revisa el aporte de calidad, indicadores, mantenimiento y acceso. | Describe y revisa el aporte de servicios de producción y coordinación. | Describe y revisa el aporte de servicios, validación y comunicación comercial. | Describe y revisa el aporte de activos, integración web y evidencias. | Describe y revisa el aporte de persistencia, entornos y despliegue. |
+
+Los nombres completos figuran en [Participación del equipo por apartado](#participación-del-equipo-por-apartado). Assigned To conserva al responsable principal de una tarea; la colaboración documental de los demás integrantes queda expresada aquí.
+
+
 Durante el Sprint 3, los cinco integrantes participaron en el repositorio del backend. GitHub Insights atribuye 24 commits: 8 a `Giova2725`, 5 a `brayanjk22`, 5 a `Fabricio1924`, 3 a `saavedraantony-max` y 3 a `lulu22nhiri`. La cantidad de commits se complementa con la responsabilidad funcional declarada en la sección 5.2.3.2, ya que una contribución puede representar implementación, pruebas, configuración o despliegue con alcances diferentes.
 
 | Integrante | Usuario de GitHub | Commits | Responsabilidad principal durante Sprint 3 |
@@ -3328,6 +3516,8 @@ El cierre utilizó GitFlow: las features se integraron en `develop`, la rama `re
 La revisión técnica del 29-11-2026 (America/Lima) abarcó el backend Java, la aplicación web Angular y la Landing Page. La planificación se documenta a partir del cierre del Sprint 3 y las evidencias de las revisiones posteriores.
 
 #### 5.2.4.1 Sprint Planning 4
+
+**Trabajo conjunto:** Luisa, Giovanni, Brayan, Antony y Fabricio. El aporte de cada integrante a este punto se detalla en la [matriz de colaboración del Sprint 4](#5248-team-collaboration-insights-during-sprint).
 
 El Sprint 4 da continuidad a la integración iniciada en el Sprint 3. La revisión se centra en el acceso por rol y molino, la trazabilidad de producción, los indicadores de calidad, el mantenimiento y el registro de consultas comerciales en la API. El cuadro resume el objetivo, los resultados del Sprint 3 y el alcance reconstruido a partir del historial de Vanguard.
 
@@ -3347,7 +3537,9 @@ El Sprint 4 da continuidad a la integración iniciada en el Sprint 3. La revisi�
 
 #### 5.2.4.2 Aspect Leaders and Collaborators
 
-La matriz se basa en los aportes de backend, Angular y Landing detallados en las evidencias de [colaboración](#5248-team-collaboration-insights-during-sprint). **C** indica contribución documentada y **L** indica que es el lider . Para coordinar la aceptación se proponen como referentes Giovanni (acceso y producción), Luisa (calidad), Antony (activos e integración web), Brayan (Landing Page) y Fabricio (entorno y despliegue).
+**Trabajo conjunto:** Luisa, Giovanni, Brayan, Antony y Fabricio. El aporte de cada integrante a este punto se detalla en la [matriz de colaboración del Sprint 4](#5248-team-collaboration-insights-during-sprint).
+
+Giovanni lidera los cinco aspectos del Sprint 4 y coordina el trabajo del grupo. **L** identifica ese liderazgo y **C** la contribución y revisión del aspecto por cada colaborador. Luisa aporta calidad y reportes; Antony, activos e integración web; Brayan, landing y comunicación comercial; Fabricio, entorno e integración. Estas especialidades complementan el liderazgo de Giovanni. Los cinco contribuyen al contenido de cada punto, según la participación declarada por el equipo; los commits se conservan como trazabilidad complementaria.
 
 | Team Member (Last Name, First Name) | GitHub Username | Acceso y producción | Calidad y reportes | Activos e integración web | Landing y comercial | Entorno y verificación |
 |:--|:--|:--:|:--:|:--:|:--:|:--:|
@@ -3358,6 +3550,10 @@ La matriz se basa en los aportes de backend, Angular y Landing detallados en las
 | Rivera Rupay, Fabricio Jose | Fabricio1924 | C | C | C | C | C |
 
 #### 5.2.4.3 Sprint Backlog 4
+
+La asignación individual identifica la responsabilidad técnica o de coordinación descrita en la tabla. Los cinco integrantes colaboran en el análisis y revisión documental de las tareas; esa colaboración se distingue de la ejecución personal de cada cambio o prueba.
+
+**Trabajo conjunto:** Luisa, Giovanni, Brayan, Antony y Fabricio. El aporte de cada integrante a este punto se detalla en la [matriz de colaboración del Sprint 4](#5248-team-collaboration-insights-during-sprint).
 
 El backlog de trabajo reúne las tareas de continuidad que se desprenden del Sprint 3 y de la revisión técnica del Sprint 4. Conserva los IDs de las historias existentes. El desglose propone responsables y estima 29 horas de revisión y aceptación. El informe no conserva una captura ni una URL pública del tablero específico del Sprint 4.
 
@@ -3386,6 +3582,8 @@ Compra, alta de propietario y molino, suscripciones, lecturas y alertas quedan f
 
 #### 5.2.4.4 Development Evidence for Sprint Review
 
+**Trabajo conjunto:** Luisa, Giovanni, Brayan, Antony y Fabricio. El aporte de cada integrante a este punto se detalla en la [matriz de colaboración del Sprint 4](#5248-team-collaboration-insights-during-sprint).
+
 Se contrastaron los repositorios públicos de Vanguard con sus revisiones de `develop`, preservando sus autores. El [registro de revisiones y commits](assets/evidence/sprint4/source-revisions.json) contiene SHA completos, fechas, autores originales y enlaces a cada cambio. El intervalo técnico observado desde el 14-11-2026 hasta la recopilación permite identificar continuidad posterior al Sprint 3; no es una declaración de fechas de planificación.
 
 | Código | Producto y revisión fuente | Versión y entorno | Desarrollo acreditado |
@@ -3397,6 +3595,8 @@ Se contrastaron los repositorios públicos de Vanguard con sus revisiones de `de
 Antony aporta a la implementación original según los commits preservados en E-S4-01 a E-S4-03. Este trabajo agrega evidencia al informe: no modifica el código de las aplicaciones ni atribuye a Antony la implementación de otros autores. La relación con los estados declarados de los sprints anteriores está en la [matriz de reconciliación](assets/evidence/sprint-reconciliation.md).
 
 #### 5.2.4.5 Execution Evidence for Sprint Review
+
+**Trabajo conjunto:** Luisa, Giovanni, Brayan, Antony y Fabricio. El aporte de cada integrante a este punto se detalla en la [matriz de colaboración del Sprint 4](#5248-team-collaboration-insights-during-sprint).
 
 Las comprobaciones se ejecutaron sobre copias locales de las revisiones anteriores el 29-11-2026. Se conservaron los resultados en [execution-results.json](assets/evidence/sprint4/execution-results.json), con desglose de las 37 suites Java y separación entre pruebas del servidor, adaptadores HTTP simulados y navegador.
 
@@ -3421,6 +3621,8 @@ La comprobación E-S4-12 utiliza exclusivamente datos sintéticos y una base nue
 
 #### 5.2.4.6 Services Documentation Evidence for Sprint Review
 
+**Trabajo conjunto:** Luisa, Giovanni, Brayan, Antony y Fabricio. El aporte de cada integrante a este punto se detalla en la [matriz de colaboración del Sprint 4](#5248-team-collaboration-insights-during-sprint).
+
 El 29-11-2026, aproximadamente a las 14:20 (America/Lima), se consultaron los servicios públicos mediante solicitudes de lectura y preflight. [public-http-checks.json](assets/evidence/sprint4/public-http-checks.json) conserva fecha, URL, método, HTTP, tipo de contenido, cabeceras relevantes y SHA-256 del cuerpo recibido. El [OpenAPI público conservado](assets/evidence/sprint4/openapi-public.json), evidencia E-S4-07, declara **OpenAPI 3.1.0, 59 rutas y 73 operaciones**. Su `info.version` es `v0`: ese metadato no identifica por sí solo la versión Maven 2.0.0 ni el commit desplegado.
 
 | Contexto / flujo | Contrato público observado | Acceso y respuestas documentadas |
@@ -3440,6 +3642,8 @@ El recuento de operaciones se obtuvo de las claves HTTP de `paths` en el documen
 
 #### 5.2.4.7 Software Deployment Evidence for Sprint Review
 
+**Trabajo conjunto:** Luisa, Giovanni, Brayan, Antony y Fabricio. El aporte de cada integrante a este punto se detalla en la [matriz de colaboración del Sprint 4](#5248-team-collaboration-insights-during-sprint).
+
 La revisión consultó los despliegues existentes y no publicó aplicaciones, releases ni tags. La evidencia de una URL disponible, el código integrado y el identificador de un artefacto desplegado son datos diferentes.
 
 | Código | Producto y entorno público | Resultado del 29-11-2026 | Relación con la revisión fuente |
@@ -3452,9 +3656,29 @@ Para el traspaso a Luisa se registra como terminado el trabajo documental y las 
 
 #### 5.2.4.8 Team Collaboration Insights during Sprint
 
-E-S4-11 conserva el [historial por revisión](assets/evidence/sprint4/source-revisions.json) y su [resumen por autor](assets/evidence/sprint4/collaboration-summary.json). Se contaron commits **sin merges**, alcanzables desde los SHA de develop de E-S4-01/02/03, cuya fecha de autor es posterior al inicio del 14-11-2026 y anterior o igual a la recopilación. No es un porcentaje de esfuerzo, una certificación de liderazgo ni un conteo de toda la vida del repositorio; tampoco sustituye las fechas reales del Sprint Planning. La atribución usa los nombres conservados por Git.
+##### Contribución de los cinco integrantes a los ocho puntos
 
-| Autor original / usuario Git | Backend | Angular | Landing | Alcance identificable en el historial |
+La siguiente matriz recoge la contribución documental declarada por el equipo para el Sprint 4. Cada integrante aporta desde su área y participa en la revisión conjunta. Las pruebas, despliegues y resultados conservan el ejecutor y entorno indicados en sus evidencias; esta matriz describe el trabajo sobre el informe.
+
+| Punto del sprint | Luisa | Giovanni | Brayan | Antony | Fabricio |
+| --- | --- | --- | --- | --- | --- |
+| 1 · Planning | Aporta el análisis de calidad, reportes, planes y referencias. | Aporta el análisis de liderazgo de aspectos, acceso y producción. | Aporta el análisis de landing, requisitos y transporte comercial. | Aporta el análisis de activos, integración web y trazabilidad. | Aporta el análisis de entorno, integración y publicación. |
+| 2 · Líderes y colaboradores | Contribuye desde calidad, reportes, planes y referencias. | Lidera los cinco aspectos y coordina las contribuciones del grupo. | Contribuye desde landing, requisitos y transporte comercial. | Contribuye desde activos, integración web y trazabilidad. | Contribuye desde entorno, integración y publicación. |
+| 3 · Backlog | Revisa tareas y criterios de calidad, reportes, planes y referencias. | Revisa tareas y criterios de liderazgo de aspectos, acceso y producción. | Revisa tareas y criterios de landing, requisitos y transporte comercial. | Revisa tareas y criterios de activos, integración web y trazabilidad. | Revisa tareas y criterios de entorno, integración y publicación. |
+| 4 · Desarrollo | Explica el alcance de calidad, reportes, planes y referencias. | Explica el alcance de liderazgo de aspectos, acceso y producción. | Explica el alcance de landing, requisitos y transporte comercial. | Explica el alcance de activos, integración web y trazabilidad. | Explica el alcance de entorno, integración y publicación. |
+| 5 · Ejecución | Revisa los resultados documentados de calidad, reportes, planes y referencias. | Revisa los resultados documentados de liderazgo de aspectos, acceso y producción. | Revisa los resultados documentados de landing, requisitos y transporte comercial. | Revisa los resultados documentados de activos, integración web y trazabilidad. | Revisa los resultados documentados de entorno, integración y publicación. |
+| 6 · Servicios | Revisa los contratos aplicables a calidad, reportes, planes y referencias. | Revisa los contratos aplicables a liderazgo de aspectos, acceso y producción. | Revisa los contratos aplicables a landing, requisitos y transporte comercial. | Revisa los contratos aplicables a activos, integración web y trazabilidad. | Revisa los contratos aplicables a entorno, integración y publicación. |
+| 7 · Despliegue | Revisa alcance y límites de publicación de calidad, reportes, planes y referencias. | Revisa alcance y límites de publicación de liderazgo de aspectos, acceso y producción. | Revisa alcance y límites de publicación de landing, requisitos y transporte comercial. | Revisa alcance y límites de publicación de activos, integración web y trazabilidad. | Revisa alcance y límites de publicación de entorno, integración y publicación. |
+| 8 · Colaboración | Describe y revisa el aporte de calidad, reportes, planes y referencias. | Describe y revisa el aporte de liderazgo de aspectos, acceso y producción. | Describe y revisa el aporte de landing, requisitos y transporte comercial. | Describe y revisa el aporte de activos, integración web y trazabilidad. | Describe y revisa el aporte de entorno, integración y publicación. |
+
+Los nombres completos figuran en [Participación del equipo por apartado](#participación-del-equipo-por-apartado). Assigned To conserva al responsable principal de una tarea; la colaboración documental de los demás integrantes queda expresada aquí.
+
+
+Los cinco integrantes participan en la elaboración y revisión de los ocho puntos del Sprint 4. Giovanni lidera los aspectos; las contribuciones por área y por punto se detallan en la matriz que sigue. La autoría del contenido se reconoce mediante el trabajo declarado y las responsabilidades descritas, complementadas por los registros técnicos.
+
+E-S4-11 conserva el [historial por revisión](assets/evidence/sprint4/source-revisions.json) y su [resumen por cuenta de Git](assets/evidence/sprint4/collaboration-summary.json). Los datos siguientes cuentan commits **sin merges**, alcanzables desde las revisiones observadas y en la ventana desde el 14-11-2026 hasta la recopilación. Describen las operaciones atribuidas por Git; no establecen la contribución académica total ni sustituyen la participación de quienes aportaron al contenido sin registrar un commit propio.
+
+| Cuenta registrada por Git | Backend | Angular | Landing | Cambios atribuibles a la cuenta en el historial |
 | --- | ---: | ---: | ---: | --- |
 | `Giova2725` | 6 | 35 | 2 | Compra recuperable y contratos comerciales; IAM/producción e integración de portada. |
 | `brayanjk22` | 8 | 0 | 9 | Evolución técnica de servicios; adaptador comercial/configuración y medios de la landing. Cero significa sin commits en esa ventana y revisión, no ausencia de colaboración. |
@@ -3465,7 +3689,9 @@ E-S4-11 conserva el [historial por revisión](assets/evidence/sprint4/source-rev
 
 Los 24 commits del backend de Sprint 3 permanecen como evidencia histórica en 5.2.3.8. Los conteos anteriores corresponden a otra ventana, sin trasladarlos a esa entrega. Las comprobaciones ejecutadas por Antony para este informe tampoco transfieren la autoría del código probado.
 
-##### Entrega documental de Antony y GitFlow
+##### Elaboración conjunta del informe e integración documental con GitFlow
+
+Los responsables de integrar estas features fueron Antony y, posteriormente, Luisa en sus propias ramas. La elaboración y revisión del contenido involucra también a Giovanni, Brayan y Fabricio, según sus áreas. Las cuentas y commits siguientes identifican operaciones de integración; no otorgan autoría exclusiva sobre los apartados.
 
 | Feature de este informe | Cambios reales y archivos | Commits de contenido |
 | --- | --- | --- |
@@ -3487,6 +3713,8 @@ El [inventario para Luisa](assets/evidence/sprint4/evidence-index.md) relaciona 
 Las secciones 5.2.4.1 a 5.2.4.3 relacionan la planificación reconstruida con las evidencias técnicas de este sprint. El [Sprint Backlog 4](#5243-sprint-backlog-4) distingue los criterios acreditados localmente de los que requieren validación en la versión publicada.
 
 ## 5.3 Validation Interviews
+
+**Contribución al apartado:** Luisa, Giovanni, Brayan, Antony y Fabricio, mediante elaboración y revisión conjunta desde sus áreas; véase el [detalle por integrante](assets/evidence/collaboration/team-contributions.md#capítulo-5).
 ### 5.3.1 Diseño de Entrevistas
 #### Objetivo general
 
@@ -3812,6 +4040,8 @@ La sugerencia de añadir precios a la recepción de materia prima, registrada en
 - W3C WAI. [Understanding Success Criterion 2.1.1: Keyboard](https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html).
 
 ## 5.4 Video About-the-Product
+
+**Contribución al apartado:** Luisa, Giovanni, Brayan, Antony y Fabricio, mediante elaboración y revisión conjunta desde sus áreas; véase el [detalle por integrante](assets/evidence/collaboration/team-contributions.md#capítulo-5).
 # Conclusiones
 
 ## Conclusiones y recomendaciones
