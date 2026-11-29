@@ -2260,15 +2260,15 @@ El diagrama representa el diseño objetivo del bounded context **Asset and Maint
 
 ##### Asset and Maintenance Management Frontend Class Diagram
 
-El diagrama representa el diseño objetivo del bounded context **Asset and Maintenance Management** para el frontend Angular. `AssetMaintenanceStore` mantiene mediante Signals las máquinas y los registros de mantenimiento, mientras `AssetMaintenanceApi` coordina las operaciones HTTP. Los assemblers aíslan al dominio frontend de los recursos serializables intercambiados con la RESTful API.
-
-`Machine` y `MaintenanceRecord` se modelan como Aggregate Roots independientes y se relacionan únicamente mediante el Value Object `MachineId`. Sus identificadores encapsulan un `number`, en correspondencia con identificadores `Long` y columnas `BIGINT` del backend y la base de datos. El código, nombre, modelo, fechas, descripción, responsable y referencia de anomalía también se expresan mediante Value Objects. `CorrectiveMaintenanceDetails` agrupa la falla, la causa, la acción ejecutada y el tiempo de inactividad, y solo acompaña a los mantenimientos correctivos.
+`AssetMaintenanceStore` y `AssetMaintenanceApi` coordinan los formularios de registro de máquinas y de mantenimiento preventivo y correctivo, y las vistas de inventario e historial.
 
 <p align="center">
   <img src="assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/frontend-asset-maintenance-management-class-diagram.svg" alt="Asset and Maintenance Management Frontend Class Diagram" width="100%">
 </p>
 
 **Figura: Asset and Maintenance Management Frontend Class Diagram. Fuente: elaboración propia en PlantUML.**
+
+[Fuente PlantUML](assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/frontend-asset-maintenance-management-class-diagram.puml)
 
 #### Operational Intelligence Bounded Context
 
