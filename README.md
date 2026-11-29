@@ -106,6 +106,7 @@ El registro agrupa los cambios del informe por entrega. Autor identifica a quien
 |1.12|29-11-2026|Antony Alexander Jimenez Saavedra, con las contribuciones del equipo|Se contrastó el informe con el enunciado TB2, se corrigió el registro de versiones y Student Outcome, se retiraron atribuciones repetitivas y referencias ajenas al curso, se dejó únicamente la imagen Contributors en Entrega TB2 y se incorporaron el tablero real del Sprint 4, sus capturas y estados respaldados por evidencia.|
 |1.13|29-11-2026|Antony Alexander Jimenez Saavedra, con la revisión y confirmación del equipo|Se concretaron las acciones orales y escritas de TB2 de los cinco integrantes en Student Outcome, se confirmó que los videos están preparados con enlaces por incorporar, se organizó este registro por AV1, TB1, AV2 y TB2 y se repusieron las capturas de Contributors de TB1 y AV2 al inicio.|
 |1.14|29-11-2026|Brayan Benjamin Huerta Cardenas|Se reescribió el Sprint 4 con capturas actuales de Azure y de la landing local, se simplificaron los apartados y se registró el cierre Done declarado por el equipo, con sus comprobaciones y límites.|
+|1.15|29-11-2026|Brayan Benjamin Huerta Cardenas|Se colocaron las imágenes de contribuciones antes de las explicaciones de AV1, TB1, AV2 y TB2, conservando sus fuentes y alcances.|
 
 La fecha histórica de la versión 0.3 (06-09-2026) se conserva como está registrada; su posición cronológica requiere contrastarla con la fuente original.
 
@@ -114,7 +115,6 @@ La fecha histórica de la versión 0.3 (06-09-2026) se conserva como está regis
 ## Project Report Collaboration Insights
 
 Repositorio del informe: [Vanguard-open-source/molinex-report](https://github.com/Vanguard-open-source/molinex-report). Las evidencias de esta sección corresponden a su elaboración; las de los productos se presentan en 5.2.n.8.
-
 
 ### Participación del equipo
 
@@ -154,6 +154,10 @@ El backend propio corresponde al Sprint 3 (AV2). El Mock Web Service con JSON Se
 
 ### Entrega AV1
 
+![GitHub Contributors de molinex-report al cierre de AV1](assets/evidence/collaboration/av1-report-github-contributors.png)
+
+**Figura AV1-01.** GitHub Contributors de molinex-report correspondiente al registro conservado de AV1. Fuente: captura histórica de GitHub.
+
 Durante la entrega AV1 se avanzó en la elaboración y consolidación de los principales artefactos del proyecto Molinex. Se desarrollaron los perfiles de los integrantes, el análisis de entrevistas, User Persona, User Journey Map, Empathy Mapping, User Task Matrix, Lean UX Canvas, User Stories, Product Backlog e Impact Mapping. Asimismo, se trabajó en el diseño de la solución mediante Style Guidelines, Information Architecture, Big Picture Event Storming, Design-Level Event Storming, wireframes, wireflows y el prototipo de la aplicación web.
 
 También se desarrollaron elementos relacionados con la arquitectura y el diseño técnico, como el modelo C4, diagramas de clases y diagrama de base de datos. Finalmente, se incorporaron evidencias de la Landing Page, Sprint Planning 1, Sprint Backlog, Aspect Leaders and Collaborators, Student Outcome y demás secciones requeridas para la consolidación del informe de la AV1.
@@ -168,9 +172,13 @@ El trabajo se realizó de manera colaborativa mediante ramas y commits en el rep
 - Jimenez Saavedra, Antony Alexander
 - Rivera Rupay, Fabricio Jose
 
-![GitHub Contributors de molinex-report al cierre de AV1](assets/evidence/collaboration/av1-report-github-contributors.png)
-
 ### Entrega TB1
+
+![Contribuciones a la Web Application de Open Source durante TB1](assets/Images%20Chapter%205/Sprint%202/5.2.2.8-02-github-contributors.jpg)
+
+**Figura.** GitHub Insights del repositorio `Vanguard-open-source/molinex-webapp` durante TB1. Fuente: GitHub, 05-10-2026.
+
+#### Contributors de TB1
 
 Para TB1, el equipo implementó la primera versión funcional de la Web Application de Open Source, la integró con la API simulada y publicó ambos productos en Azure. El Sprint 2 se trabajó mediante ramas `feature/*`, Pull Requests hacia `develop`, ramas `release/*` y Conventional Commits.
 
@@ -184,26 +192,25 @@ Para TB1, el equipo implementó la primera versión funcional de la Web Applicat
 
 Las secciones 5.2.2.4 y 5.2.2.8 detallan los Pull Requests, commits y módulos de la entrega. Falta adjuntar aquí las capturas del repositorio del informe correspondientes a TB1.
 
-
-#### Contributors de TB1
-
-![Contribuciones a la Web Application de Open Source durante TB1](assets/Images%20Chapter%205/Sprint%202/5.2.2.8-02-github-contributors.jpg)
-
-**Figura.** GitHub Insights del repositorio `Vanguard-open-source/molinex-webapp` durante TB1. Fuente: GitHub, 05-10-2026.
-
 ### Entrega AV2
-
-El equipo documentó la evolución hacia la primera API propia, sus contratos, arquitectura, pruebas y despliegue. Luisa redactó el diseño de las entrevistas de validación; Giovanni documentó el repositorio y su relación con producción; Brayan revisó fechas, nombres y consistencia de las historias; Antony preparó el backlog y el registro de validación; Fabricio completó Event Storming y Context Map. Las acciones específicas y sus referencias figuran en Student Outcome. Los analíticos del backend se presentan en 5.2.3.8.
-
-La captura de analíticos y el historial del repositorio del informe correspondientes al corte AV2 quedan pendientes de adjuntar; los analíticos del backend no los sustituyen.
-
-#### Contributors de AV2
 
 ![GitHub Insights de colaboradores del backend durante AV2](assets/evidence/collaboration/av2-backend-github-insights.png)
 
 **Figura.** GitHub Insights del repositorio `Vanguard-open-source/molinex-platform-backend` durante AV2. Fuente: GitHub, 14-11-2026.
 
+#### Contributors de AV2
+
+El equipo documentó la evolución hacia la primera API propia, sus contratos, arquitectura, pruebas y despliegue. Luisa redactó el diseño de las entrevistas de validación; Giovanni documentó el repositorio y su relación con producción; Brayan revisó fechas, nombres y consistencia de las historias; Antony preparó el backlog y el registro de validación; Fabricio completó Event Storming y Context Map. Las acciones específicas y sus referencias figuran en Student Outcome. Los analíticos del backend se presentan en 5.2.3.8.
+
+La captura de analíticos y el historial del repositorio del informe correspondientes al corte AV2 quedan pendientes de adjuntar; los analíticos del backend no los sustituyen.
+
 ### Entrega TB2
+
+![GitHub Contributors del repositorio molinex-report, captura para TB2](assets/evidence/collaboration/tb2-report-contributors.jpg)
+
+**Figura TB2-01.** Vista real de [GitHub Insights → Contributors de molinex-report](https://github.com/Vanguard-open-source/molinex-report/graphs/contributors), capturada el 29-11-2026. GitHub muestra el periodo «Last 3 months» (29-08 a 28-11-2026), contribuciones a `main` y excluye merges. Es un analítico acumulado disponible al preparar TB2; los cambios recientes que solo están en `develop` quedan fuera de ese gráfico. Los aportes académicos de los cinco integrantes se explican en la tabla de esta entrega y no se deducen de esos conteos. La [fuente y alcance de la captura](assets/evidence/collaboration/tb2-contributors-capture.json) quedan registrados.
+
+#### Contributors del informe en TB2
 
 La elaboración del informe de TB2 y la revisión de sus apartados corresponden a los cinco integrantes. El reparto operativo de redacción e integración entre Antony y Luisa permite consolidar el contenido del grupo; no limita la autoría académica a las cuentas que registraron esos cambios. Giovanni conserva el liderazgo de los aspectos del Sprint 4.
 
@@ -216,12 +223,6 @@ La elaboración del informe de TB2 y la revisión de sus apartados corresponden 
 | Rivera Rupay, Fabricio Jose | Arquitectura, entorno, pagos, configuración e integración; documentación de compilación, versiones y despliegue, y revisión de consistencia técnica. |
 
 Cada integrante contribuye a la revisión de los demás apartados desde su área. Las limitaciones de pruebas, publicación y aceptación siguen indicadas en las evidencias; el reconocimiento de contribuciones no acredita por sí mismo un criterio pendiente.
-
-#### Contributors del informe en TB2
-
-![GitHub Contributors del repositorio molinex-report, captura para TB2](assets/evidence/collaboration/tb2-report-contributors.jpg)
-
-**Figura TB2-01.** Vista real de [GitHub Insights → Contributors de molinex-report](https://github.com/Vanguard-open-source/molinex-report/graphs/contributors), capturada el 29-11-2026. GitHub muestra el periodo «Last 3 months» (29-08 a 28-11-2026), contribuciones a `main` y excluye merges. Es un analítico acumulado disponible al preparar TB2; los cambios recientes que solo están en `develop` quedan fuera de ese gráfico. Los aportes académicos de los cinco integrantes se explican en la tabla anterior y no se deducen de esos conteos. La [fuente y alcance de la captura](assets/evidence/collaboration/tb2-contributors-capture.json) quedan registrados.
 
 <div style="page-break-after: always;"></div>
 
