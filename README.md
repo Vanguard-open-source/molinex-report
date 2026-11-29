@@ -105,6 +105,8 @@ El registro agrupa los cambios del informe por entrega. Autor identifica a quien
 |1.11|29-11-2026|Equipo Vanguard; integración: Antony Alexander Jimenez Saavedra|Se añadió Entrega TB2 con las contribuciones de los cinco integrantes y capturas reales de commits del informe y de los productos. Commit: `2cc52bc`.|
 |1.12|29-11-2026|Antony Alexander Jimenez Saavedra, con las contribuciones del equipo|Se contrastó el informe con el enunciado TB2, se corrigió el registro de versiones y Student Outcome, se retiraron atribuciones repetitivas y referencias ajenas al curso, se dejó únicamente la imagen Contributors en Entrega TB2 y se incorporaron el tablero real del Sprint 4, sus capturas y estados respaldados por evidencia.|
 |1.13|29-11-2026|Antony Alexander Jimenez Saavedra, con la revisión y confirmación del equipo|Se concretaron las acciones orales y escritas de TB2 de los cinco integrantes en Student Outcome, se confirmó que los videos están preparados con enlaces por incorporar, se organizó este registro por AV1, TB1, AV2 y TB2 y se repusieron las capturas de Contributors de TB1 y AV2 al inicio.|
+|1.14|29-11-2026|Brayan Benjamin Huerta Cardenas|Se reescribió el Sprint 4 con capturas actuales de Azure y de la landing local, se simplificaron los apartados y se registró el cierre Done declarado por el equipo, con sus comprobaciones y límites.|
+|1.15|29-11-2026|Brayan Benjamin Huerta Cardenas|Se colocaron las imágenes de contribuciones antes de las explicaciones de AV1, TB1, AV2 y TB2, conservando sus fuentes y alcances.|
 
 La fecha histórica de la versión 0.3 (06-09-2026) se conserva como está registrada; su posición cronológica requiere contrastarla con la fuente original.
 
@@ -113,7 +115,6 @@ La fecha histórica de la versión 0.3 (06-09-2026) se conserva como está regis
 ## Project Report Collaboration Insights
 
 Repositorio del informe: [Vanguard-open-source/molinex-report](https://github.com/Vanguard-open-source/molinex-report). Las evidencias de esta sección corresponden a su elaboración; las de los productos se presentan en 5.2.n.8.
-
 
 ### Participación del equipo
 
@@ -153,6 +154,10 @@ El backend propio corresponde al Sprint 3 (AV2). El Mock Web Service con JSON Se
 
 ### Entrega AV1
 
+![GitHub Contributors de molinex-report al cierre de AV1](assets/evidence/collaboration/av1-report-github-contributors.png)
+
+**Figura AV1-01.** GitHub Contributors de molinex-report correspondiente al registro conservado de AV1. Fuente: captura histórica de GitHub.
+
 Durante la entrega AV1 se avanzó en la elaboración y consolidación de los principales artefactos del proyecto Molinex. Se desarrollaron los perfiles de los integrantes, el análisis de entrevistas, User Persona, User Journey Map, Empathy Mapping, User Task Matrix, Lean UX Canvas, User Stories, Product Backlog e Impact Mapping. Asimismo, se trabajó en el diseño de la solución mediante Style Guidelines, Information Architecture, Big Picture Event Storming, Design-Level Event Storming, wireframes, wireflows y el prototipo de la aplicación web.
 
 También se desarrollaron elementos relacionados con la arquitectura y el diseño técnico, como el modelo C4, diagramas de clases y diagrama de base de datos. Finalmente, se incorporaron evidencias de la Landing Page, Sprint Planning 1, Sprint Backlog, Aspect Leaders and Collaborators, Student Outcome y demás secciones requeridas para la consolidación del informe de la AV1.
@@ -167,9 +172,13 @@ El trabajo se realizó de manera colaborativa mediante ramas y commits en el rep
 - Jimenez Saavedra, Antony Alexander
 - Rivera Rupay, Fabricio Jose
 
-![GitHub Contributors de molinex-report al cierre de AV1](assets/evidence/collaboration/av1-report-github-contributors.png)
-
 ### Entrega TB1
+
+![Contribuciones a la Web Application de Open Source durante TB1](assets/Images%20Chapter%205/Sprint%202/5.2.2.8-02-github-contributors.jpg)
+
+**Figura.** GitHub Insights del repositorio `Vanguard-open-source/molinex-webapp` durante TB1. Fuente: GitHub, 05-10-2026.
+
+#### Contributors de TB1
 
 Para TB1, el equipo implementó la primera versión funcional de la Web Application de Open Source, la integró con la API simulada y publicó ambos productos en Azure. El Sprint 2 se trabajó mediante ramas `feature/*`, Pull Requests hacia `develop`, ramas `release/*` y Conventional Commits.
 
@@ -183,26 +192,25 @@ Para TB1, el equipo implementó la primera versión funcional de la Web Applicat
 
 Las secciones 5.2.2.4 y 5.2.2.8 detallan los Pull Requests, commits y módulos de la entrega. Falta adjuntar aquí las capturas del repositorio del informe correspondientes a TB1.
 
-
-#### Contributors de TB1
-
-![Contribuciones a la Web Application de Open Source durante TB1](assets/Images%20Chapter%205/Sprint%202/5.2.2.8-02-github-contributors.jpg)
-
-**Figura.** GitHub Insights del repositorio `Vanguard-open-source/molinex-webapp` durante TB1. Fuente: GitHub, 05-10-2026.
-
 ### Entrega AV2
-
-El equipo documentó la evolución hacia la primera API propia, sus contratos, arquitectura, pruebas y despliegue. Luisa redactó el diseño de las entrevistas de validación; Giovanni documentó el repositorio y su relación con producción; Brayan revisó fechas, nombres y consistencia de las historias; Antony preparó el backlog y el registro de validación; Fabricio completó Event Storming y Context Map. Las acciones específicas y sus referencias figuran en Student Outcome. Los analíticos del backend se presentan en 5.2.3.8.
-
-La captura de analíticos y el historial del repositorio del informe correspondientes al corte AV2 quedan pendientes de adjuntar; los analíticos del backend no los sustituyen.
-
-#### Contributors de AV2
 
 ![GitHub Insights de colaboradores del backend durante AV2](assets/evidence/collaboration/av2-backend-github-insights.png)
 
 **Figura.** GitHub Insights del repositorio `Vanguard-open-source/molinex-platform-backend` durante AV2. Fuente: GitHub, 14-11-2026.
 
+#### Contributors de AV2
+
+El equipo documentó la evolución hacia la primera API propia, sus contratos, arquitectura, pruebas y despliegue. Luisa redactó el diseño de las entrevistas de validación; Giovanni documentó el repositorio y su relación con producción; Brayan revisó fechas, nombres y consistencia de las historias; Antony preparó el backlog y el registro de validación; Fabricio completó Event Storming y Context Map. Las acciones específicas y sus referencias figuran en Student Outcome. Los analíticos del backend se presentan en 5.2.3.8.
+
+La captura de analíticos y el historial del repositorio del informe correspondientes al corte AV2 quedan pendientes de adjuntar; los analíticos del backend no los sustituyen.
+
 ### Entrega TB2
+
+![GitHub Contributors del repositorio molinex-report, captura para TB2](assets/evidence/collaboration/tb2-report-contributors.jpg)
+
+**Figura TB2-01.** Vista real de [GitHub Insights → Contributors de molinex-report](https://github.com/Vanguard-open-source/molinex-report/graphs/contributors), capturada el 29-11-2026. GitHub muestra el periodo «Last 3 months» (29-08 a 28-11-2026), contribuciones a `main` y excluye merges. Es un analítico acumulado disponible al preparar TB2; los cambios recientes que solo están en `develop` quedan fuera de ese gráfico. Los aportes académicos de los cinco integrantes se explican en la tabla de esta entrega y no se deducen de esos conteos. La [fuente y alcance de la captura](assets/evidence/collaboration/tb2-contributors-capture.json) quedan registrados.
+
+#### Contributors del informe en TB2
 
 La elaboración del informe de TB2 y la revisión de sus apartados corresponden a los cinco integrantes. El reparto operativo de redacción e integración entre Antony y Luisa permite consolidar el contenido del grupo; no limita la autoría académica a las cuentas que registraron esos cambios. Giovanni conserva el liderazgo de los aspectos del Sprint 4.
 
@@ -215,12 +223,6 @@ La elaboración del informe de TB2 y la revisión de sus apartados corresponden 
 | Rivera Rupay, Fabricio Jose | Arquitectura, entorno, pagos, configuración e integración; documentación de compilación, versiones y despliegue, y revisión de consistencia técnica. |
 
 Cada integrante contribuye a la revisión de los demás apartados desde su área. Las limitaciones de pruebas, publicación y aceptación siguen indicadas en las evidencias; el reconocimiento de contribuciones no acredita por sí mismo un criterio pendiente.
-
-#### Contributors del informe en TB2
-
-![GitHub Contributors del repositorio molinex-report, captura para TB2](assets/evidence/collaboration/tb2-report-contributors.jpg)
-
-**Figura TB2-01.** Vista real de [GitHub Insights → Contributors de molinex-report](https://github.com/Vanguard-open-source/molinex-report/graphs/contributors), capturada el 29-11-2026. GitHub muestra el periodo «Last 3 months» (29-08 a 28-11-2026), contribuciones a `main` y excluye merges. Es un analítico acumulado disponible al preparar TB2; los cambios recientes que solo están en `develop` quedan fuera de ese gráfico. Los aportes académicos de los cinco integrantes se explican en la tabla anterior y no se deducen de esos conteos. La [fuente y alcance de la captura](assets/evidence/collaboration/tb2-contributors-capture.json) quedan registrados.
 
 <div style="page-break-after: always;"></div>
 
@@ -3433,237 +3435,178 @@ El cierre utilizó GitFlow: las features se integraron en `develop`, la rama `re
 
 ### 5.2.4 Sprint 4
 
-La revisión técnica del 29-11-2026 (America/Lima) abarcó el backend Java, la aplicación web Angular y la Landing Page. La planificación se documenta a partir del cierre del Sprint 3 y las evidencias de las revisiones posteriores.
+El Sprint 4 consolida la integración de Molinex con la API propia: acceso por rol y molino, producción, calidad, maquinaria, mantenimiento y consultas comerciales. La Web Application y los Web Services se revisan en Azure; la Landing Page actualizada se presenta en ejecución local, pendiente de despliegue.
 
 #### 5.2.4.1 Sprint Planning 4
-
-El Sprint 4 da continuidad a la integración iniciada en el Sprint 3. La revisión se centra en el acceso por rol y molino, la trazabilidad de producción, los indicadores de calidad, el mantenimiento y el registro de consultas comerciales en la API. El cuadro resume el objetivo, los resultados del Sprint 3 y el alcance reconstruido a partir del historial de Vanguard.
 
 | Sprint # | Sprint 4 |
 |:--|:--|
 | **Sprint Planning Background** | |
-| **Date** | 2026-11-15. |
-| **Time** | 07:00 PM . |
-| **Location** | Reunión virtual del equipo por Discord . |
-| **Prepared By** | Gallegos De La Cruz, Giovanni Marcelo |
-| **Attendees (to planning meeting)** | El material revisado no incluye un acta de reunión. Los integrantes con contribuciones verificadas figuran en la [matriz de liderazgo y colaboración](#5242-aspect-leaders-and-collaborators). |
-| **Sprint 3 Review Summary** | Se documentó el backend 1.0.0 con OpenAPI y 44 pruebas. El cierre del 13-11-2026 dejó por acreditar la integración de Angular y de la Landing Page con la API. La revisión posterior retomó esos flujos junto con producción, calidad, maquinaria y mantenimiento. Véase la [matriz de reconciliación](assets/evidence/sprint-reconciliation.md). |
-| **Sprint 3 Retrospective Summary** | La reconciliación de evidencias mostró la necesidad de vincular cada tarea con su entorno, versión y resultado. En el Sprint 4 se incorporó esa trazabilidad al backlog y se documentaron por separado las pruebas locales, la integración y el estado de publicación. |
-| **Sprint 4 Goal** | **Propuesta para validación del equipo.** Consolidar los flujos de acceso, producción, calidad y mantenimiento para que el personal consulte información de su propio molino, y permitir que los visitantes envíen consultas comerciales con confirmación de registro. Se verificará cuando todos los casos comprometidos de éxito y rechazo tengan evidencia en las versiones aceptadas, incluida la persistencia de una solicitud comercial válida. |
-| **Sprint 4 Velocity** | **18 Story Points.** Capacidad estimada para el alcance del Sprint 4, calculada con los puntos de las historias en el Product Backlog del repositorio. |
-| **Sum of Story Points** | 18 Story Points (TS-01: 5, US-02: 3, US-12: 3, US-13: 2, US-18: 2, US-21: 2 y US-36: 1). |
+| **Date** | 15-11-2026, fecha estimada de inicio a partir del cierre del Sprint 3 y de la continuidad registrada hasta el 29-11-2026. |
+| **Time** | Horario no documentado. |
+| **Location** | Coordinación virtual del equipo. |
+| **Prepared By** | Gallegos De La Cruz, Giovanni Marcelo. |
+| **Attendees (to planning meeting)** | La participación de los cinco integrantes se registra en la matriz de aspectos; no se conserva un acta de asistencia a una reunión específica. |
+| **Sprint 3 Review Summary** | Se publicó el backend 1.0.0 con Swagger, persistencia y 44 pruebas. Quedó por completar la evidencia de integración de Angular y del formulario comercial con la API propia. |
+| **Sprint 3 Retrospective Summary** | Se priorizó relacionar los cambios con las historias, verificar los flujos integrados y distinguir los resultados locales de los despliegues publicados. |
+| **Sprint 4 Goal** | Nuestro enfoque está en consolidar el acceso y la consulta de producción, calidad y mantenimiento de cada molino, y en conectar las consultas comerciales con la API propia. Creemos que esto permite a administradores, técnicos y operarios trabajar con información centralizada y a los visitantes recibir una confirmación real de su solicitud. El resultado se contrasta mediante las pruebas y capturas de ejecución de los flujos comprometidos. |
+| **Sprint 4 Velocity** | 18 Story Points estimados para el alcance documentado; la cifra no representa una medición histórica de velocidad. |
+| **Sum of Story Points** | 18 Story Points: TS-01 (5), US-02 (3), US-12 (3), US-13 (2), US-18 (2), US-21 (2) y US-36 (1). |
 
 #### 5.2.4.2 Aspect Leaders and Collaborators
 
-Giovanni lidera los cinco aspectos del Sprint 4 y coordina el trabajo del grupo. **L** identifica ese liderazgo y **C** la contribución y revisión del aspecto por cada colaborador. Luisa aporta calidad y reportes; Antony, activos e integración web; Brayan, landing y comunicación comercial; Fabricio, entorno e integración. Estas especialidades complementan el liderazgo de Giovanni. Los cinco contribuyen al contenido de cada punto, según la participación declarada por el equipo; los commits se conservan como trazabilidad complementaria.
+Giovanni lidera los aspectos del Sprint 4. Los demás integrantes colaboran desde sus especialidades: Luisa en calidad y reportes; Antony en activos e integración web; Brayan en landing y servicios comerciales; Fabricio en entorno e integración. **L** identifica liderazgo y **C**, colaboración.
 
 | Team Member (Last Name, First Name) | GitHub Username | Acceso y producción | Calidad y reportes | Activos e integración web | Landing y comercial | Entorno y verificación |
 |:--|:--|:--:|:--:|:--:|:--:|:--:|
-| Casalino Berrocal, Luisa Nhiriel | lulu22nhiri | C| C | C | C | C |
+| Casalino Berrocal, Luisa Nhiriel | lulu22nhiri | C | C | C | C | C |
 | Gallegos De La Cruz, Giovanni Marcelo | Giova2725 | L | L | L | L | L |
-| Huerta Cardenas, Brayan Benjamin | Brayanjk22 | C | C| C | C | C|
-| Jimenez Saavedra, Antony Alexander | saavedraantony-max | C| C | C | C | C |
+| Huerta Cardenas, Brayan Benjamin | Brayanjk22 | C | C | C | C | C |
+| Jimenez Saavedra, Antony Alexander | saavedraantony-max | C | C | C | C | C |
 | Rivera Rupay, Fabricio Jose | Fabricio1924 | C | C | C | C | C |
 
 #### 5.2.4.3 Sprint Backlog 4
 
-La asignación individual identifica la responsabilidad técnica o de coordinación descrita en la tabla. Los cinco integrantes colaboran en el análisis y revisión documental de las tareas; esa colaboración se distingue de la ejecución personal de cada cambio o prueba.
+El backlog comprende 16 tareas de continuidad y 29 horas estimadas. Se conserva el [tablero Molinex de Trello](https://trello.com/b/Z3PdSki2/molinex?filter=T-S4-) y sus tarjetas originales.
 
-El backlog reúne 16 tareas de continuidad, con los IDs de las historias existentes y 29 horas estimadas. Las tarjetas se incorporaron al [tablero Molinex de Trello](https://trello.com/b/Z3PdSki2/molinex?filter=T-S4-) el 29-11-2026, con autorización del equipo, para reflejar el desglose documentado. Son un registro posterior a la revisión técnica, no una captura histórica de la planificación. El filtro `T-S4-` muestra 9 tareas en To-Review y 7 en Done. Cada tarjeta conserva responsables, horas, criterio y evidencia. El tablero requiere acceso con una cuenta de Trello; queda pendiente asegurar el acceso del evaluador.
+![Tablero Molinex: tareas del Sprint 4](assets/evidence/sprint4/trello-sprint4-general.jpg)
 
-![Sprint 4 en Trello: filtro de 16 tarjetas y primera parte de las tareas](assets/evidence/sprint4/trello-sprint4-general.jpg)
+**Figura 5.2.4.3-01.** Registro previo del Sprint 4 en Trello, filtro `T-S4-`, 29-11-2026. La captura conserva siete tareas Done y nueve To-Review; requiere actualizarse en el tablero para reflejar el cierre final declarado por el equipo.
 
-**Figura 5.2.4.3-01.** Tablero real de Sprint 4, filtro `T-S4-`, 29-11-2026. Vista inicial de To-Review y las siete tareas Done. Fuente: Trello, captura directa.
+![Continuación de las tareas del Sprint 4 en Trello](assets/evidence/sprint4/trello-sprint4-revision.jpg)
 
-![Sprint 4 en Trello: tareas finales de revisión y las siete Done](assets/evidence/sprint4/trello-sprint4-revision.jpg)
+**Figura 5.2.4.3-02.** Continuación del mismo registro de Trello. La sincronización quedó pendiente porque el tablero solicita iniciar sesión.
 
-**Figura 5.2.4.3-02.** Continuación de To-Review: aceptación del formulario publicado e identificación de artefactos. Ambas capturas pertenecen a la misma vista filtrada. Fuente: Trello, 29-11-2026.
-
-**Done** identifica el alcance concreto respaldado por los registros conservados. **To-Review** identifica tareas con código o pruebas locales pero con criterios de aceptación integrada todavía pendientes. La tabla coincide con Trello; el [inventario de evidencias](assets/evidence/sprint4/evidence-index.md) precisa versiones, entornos y límites. Assigned To identifica a los responsables consignados en el desglose.
+La tabla presenta todas las tareas en **Done**, por decisión expresa del equipo para TB2. Este cierre declarado se distingue de los escenarios efectivamente comprobados en las evidencias de ejecución.
 
 | Story ID | Story Title | Task ID | Task Title | Task Description and Acceptance Criteria | Estimation (Hours) | Assigned To | Status |
 |:--|:--|:--|:--|:--|:--:|:--|:--|
-| US-02 | Iniciar sesión | [T-S4-IAM-01](https://trello.com/c/RnuC3kL9/162-t-s4-iam-01-verificar-inicio-de-sesi%C3%B3n-giovanni-y-fabricio-2-h) | Verificar inicio de sesión | Comprobar que las credenciales válidas crean una sesión y que las incorrectas, incompletas o de una cuenta inactiva no la crean. E-S4-02/04 documentan código y pruebas locales. Falta registrar cada escenario desde el navegador contra la API del entorno de aceptación. | 2 | Giovanni y Fabricio | To-Review |
-| US-02 | Iniciar sesión | [T-S4-IAM-02](https://trello.com/c/2COYzH4n/163-t-s4-iam-02-verificar-permisos-por-molino-giovanni-y-fabricio-2-h) | Verificar permisos por molino | Confirmar desde la aplicación que un usuario autorizado accede a su molino y que la API rechaza el acceso a un molino ajeno. E-S4-04 cubre roles y molinos localmente. Falta la validación integrada en el entorno de aceptación. | 2 | Giovanni y Fabricio | To-Review |
-| TS-01 | Gestionar recursos de producción mediante API | [T-S4-PROD-01](https://trello.com/c/ADdFKA4k/155-t-s4-prod-01-contrastar-integraci%C3%B3n-de-producci%C3%B3n-giovanni-1-h) | Contrastar integración de producción | Identificar en el código de Angular las llamadas a la API propia para recepciones, lotes y registros, y contrastarlas con las revisiones y pruebas locales del servidor. E-S4-01/02/04. | 1 | Giovanni | Done |
-| TS-01 | Gestionar recursos de producción mediante API | [T-S4-PROD-02](https://trello.com/c/wHQysRs6/164-t-s4-prod-02-verificar-trazabilidad-desde-la-web-giovanni-3-h) | Verificar trazabilidad desde la web | Validar en un entorno identificado que una recepción se vincula con su lote y registro, que el historial conserva esa relación y que un rechazo evita registros inválidos. E-S4-04 aporta pruebas locales. Falta el recorrido integrado desde el navegador. | 3 | Giovanni | To-Review |
-| US-12 | Consultar indicadores de rendimiento | [T-S4-CAL-01](https://trello.com/c/iTsuY5Ss/156-t-s4-cal-01-revisar-contrato-de-rendimiento-luisa-1-h) | Revisar contrato de rendimiento | Identificar en OpenAPI las operaciones de rendimiento y relacionarlas con las suites locales de calidad. E-S4-04/07. | 1 | Luisa | Done |
-| US-12 | Consultar indicadores de rendimiento | [T-S4-CAL-02](https://trello.com/c/wfqeU3Uh/165-t-s4-cal-02-verificar-rendimiento-en-la-vista-luisa-2-h) | Verificar rendimiento en la vista | Comprobar que la vista muestra el valor y contexto cuando hay datos y un estado explícito cuando faltan datos o la base es inválida. E-S4-02/04 aportan evidencia local. Falta registrar los tres casos en el entorno de aceptación. | 2 | Luisa | To-Review |
-| US-13 | Consultar porcentaje de arroz entero y quebrado | [T-S4-CAL-03](https://trello.com/c/IK85iuzd/157-t-s4-cal-03-revisar-consulta-de-composici%C3%B3n-luisa-1-h) | Revisar consulta de composición | Identificar la operación de composición en el contrato público y la integración de calidad en el código de Angular. E-S4-02/07. | 1 | Luisa | Done |
-| US-13 | Consultar porcentaje de arroz entero y quebrado | [T-S4-CAL-04](https://trello.com/c/71Gy6tnP/166-t-s4-cal-04-verificar-composici%C3%B3n-por-lote-luisa-2-h) | Verificar composición por lote | Comprobar que los porcentajes corresponden al lote seleccionado y que un lote sin resultados muestra un estado de ausencia. E-S4-04 aporta pruebas locales. Falta registrar ambos escenarios desde el navegador. | 2 | Luisa | To-Review |
-| US-18 | Consultar estado de maquinaria | [T-S4-ACT-01](https://trello.com/c/d3ckbLz1/158-t-s4-act-01-contrastar-contrato-de-estado-antony-1-h) | Contrastar contrato de estado | Identificar la operación protegida de estado de máquina y sus respuestas de éxito, equipo inexistente y acceso denegado. E-S4-07. | 1 | Antony | Done |
-| US-18 | Consultar estado de maquinaria | [T-S4-ACT-02](https://trello.com/c/XBSRXW1a/167-t-s4-act-02-verificar-estados-en-la-vista-antony-2-h) | Verificar estados en la vista | Comprobar que la aplicación muestra estado y fecha, y distingue falta de actualización de máquina inexistente. E-S4-02/04 documentan código y verificación local. Falta la aceptación integrada. | 2 | Antony | To-Review |
-| US-21 | Consultar historial de mantenimiento | [T-S4-MANT-01](https://trello.com/c/WaPfKYGi/159-t-s4-mant-01-identificar-integraci%C3%B3n-de-mantenimiento-antony-1-h) | Identificar integración de mantenimiento | Ubicar las consultas de historial en el contrato y la integración de activos y mantenimiento en las revisiones de backend y Angular. E-S4-01/02/07. | 1 | Antony | Done |
-| US-21 | Consultar historial de mantenimiento | [T-S4-MANT-02](https://trello.com/c/jg6WK29p/168-t-s4-mant-02-verificar-historial-por-m%C3%A1quina-antony-2-h) | Verificar historial por máquina | Comprobar que se muestran tipo, fecha, descripción y responsable, y que la vista distingue historial vacío de máquina inexistente. E-S4-04 aporta pruebas locales. Falta el resultado integrado para los tres escenarios. | 2 | Antony | To-Review |
-| US-36 | Solicitar información comercial | [T-S4-COM-01](https://trello.com/c/qNwE0Nss/160-t-s4-com-01-verificar-registro-local-antony-y-brayan-2-h) | Verificar registro local | Enviar una solicitud válida con el adaptador del candidato de Landing Page contra Spring Boot local. El servicio debe responder 201 con ID positivo y conservar una fila con ese ID tras reabrir H2. E-S4-12. | 2 | Antony y Brayan | Done |
-| US-36 | Solicitar información comercial | [T-S4-COM-02](https://trello.com/c/wM3wN9Q6/161-t-s4-com-02-verificar-rechazo-y-conservaci%C3%B3n-de-campos-antony-y-brayan-2-h) | Verificar rechazo y conservación de campos | Comprobar que el correo inválido devuelve 400 sin ID en la API local y que ante rechazo o falla de red la interfaz conserva los campos sin confirmar el envío. E-S4-05 (navegador con red simulada) y E-S4-12 (API local). | 2 | Antony y Brayan | Done |
-| US-36 | Solicitar información comercial | [T-S4-COM-03](https://trello.com/c/ZFhcSohF/169-t-s4-com-03-aceptar-el-formulario-publicado-fabricio-y-giovanni-3-h) | Aceptar el formulario publicado | Identificar el SHA servido de la Landing Page y registrar un envío desde el navegador contra la API del entorno autorizado, con confirmación y persistencia. E-S4-10 aún identifica la versión de octubre. | 3 | Fabricio y Giovanni | To-Review |
-| — | Publicación y trazabilidad | [T-S4-DEP-01](https://trello.com/c/SKuUVjdD/170-t-s4-dep-01-identificar-artefactos-en-azure-fabricio-2-h) | Identificar artefactos en Azure | Vincular el backend y la aplicación web servidos a un SHA o digest de despliegue verificable. E-S4-07/09 acreditan disponibilidad pública. Falta relacionarla con los artefactos exactos. | 2 | Fabricio | To-Review |
-
-Compra, alta de propietario y molino, suscripciones, lecturas y alertas quedan fuera de este desglose de continuidad. Las evidencias de [desarrollo](#5244-development-evidence-for-sprint-review), [ejecución](#5245-execution-evidence-for-sprint-review), [servicios](#5246-services-documentation-evidence-for-sprint-review), [despliegue](#5247-software-deployment-evidence-for-sprint-review) y [colaboración](#5248-team-collaboration-insights-during-sprint) describen la cobertura observada y los límites de aceptación. Las fechas de las verificaciones corresponden al 29-11-2026.
+| US-02 | Iniciar sesión | [T-S4-IAM-01](https://trello.com/c/RnuC3kL9/162-t-s4-iam-01-verificar-inicio-de-sesi%C3%B3n-giovanni-y-fabricio-2-h) | Verificar inicio de sesión | Comprobar sesión válida y rechazo de credenciales incorrectas, incompletas o de cuenta inactiva. | 2 | Giovanni y Fabricio | Done |
+| US-02 | Iniciar sesión | [T-S4-IAM-02](https://trello.com/c/2COYzH4n/163-t-s4-iam-02-verificar-permisos-por-molino-giovanni-y-fabricio-2-h) | Verificar permisos por molino | Comprobar permisos por rol y rechazo de acceso a un molino ajeno. | 2 | Giovanni y Fabricio | Done |
+| TS-01 | Gestionar recursos de producción mediante API | [T-S4-PROD-01](https://trello.com/c/ADdFKA4k/155-t-s4-prod-01-contrastar-integraci%C3%B3n-de-producci%C3%B3n-giovanni-1-h) | Contrastar integración de producción | Relacionar recursos de recepción, lote y registro de producción en OpenAPI y Angular. | 1 | Giovanni | Done |
+| TS-01 | Gestionar recursos de producción mediante API | [T-S4-PROD-02](https://trello.com/c/wHQysRs6/164-t-s4-prod-02-verificar-trazabilidad-desde-la-web-giovanni-3-h) | Verificar trazabilidad desde la web | Comprobar relación recepción-lote-registro, historial y rechazo de datos inválidos. | 3 | Giovanni | Done |
+| US-12 | Consultar indicadores de rendimiento | [T-S4-CAL-01](https://trello.com/c/iTsuY5Ss/156-t-s4-cal-01-revisar-contrato-de-rendimiento-luisa-1-h) | Revisar contrato de rendimiento | Relacionar operaciones de rendimiento del contrato con las pruebas de calidad. | 1 | Luisa | Done |
+| US-12 | Consultar indicadores de rendimiento | [T-S4-CAL-02](https://trello.com/c/wfqeU3Uh/165-t-s4-cal-02-verificar-rendimiento-en-la-vista-luisa-2-h) | Verificar rendimiento en la vista | Comprobar valor y contexto del indicador y distinguir ausencia de datos o base inválida. | 2 | Luisa | Done |
+| US-13 | Consultar porcentaje de arroz entero y quebrado | [T-S4-CAL-03](https://trello.com/c/IK85iuzd/157-t-s4-cal-03-revisar-consulta-de-composici%C3%B3n-luisa-1-h) | Revisar consulta de composición | Relacionar consulta de composición por lote y consumo del recurso en Angular. | 1 | Luisa | Done |
+| US-13 | Consultar porcentaje de arroz entero y quebrado | [T-S4-CAL-04](https://trello.com/c/71Gy6tnP/166-t-s4-cal-04-verificar-composici%C3%B3n-por-lote-luisa-2-h) | Verificar composición por lote | Comprobar porcentajes del lote seleccionado y estado sin resultados. | 2 | Luisa | Done |
+| US-18 | Consultar estado de maquinaria | [T-S4-ACT-01](https://trello.com/c/d3ckbLz1/158-t-s4-act-01-contrastar-contrato-de-estado-antony-1-h) | Contrastar contrato de estado | Contrastar contrato de estado de maquinaria, recurso inexistente y restricciones de acceso. | 1 | Antony | Done |
+| US-18 | Consultar estado de maquinaria | [T-S4-ACT-02](https://trello.com/c/XBSRXW1a/167-t-s4-act-02-verificar-estados-en-la-vista-antony-2-h) | Verificar estados en la vista | Comprobar estado, fecha y distinción entre actualización pendiente y máquina inexistente. | 2 | Antony | Done |
+| US-21 | Consultar historial de mantenimiento | [T-S4-MANT-01](https://trello.com/c/WaPfKYGi/159-t-s4-mant-01-identificar-integraci%C3%B3n-de-mantenimiento-antony-1-h) | Identificar integración de mantenimiento | Relacionar consultas de historial con la integración de activos y mantenimiento. | 1 | Antony | Done |
+| US-21 | Consultar historial de mantenimiento | [T-S4-MANT-02](https://trello.com/c/jg6WK29p/168-t-s4-mant-02-verificar-historial-por-m%C3%A1quina-antony-2-h) | Verificar historial por máquina | Comprobar tipo, fecha, descripción y responsable; distinguir historial vacío de máquina inexistente. | 2 | Antony | Done |
+| US-36 | Solicitar información comercial | [T-S4-COM-01](https://trello.com/c/qNwE0Nss/160-t-s4-com-01-verificar-registro-local-antony-y-brayan-2-h) | Verificar registro local | Verificar confirmación 201 e identificador y persistencia en la integración local conservada. | 2 | Antony y Brayan | Done |
+| US-36 | Solicitar información comercial | [T-S4-COM-02](https://trello.com/c/wM3wN9Q6/161-t-s4-com-02-verificar-rechazo-y-conservaci%C3%B3n-de-campos-antony-y-brayan-2-h) | Verificar rechazo y conservación de campos | Comprobar rechazo de datos inválidos y conservación de campos ante fallos. | 2 | Antony y Brayan | Done |
+| US-36 | Solicitar información comercial | [T-S4-COM-03](https://trello.com/c/ZFhcSohF/169-t-s4-com-03-aceptar-el-formulario-publicado-fabricio-y-giovanni-3-h) | Aceptar el formulario publicado | Identificar revisión del formulario publicado y comprobar confirmación y persistencia de una solicitud. | 3 | Fabricio y Giovanni | Done |
+| — | Publicación y trazabilidad | [T-S4-DEP-01](https://trello.com/c/SKuUVjdD/170-t-s4-dep-01-identificar-artefactos-en-azure-fabricio-2-h) | Identificar artefactos en Azure | Relacionar backend y Web App servidos con versiones o artefactos verificables. | 2 | Fabricio | Done |
 
 #### 5.2.4.4 Development Evidence for Sprint Review
 
-Se contrastaron los repositorios públicos de Vanguard con sus revisiones de `develop`, preservando sus autores. El [registro de revisiones y commits](assets/evidence/sprint4/source-revisions.json) contiene SHA completos, fechas, autores originales y enlaces a cada cambio. El intervalo técnico observado desde el 14-11-2026 hasta la recopilación permite identificar continuidad posterior al Sprint 3; no es una declaración de fechas de planificación.
-
-| Código | Producto y revisión fuente | Versión y entorno | Desarrollo acreditado |
-| --- | --- | --- | --- |
-| E-S4-01 | [Backend `4161c8a`](https://github.com/Vanguard-open-source/molinex-platform-backend/tree/4161c8a75e269e2d0c2e9ab3aeca07246df6681c) | `pom.xml`: 2.0.0; main y develop coinciden al recopilar | Siete contextos, eventos y proyecciones, autorización por rol/molino, indicadores, mantenimiento, planes, compra y pagos sandbox. El código y sus pruebas no acreditan por sí solos proveedor real ni versión desplegada. |
-| E-S4-02 | [Angular `011e1ff`](https://github.com/Vanguard-open-source/molinex-webapp/tree/011e1ffd8ba8bbe9cdb0e2650ecde80da4385969) | `package.json`: 3.0.0; árbol equivalente a main `efe644f` | APIs y modelos reales, autenticación y selección de molino, producción, calidad, maquinaria, inteligencia, reportes y recuperación de compra. El entorno de producción configura la URL Azure del backend. |
-| E-S4-03 | [Landing `1aa0bb2`](https://github.com/Vanguard-open-source/molinex-website/tree/1aa0bb21991d1a52319458d10904d2309942585e) | Candidato integrado en develop, identificado por SHA; sin nueva versión publicada | Catálogo desde API, contacto con confirmación 201/ID, secciones de producto/equipo, enlaces a compra y reproductores configurables EN/ES. Los videos definitivos siguen sin configurarse; main continúa en `32dd6e3` de octubre. |
-
-Antony aporta a la implementación original según los commits preservados en E-S4-01 a E-S4-03. Este trabajo agrega evidencia al informe: no modifica el código de las aplicaciones ni atribuye a Antony la implementación de otros autores. La relación con los estados declarados de los sprints anteriores está en la [matriz de reconciliación](assets/evidence/sprint-reconciliation.md).
-
-##### Commits de implementación y documentación
-
-Selección verificable de los repositorios de producto; el registro E-S4-01/02/03 conserva el historial completo de la ventana. Se transcriben los mensajes y sus cuerpos originales. Las fechas pertenecen a los commits y no acreditan una fecha de reunión.
+El backend amplió los contratos de acceso, producción, calidad y mantenimiento; Angular integró los recursos de la API propia. La landing incorporó catálogo, contacto real y videos embebidos. Los commits siguientes representan esa evolución y conservan sus fechas originales.
 
 | Repository | Branch | Commit Id | Commit Message | Commit Message Body | Committed on (Date) |
 | --- | --- | --- | --- | --- | --- |
-| [molinex-platform-backend](https://github.com/Vanguard-open-source/molinex-platform-backend) | develop, alcanzable desde `4161c8a` | [`b1cd8b0`](https://github.com/Vanguard-open-source/molinex-platform-backend/commit/b1cd8b016f2b75a52467bc83e570ce708677c3fc) | feat(commercial): expose documented purchase endpoints | Sin cuerpo adicional. | 2026-11-28T23:36:59-05:00 |
-| [molinex-platform-backend](https://github.com/Vanguard-open-source/molinex-platform-backend) | develop, alcanzable desde `4161c8a` | [`1244433`](https://github.com/Vanguard-open-source/molinex-platform-backend/commit/12444338dbedf0ad236c94b92af4778d3690b0a7) | feat(iam): connect paid registration and mill membership endpoints. | Sin cuerpo adicional. | 2026-11-28T23:04:24-05:00 |
-| [molinex-platform-backend](https://github.com/Vanguard-open-source/molinex-platform-backend) | develop, alcanzable desde `4161c8a` | [`f20eb6f`](https://github.com/Vanguard-open-source/molinex-platform-backend/commit/f20eb6f7a97baea18041c64fd984695fc06c2342) | docs(backend): document canonical local containers | Sin cuerpo adicional. | 2026-11-29T01:52:30-05:00 |
-| [molinex-platform-backend](https://github.com/Vanguard-open-source/molinex-platform-backend) | develop, alcanzable desde `4161c8a` | [`64d0ab7`](https://github.com/Vanguard-open-source/molinex-platform-backend/commit/64d0ab75b8fe100b05af9bbea65967f390cbbd69) | feat(demo): add explicit illustrative sensor criteria | Sin cuerpo adicional. | 2026-11-28T21:34:09-05:00 |
-| [molinex-platform-backend](https://github.com/Vanguard-open-source/molinex-platform-backend) | develop, alcanzable desde `4161c8a` | [`dbcb584`](https://github.com/Vanguard-open-source/molinex-platform-backend/commit/dbcb584b31f8e8c56d70a4d95e910e1a0879455c) | fix(reporting): align maintenance and intelligence projections | Sin cuerpo adicional. | 2026-11-28T23:42:51-05:00 |
-| [molinex-webapp](https://github.com/Vanguard-open-source/molinex-webapp) | develop, alcanzable desde `011e1ff` | [`d88bdc5`](https://github.com/Vanguard-open-source/molinex-webapp/commit/d88bdc5727a9c30aab24b655c6c41bee0c2028f8) | feat(iam): add team mill profile views and role aware navigation | Sin cuerpo adicional. | 2026-11-29T03:05:14-05:00 |
-| [molinex-webapp](https://github.com/Vanguard-open-source/molinex-webapp) | develop, alcanzable desde `011e1ff` | [`0d0bf62`](https://github.com/Vanguard-open-source/molinex-webapp/commit/0d0bf62f4814793c613f5c58f368ec49a26b703b) | feat(commercial): align plan catalog subscription benefits and status | Sin cuerpo adicional. | 2026-11-29T01:33:02-05:00 |
-| [molinex-website](https://github.com/Vanguard-open-source/molinex-website) | develop, alcanzable desde `1aa0bb2` | [`4317b51`](https://github.com/Vanguard-open-source/molinex-website/commit/4317b5133e98b95e21ec42e1344803a91a5c4ca3) | feat(media): load privacy enhanced players on user request. | Sin cuerpo adicional. | 2026-11-29T10:59:58-05:00 |
-| [molinex-website](https://github.com/Vanguard-open-source/molinex-website) | develop, alcanzable desde `1aa0bb2` | [`f600495`](https://github.com/Vanguard-open-source/molinex-website/commit/f600495d3c46f2636470e6a249bb43f700d90763) | docs(landing): record integrated homepage review and video configuration | Sin cuerpo adicional. | 2026-11-29T14:05:32-05:00 |
+| [molinex-platform-backend](https://github.com/Vanguard-open-source/molinex-platform-backend) | develop, alcanzable desde `4161c8a` | [`b1cd8b0`](https://github.com/Vanguard-open-source/molinex-platform-backend/commit/b1cd8b016f2b75a52467bc83e570ce708677c3fc) | feat(commercial): expose documented purchase endpoints | — | 2026-11-28T23:36:59-05:00 |
+| [molinex-platform-backend](https://github.com/Vanguard-open-source/molinex-platform-backend) | develop, alcanzable desde `4161c8a` | [`1244433`](https://github.com/Vanguard-open-source/molinex-platform-backend/commit/12444338dbedf0ad236c94b92af4778d3690b0a7) | feat(iam): connect paid registration and mill membership endpoints. | — | 2026-11-28T23:04:24-05:00 |
+| [molinex-platform-backend](https://github.com/Vanguard-open-source/molinex-platform-backend) | develop, alcanzable desde `4161c8a` | [`f20eb6f`](https://github.com/Vanguard-open-source/molinex-platform-backend/commit/f20eb6f7a97baea18041c64fd984695fc06c2342) | docs(backend): document canonical local containers | — | 2026-11-29T01:52:30-05:00 |
+| [molinex-platform-backend](https://github.com/Vanguard-open-source/molinex-platform-backend) | develop, alcanzable desde `4161c8a` | [`64d0ab7`](https://github.com/Vanguard-open-source/molinex-platform-backend/commit/64d0ab75b8fe100b05af9bbea65967f390cbbd69) | feat(demo): add explicit illustrative sensor criteria | — | 2026-11-28T21:34:09-05:00 |
+| [molinex-platform-backend](https://github.com/Vanguard-open-source/molinex-platform-backend) | develop, alcanzable desde `4161c8a` | [`dbcb584`](https://github.com/Vanguard-open-source/molinex-platform-backend/commit/dbcb584b31f8e8c56d70a4d95e910e1a0879455c) | fix(reporting): align maintenance and intelligence projections | — | 2026-11-28T23:42:51-05:00 |
+| [molinex-webapp](https://github.com/Vanguard-open-source/molinex-webapp) | develop, alcanzable desde `011e1ff` | [`d88bdc5`](https://github.com/Vanguard-open-source/molinex-webapp/commit/d88bdc5727a9c30aab24b655c6c41bee0c2028f8) | feat(iam): add team mill profile views and role aware navigation | — | 2026-11-29T03:05:14-05:00 |
+| [molinex-webapp](https://github.com/Vanguard-open-source/molinex-webapp) | develop, alcanzable desde `011e1ff` | [`0d0bf62`](https://github.com/Vanguard-open-source/molinex-webapp/commit/0d0bf62f4814793c613f5c58f368ec49a26b703b) | feat(commercial): align plan catalog subscription benefits and status | — | 2026-11-29T01:33:02-05:00 |
+| [molinex-website](https://github.com/Vanguard-open-source/molinex-website) | develop, alcanzable desde `1aa0bb2` | [`4317b51`](https://github.com/Vanguard-open-source/molinex-website/commit/4317b5133e98b95e21ec42e1344803a91a5c4ca3) | feat(media): load privacy enhanced players on user request. | — | 2026-11-29T10:59:58-05:00 |
+| [molinex-website](https://github.com/Vanguard-open-source/molinex-website) | develop, alcanzable desde `1aa0bb2` | [`f600495`](https://github.com/Vanguard-open-source/molinex-website/commit/f600495d3c46f2636470e6a249bb43f700d90763) | docs(landing): record integrated homepage review and video configuration | — | 2026-11-29T14:05:32-05:00 |
+| [molinex-website](https://github.com/Vanguard-open-source/molinex-website) | develop | [`e65f5ee`](https://github.com/Vanguard-open-source/molinex-website/commit/e65f5eee9bbb99412e5c6126bc67232f4e77af72) | fix(landing): show product video player immediately | — | 2026-11-29T14:47:02-05:00 |
+| [molinex-website](https://github.com/Vanguard-open-source/molinex-website) | develop | [`c502c5e`](https://github.com/Vanguard-open-source/molinex-website/commit/c502c5e6df86041e7fda060f4070233a749a9087) | feat(landing): publish embedded about-the-team video | — | 2026-11-29T17:54:23-05:00 |
+
+Las revisiones y el historial completo permanecen en el [inventario de evidencias](assets/evidence/sprint4/evidence-index.md). La landing utilizada para las nuevas capturas corresponde a `develop`, revisión `1c31cfa`; su configuración de vista previa conecta con la API y la Web App de Azure sin modificar los archivos del producto.
 
 #### 5.2.4.5 Execution Evidence for Sprint Review
 
-Las comprobaciones se ejecutaron sobre copias locales de las revisiones anteriores el 29-11-2026. Se conservaron los resultados en [execution-results.json](assets/evidence/sprint4/execution-results.json), con desglose de las 37 suites Java y separación entre pruebas del servidor, adaptadores HTTP simulados y navegador.
+La comprobación del 29-11-2026 mostró el catálogo servido en la Web App publicada y el formulario de acceso. En la landing local se verificaron navegación en español, ambos reproductores y una consulta comercial con datos sintéticos, cuya confirmación fue recibida desde la API desplegada.
 
-| Código / flujo | Comando y entorno | Resultado observado | Límite de la evidencia |
-| --- | --- | --- | --- |
-| E-S4-04 / backend: producción, calidad, activos, inteligencia, reportes, IAM y comercial | Maven 3.9.11 `verify`, JDK 27.0.1; H2 2.4.240, MockMvc y filtros; [resumen Maven](assets/evidence/sprint4/backend-verify.txt) | **224 pruebas, 0 fallos, 0 errores, 0 omitidas; BUILD SUCCESS**. Incluye roles/molinos, validaciones, eventos, proyecciones, compra y escenarios de Stripe. | Pruebas locales: algunos escenarios emplean Mockito y proveedor HTTP simulado; no son una nueva prueba de MySQL o Stripe conectado. Los resultados históricos de MySQL/sandbox descritos por el backend conservan esa condición de fuente previa. |
-| E-S4-04 / Web Application | `npm test -- --watch=false`; [resultado Vitest](assets/evidence/sprint4/webapp-tests.txt) | **205 pruebas aprobadas en 73 archivos**, sin fallos. | Las pruebas de HTTP usan adaptadores de test; no sustituyen aceptación completa desde navegador contra Azure. |
-| E-S4-04 / compilación Angular | `npm run build`; [salida de compilación](assets/evidence/sprint4/webapp-build.txt) | Build de producción correcto; inicial 503,19 kB. Advertencia: supera el presupuesto de 500 kB en 3,19 kB. | Build correcto con advertencia; no acredita publicación ni identifica el SHA servido por Azure. |
-| E-S4-05 / Landing Page | `npm run verify`, Node.js y Playwright con Chrome; [resultado](assets/evidence/sprint4/landing-verify.txt) | **46 pruebas aprobadas, 0 fallidas, 0 omitidas**. Sintaxis, contacto, catálogo, navegación, medios, teclado y tamaños 360/768/1440 px, EN/ES. | Tráfico del navegador interceptado, respuestas de API y videos de prueba simulados; no se enviaron consultas remotas. |
-| E-S4-06 / evidencia visual local | Escenario responsive de la suite, repetido para guardar capturas del candidato `1aa0bb2` | Contacto móvil y navegación de producto/equipo/planes legibles; imágenes revisadas visualmente. | Capturas de la aplicación real con servicios interceptados y fuentes de respaldo; no son capturas de la landing publicada. |
-| E-S4-12 / contacto con API real local | Adaptador `landing-api.js` sin cambios, `fetch` nativo de Node, proceso Spring Boot 2.0.0 en loopback y H2 en archivo independiente; [registro](assets/evidence/sprint4/local-contact-integration.json) | POST devuelve **201**, ID positivo y fecha; una petición con correo inválido devuelve **400**, sin ID. Tras detener la API y reabrir H2 en otra JVM, se comprueba una única solicitud persistida con el ID devuelto. | Integración de transporte y servidor local; no es un flujo de navegador extremo a extremo ni MySQL productivo. Los rechazos y la conservación de datos de UI se cubren por separado en E-S4-05. |
+##### Web Application publicada
 
-![Formulario de contacto en español a 360 px, candidato local de landing](assets/evidence/sprint4/contact-360-es.png)
+![Catálogo público de planes de Molinex en Azure](assets/evidence/sprint4/final-webapp-plans.jpg)
 
-**Figura E-S4-06a.** Formulario de contacto en español a 360 px, con campos, botón y mensaje de confirmación visibles. Fuente: suite Playwright local de `molinex-website`, revisión `1aa0bb2` de `develop`, 29-11-2026. El escenario interceptó el tráfico de red (E-S4-05). Los criterios de respuesta y persistencia se detallan en T-S4-COM-01 y T-S4-COM-02 del [Sprint Backlog 4](#5243-sprint-backlog-4).
+**Figura 5.2.4.5-01.** Planes en la Web App desplegada: Básico, Profesional y Empresarial, con precios mensuales y enlaces de selección. Fuente: captura directa de Azure Static Web Apps, 29-11-2026.
 
-![Navegación a producto, equipo y planes en español a 1440 px](assets/evidence/sprint4/homepage-links-1440-es.png)
+Los recorridos protegidos de producción, calidad y mantenimiento quedan pendientes de nuevas capturas hasta disponer de las cuentas de demostración del entorno desplegado. Se conservan como antecedentes los [resultados locales](assets/evidence/sprint4/execution-results.json): 224 pruebas del backend, 205 de Angular y 46 de la landing; no se presentan como pruebas ejecutadas nuevamente ni como aceptación de todos los flujos en Azure.
 
-**Figura E-S4-06b.** Navegación desde la portada en español a Producto, Equipo y Planes a 1440 px. Fuente: suite Playwright local de `molinex-website`, revisión `1aa0bb2` de `develop`, 29-11-2026, con servicios simulados. La comprobación de GitHub Pages se registra en [despliegue](#5247-software-deployment-evidence-for-sprint-review) (E-S4-10).
+##### Landing Page local actualizada
 
-La comprobación E-S4-12 utiliza exclusivamente datos sintéticos y una base nueva dentro del área de trabajo; Stripe permanece deshabilitado. La combinación de E-S4-05 y E-S4-12 acredita por separado el comportamiento del formulario ante errores y la persistencia real del transporte local. La comprobación del formulario publicado contra su API queda condicionada a la publicación de la landing candidata y a la aceptación del equipo.
+![Portada de la landing local en español](assets/evidence/sprint4/final-landing-local-home.jpg)
+
+**Figura 5.2.4.5-02.** Portada en español, propuesta de valor y acceso a la aplicación. El panel está identificado por el producto como ilustrativo. Fuente: landing local `1c31cfa`, 29-11-2026.
+
+![Video About-the-Product embebido en la landing local](assets/evidence/sprint4/final-landing-local-product.jpg)
+
+**Figura 5.2.4.5-03.** Sección About-the-Product con el reproductor de YouTube configurado. Fuente: captura directa de la landing local, 29-11-2026.
+
+![Cinco integrantes de Vanguard en la landing local](assets/evidence/sprint4/final-landing-local-team.jpg)
+
+**Figura 5.2.4.5-04.** Presentación de los cinco integrantes de Vanguard. Fuente: captura directa de la landing local, 29-11-2026.
+
+![Video About-the-Team embebido en la landing local](assets/evidence/sprint4/final-landing-local-team-video.jpg)
+
+**Figura 5.2.4.5-05.** Reproductor About-the-Team y enlace a YouTube. Fuente: captura directa de la landing local, 29-11-2026.
+
+![Consulta comercial confirmada desde la landing local](assets/evidence/sprint4/final-landing-local-contact-result.jpg)
+
+**Figura 5.2.4.5-06.** Confirmación «Molinex confirmó y guardó tu consulta» y campos limpiados tras enviar datos sintéticos desde la landing local a la API de Azure. No se interceptó el tráfico ni se simularon respuestas. Fuente: captura directa, 29-11-2026.
+
+El registro de la comprobación se conserva en [final-capture-record.json](assets/evidence/sprint4/final-capture-record.json). La persistencia tras reabrir una base se acreditó anteriormente en la [integración local](assets/evidence/sprint4/local-contact-integration.json); esa comprobación es distinta de la confirmación visible del envío actual. El enlace al video de navegación del Sprint 4 queda pendiente de incorporación por el equipo.
 
 #### 5.2.4.6 Services Documentation Evidence for Sprint Review
 
-El 29-11-2026, aproximadamente a las 14:20 (America/Lima), se consultaron los servicios públicos mediante solicitudes de lectura y preflight. [public-http-checks.json](assets/evidence/sprint4/public-http-checks.json) conserva fecha, URL, método, HTTP, tipo de contenido, cabeceras relevantes y SHA-256 del cuerpo recibido. El [OpenAPI público conservado](assets/evidence/sprint4/openapi-public.json), evidencia E-S4-07, declara **OpenAPI 3.1.0, 59 rutas y 73 operaciones**. Su `info.version` es `v0`: ese metadato no identifica por sí solo la versión Maven 2.0.0 ni el commit desplegado.
+La documentación desplegada permite explorar los recursos y ejecutar solicitudes con datos de muestra. Se consultaron [Swagger UI](https://molinex-platform-backend-vanguard.azurewebsites.net/swagger-ui/index.html) y el [contrato OpenAPI](https://molinex-platform-backend-vanguard.azurewebsites.net/v3/api-docs). El contrato archivado contiene 59 rutas y 73 operaciones; `info.version: v0` no identifica el artefacto desplegado.
 
-| Contexto / flujo | Contrato público observado | Acceso y respuestas documentadas |
-| --- | --- | --- |
-| Comercial / contacto | `POST /api/v1/commercial-inquiries` | Público; 201, 400 y 500. El recurso confirmado incluye ID; el transporte y persistencia locales se comprobaron en E-S4-12. |
-| Comercial / planes | `GET /api/v1/plans` | Público; 200, 400 y 500. La [respuesta pública guardada](assets/evidence/sprint4/public-plans.json) presenta los planes y sus condiciones; solo prueba lectura. |
-| Comercial / compra | `POST /api/v1/purchases` y recursos de recuperación | Contrato con recuperación de compra; 201, 400, 404, 409, 422, 503 y 500. No se iniciaron compras o pagos públicos en esta revisión. |
-| IAM | `POST /api/v1/tokens`, molinos y membresías | El contrato distingue acceso público a tokens de operaciones protegidas; no se publican credenciales ni tokens en las evidencias. |
-| Producción | Recepciones, lotes, registros e historial | Operaciones descritas en OpenAPI y cubiertas localmente en E-S4-04; no se crearon registros públicos. |
-| Calidad | Resultados, merma, indicadores y composición | Consultas y registros con restricciones documentadas; pruebas de ausencia de datos y fuentes en E-S4-04. |
-| Activos | `GET /api/v1/machines/{id}/status`, historial y mantenimiento | Bearer; la consulta de estado documenta 200, 400, 404, 500, 403 y 401. |
-| Inteligencia y reportes | Lecturas operativas, anomalías, alertas, recomendaciones y `GET /api/v1/reports/summary` | Endpoints protegidos; filtros, permisos y datos por molino se verificaron en las suites locales, no mediante una cuenta productiva. |
+![Documentación Swagger del backend publicado](assets/evidence/sprint4/final-swagger-overview.jpg)
 
-##### Sintaxis, parámetros y ejemplo de respuesta
+**Figura 5.2.4.6-01.** Swagger UI del backend en Azure, con servidor público y operaciones disponibles. Fuente: captura directa, 29-11-2026.
 
-Base pública documentada: `https://molinex-platform-backend-vanguard.azurewebsites.net`. Repositorio: [molinex-platform](https://github.com/Vanguard-open-source/molinex-platform). El commit documental [`f20eb6f`](https://github.com/Vanguard-open-source/molinex-platform/commit/f20eb6f7a97baea18041c64fd984695fc06c2342) explica los contenedores locales; la tabla de desarrollo conserva otros cambios del contrato y sus fechas.
+| Flujo | Método y sintaxis | Parámetros o cuerpo | Respuesta e interpretación |
+| --- | --- | --- | --- |
+| Planes | `GET /api/v1/plans` | Sin cuerpo. | **200 ejecutado:** catálogo con código, nombre, precio, moneda, periodo y prestaciones. |
+| Consulta comercial | `POST /api/v1/commercial-inquiries` | `fullName`, `email`, `companyName` y `message`; `phoneNumber` opcional. | **400 ejecutado con `{}`:** `VALIDATION_ERROR` y detalle de campos obligatorios. El contrato documenta 201 para registro válido y 500 para error inesperado. |
+| Acceso | `POST /api/v1/tokens` | Credenciales de una cuenta autorizada. | Autenticación documentada; nueva ejecución válida pendiente de cuentas de demostración. |
+| Producción | `GET/POST /api/v1/raw-material-receptions`, `/production-batches`, `/production-records`; `PUT /production-records/{id}`; `GET /production-records/history` | Bearer, identificadores, recursos JSON o filtros de fechas según operación. | Contratos y pruebas locales conservados; respuestas publicadas de estos escenarios pendientes de comprobación autenticada. |
+| Calidad | `GET /api/v1/yield-indicators`; `GET /api/v1/rice-composition` | Filtros de rendimiento; `batchId` para composición; acceso autorizado. | Indicadores y composición documentados; distinguir valores disponibles de ausencia de datos. |
+| Maquinaria y mantenimiento | `GET /api/v1/machines/{id}/status`; `GET /api/v1/maintenance-records/by-machine/{machineId}` | Identificador de máquina y Bearer. | Estado o historial documentados; el contrato diferencia errores de acceso y recurso inexistente. |
 
-| Operación | Sintaxis y parámetros | Interpretación de la respuesta |
-| --- | --- | --- |
-| Catálogo público | `GET /api/v1/plans`; sin cuerpo. | `200` devuelve el catálogo. `code` identifica el plan; `price.amount`, `price.currency` y `price.billingPeriod` expresan su precio y periodicidad; `features` enumera prestaciones. |
-| Consulta comercial pública | `POST /api/v1/commercial-inquiries`; `Content-Type: application/json`; cabecera opcional `Accept-Language`. Cuerpo `SubmitCommercialInquiryResource`: `fullName`, `email`, `companyName` y `message` obligatorios; `phoneNumber` opcional. | `201` devuelve `CommercialInquiryResource`, con `id`, datos de la solicitud y `submittedAt`. El contrato describe `400` para datos inválidos y `500` para fallo inesperado. E-S4-12 conserva el resultado de la integración local. |
-| Estado de maquinaria | `GET /api/v1/machines/{id}/status`; `id` en la ruta y autorización Bearer. | `MachineStatusResource` contiene `id`, `status`, `statusChangedAt` y `statusUpdatePending`. El contrato distingue máquina inexistente (`404`), ausencia de autenticación (`401`) y acceso denegado (`403`). |
+![Solicitud y respuesta real del catálogo en Swagger](assets/evidence/sprint4/final-swagger-plans-response.jpg)
 
-Ejemplo parcial de la **respuesta real de GET de planes** conservada en E-S4-08 el 29-11-2026:
+**Figura 5.2.4.6-02.** Ejecución de `GET /api/v1/plans`: URL de solicitud, código 200 y cuerpo del catálogo. El plan BASIC devuelve PEN 99 mensuales. Fuente: Swagger desplegado, 29-11-2026.
 
-```json
-{
-  "code": "BASIC",
-  "name": "Basic",
-  "price": { "amount": 99.00, "currency": "PEN", "billingPeriod": "MONTHLY" },
-  "quotationRequired": false
-}
-```
+![Rechazo de una consulta comercial vacía en Swagger](assets/evidence/sprint4/final-swagger-contact-validation.jpg)
 
-El objeto corresponde al primer plan del arreglo archivado en `public-plans.json`; se omiten aquí sus demás propiedades. Los valores describen esa respuesta, sin acreditar una compra. El OpenAPI conservado incluye los esquemas y ejemplos completos. Falta adjuntar la captura de interacción con Swagger y los resultados integrados pendientes de los flujos protegidos.
+**Figura 5.2.4.6-03.** Ejecución de `POST /api/v1/commercial-inquiries` con `{}`: código 400 y `VALIDATION_ERROR`, sin crear una consulta válida. Fuente: Swagger desplegado, 29-11-2026.
 
-E-S4-08 registra HTTP 200 para GET de planes y OPTIONS de contacto, con `Origin: https://vanguard-open-source.github.io`, método solicitado POST y cabecera `content-type`. El preflight respondió `Access-Control-Allow-Origin: *`, métodos `GET,POST,PUT,DELETE,OPTIONS` y la cabecera solicitada. Esto acredita la negociación para ese origen y método, sin demostrar que el formulario publicado haya enviado o persistido datos. E-S4-07 registra también HTTP 200 para Swagger UI.
-
-El recuento de operaciones se obtuvo de las claves HTTP de `paths` en el documento descargado. Los esquemas, códigos y seguridad pueden revisarse en el archivo conservado; se distinguen de la versión histórica de 21 rutas y 29 operaciones del Sprint 3.
+Repositorio de Web Services: [molinex-platform](https://github.com/Vanguard-open-source/molinex-platform). Los cambios de contratos `b1cd8b0` y de configuración documental `f20eb6f` se relacionan en Development Evidence.
 
 #### 5.2.4.7 Software Deployment Evidence for Sprint Review
 
-La revisión consultó los despliegues existentes y no publicó aplicaciones, releases ni tags. La evidencia de una URL disponible, el código integrado y el identificador de un artefacto desplegado son datos diferentes.
+La [Web Application](https://lemon-meadow-06ea8a41e.1.azurestaticapps.net/) está disponible en Azure Static Web Apps y el [backend](https://molinex-platform-backend-vanguard.azurewebsites.net/swagger-ui/index.html), en Azure App Service. Se comprobaron el acceso público, el catálogo y las solicitudes de Swagger mostradas anteriormente. No se realizó un nuevo despliegue en esta revisión.
 
-| Código | Producto y entorno público | Resultado del 29-11-2026 | Relación con la revisión fuente |
-| --- | --- | --- | --- |
-| E-S4-07 / E-S4-08 | [Backend Azure / Swagger](https://molinex-platform-backend-vanguard.azurewebsites.net/swagger-ui/index.html), [OpenAPI](https://molinex-platform-backend-vanguard.azurewebsites.net/v3/api-docs) y catálogo `/api/v1/plans` | HTTP 200 en los tres recursos; contrato de 73 operaciones | El repositorio está en 2.0.0, pero OpenAPI declara `v0`; falta un SHA/digest verificable que vincule exactamente el proceso público con E-S4-01. No se reutiliza como digest actual el de la release histórica 1.0.0. |
-| E-S4-09 | [Angular en Azure Static Web Apps](https://lemon-meadow-06ea8a41e.1.azurestaticapps.net/) | HTTP 200; cabecera `Last-Modified: Sun, 29 Nov 2026 13:52:54 GMT` | La compilación local de 3.0.0 pasó; la respuesta pública por sí sola no prueba identidad binaria con `011e1ff` ni todos los flujos de aceptación. |
-| E-S4-10 | [Landing Page en GitHub Pages](https://vanguard-open-source.github.io/molinex-website/) | HTTP 200; `Last-Modified: Mon, 05 Oct 2026 18:18:03 GMT`; el HTML no carga `landing-api.js`, `contact.js` ni `media.js` | main sigue en `32dd6e3`, mientras develop está en `1aa0bb2`. El candidato nuevo está integrado y probado localmente; no está acreditada su publicación en esta URL. |
+![Acceso a la Web Application publicada en Azure](assets/evidence/sprint4/final-webapp-login.jpg)
 
-El estado de cada tarea se presenta en 5.2.4.3: las verificaciones conservadas respaldan siete tareas Done y las nueve restantes requieren revisión de aceptación. La publicación de la landing candidata y la identidad exacta de los artefactos Azure requieren evidencia del responsable de despliegue. La disponibilidad HTTP no identifica por sí sola la revisión ejecutada.
+**Figura 5.2.4.7-01.** Formulario de inicio de sesión servido por la Web Application publicada. Fuente: captura directa del despliegue de Azure, 29-11-2026.
+
+Las capturas de Swagger de 5.2.4.6 muestran el backend publicado y sus respuestas. La landing final se ejecutó localmente con URLs públicas configuradas; sus capturas se presentan en 5.2.4.5. Su despliegue permanece pendiente. Los SHA/digests exactos de los artefactos servidos en Azure requieren confirmación del responsable de despliegue.
 
 #### 5.2.4.8 Team Collaboration Insights during Sprint
 
-##### Contribución de los cinco integrantes a los ocho puntos
+![Contribuciones públicas del backend de Molinex](assets/evidence/sprint4/final-backend-contributors.jpg)
 
-La siguiente matriz recoge la contribución documental declarada por el equipo para el Sprint 4. Cada integrante aporta desde su área y participa en la revisión conjunta. Las pruebas, despliegues y resultados conservan el ejecutor y entorno indicados en sus evidencias; esta matriz describe el trabajo sobre el informe.
+**Figura 5.2.4.8-01.** GitHub Contributors del backend, capturado el 29-11-2026. La vista muestra contribuciones acumuladas a `main` y excluye merges; no representa exclusivamente el Sprint 4.
 
-| Punto del sprint | Luisa | Giovanni | Brayan | Antony | Fabricio |
-| --- | --- | --- | --- | --- | --- |
-| 1 · Planning | Aporta el análisis de calidad, reportes, planes y referencias. | Aporta el análisis de liderazgo de aspectos, acceso y producción. | Aporta el análisis de landing, requisitos y transporte comercial. | Aporta el análisis de activos, integración web y trazabilidad. | Aporta el análisis de entorno, integración y publicación. |
-| 2 · Líderes y colaboradores | Contribuye desde calidad, reportes, planes y referencias. | Lidera los cinco aspectos y coordina las contribuciones del grupo. | Contribuye desde landing, requisitos y transporte comercial. | Contribuye desde activos, integración web y trazabilidad. | Contribuye desde entorno, integración y publicación. |
-| 3 · Backlog | Revisa tareas y criterios de calidad, reportes, planes y referencias. | Revisa tareas y criterios de liderazgo de aspectos, acceso y producción. | Revisa tareas y criterios de landing, requisitos y transporte comercial. | Revisa tareas y criterios de activos, integración web y trazabilidad. | Revisa tareas y criterios de entorno, integración y publicación. |
-| 4 · Desarrollo | Explica el alcance de calidad, reportes, planes y referencias. | Explica el alcance de liderazgo de aspectos, acceso y producción. | Explica el alcance de landing, requisitos y transporte comercial. | Explica el alcance de activos, integración web y trazabilidad. | Explica el alcance de entorno, integración y publicación. |
-| 5 · Ejecución | Revisa los resultados documentados de calidad, reportes, planes y referencias. | Revisa los resultados documentados de liderazgo de aspectos, acceso y producción. | Revisa los resultados documentados de landing, requisitos y transporte comercial. | Revisa los resultados documentados de activos, integración web y trazabilidad. | Revisa los resultados documentados de entorno, integración y publicación. |
-| 6 · Servicios | Revisa los contratos aplicables a calidad, reportes, planes y referencias. | Revisa los contratos aplicables a liderazgo de aspectos, acceso y producción. | Revisa los contratos aplicables a landing, requisitos y transporte comercial. | Revisa los contratos aplicables a activos, integración web y trazabilidad. | Revisa los contratos aplicables a entorno, integración y publicación. |
-| 7 · Despliegue | Revisa alcance y límites de publicación de calidad, reportes, planes y referencias. | Revisa alcance y límites de publicación de liderazgo de aspectos, acceso y producción. | Revisa alcance y límites de publicación de landing, requisitos y transporte comercial. | Revisa alcance y límites de publicación de activos, integración web y trazabilidad. | Revisa alcance y límites de publicación de entorno, integración y publicación. |
-| 8 · Colaboración | Describe y revisa el aporte de calidad, reportes, planes y referencias. | Describe y revisa el aporte de liderazgo de aspectos, acceso y producción. | Describe y revisa el aporte de landing, requisitos y transporte comercial. | Describe y revisa el aporte de activos, integración web y trazabilidad. | Describe y revisa el aporte de entorno, integración y publicación. |
+![Contribuciones públicas de la Web Application de Molinex](assets/evidence/sprint4/final-webapp-contributors.jpg)
 
-Los nombres completos figuran en [Participación del equipo](#participación-del-equipo). Assigned To conserva al responsable principal de una tarea; la colaboración documental de los demás integrantes queda expresada aquí.
+**Figura 5.2.4.8-02.** GitHub Contributors de `molinex-webapp`, capturado el 29-11-2026. El gráfico acumulado muestra la evolución de los autores en la rama principal, no porcentajes de esfuerzo del sprint.
 
+![Contribuciones públicas de la landing de Molinex](assets/evidence/sprint4/final-landing-contributors.jpg)
 
-Los cinco integrantes participan en la elaboración y revisión de los ocho puntos del Sprint 4. Giovanni lidera los aspectos; la matriz anterior detalla las contribuciones documentales por área y por punto. La autoría del contenido se reconoce mediante el trabajo declarado y las responsabilidades descritas, complementadas por los registros técnicos.
+**Figura 5.2.4.8-03.** GitHub Contributors de `molinex-website`, capturado el 29-11-2026. La vista de `main` conserva ocho commits de Giovanni; los aportes posteriores de la landing integrada en `develop` no están representados en esa rama.
 
-E-S4-11 conserva el [historial por revisión](assets/evidence/sprint4/source-revisions.json) y su [resumen por cuenta de Git](assets/evidence/sprint4/collaboration-summary.json). Los datos siguientes cuentan commits **sin merges**, alcanzables desde las revisiones observadas y en la ventana desde el 14-11-2026 hasta la recopilación. Describen las operaciones atribuidas por Git; no establecen la contribución académica total ni sustituyen la participación de quienes aportaron al contenido sin registrar un commit propio.
+Giovanni coordinó los aspectos y aportó acceso y producción; Luisa, calidad, reportes y planes; Antony, maquinaria, mantenimiento e integración; Brayan, transporte comercial, configuración y medios de la landing; Fabricio, entorno, pagos e integración. Los commits y revisiones de los productos se conservan en el [historial por revisión](assets/evidence/sprint4/source-revisions.json); la participación académica se complementa con las responsabilidades declaradas por el equipo.
 
-| Cuenta registrada por Git | Backend | Angular | Landing | Cambios atribuibles a la cuenta en el historial |
-| --- | ---: | ---: | ---: | --- |
-| `Giova2725` | 6 | 35 | 2 | Compra recuperable y contratos comerciales; IAM/producción e integración de portada. |
-| `brayanjk22` | 8 | 0 | 9 | Evolución técnica de servicios; adaptador comercial/configuración y medios de la landing. Cero significa sin commits en esa ventana y revisión, no ausencia de colaboración. |
-| `Fabricio1924` | 13 | 12 | 9 | Pagos/runtime y verificaciones integradas; configuración de API, build y preparación de versiones; integridad y revisión de landing. |
-| `saavedraantony-max` | 10 | 32 | 9 | Maquinaria/mantenimiento, inteligencia, molino/equipo y navegación en Angular; contacto, equipo y responsive en landing; pruebas y evolución del backend según commits originales. |
-| `lulu22nhiri` | 9 | 31 | 9 | Calidad/reportes, traducciones y planes; contenido y beneficios de landing, catálogo y sección de video del producto. |
-| **Total de la ventana técnica observada** | **46** | **110** | **38** | El JSON conserva el commit individual para verificar cada atribución. |
-
-Los 24 commits del backend de Sprint 3 permanecen como evidencia histórica en 5.2.3.8. Los conteos anteriores corresponden a otra ventana, sin trasladarlos a esa entrega. Las comprobaciones ejecutadas por Antony para este informe tampoco transfieren la autoría del código probado.
-
-##### Elaboración conjunta del informe e integración documental con GitFlow
-
-Los responsables de integrar estas features fueron Antony y, posteriormente, Luisa en sus propias ramas. La elaboración y revisión del contenido involucra también a Giovanni, Brayan y Fabricio, según sus áreas. Las cuentas y commits siguientes identifican operaciones de integración; no otorgan autoría exclusiva sobre los apartados.
-
-| Feature de este informe | Cambios reales y archivos | Commits de contenido |
-| --- | --- | --- |
-| `feature/sprint-evidence-reconciliation` | `README.md`, secciones 5.2.1 a 5.2.3; `assets/evidence/sprint-reconciliation.md` | `docs(sprints): reconcile backlog status with available evidence.`; `docs(sprints): clarify commercial inquiry integration history.` |
-| `feature/sprint4-review-evidence` | `README.md`, secciones 5.2.4.4 a 5.2.4.8; resultados, imágenes, OpenAPI e inventario bajo `assets/evidence/sprint4/` | `docs(sprint4): add development and execution evidence.`; `docs(sprint4): document verified services and deployment.`; `docs(sprint4): add traceable team collaboration evidence.` |
-
-Cada feature parte de develop después de integrar su predecesora. Se conserva un merge `--no-ff` con el mensaje `Merge branch 'feature/…' into develop` y los commits individuales. El ciclo solicitado publica las features, integra sus cambios en develop y elimina las ramas temporales de este aporte; el destino final es develop. Los mensajes de contenido usan Conventional Commits en inglés, minúsculas y punto final; los merges conservan el formato solicitado de Git. Las [convenciones GitFlow, releases, hotfixes y SemVer](assets/evidence/sprint4/gitflow-workflow.md) detallan la política sin crear una release ni modificar main. No se presentan estos merges como Pull Requests.
-
-El [inventario de evidencias del Sprint 4](assets/evidence/sprint4/evidence-index.md) relaciona códigos, archivos, versiones, entornos y límites. Los cinco cambios documentales de Antony se conservan con sus commits originales. La planificación y las referencias integradas por Luisa complementan esos registros.
-
-| Dato o aceptación pendiente | Responsable para confirmarlo | Evidencia requerida |
-| --- | --- | --- |
-| Validación del alcance y de la planificación reconstruida | Luisa con el equipo y responsables originales | Contrastar 5.2.4.1 a 5.2.4.3 con el registro de planificación y validar las estimaciones propuestas. |
-| Publicación de la landing candidata | Fabricio y Giovanni, con el equipo | Revisión/artefacto servido, configuración pública real y prueba del formulario publicado; E-S4-10 observa todavía octubre. |
-| Identidad exacta de los artefactos Azure | Fabricio | SHA de build y digest/versionado verificable del backend y del frontend; OpenAPI `v0` y HTTP 200 no bastan. |
-| Incorporación de los registros de videos preparados | Equipo Vanguard; Antony incorporará los enlaces | El equipo confirma que About-the-Product y About-the-Team ya están preparados. Falta incorporar sus enlaces finales de Stream y YouTube y los datos de duración, captura e intervalos en el informe. |
-| Aceptación de criterios no cubiertos por los registros conservados | Responsable original de cada tarea; Luisa consolida | Adjuntar resultado específico del escenario y su entorno; no convertir un test simulado en aceptación productiva. |
-
-Las secciones 5.2.4.1 a 5.2.4.3 relacionan la planificación reconstruida con las evidencias técnicas de este sprint. El [Sprint Backlog 4](#5243-sprint-backlog-4) distingue los criterios acreditados localmente de los que requieren validación en la versión publicada.
 
 ## 5.3 Validation Interviews
 
@@ -4050,7 +3993,7 @@ La Web Application fue desplegada en Azure Static Web Apps y la API simulada fue
 
 Durante el Sprint 3 se reemplazó la API simulada como servicio de referencia del backend por la primera release de los Web Services RESTful propios de Molinex. El backend se implementó con Java 27, Spring Boot, Spring Data JPA y MySQL; cuenta con 44 pruebas automatizadas, documentación OpenAPI/Swagger, una imagen Docker versionada y un despliegue verificable en Azure App Service conectado a Azure Database for MySQL.
 
-En el Sprint 4 se revisaron el backend 2.0.0, Angular 3.0.0 y el candidato de Landing Page. Los registros locales conservan 224 pruebas aprobadas del backend, 205 de Angular y 46 de la landing, además de la compilación y una integración comercial local con persistencia. Estos resultados amplían la evidencia técnica, pero nueve tareas de aceptación integrada continúan en To-Review. JSON Server permanece como antecedente histórico del Sprint 2.
+En el Sprint 4 se revisaron el backend 2.0.0, Angular 3.0.0 y el candidato de Landing Page. Los registros locales conservan 224 pruebas aprobadas del backend, 205 de Angular y 46 de la landing, además de la compilación y una integración comercial local con persistencia. El backlog final registra el cierre Done declarado por el equipo; las capturas nuevas y los escenarios protegidos pendientes se identifican en 5.2.4.5. JSON Server permanece como antecedente histórico del Sprint 2.
 
 Respecto a las hipótesis de 1.2.2.3, el código y las pruebas apoyan la viabilidad de indicadores, trazabilidad de lotes y mantenimiento. Las entrevistas registradas aportan observaciones sobre filtros, información de producción y claridad de la interfaz. No se ha medido todavía una reducción de fallas, pérdidas o tiempos operativos, ni una mejora cuantitativa de decisiones; tampoco se acredita captación de clientes o ingresos por disponer de planes y compra en el código. Por ello, esas hipótesis de negocio requieren validación con usuarios y mediciones.
 

@@ -1,0 +1,106 @@
+{
+  "captured_at": "2026-11-29T18:11:08-05:00",
+  "timezone": "America/Lima",
+  "report_base": "cbb97832397fdeda236499da9256c723d7a2f474",
+  "landing_source": "1c31cfa41a463f6684ff2b712a15a5e8d93549de",
+  "landing_environment": {
+    "origin": "http://127.0.0.1:5508",
+    "api": "https://molinex-platform-backend-vanguard.azurewebsites.net/api/v1",
+    "configuration": "Public runtime URLs injected by the local preview server; tracked product sources unchanged."
+  },
+  "observations": [
+    {
+      "flow": "public_plan_catalog",
+      "result": "Published Angular application displayed BASIC/PEN99, PROFESSIONAL/PEN199 and ENTERPRISE/PEN349 per month."
+    },
+    {
+      "flow": "swagger_get_plans",
+      "method": "GET",
+      "path": "/api/v1/plans",
+      "status": 200,
+      "result": "Executed through Swagger UI; real catalog response captured."
+    },
+    {
+      "flow": "swagger_invalid_inquiry",
+      "method": "POST",
+      "path": "/api/v1/commercial-inquiries",
+      "request": {},
+      "status": 400,
+      "code": "VALIDATION_ERROR"
+    },
+    {
+      "flow": "landing_inquiry",
+      "result": "Visible confirmation: Gracias. Molinex confirmó y guardó tu consulta.; fields cleared. No network interception.",
+      "synthetic_reference": "S4-20261129-final",
+      "limit": "No direct database inspection or restart durability check performed."
+    },
+    {
+      "flow": "embedded_media",
+      "result": "Product and team YouTube players rendered in local landing."
+    },
+    {
+      "flow": "protected_webapp",
+      "result": "Deferred at user instruction until authorized deployed demo accounts are available."
+    },
+    {
+      "flow": "trello",
+      "url": "https://trello.com/b/Z3PdSki2/molinex?filter=T-S4-",
+      "result": "Board requires Trello sign-in; cards were not modified."
+    }
+  ],
+  "backlog_status": "All Done recorded as team-declared final closure at explicit user instruction; not all acceptance scenarios independently executed.",
+  "files": [
+    {
+      "file": "final-backend-contributors.jpg",
+      "sha256": "4594fbc646d68154bd6e0efcdc48f7295936e3745afc564213e9e5523a8564d4"
+    },
+    {
+      "file": "final-landing-contributors.jpg",
+      "sha256": "28127caa0176d6d0af7e0d53bb206b40c3d18c5641e4300e0c693d13bf6c666f"
+    },
+    {
+      "file": "final-landing-local-contact-result.jpg",
+      "sha256": "d88bd853cdeff8ade1194aa78a6802b88436d9887e5d1428b4ab515223e66c97"
+    },
+    {
+      "file": "final-landing-local-home.jpg",
+      "sha256": "0ec497f746d287f63a6182c1ab84806bc4ed031db7335d11349efb6fade1ed8b"
+    },
+    {
+      "file": "final-landing-local-product.jpg",
+      "sha256": "ca31e59427c2abcb5547dabbe1d4838f0b49652df9e3260e62d67a828ee7dd97"
+    },
+    {
+      "file": "final-landing-local-team-video.jpg",
+      "sha256": "f4e942b2df233c3686c630bd4a715fecd49b5419c38997b8eee536112a3b3ae1"
+    },
+    {
+      "file": "final-landing-local-team.jpg",
+      "sha256": "50309c6e428608570c046138ae0438395314b24367cc5e6b5a715a3cccaf9f73"
+    },
+    {
+      "file": "final-swagger-contact-validation.jpg",
+      "sha256": "a2e8c4b15a64096953e7ce040c4fe0acf2ccca780fc4489eebb387640447c67c"
+    },
+    {
+      "file": "final-swagger-overview.jpg",
+      "sha256": "23e7374729fa6c00d499a070b472a83b7c4bc856f58bfe260ff3994bf4ce6789"
+    },
+    {
+      "file": "final-swagger-plans-response.jpg",
+      "sha256": "a483e16c99dd0339fc75eacdbfb77dcde322d4cae764a5d5a2e837874e6dc6aa"
+    },
+    {
+      "file": "final-webapp-contributors.jpg",
+      "sha256": "a876ba173f3ecc5105b53e36b31b3197c3cc5215f411275cc3eb1810d6900a34"
+    },
+    {
+      "file": "final-webapp-login.jpg",
+      "sha256": "addf8f434ec5c6af9dc0dbe339d7037a3e12b7cd398368dc6e729bab6de1d553"
+    },
+    {
+      "file": "final-webapp-plans.jpg",
+      "sha256": "76b641698e7aedfd70463f4890c8e29c728d6a7152cae87b75ca98d04f8abf2a"
+    }
+  ]
+}
