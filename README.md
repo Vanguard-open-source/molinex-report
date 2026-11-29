@@ -2376,15 +2376,15 @@ El diagrama representa el diseño objetivo del bounded context **Identity and Ac
 
 #### Backend Shared Components Class Diagram
 
-El diagrama separa explícitamente el **Production-Quality Shared Kernel** de los componentes técnicos reutilizables del backend. El Shared Kernel de DDD contiene únicamente `Weight` y `MeasurementUnit`, acordados entre Production Management y Quality and Yield Control. No contiene identificadores, Aggregates ni repositorios de otros bounded contexts.
-
-Las bases de Aggregate, los contratos de eventos, `Result`, `ApplicationError`, la respuesta REST común, la auditoría JPA y el publicador de eventos se muestran en paquetes técnicos independientes. Se reutilizan para evitar duplicación, pero no forman parte del Shared Kernel del dominio. La base de persistencia utiliza `Long` y lo mapea a `BIGINT` en MySQL.
+El Production-Quality Shared Kernel agrupa `Weight` y `MeasurementUnit`. Los paquetes técnicos compartidos incluyen resultados de aplicación, contexto de molino, contratos de eventos y clases base de persistencia. El diagrama presenta ambos conjuntos en paquetes separados.
 
 <p align="center">
   <img src="assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/backend-shared-components-class-diagram.svg" alt="Backend Shared Components Class Diagram" width="100%">
 </p>
 
 **Figura: Backend Shared Components Class Diagram. Fuente: elaboración propia en PlantUML.**
+
+[Fuente PlantUML](assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/backend-shared-components-class-diagram.puml)
 
 #### Frontend Shared Kernel Class Diagram
 

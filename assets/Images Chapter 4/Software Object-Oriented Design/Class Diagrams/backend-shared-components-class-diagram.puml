@@ -6,138 +6,179 @@ hide empty members
 skinparam classAttributeIconSize 0
 skinparam shadowing false
 skinparam packageStyle rectangle
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam nodesep 28
+' Selected declarations from the current source; method bodies and framework wiring are omitted.
 
-package "domain.sharedkernel (DDD)" #E8F4D4 {
-  class Weight <<Shared Value Object>> {
-    -#value : BigDecimal
-    -#unit : MeasurementUnit
-    +{static} of(value : BigDecimal, unit : MeasurementUnit) : Weight
-    +isPositive() : boolean
-    +isNonNegative() : boolean
-    +convertTo(unit : MeasurementUnit) : Weight
-  }
-  enum MeasurementUnit <<Enumeration>> {
+package "productionqualitysharedkernel.domain" as P0 #E8F4D4 {
+  ' com/molinex/platform/productionqualitysharedkernel/domain/model/valueobjects/MeasurementUnit.java
+  enum "MeasurementUnit" as T004 <<Value Object>> {
     KILOGRAM
     METRIC_TON
   }
-}
-
-package "shared.domain (technical building blocks)" #FFF2CC {
-  abstract class AbstractDomainAggregateRoot<TId> <<Base Aggregate>> {
-    -#id : TId
-    -#domainEvents : List<DomainEvent>
-    +id() : TId
-    #registerEvent(event : DomainEvent) : void
-    +pullDomainEvents() : List<DomainEvent>
-  }
-  interface DomainEvent <<Event Contract>> {
-    +occurredAt() : Instant
-  }
-  interface DomainEventPublisher <<Outbound Port>> {
-    +publish(events : List<DomainEvent>) : void
+  ' com/molinex/platform/productionqualitysharedkernel/domain/model/valueobjects/Weight.java
+  class "Weight" as T005 <<record / Value Object>> {
+    +value : BigDecimal
+    +unit : MeasurementUnit
+    +isPositive() : boolean
+    +isNonNegative() : boolean
+    +inKilograms() : BigDecimal
   }
 }
 
-package "shared.application" #EAF3F8 {
-  class Result<T, E> <<Application Result>> {
-    -#value : T
-    -#error : E
-    +{static} success(value : T) : Result<T, E>
-    +{static} failure(error : E) : Result<T, E>
+package "shared.interfaces" as P1 #DCEEF8 {
+  ' com/molinex/platform/shared/interfaces/events/PublishedMetricEvent.java
+  class "PublishedMetricEvent" as T003 <<record / Domain Event>> {
+    +sourceContext : String
+    +sourceAggregateId : Long
+    +category : String
+    +metricName : String
+    +metricValue : BigDecimal
+    +unit : String
+    +measuredAt : Instant
+    +publishedAt : Instant
+    +payloadVersion : int
+    +dimensions : Map<String,String>
+    +millId : Long
+  }
+  ' com/molinex/platform/shared/interfaces/rest/GlobalExceptionHandler.java
+  class "GlobalExceptionHandler" as T009 {
+    +handleMethodArgumentNotValid(ex : MethodArgumentNotValidException) : ResponseEntity<ProblemDetail>
+    +handleIllegalArgumentException(ex : IllegalArgumentException) : ResponseEntity<ProblemDetail>
+    +handleResponseStatus(ex : ResponseStatusException) : ResponseEntity<ProblemDetail>
+    +handleMalformedRequest(ex : Exception) : ResponseEntity<ProblemDetail>
+    +handleMissingRoute(ex : NoResourceFoundException) : ResponseEntity<ProblemDetail>
+    +handleUnsupportedMethod(ex : HttpRequestMethodNotSupportedException) : ResponseEntity<ProblemDetail>
+    +handleConflict(ex : Exception) : ResponseEntity<ProblemDetail>
+    +handleAccessDenied(ex : org.springframework.security.access.AccessDeniedException) : ResponseEntity<ProblemDetail>
+    +handleAuthentication(ex : org.springframework.security.core.AuthenticationException) : ResponseEntity<ProblemDetail>
+    +handleException(ex : Exception) : ResponseEntity<ProblemDetail>
+  }
+  ' com/molinex/platform/shared/interfaces/rest/resources/ApiProblemResource.java
+  class "ApiProblemResource" as T010 <<record / REST Resource>> {
+    +type : URI
+    +title : String
+    +status : int
+    +detail : String
+    +instance : URI
+    +code : String
+    +details : String
+    +invalidParams : List<InvalidParameter>
+  }
+  ' com/molinex/platform/shared/interfaces/rest/transform/ProblemDetailFromApplicationErrorAssembler.java
+  class "ProblemDetailFromApplicationErrorAssembler" as T020 <<Assembler>> {
+    +{static} toProblemDetailFromApplicationError(error : ApplicationError) : ProblemDetail
+    +{static} toResponseFromApplicationError(error : ApplicationError) : ResponseEntity<ProblemDetail>
+    +{static} toStatusFromErrorCode(code : String) : HttpStatusCode
+  }
+  ' com/molinex/platform/shared/interfaces/rest/transform/ResponseEntityAssembler.java
+  class "ResponseEntityAssembler" as T021 <<Assembler>> {
+    +{static} toResponseEntityFromResult(result : Result<T,ApplicationError>, resource : Function<T,R>, successStatus : HttpStatusCode) : ResponseEntity<?>
+    +{static} toResponseEntityFromResult(result : Result<T,ApplicationError>, resource : Function<T,R>, successStatus : HttpStatusCode, location : Function<T,URI>) : ResponseEntity<?>
+  }
+}
+
+package "shared.application" as P2 #EAF3F8 {
+  ' com/molinex/platform/shared/application/events/DomainEventPublisher.java
+  interface "DomainEventPublisher" as T001 <<Domain Event>> {
+    +publishAndClearEvents(aggregate : T) : void
+  }
+  ' com/molinex/platform/shared/application/result/ApplicationError.java
+  class "ApplicationError" as T006 <<record>> {
+    +code : String
+    +message : String
+    +details : String
+    +{static} validationError(fieldOrConcept : String, reason : String) : ApplicationError
+    +{static} notFound(resourceType : String, identifier : String) : ApplicationError
+    +{static} businessRuleViolation(rule : String, reason : String) : ApplicationError
+    +{static} conflict(resource : String, reason : String) : ApplicationError
+    +{static} unexpected(context : String, reason : String) : ApplicationError
+    +ApplicationError(code : String, message : String)
+  }
+  ' com/molinex/platform/shared/application/result/Result.java
+  interface "Result<T, E>" as T007 {
+    +{static} success(value : T) : Result<T,E>
+    +{static} failure(error : E) : Result<T,E>
     +isSuccess() : boolean
+    +isFailure() : boolean
+    +toOptional() : Optional<T>
+    +getOrElse(fallback : T) : T
+    +map(function : Function<T,T2>) : Result<T2,E>
+    +flatMap(function : Function<T,Result<T2,E>>) : Result<T2,E>
+    +mapError(function : Function<E,E2>) : Result<T,E2>
+    +recover(function : Function<E,Result<T,E>>) : Result<T,E>
     +value() : T
     +error() : E
   }
-  record ApplicationError <<Value Object>> {
-    +code : String
-    +message : String
-    +type : ErrorType
+  ' com/molinex/platform/shared/application/tenancy/CurrentMillProvider.java
+  interface "CurrentMillProvider" as T011 {
+    +currentMillId() : Optional<Long>
+    +requireMillId() : long
   }
-  enum ErrorType <<Enumeration>> {
-    VALIDATION
-    NOT_FOUND
-    CONFLICT
-    UNAUTHORIZED
-    FORBIDDEN
-    INTERNAL
+  ' com/molinex/platform/shared/application/tenancy/MillDirectory.java
+  interface "MillDirectory" as T012 {
+    +activeMillIds() : List<Long>
   }
-}
-
-package "shared.interfaces.rest" #DCEEF8 {
-  record BaseResponse<T> <<Response Contract>> {
-    +status : Integer
-    +message : String
-    +data : T
-  }
-  record ErrorResource <<Error Resource>> {
-    +code : String
-    +message : String
-    +details : List<String>
-    +timestamp : Instant
-  }
-  class ResponseAssembler <<Assembler>> {
-    +toResponse(result : Result) : ResponseEntity
-  }
-  class GlobalExceptionHandler <<REST Advice>> {
-    +handleValidation(exception : Exception) : ResponseEntity<ErrorResource>
-    +handleNotFound(exception : Exception) : ResponseEntity<ErrorResource>
-    +handleUnexpected(exception : Exception) : ResponseEntity<ErrorResource>
+  ' com/molinex/platform/shared/application/tenancy/MillScope.java
+  interface "MillScope" as T013 {
+    +call(millId : long, task : Supplier<T>) : T
+    +run(millId : long, task : Runnable) : void
   }
 }
 
-package "shared.infrastructure.persistence.jpa" #F0E6FA {
-  abstract class AuditableAbstractPersistenceEntity <<Mapped Superclass>> {
-    -id : Long <<BIGINT>>
+package "shared.domain" as P3 #E8F4D4 {
+  ' com/molinex/platform/shared/domain/model/aggregates/AbstractDomainAggregateRoot.java
+  abstract class "AbstractDomainAggregateRoot<T extends AbstractDomainAggregateRoot<T>>" as T000 <<Aggregate Root>> {
+    #registerDomainEvent(event : Object) : void
+    +domainEvents() : Collection<Object>
+    +clearDomainEvents() : void
+  }
+}
+
+package "shared.infrastructure" as P4 #F0E6FA {
+  ' com/molinex/platform/shared/infrastructure/events/DomainEventPublisher.java
+  class "DomainEventPublisher" as T002 <<Domain Event>> {
+    -applicationEventPublisher : ApplicationEventPublisher
+    +publishAndClearEvents(aggregate : T) : void
+    +DomainEventPublisher(applicationEventPublisher : ApplicationEventPublisher)
+  }
+  ' com/molinex/platform/shared/infrastructure/i18n/configuration/LocaleConfiguration.java
+  class "LocaleConfiguration" as T014 <<Configuration>> {
+    +localeResolver() : LocaleResolver
+  }
+  ' com/molinex/platform/shared/infrastructure/i18n/configuration/ValidationConfiguration.java
+  class "ValidationConfiguration" as T015 <<Configuration>> {
+    +getValidator() : LocalValidatorFactoryBean
+  }
+  ' com/molinex/platform/shared/infrastructure/persistence/jpa/configuration/MillTenancyConfiguration.java
+  class "MillTenancyConfiguration" as T016 <<Configuration>> {
+    +millTenantIdentifier() : HibernatePropertiesCustomizer
+  }
+  ' com/molinex/platform/shared/infrastructure/persistence/jpa/entities/AuditableAbstractPersistenceEntity.java
+  abstract class "AuditableAbstractPersistenceEntity" as T008 {
     -createdAt : Instant
     -updatedAt : Instant
   }
-  class SpringDataAuditingConfiguration <<Spring Configuration>> {
-    +auditorAware() : AuditorAware<Long>
+  ' com/molinex/platform/shared/infrastructure/persistence/jpa/entities/MillScopedPersistenceEntity.java
+  abstract class "MillScopedPersistenceEntity" as T017 {
+    -millId : Long
+    #requireMillScope() : void
+  }
+  ' com/molinex/platform/shared/infrastructure/tenancy/MillContext.java
+  class "MillContext" as T018 {
+    +{static} current() : Optional<Long>
+    +{static} open(millId : Long) : Scope
+  }
+  ' com/molinex/platform/shared/infrastructure/tenancy/MillScopeService.java
+  class "MillScopeService" as T019 {
+    +currentMillId() : Optional<Long>
+    +call(millId : long, task : Supplier<T>) : T
   }
 }
 
-package "shared.infrastructure.events" #FCE4D6 {
-  class SpringDomainEventPublisher <<Event Adapter>> {
-    -#applicationEventPublisher : ApplicationEventPublisher
-    +publish(events : List<DomainEvent>) : void
-  }
-}
-
-package "Spring types (reference)" #EFEFEF {
-  class ResponseEntity <<Spring Web Type>>
-  class ApplicationEventPublisher <<Spring Event Type>>
-  class AuditorAware <<Spring Data Type>>
-}
-
-Weight --> MeasurementUnit
-AbstractDomainAggregateRoot *-- DomainEvent
-ApplicationError --> ErrorType
-ResponseAssembler ..> Result
-ResponseAssembler ..> ApplicationError
-ResponseAssembler ..> BaseResponse
-ResponseAssembler ..> ErrorResource
-ResponseAssembler ..> ResponseEntity
-GlobalExceptionHandler ..> ErrorResource
-GlobalExceptionHandler ..> ResponseEntity
-SpringDomainEventPublisher ..|> DomainEventPublisher
-SpringDomainEventPublisher ..> ApplicationEventPublisher
-SpringDomainEventPublisher ..> DomainEvent
-SpringDataAuditingConfiguration ..> AuditorAware
-
-note bottom of Weight
-  Único Shared Kernel de dominio:
-  acordado entre Production Management
-  y Quality and Yield Control.
-end note
-
-note bottom of AuditableAbstractPersistenceEntity
-  @MappedSuperclass
-  @Id @GeneratedValue
-  Java Long -> MySQL BIGINT
-end note
-
-note bottom of AbstractDomainAggregateRoot
-  Base técnica reutilizable.
-  No forma parte del Shared Kernel de DDD.
-end note
+T017 --|> T008
+T019 ..|> T011
+T019 ..|> T013
+T005 --> T004
 @enduml
