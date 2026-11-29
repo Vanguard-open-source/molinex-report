@@ -1,45 +1,52 @@
--- Owner: Production Management
--- Status: IMPLEMENTED
--- Select an empty MySQL schema before executing this standalone context DDL.
--- Source: Offline Hibernate 7.4.13.Final metadata from molinex-platform-backend at 1b6311c64d0559398732838b87359e59ed6c87a4; MySQLDialect and snake_case naming.
+-- Molinex Platform | Production Management
+-- Schema only. Generated from the current Java mappings with Spring Boot dev,demo and MySQL 8.0.
+-- Run in an empty MySQL schema with utf8mb4. The database is selected by the caller.
 
--- RawMaterialReception / root
--- Reception root; supplier, origin and weight values are flattened into this table.
+-- com/molinex/platform/production/infrastructure/persistence/jpa/entities/RawMaterialReceptionPersistenceEntity.java
 CREATE TABLE `raw_material_receptions` (
-    `id` BIGINT NOT NULL AUTO_INCREMENT,
-    `origin_description` VARCHAR(255) NOT NULL,
-    `quantity_unit` VARCHAR(30) NOT NULL,
-    `quantity_value` DECIMAL(18,4) NOT NULL,
-    `received_at` DATETIME(6) NOT NULL,
-    `supplier_name` VARCHAR(150) NOT NULL,
-    CONSTRAINT `pk_raw_material_receptions` PRIMARY KEY (`id`)
-) ENGINE=InnoDB;
+  `quantity_value` decimal(18,4) NOT NULL,
+  `created_at` datetime(6) NOT NULL,
+  `id` bigint NOT NULL AUTO_INCREMENT,
+  `mill_id` bigint NOT NULL,
+  `received_at` datetime(6) NOT NULL,
+  `updated_at` datetime(6) NOT NULL,
+  `quantity_unit` varchar(30) NOT NULL,
+  `supplier_name` varchar(150) NOT NULL,
+  `origin_description` varchar(255) NOT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
--- ProductionBatch / root
--- Independent batch root, referencing a reception by identity.
+-- com/molinex/platform/production/infrastructure/persistence/jpa/entities/ProductionBatchPersistenceEntity.java
 CREATE TABLE `production_batches` (
-    `id` BIGINT NOT NULL AUTO_INCREMENT,
-    `code` VARCHAR(50) NOT NULL,
-    `registered_at` DATETIME(6) NOT NULL,
-    `reception_id` BIGINT NOT NULL,
-    CONSTRAINT `pk_production_batches` PRIMARY KEY (`id`),
-    CONSTRAINT `uk_production_batch_code` UNIQUE (`code`),
-    CONSTRAINT `FKrrw0g0rx39ovxblgpgdbqruaf` FOREIGN KEY (`reception_id`) REFERENCES `raw_material_receptions` (`id`)
-) ENGINE=InnoDB;
+  `created_at` datetime(6) NOT NULL,
+  `id` bigint NOT NULL AUTO_INCREMENT,
+  `mill_id` bigint NOT NULL,
+  `reception_id` bigint NOT NULL,
+  `registered_at` datetime(6) NOT NULL,
+  `updated_at` datetime(6) NOT NULL,
+  `code` varchar(50) NOT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uk_production_batch_mill_code` (`mill_id`,`code`),
+  KEY `FKrrw0g0rx39ovxblgpgdbqruaf` (`reception_id`),
+  CONSTRAINT `FKrrw0g0rx39ovxblgpgdbqruaf` FOREIGN KEY (`reception_id`) REFERENCES `raw_material_receptions` (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
--- ProductionRecord / root
--- Independent process record root, referencing a batch by identity.
+-- com/molinex/platform/production/infrastructure/persistence/jpa/entities/ProductionRecordPersistenceEntity.java
 CREATE TABLE `production_records` (
-    `id` BIGINT NOT NULL AUTO_INCREMENT,
-    `finished_at` DATETIME(6) NULL,
-    `process_name` VARCHAR(120) NOT NULL,
-    `processed_weight_unit` ENUM ('KILOGRAM','METRIC_TON') NOT NULL,
-    `processed_weight_value` DECIMAL(18,4) NOT NULL,
-    `recorded_at` DATETIME(6) NOT NULL,
-    `started_at` DATETIME(6) NOT NULL,
-    `status` ENUM ('COMPLETED','IN_PROGRESS','REGISTERED') NOT NULL,
-    `batch_id` BIGINT NOT NULL,
-    CONSTRAINT `pk_production_records` PRIMARY KEY (`id`),
-    CONSTRAINT `FKf7rxtw0144bgfpvb2d3nllhr8` FOREIGN KEY (`batch_id`) REFERENCES `production_batches` (`id`),
-    INDEX `ix_production_records_recorded_at` (`recorded_at`)
-) ENGINE=InnoDB;
+  `processed_weight_value` decimal(18,4) NOT NULL,
+  `batch_id` bigint NOT NULL,
+  `created_at` datetime(6) NOT NULL,
+  `finished_at` datetime(6) DEFAULT NULL,
+  `id` bigint NOT NULL AUTO_INCREMENT,
+  `mill_id` bigint NOT NULL,
+  `recorded_at` datetime(6) NOT NULL,
+  `started_at` datetime(6) NOT NULL,
+  `updated_at` datetime(6) NOT NULL,
+  `process_name` varchar(120) NOT NULL,
+  `processed_weight_unit` enum('KILOGRAM','METRIC_TON') NOT NULL,
+  `status` enum('COMPLETED','IN_PROGRESS','REGISTERED') NOT NULL,
+  PRIMARY KEY (`id`),
+  KEY `ix_production_records_recorded_at` (`recorded_at`),
+  KEY `FKf7rxtw0144bgfpvb2d3nllhr8` (`batch_id`),
+  CONSTRAINT `FKf7rxtw0144bgfpvb2d3nllhr8` FOREIGN KEY (`batch_id`) REFERENCES `production_batches` (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;

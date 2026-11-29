@@ -1,49 +1,46 @@
--- Owner: Quality and Yield Control
--- Status: IMPLEMENTED
--- Select an empty MySQL schema before executing this standalone context DDL.
--- Source: Offline Hibernate 7.4.13.Final metadata from molinex-platform-backend at 1b6311c64d0559398732838b87359e59ed6c87a4; MySQLDialect and snake_case naming.
+-- Molinex Platform | Quality and Yield Control
+-- Schema only. Generated from the current Java mappings with Spring Boot dev,demo and MySQL 8.0.
+-- Run in an empty MySQL schema with utf8mb4. The database is selected by the caller.
 
--- QualityAssessment / root
--- Assessment root; owns its immutable measurement values.
--- REF production_record_id: Production Management / production_records.id (via ExternalProductionService); no physical FK.
+-- com/molinex/platform/quality/infrastructure/persistence/jpa/entities/QualityAssessmentPersistenceEntity.java
 CREATE TABLE `quality_assessments` (
-    `id` INT NOT NULL AUTO_INCREMENT,
-    `created_at` DATETIME(6) NOT NULL,
-    `updated_at` DATETIME(6) NOT NULL,
-    `assessed_at` DATETIME(6) NOT NULL,
-    `production_record_id` BIGINT NOT NULL,
-    CONSTRAINT `pk_quality_assessments` PRIMARY KEY (`id`)
-) ENGINE=InnoDB;
+  `id` int NOT NULL AUTO_INCREMENT,
+  `assessed_at` datetime(6) NOT NULL,
+  `created_at` datetime(6) NOT NULL,
+  `mill_id` bigint NOT NULL,
+  `production_record_id` bigint NOT NULL,
+  `updated_at` datetime(6) NOT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
--- QualityAssessment / owned-values
--- Owned persistence rows for the QualityMeasurement domain value object.
-CREATE TABLE `quality_measurements` (
-    `id` INT NOT NULL AUTO_INCREMENT,
-    `created_at` DATETIME(6) NOT NULL,
-    `updated_at` DATETIME(6) NOT NULL,
-    `expected_max_percentage` DECIMAL(5,2) NOT NULL,
-    `expected_min_percentage` DECIMAL(5,2) NOT NULL,
-    `indicator` ENUM ('BROKEN_GRAIN_PERCENTAGE','WHOLE_GRAIN_PERCENTAGE','YIELD_PERCENTAGE') NOT NULL,
-    `value_percentage` DECIMAL(5,2) NOT NULL,
-    `assessment_id` INT NOT NULL,
-    CONSTRAINT `pk_quality_measurements` PRIMARY KEY (`id`),
-    CONSTRAINT `UK4w1ncg9n6sv1vtuov8ntvp036` UNIQUE (`assessment_id`, `indicator`),
-    CONSTRAINT `FKeijshdd9ih3lu73kar4vaxjg8` FOREIGN KEY (`assessment_id`) REFERENCES `quality_assessments` (`id`)
-) ENGINE=InnoDB;
-
--- WasteRecord / root
--- Independent waste root; embeds quantity, base weight and optional percentage values.
--- REF production_record_id: Production Management / production_records.id (via ExternalProductionService); no physical FK.
+-- com/molinex/platform/quality/infrastructure/persistence/jpa/entities/WasteRecordPersistenceEntity.java
 CREATE TABLE `waste_records` (
-    `id` INT NOT NULL AUTO_INCREMENT,
-    `created_at` DATETIME(6) NOT NULL,
-    `updated_at` DATETIME(6) NOT NULL,
-    `base_weight_unit` ENUM ('KILOGRAM','METRIC_TON') NULL,
-    `base_weight_value` DECIMAL(18,4) NULL,
-    `percentage` DECIMAL(5,2) NULL,
-    `production_record_id` BIGINT NOT NULL,
-    `quantity_unit` ENUM ('KILOGRAM','METRIC_TON') NOT NULL,
-    `quantity_value` DECIMAL(18,4) NOT NULL,
-    `recorded_at` DATETIME(6) NOT NULL,
-    CONSTRAINT `pk_waste_records` PRIMARY KEY (`id`)
-) ENGINE=InnoDB;
+  `base_weight_value` decimal(18,4) DEFAULT NULL,
+  `id` int NOT NULL AUTO_INCREMENT,
+  `percentage` decimal(5,2) DEFAULT NULL,
+  `quantity_value` decimal(18,4) NOT NULL,
+  `created_at` datetime(6) NOT NULL,
+  `mill_id` bigint NOT NULL,
+  `production_record_id` bigint NOT NULL,
+  `recorded_at` datetime(6) NOT NULL,
+  `updated_at` datetime(6) NOT NULL,
+  `base_weight_unit` enum('KILOGRAM','METRIC_TON') DEFAULT NULL,
+  `quantity_unit` enum('KILOGRAM','METRIC_TON') NOT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+-- com/molinex/platform/quality/infrastructure/persistence/jpa/entities/QualityMeasurementPersistenceEntity.java
+CREATE TABLE `quality_measurements` (
+  `assessment_id` int NOT NULL,
+  `expected_max_percentage` decimal(5,2) NOT NULL,
+  `expected_min_percentage` decimal(5,2) NOT NULL,
+  `id` int NOT NULL AUTO_INCREMENT,
+  `value_percentage` decimal(5,2) NOT NULL,
+  `created_at` datetime(6) NOT NULL,
+  `mill_id` bigint NOT NULL,
+  `updated_at` datetime(6) NOT NULL,
+  `indicator` enum('BROKEN_GRAIN_PERCENTAGE','WHOLE_GRAIN_PERCENTAGE','YIELD_PERCENTAGE') NOT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `UK4w1ncg9n6sv1vtuov8ntvp036` (`assessment_id`,`indicator`),
+  CONSTRAINT `FKeijshdd9ih3lu73kar4vaxjg8` FOREIGN KEY (`assessment_id`) REFERENCES `quality_assessments` (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;

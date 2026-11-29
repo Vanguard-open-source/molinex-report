@@ -1,42 +1,38 @@
--- Owner: Asset and Maintenance Management
--- Status: IMPLEMENTED
--- Select an empty MySQL schema before executing this standalone context DDL.
--- Source: Offline Hibernate 7.4.13.Final metadata from molinex-platform-backend at 1b6311c64d0559398732838b87359e59ed6c87a4; MySQLDialect and snake_case naming.
+-- Molinex Platform | Asset and Maintenance Management
+-- Schema only. Generated from the current Java mappings with Spring Boot dev,demo and MySQL 8.0.
+-- Run in an empty MySQL schema with utf8mb4. The database is selected by the caller.
 
--- Machine / root
--- Machine root; code, name, model and status stay inside this context.
+-- com/molinex/platform/assets/infrastructure/persistence/jpa/entities/MachinePersistenceEntity.java
 CREATE TABLE `machines` (
-    `id` BIGINT NOT NULL AUTO_INCREMENT,
-    `created_at` DATETIME(6) NOT NULL,
-    `updated_at` DATETIME(6) NOT NULL,
-    `code` VARCHAR(50) NOT NULL,
-    `model` VARCHAR(120) NOT NULL,
-    `name` VARCHAR(120) NOT NULL,
-    `status` ENUM ('OPERATIONAL','OUT_OF_SERVICE','REQUIRES_ATTENTION','UNDER_MAINTENANCE') NOT NULL,
-    `status_changed_at` DATETIME(6) NULL,
-    CONSTRAINT `pk_machines` PRIMARY KEY (`id`),
-    CONSTRAINT `uq_machines_code` UNIQUE (`code`)
-) ENGINE=InnoDB;
+  `created_at` datetime(6) NOT NULL,
+  `id` bigint NOT NULL AUTO_INCREMENT,
+  `mill_id` bigint NOT NULL,
+  `status_changed_at` datetime(6) DEFAULT NULL,
+  `updated_at` datetime(6) NOT NULL,
+  `code` varchar(50) NOT NULL,
+  `model` varchar(120) NOT NULL,
+  `name` varchar(120) NOT NULL,
+  `status` enum('OPERATIONAL','OUT_OF_SERVICE','REQUIRES_ATTENTION','UNDER_MAINTENANCE') NOT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uk_machine_mill_code` (`mill_id`,`code`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
--- MaintenanceRecord / root
--- Independent maintenance root; technician and corrective details are embedded snapshots.
--- REF anomaly_id: Operational Intelligence / operational_anomalies.id (planned integration); no physical FK.
--- REF machine_id: Asset and Maintenance Management / machines.id (same BC, scalar reference); no physical FK.
--- REF principal_id: Identity and Access Management / authenticated principal subject; no physical FK.
+-- com/molinex/platform/assets/infrastructure/persistence/jpa/entities/MaintenanceRecordPersistenceEntity.java
 CREATE TABLE `maintenance_records` (
-    `id` BIGINT NOT NULL AUTO_INCREMENT,
-    `created_at` DATETIME(6) NOT NULL,
-    `updated_at` DATETIME(6) NOT NULL,
-    `anomaly_id` BIGINT NULL,
-    `action_taken` VARCHAR(2000) NULL,
-    `cause` VARCHAR(2000) NULL,
-    `downtime_minutes` INT NULL,
-    `failure` VARCHAR(2000) NULL,
-    `description` VARCHAR(2000) NOT NULL,
-    `machine_id` BIGINT NOT NULL,
-    `performed_at` DATETIME(6) NOT NULL,
-    `display_name` VARCHAR(150) NOT NULL,
-    `principal_id` BIGINT NOT NULL,
-    `type` ENUM ('CORRECTIVE','PREVENTIVE') NOT NULL,
-    CONSTRAINT `pk_maintenance_records` PRIMARY KEY (`id`)
-) ENGINE=InnoDB;
+  `downtime_minutes` int DEFAULT NULL,
+  `anomaly_id` bigint DEFAULT NULL,
+  `created_at` datetime(6) NOT NULL,
+  `id` bigint NOT NULL AUTO_INCREMENT,
+  `machine_id` bigint NOT NULL,
+  `mill_id` bigint NOT NULL,
+  `performed_at` datetime(6) NOT NULL,
+  `principal_id` bigint NOT NULL,
+  `updated_at` datetime(6) NOT NULL,
+  `display_name` varchar(150) NOT NULL,
+  `action_taken` varchar(2000) DEFAULT NULL,
+  `cause` varchar(2000) DEFAULT NULL,
+  `description` varchar(2000) NOT NULL,
+  `failure` varchar(2000) DEFAULT NULL,
+  `type` enum('CORRECTIVE','PREVENTIVE') NOT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
