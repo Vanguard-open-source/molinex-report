@@ -2386,17 +2386,17 @@ Las bases de Aggregate, los contratos de eventos, `Result`, `ApplicationError`, 
 
 **Figura: Backend Shared Components Class Diagram. Fuente: elaboración propia en PlantUML.**
 
-#### Frontend Shared Kernel Class Diagram
+#### Frontend Shared Modules Class Diagram
 
-El Shared Kernel del frontend reúne únicamente contratos y capacidades realmente reutilizados por varios bounded contexts. `Weight` y `MeasurementUnit` constituyen el modelo compartido acordado entre Production Management y Quality and Yield Control. `BaseApi`, `BaseApiEndpoint`, los contratos base de recursos y respuestas, el interceptor de autenticación y `ApiErrorHandler` proporcionan la infraestructura común basada en Angular `HttpClient` y RxJS.
-
-El Shared Kernel no es un bounded context y por ello se presenta después de los contextos core, supporting y generic. Su alcance se mantiene reducido para evitar que los modelos particulares de negocio se conviertan en dependencias globales.
+El módulo `shared` reúne el layout, la coordinación de acceso y sesión y las clases base HTTP y de ensamblado. Los tipos `Weight` y `MeasurementUnit` pertenecen al paquete `production-quality-shared-kernel`, usado por Production y Quality.
 
 <p align="center">
-  <img src="assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/frontend-shared-kernel-class-diagram.svg" alt="Frontend Shared Kernel Class Diagram" width="100%">
+  <img src="assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/frontend-shared-kernel-class-diagram.svg" alt="Frontend Shared Modules Class Diagram" width="100%">
 </p>
 
-**Figura: Frontend Shared Kernel Class Diagram. Fuente: elaboración propia en PlantUML.**
+**Figura: Frontend Shared Modules Class Diagram. Fuente: elaboración propia en PlantUML.**
+
+[Fuente PlantUML](assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/frontend-shared-kernel-class-diagram.puml)
 
 ## 4.8 Database Design
 
