@@ -1,11 +1,10 @@
 @startuml
-title Commercial Engagement — Detailed Design-Level Event Storming
+title Commercial Engagement - Detailed Design-Level Event Storming
 left to right direction
 skinparam backgroundColor #F7FAFC
 skinparam defaultFontName Arial
 skinparam defaultFontSize 12
 skinparam shadowing false
-skinparam linetype ortho
 skinparam ArrowColor #334E68
 skinparam ArrowThickness 1.3
 skinparam packageStyle rectangle
@@ -14,38 +13,77 @@ skinparam rectangle {
   Padding 8
 }
 
-rectangle "Visitor" as visitor #FFF3A6
-
-package "Commercial Engagement · Supporting Subdomain" #F1F5F9 {
-  rectangle "Submit Commercial\nInquiry" as cmdSubmit #A9C7F7
-  rectangle "CommercialInquiry" as aggInquiry #FFE27A
-  rectangle "CommercialInquiry\nSubmitted" as evtSubmitted #FFB26B
-
-  rectangle "Plan Catalog" as readPlans #B9D98A
-  rectangle "Value Proposition" as readValue #B9D98A
+package "Commercial Engagement - Supporting" as bc_commercial #F1F5F9 {
+  rectangle "Visitor / buyer" as visitor #FFF3A6
+  rectangle "Mill administrator" as billingAdmin #FFF3A6
+  rectangle "Published subscription\nplans" as catalog #B9D98A
+  rectangle "SubmitCommercial\nInquiryCommand" as inquiry #A9C7F7
+  rectangle "CommercialInquiry" as inquiries #FFE27A
+  rectangle "CommercialInquiry\nSubmitted" as submitted #FFB26B
+  rectangle "StartPlanPurchase\nCommand" as startPurchase #A9C7F7
+  rectangle "PlanPurchase" as purchase #FFE27A
+  rectangle "PENDING_PAYMENT" as pending #FFFFFF
+  rectangle "CreatePlanPurchase\nCheckoutCommand" as purchaseCheckout #A9C7F7
+  rectangle "CancelPlanPurchase\nCommand" as cancelPurchase #A9C7F7
+  rectangle "Stripe sandbox\nCheckout and webhooks" as stripe #DCE4EE
+  rectangle "Verify signed webhook and\nretrieve payment from Stripe" as verifyPayment #D9C3F0
+  rectangle "PlanPurchasePaid" as purchasePaid #FFB26B
+  rectangle "Paid owner registration\n(IAM via PaidPurchaseFacade)" as ownerRegistration #D9C3F0
+  rectangle "PlanPurchaseRegistered" as purchaseRegistered #FFB26B
+  rectangle "RequestSubscription\nCommand" as requestSub #A9C7F7
+  rectangle "Subscription" as subscription #FFE27A
+  rectangle "SubscriptionRequested" as subRequested #FFB26B
+  rectangle "CreateSubscription\nCheckoutCommand" as subCheckout #A9C7F7
+  rectangle "PaymentCheckout" as checkout #FFFFFF
+  rectangle "SubscriptionStatusChanged" as subChanged #FFB26B
+  rectangle "ScheduleSubscription\nCancellationCommand" as cancelSub #A9C7F7
+  rectangle "SubscriptionCancellation\nChanged" as cancelChanged #FFB26B
+  rectangle "Selected mill\nsubscription access" as getAccess #B9D98A
 }
 
-visitor --> cmdSubmit
-cmdSubmit --> aggInquiry
-aggInquiry --> evtSubmitted
-
-visitor ..> readPlans : queries
-visitor ..> readValue : queries
-
-cmdSubmit -[hidden]down-> readPlans
-readPlans -[hidden]right-> readValue
-
-note bottom of aggInquiry
-  Submission is initiated by the visitor. No Policy
-  creates an account, subscription, or tenant.
-end note
+visitor --> catalog : GET /api/v1/plans
+visitor --> inquiry
+inquiry --> inquiries
+inquiries --> submitted
+visitor --> startPurchase
+startPurchase --> purchase : reserves
+purchase --> pending
+visitor --> purchaseCheckout
+purchaseCheckout --> stripe : create or resume
+visitor --> cancelPurchase
+cancelPurchase --> purchase : expire unpaid checkout
+stripe --> verifyPayment : signed webhook
+verifyPayment --> purchase : confirm purchase
+purchase --> purchasePaid
+purchase --> purchaseRegistered
+ownerRegistration --> purchase : complete via facade
+billingAdmin --> requestSub
+requestSub --> subscription
+subscription --> subRequested
+billingAdmin --> subCheckout
+subCheckout --> checkout
+checkout --> stripe
+verifyPayment --> subscription : reconcile subscription
+subscription --> subChanged
+billingAdmin --> cancelSub
+cancelSub --> subscription
+subscription --> cancelChanged
+billingAdmin --> getAccess
+subscription --> getAccess : plan features
 
 legend bottom
-|= Color |= EventStorming element |
+|= Color |= Event Storming element |
 |<#FFF3A6>| Actor |
 |<#A9C7F7>| Command |
-|<#FFE27A>| Aggregate Root |
-|<#FFB26B>| Domain Event |
-|<#B9D98A>| Read Model |
+|<#FFE27A>| Aggregate |
+|<#FFB26B>| Published domain event |
+|<#D9C3F0>| Application policy / coordinator |
+|<#B9D98A>| Read model / query result |
+|<#DCE4EE>| External system |
+|<#FFFFFF>| Synchronous state or result |
 endlegend
+
+' PlanPurchaseCommandServiceImpl, PlanPurchasePaymentNotificationCommandServiceImpl and PaymentWebhookApplicationService
+' StripeWebhooksController validates the signature; the notification path retrieves the Stripe payment before confirming it.
+' The plan catalog is served by SubscriptionPlansController; the price catalog is configured in the backend.
 @enduml

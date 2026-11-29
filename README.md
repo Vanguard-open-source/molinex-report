@@ -1741,7 +1741,7 @@ _Enlace al video demostrativo (Microsoft Stream):_ `https://upcedupe-my.sharepoi
 
 ### 4.6.1 Design-Level Event Storming
 
-El Design-Level Event Storming de Molinex refina los resultados del Big Picture Event Storming y las User Stories para definir límites de consistencia, responsabilidades y contratos de integración. El análisis no presupone una arquitectura de microservicios: los Bounded Contexts se implementarán como módulos de un único backend desplegable, siguiendo un enfoque de monolito modular. Cada módulo conserva su propio modelo y evita acceder directamente a los Aggregates de otro contexto.
+El Design-Level Event Storming refina el Big Picture Event Storming y las User Stories y documenta los flujos del monolito modular. Cada Bounded Context conserva su modelo y se comunica con los demás mediante contratos explícitos.
 
 Los modelos fueron elaborados con PlantUML bajo el enfoque Diagram-as-Code. Las fuentes `.puml` se conservan junto con sus representaciones SVG para que las decisiones puedan revisarse y evolucionar mediante control de versiones.
 
@@ -1753,59 +1753,61 @@ Los modelos fueron elaborados con PlantUML bajo el enfoque Diagram-as-Code. Las 
 | `Quality and Yield Control` | Core Subdomain | Registrar resultados de calidad y merma, consultar indicadores e identificar desviaciones. |
 | `Asset and Maintenance Management` | Core Subdomain | Gestionar el inventario de máquinas y registrar mantenimiento preventivo y correctivo. |
 | `Operational Intelligence` | Core Subdomain | Registrar variables operativas, detectar anomalías y generar alertas e información de atención. |
-| `Commercial Engagement` | Supporting Subdomain | Presentar la oferta comercial y registrar solicitudes de visitantes interesados. No incluye todavía contratación, pago ni activación de suscripciones. |
+| `Commercial Engagement` | Supporting Subdomain | Publicar planes, recibir consultas comerciales y gestionar compras, pagos y suscripciones por molino. |
 | `Reporting and Analytics` | Supporting Subdomain / Read Side | Construir proyecciones para resúmenes, reportes y tendencias sin apropiarse de los Aggregates operativos. |
-| `Identity and Access Management` | Generic Subdomain | Gestionar usuarios, autenticación, roles, permisos y datos de perfil. |
+| `Identity and Access Management` | Generic Subdomain | Autenticar usuarios, registrar propietarios y molinos y gestionar perfiles, membresías y roles. |
 
-`Profiles` no se separa como Bounded Context porque la información de perfil forma parte del ciclo de vida del `User`. `Subscriptions` tampoco se incorpora: los requisitos actuales permiten consultar planes, pero no definen contratación, pago, tenancy ni activación. Finalmente, `Shared` no se considera un Bounded Context; el subconjunto compartido se modela explícitamente como Shared Kernel.
+`Profiles` forma parte de `Identity and Access Management`. Las compras y las suscripciones pertenecen a `Commercial Engagement`. El Shared Kernel de Production y Quality y los contratos técnicos reutilizados se organizan como módulos compartidos.
 
 #### Commands, Aggregate Roots, Domain Events and Queries
 
 | Bounded Context | Commands | Aggregate Roots | Domain Events | Queries / Read Models |
 |:--|:--|:--|:--|:--|
 | `Production Management` | `RecordRawMaterialReception`, `RegisterProductionBatch`, `RecordProductionInformation`, `UpdateProductionInformation` | `RawMaterialReception`, `ProductionBatch`, `ProductionRecord` | `RawMaterialReceptionRecorded`, `ProductionBatchRegistered`, `ProductionInformationRecorded`, `ProductionInformationUpdated` | `GetProductionProcesses`, `GetProductionHistory` |
-| `Quality and Yield Control` | `RecordQualityResults`, `RecordProductionWaste`, `IdentifyQualityDeviation` | `QualityAssessment`, `WasteRecord`, `QualityDeviation` | `QualityResultsRecorded`, `ProductionWasteRecorded`, `QualityDeviationIdentified` | `GetYieldIndicators`, `GetRiceComposition`, `GetProductionWaste`, `CompareQualityIndicators` |
+| `Quality and Yield Control` | `RecordQualityResults`, `RecordProductionWaste` | `QualityAssessment`, `WasteRecord` | `QualityResultsRecorded`, `ProductionWasteRecorded` | Indicadores, composición y merma |
 | `Asset and Maintenance Management` | `RegisterMachine`, `RecordPreventiveMaintenance`, `RecordCorrectiveMaintenance` | `Machine`, `MaintenanceRecord` | `MachineRegistered`, `PreventiveMaintenanceRecorded`, `CorrectiveMaintenanceRecorded` | `GetMachineStatus`, `GetMaintenanceHistory` |
-| `Operational Intelligence` | `RecordOperationalVariable`, `DetectOperationalAnomaly`, `GenerateOperationalAlert` | `OperationalReading`, `OperationalAnomaly`, `Alert` | `OperationalVariableRecorded`, `OperationalAnomalyDetected`, `OperationalAlertGenerated` | `GetOperationalVariables`, `GetAnomalyHistory`, `GetAlerts`, `GetMaintenanceRecommendations` |
-| `Commercial Engagement` | `SubmitCommercialInquiry` | `CommercialInquiry` | `CommercialInquirySubmitted` | `GetPlanCatalog`, `GetValueProposition` |
-| `Reporting and Analytics` | — | — | — | `GetOperationalSummary`, `GetProductionReport`, `GetMaintenanceReport`, `GetOperationalTrends` |
-| `Identity and Access Management` | `RegisterUser`, `AssignRole`, `AuthenticateUser`, `UpdateUserProfile` | `User` | `UserRegistered`, `RoleAssigned`, `UserAuthenticated`, `UserProfileUpdated` | `GetAuthorizedFunctions`, `GetUserProfile` |
+| `Operational Intelligence` | `RegisterOperationalReading`, `DetectOperationalAnomaly`, `GenerateOperationalAlert`, `AttendAlert` | `OperationalReading`, `OperationalAnomaly`, `Alert` | `OperationalReadingRecorded`, `OperationalAnomalyDetected`, `OperationalAlertGenerated` y eventos de estado | Lecturas, anomalías, alertas y recomendaciones |
+| `Commercial Engagement` | `SubmitCommercialInquiry`, `StartPlanPurchase`, `CreatePlanPurchaseCheckout`, `RequestSubscription` | `CommercialInquiry`, `PlanPurchase`, `Subscription` | `CommercialInquirySubmitted`, `PlanPurchasePaid`, `PlanPurchaseRegistered` y eventos de suscripción | Catálogo y acceso por suscripción |
+| `Reporting and Analytics` | — | — | Consume `PublishedMetricEvent` | Resumen, detalle y tendencias |
+| `Identity and Access Management` | `RegisterPaidMillOwner`, `RegisterUser`, `AuthenticateUser`, `CreateMill` y comandos de membresía y perfil | `User`, `Mill` | Eventos de registro, autenticación, membresía y perfil | Molinos accesibles y roles por molino |
 
-`Reporting and Analytics` no define Aggregate Roots por ahora. Las historias describen consultas y generación de vistas, pero no confirman que un reporte posea identidad, ciclo de vida o persistencia propia. Si posteriormente se exige almacenar, versionar o aprobar reportes, esa decisión podrá introducir un Aggregate específico.
+`Reporting and Analytics` construye `MetricProjection`, el modelo de lectura que consultan el resumen operativo, los reportes y las tendencias.
 
 <p align="center">
   <img src="assets/Images%20Chapter%204/Domain-Driven%20Software%20Architecture/design-level-event-storming.svg" alt="Design-Level Event Storming de Molinex" width="100%">
 </p>
 
+**Figura: Design-Level Event Storming general de Molinex. Fuente: elaboración propia en PlantUML.**
+
+[Fuente PlantUML](assets/Images%20Chapter%204/Domain-Driven%20Software%20Architecture/design-level-event-storming.puml)
+
 #### Diagrama detallado de Production Management
 
-El diagrama presenta el diseño de las historias US-05 a US-10. Cada flujo iniciado por el Operador de Producción sigue la secuencia `Actor → Command → Aggregate Root → Domain Event`. El registro y la actualización de información productiva utilizan el mismo Aggregate Root, pero producen eventos distintos. No se introduce una Policy porque ninguna de estas operaciones se activa automáticamente como reacción a otro evento.
-
-`Production Processes` y `Production History` se muestran como Read Models independientes del flujo transaccional. El operador y el administrador los consultan sin enviar Commands ni producir Domain Events. En US-06, `RegisterProductionBatch` requiere un código único y una recepción existente; `ProductionBatch` conserva la referencia mediante `RawMaterialReceptionId` y emite `ProductionBatchRegistered` solamente después de aceptar el cambio.
+El operador registra recepciones, lotes e información productiva. `ProductionRecord` publica eventos distintos al crear o corregir un registro. Los handlers publican métricas y eventos de integración. El historial y la trazabilidad se consultan por separado.
 
 <p align="center">
-  <img src="assets/Images%20Chapter%204/Domain-Driven%20Software%20Architecture/design-level-event-storming-production-management.svg" alt="Design-Level Event Storming de Production Management, historias US-05 a US-10" width="100%">
+  <img src="assets/Images%20Chapter%204/Domain-Driven%20Software%20Architecture/design-level-event-storming-production-management.svg" alt="Design-Level Event Storming de Production Management del flujo de producción implementado" width="100%">
 </p>
 
 **Figura: Design-Level Event Storming de Production Management. Fuente: elaboración propia en PlantUML.**
 
+[Fuente PlantUML](assets/Images%20Chapter%204/Domain-Driven%20Software%20Architecture/design-level-event-storming-production-management.puml)
+
 #### Diagrama detallado de Quality and Yield Control
 
-El diagrama documenta el diseño de US-11 a US-16. El Operador de Producción registra evaluaciones de calidad y merma mediante flujos transaccionales independientes. `QualityAssessmentRecorded` y `WasteRecorded` pueden activar la Policy que evalúa los indicadores contra su rango válido. Solo cuando se incumple el rango, la Policy emite automáticamente `IdentifyQualityDeviation`, que actúa sobre `QualityDeviation` y produce `QualityDeviationIdentified`.
-
-Los Read Models de rendimiento, composición, merma, comparación y desviaciones permanecen separados de la Policy y pueden consultarse sin modificar Aggregates. `QualityAssessment` y `WasteRecord` referencian el proceso mediante el `ProductionRecordId` local de Quality. La integración implementada utiliza llamadas internas: la ACL de Quality, `ExternalProductionService`, consulta `ProductionContextFacade` y convierte los identificadores de `ProductionRecordSnapshot` a su propio tipo. Los eventos del diseño objetivo no sustituyen esta validación síncrona.
+`QualityAssessment` emite `QualityResultsRecorded` y `WasteRecord` emite `ProductionWasteRecorded`. El handler de métricas consume ambos eventos. La ACL `ExternalProductionService` valida referencias mediante `ProductionContextFacade`. El rendimiento y la composición del arroz se consultan por separado.
 
 <p align="center">
-  <img src="assets/Images%20Chapter%204/Domain-Driven%20Software%20Architecture/design-level-event-storming-quality-yield-control.svg" alt="Design-Level Event Storming de Quality and Yield Control, historias US-11 a US-16" width="100%">
+  <img src="assets/Images%20Chapter%204/Domain-Driven%20Software%20Architecture/design-level-event-storming-quality-yield-control.svg" alt="Design-Level Event Storming de Quality and Yield Control con validación del registro productivo" width="100%">
 </p>
 
 **Figura: Design-Level Event Storming de Quality and Yield Control. Fuente: elaboración propia en PlantUML.**
 
+[Fuente PlantUML](assets/Images%20Chapter%204/Domain-Driven%20Software%20Architecture/design-level-event-storming-quality-yield-control.puml)
+
 #### Diagrama detallado de Asset and Maintenance Management
 
-El diagrama documenta las operaciones de maquinaria y mantenimiento de US-17 a US-21. El Técnico de Mantenimiento registra una máquina, cambia su estado y registra mantenimientos preventivos o correctivos. Cada Command actúa sobre `Machine` o `MaintenanceRecord` y produce el Domain Event correspondiente después de validar el cambio.
-
-Los mantenimientos preventivos y correctivos son decisiones iniciadas por el técnico; por ello, no se representan como Policies automáticas. `Machine Inventory and Status` y `Maintenance History` son Read Models consultados de manera independiente y no modifican los Aggregates.
+El técnico registra máquinas y mantenimientos preventivos o correctivos. Los comandos actúan sobre `Machine` o `MaintenanceRecord`. Los eventos de mantenimiento alimentan las proyecciones de métricas y el técnico puede consultar el historial.
 
 <p align="center">
   <img src="assets/Images%20Chapter%204/Domain-Driven%20Software%20Architecture/design-level-event-storming-asset-maintenance-management.svg" alt="Design-Level Event Storming de Asset and Maintenance Management" width="100%">
@@ -1813,11 +1815,11 @@ Los mantenimientos preventivos y correctivos son decisiones iniciadas por el té
 
 **Figura: Design-Level Event Storming de Asset and Maintenance Management. Fuente: elaboración propia en PlantUML.**
 
+[Fuente PlantUML](assets/Images%20Chapter%204/Domain-Driven%20Software%20Architecture/design-level-event-storming-asset-maintenance-management.puml)
+
 #### Diagrama detallado de Operational Intelligence
 
-El flujo comienza cuando una fuente de datos registra una lectura operacional. `OperationalReadingRecorded` activa una Policy que evalúa el criterio aplicable y emite automáticamente `DetectOperationalAnomaly`. Si se detecta una anomalía que requiere atención, `OperationalAnomalyDetected` activa una segunda Policy que emite `GenerateOperationalAlert` y puede producir `OperationalAlertGenerated`.
-
-Las Policies se muestran únicamente porque reaccionan a Domain Events y originan Commands automáticos. Las lecturas, el historial de anomalías, las alertas y las recomendaciones de mantenimiento son Read Models consultados por el Técnico de Mantenimiento y permanecen fuera del flujo de escritura.
+Un cliente autenticado registra una lectura mediante la API. Después del commit, `OperationalIntelligencePolicies` inicia la evaluación y, si se detecta una anomalía, la generación de la alerta. El adaptador entrega alertas por HTTP cuando está configurado. Los comandos de atención actualizan los estados de anomalías y alertas.
 
 <p align="center">
   <img src="assets/Images%20Chapter%204/Domain-Driven%20Software%20Architecture/design-level-event-storming-operational-intelligence.svg" alt="Design-Level Event Storming de Operational Intelligence" width="100%">
@@ -1825,9 +1827,11 @@ Las Policies se muestran únicamente porque reaccionan a Domain Events y origina
 
 **Figura: Design-Level Event Storming de Operational Intelligence. Fuente: elaboración propia en PlantUML.**
 
+[Fuente PlantUML](assets/Images%20Chapter%204/Domain-Driven%20Software%20Architecture/design-level-event-storming-operational-intelligence.puml)
+
 #### Diagrama detallado de Commercial Engagement
 
-El Visitante consulta el catálogo de planes y la propuesta de valor como Read Models. Cuando decide contactar a Vanguard, inicia `SubmitCommercialInquiry`; el Command actúa sobre `CommercialInquiry` y produce `CommercialInquirySubmitted`. No existe una Policy que cree automáticamente una cuenta, una suscripción o un tenant, porque ese flujo no forma parte del alcance confirmado.
+El visitante consulta los planes y puede dejar una solicitud comercial o reservar una compra y abrir Stripe Checkout. El backend confirma el pago mediante el webhook firmado y los datos recuperados de Stripe. El comprador completa el alta en IAM, que actualiza la compra mediante `PaidPurchaseFacade`. El administrador también puede gestionar la suscripción de su molino.
 
 <p align="center">
   <img src="assets/Images%20Chapter%204/Domain-Driven%20Software%20Architecture/design-level-event-storming-commercial-engagement.svg" alt="Design-Level Event Storming de Commercial Engagement" width="100%">
@@ -1835,9 +1839,11 @@ El Visitante consulta el catálogo de planes y la propuesta de valor como Read M
 
 **Figura: Design-Level Event Storming de Commercial Engagement. Fuente: elaboración propia en PlantUML.**
 
+[Fuente PlantUML](assets/Images%20Chapter%204/Domain-Driven%20Software%20Architecture/design-level-event-storming-commercial-engagement.puml)
+
 #### Diagrama detallado de Reporting and Analytics
 
-Reporting and Analytics funciona como un read side. Los Domain Events publicados por los bounded contexts operativos actualizan `Operational Summary`, `Production Report`, `Maintenance Report` y `Operational Trend`; posteriormente, el Administrador consulta esas proyecciones. La actualización de una proyección no se etiqueta como Policy porque no emite un Command de negocio ni modifica un Aggregate Root.
+Reporting consume `PublishedMetricEvent` de los contextos operativos. `ReportingDomainEventSubscriber` recupera el alcance del molino para actualizar `MetricProjection`. Los usuarios autorizados consultan el resumen, el detalle y las tendencias.
 
 <p align="center">
   <img src="assets/Images%20Chapter%204/Domain-Driven%20Software%20Architecture/design-level-event-storming-reporting-analytics.svg" alt="Design-Level Event Storming de Reporting and Analytics" width="100%">
@@ -1845,9 +1851,11 @@ Reporting and Analytics funciona como un read side. Los Domain Events publicados
 
 **Figura: Design-Level Event Storming de Reporting and Analytics. Fuente: elaboración propia en PlantUML.**
 
+[Fuente PlantUML](assets/Images%20Chapter%204/Domain-Driven%20Software%20Architecture/design-level-event-storming-reporting-analytics.puml)
+
 #### Diagrama detallado de Identity and Access Management
 
-El Administrador inicia el registro de usuarios y la asignación de roles, mientras que el Usuario de la Plataforma inicia la autenticación y la actualización de su perfil. Cada operación actúa sobre `User` y produce un Domain Event distinto. `Authorized Functions` y `User Profile` se representan como Read Models consultables; no son Policies porque no reaccionan a un evento para emitir un Command automático.
+El alta tras el pago crea al propietario y su primer molino. El inicio de sesión es un comando separado que devuelve un JWT. IAM gestiona el perfil y las membresías, y resuelve el rol para el molino seleccionado.
 
 <p align="center">
   <img src="assets/Images%20Chapter%204/Domain-Driven%20Software%20Architecture/design-level-event-storming-identity-access-management.svg" alt="Design-Level Event Storming de Identity and Access Management" width="100%">
@@ -1855,25 +1863,29 @@ El Administrador inicia el registro de usuarios y la asignación de roles, mient
 
 **Figura: Design-Level Event Storming de Identity and Access Management. Fuente: elaboración propia en PlantUML.**
 
+[Fuente PlantUML](assets/Images%20Chapter%204/Domain-Driven%20Software%20Architecture/design-level-event-storming-identity-access-management.puml)
+
 #### Aggregate boundaries and invariants
 
-Los límites se definieron aplicando cuatro criterios: cada Aggregate protege invariantes dentro de una transacción; debe mantenerse pequeño; las referencias hacia otros Aggregates se expresan mediante identificadores; y los cambios entre Aggregates o Bounded Contexts se propagan mediante Domain Events y consistencia eventual. Por ello, compartir el mismo dato físico no implica compartir la misma clase o el mismo Aggregate.
+Cada Aggregate protege sus invariantes dentro de una transacción. Los módulos intercambian identificadores y snapshots mediante fachadas o publican eventos internos, según el flujo.
 
 | Bounded Context | Aggregate Root | Invariantes y responsabilidad protegida | Referencias externas o entre Aggregates |
 |:--|:--|:--|:--|
-| Identity and Access Management | `User` | Correo único, cuenta válida, rol permitido y datos de perfil válidos. | No expone su objeto interno; los demás módulos reciben un principal autenticado y claims. |
+| Identity and Access Management | `User` | Validez de la cuenta, el perfil y las membresías. | La membresía vincula al usuario con el molino y su rol. |
+| Identity and Access Management | `Mill` | Creación y estado del molino. | Conserva el identificador del propietario. |
 | Production Management | `RawMaterialReception` | Fecha, proveedor, procedencia y cantidad obligatorios; la cantidad recibida debe ser válida. | Sin referencia directa a otro Aggregate. |
 | Production Management | `ProductionBatch` | Código de lote único y relación obligatoria con una recepción existente. | `RawMaterialReceptionId` local del contexto. |
 | Production Management | `ProductionRecord` | Datos productivos válidos, vínculo estable con el lote y actualización controlada. | `ProductionBatchId` local del contexto. |
 | Quality and Yield Control | `QualityAssessment` | Valores de calidad dentro de rangos permitidos y vínculo con producción. | `ProductionRecordId` propio de Quality, no el tipo interno de Production. |
 | Quality and Yield Control | `WasteRecord` | Cantidad no negativa y porcentaje calculable solo cuando existe una base válida. | `ProductionRecordId` propio de Quality. |
-| Quality and Yield Control | `QualityDeviation` | Solo existe cuando un indicador evaluado está fuera de su rango; conserva indicador, valor y fecha. | Referencias locales a la evaluación o registro que originó la desviación. |
 | Asset and Maintenance Management | `Machine` | Identificador único, datos obligatorios y estado operativo permitido. | No importa Aggregates de Operational Intelligence. |
 | Asset and Maintenance Management | `MaintenanceRecord` | Máquina obligatoria, tipo preventivo o correctivo, fecha, descripción y responsable válidos. | `MachineId` local; puede conservar un `AnomalyId` local como referencia informativa. |
 | Operational Intelligence | `OperationalReading` | Máquina, variable, valor y momento de medición obligatorios. | `MachineId` propio de Operational Intelligence. |
 | Operational Intelligence | `OperationalAnomaly` | Se crea únicamente cuando una lectura incumple un criterio definido; conserva variable, valor, fecha y estado. | `OperationalReadingId` local. |
 | Operational Intelligence | `Alert` | Toda alerta corresponde a una anomalía y mantiene una prioridad y estado de atención válidos. | `OperationalAnomalyId` local. |
-| Commercial Engagement | `CommercialInquiry` | Datos de contacto y consulta obligatorios y válidos. | Permanece independiente de IAM mientras no exista un flujo de onboarding confirmado. |
+| Commercial Engagement | `CommercialInquiry` | Datos de contacto y consulta válidos. | Solicitud comercial independiente del flujo de compra. |
+| Commercial Engagement | `PlanPurchase` | Estado de pago y registro de la compra. | IAM completa el alta mediante `PaidPurchaseFacade`. |
+| Commercial Engagement | `Subscription` | Estado, vigencia y beneficios del plan. | Vinculada al molino por su identificador. |
 
 #### Shared Kernel
 
@@ -1883,27 +1895,29 @@ El Shared Kernel no contiene identificadores, Aggregates, repositorios, servicio
 
 #### DDD Context Map
 
-El Context Map hace explícitas las relaciones estratégicas y las dependencias entre modelos dentro del monolito modular. Para facilitar su lectura, presenta primero los Core Subdomains, luego los Supporting Subdomains y finalmente el Generic Subdomain, sin repetir en cada línea los eventos que ya se detallan en la tabla.
+El Context Map muestra las dependencias del monolito modular. Las flechas de llamada apuntan del consumidor a la fachada. Las flechas de publicación apuntan al consumidor de las métricas.
 
-La leyenda utiliza una línea ámbar para la integración implementada `Supplier/Customer + fachada publicada + ACL consumidora` entre Production y Quality, líneas azules para `Customer/Supplier + Published Language` de las integraciones por eventos previstas, líneas oscuras desde IAM para `Open Host Service / Published Language`, una línea morada bidireccional para `Partnership + Published Language`, líneas doradas para el `Shared Kernel` y una línea gris punteada para `Separate Ways`. Así se evitan etiquetas repetidas y se mantiene el detalle contractual en la tabla siguiente.
+La leyenda distingue fachadas con ACL, consultas de beneficios del plan, publicación de métricas, tipos del Shared Kernel y contratos técnicos compartidos.
 
 <p align="center">
   <img src="assets/Images%20Chapter%204/Domain-Driven%20Software%20Architecture/context-map.svg" alt="DDD Context Map de Molinex" width="100%">
 </p>
 
+[Fuente PlantUML](assets/Images%20Chapter%204/Domain-Driven%20Software%20Architecture/context-map.puml)
+
 | Relación | Patrón | Contrato y decisión |
 |:--|:--|:--|
-| Commercial Engagement — IAM | Separate Ways | No existe todavía un contrato confirmado para convertir una solicitud comercial en suscripción, tenant o cuenta. |
-| IAM → módulos operativos | Open Host Service / Published Language | Los módulos reciben `AuthenticatedPrincipal` y claims de autorización; no importan el Aggregate `User`. |
-| Production Management → Quality and Yield Control | Supplier/Customer + Published Language + Anti-Corruption Layer | Implementado: Production publica `ProductionContextFacade` y `ProductionRecordSnapshot`; la ACL `ExternalProductionService` de Quality valida registros y lotes y convierte los IDs a `ProductionRecordId` local mediante llamadas Java síncronas. La flecha del Context Map indica proveedor → consumidor; en C4 la dependencia de llamada va de Quality → Production. |
+| Commercial Engagement e IAM | Fachadas y ACL | `CustomerIdentityFacade` y `PaidPurchaseFacade` conectan los módulos durante el alta tras el pago. |
+| IAM y Reporting | Alcance del molino | IAM aporta el contexto del molino en la solicitud y Reporting lo recupera al procesar métricas. |
+| Quality and Yield Control → Production Management | Fachada y ACL | `ExternalProductionService` consulta `ProductionContextFacade` y adapta `ProductionRecordSnapshot`. |
 | Production Management — Quality and Yield Control | Shared Kernel | Comparten únicamente `Weight` y `MeasurementUnit`. |
-| Quality and Yield Control → Operational Intelligence | Customer/Supplier + Published Language | `QualityDeviationIdentified` puede alimentar recomendaciones sin compartir el Aggregate `QualityDeviation`. |
-| Asset and Maintenance Management ↔ Operational Intelligence | Partnership + Published Language | Coordinan máquinas, anomalías y mantenimiento mediante eventos e identificadores locales. |
-| Módulos operativos → Reporting and Analytics | Customer/Supplier + Published Language | Reporting consume eventos publicados y construye sus propias proyecciones; no consulta directamente los repositorios de los módulos productores. |
+| Módulos operativos y Reporting → Commercial Engagement | Fachada y adaptadores de acceso | Consultan los beneficios activos del plan mediante `CommercialContextFacade`. |
+| Operational Intelligence → Asset and Maintenance Management | Fachada y ACL | Consulta el contexto de la máquina mediante `AssetContextFacade`. |
+| Módulos operativos → Reporting and Analytics | Publicación de eventos | Los handlers de métricas publican `PublishedMetricEvent` y Reporting actualiza las proyecciones por molino. |
 
-La combinación de referencias locales, Published Language y proyecciones permite que cada Bounded Context evolucione sin compartir sus Aggregate Roots. La integración Quality → Production ya utiliza una llamada Java en proceso a una fachada, protegida por la ACL consumidora. Las relaciones por eventos con Operational Intelligence y Reporting and Analytics corresponden al diseño objetivo; no se presentan como integraciones implementadas en el backend revisado. Tanto las llamadas internas como los eventos previstos son compatibles con el monolito modular y no requieren comunicación HTTP entre módulos.
+Las fachadas se invocan de forma síncrona dentro del backend. Los eventos de métricas circulan en el mismo proceso y Reporting actualiza sus proyecciones después del commit.
 
-Los sistemas externos planificados no constituyen Bounded Contexts. `Operational Intelligence` traducirá las mediciones provenientes de `Rice Mill Sensor Gateway` mediante un adaptador que proteja su modelo de dominio, mientras que `Identity and Access Management` y `Operational Intelligence` utilizarán un puerto de notificaciones para desacoplarse de `Notification Delivery Service`.
+Un cliente de sensores registra mediciones por REST. El adaptador HTTP entrega alertas cuando se configura un receptor. Stripe participa en el flujo comercial mediante Checkout y webhooks.
 
 #### Decisiones de diseño de la sesión
 
@@ -1911,25 +1925,25 @@ La sesión partió de los hotspots del Big Picture Event Storming (2.4) y de las
 
 | Hotspot (2.4) | Decisión del equipo | Estado |
 |:--|:--|:--|
-| Origen de las variables operativas | `RecordOperationalVariable` registra las variables y un adaptador traduce las mediciones del `Rice Mill Sensor Gateway`, de modo que el dominio no dependa del sensor. | Parcial: falta definir quién registra los valores y con qué frecuencia. |
-| Criterios y umbrales de evaluación | `OperationalAnomaly` solo se crea cuando una lectura incumple un criterio definido. | Abierto: faltan responsables, alcance por máquina y posibilidad de configuración. |
-| Ciclo de vida de alertas | `Alert` es un Aggregate propio, siempre ligado a una anomalía y con prioridad y estado de atención válidos. | Parcial: faltan los estados concretos, los responsables y las condiciones de cierre. |
-| Contratación y tenancy del SaaS | No se crea el contexto `Subscriptions`. `Commercial Engagement` queda separado de `Identity and Access Management` (Separate Ways) hasta que exista un flujo de alta confirmado. | Resuelto para este alcance. |
-| Corrección de información productiva | `UpdateProductionInformation` publica `ProductionInformationUpdated` para que `Quality and Yield Control` y `Reporting and Analytics` reaccionen sin compartir el Aggregate. | Parcial: faltan la auditoría, los permisos y las reglas de recálculo. |
-| Persistencia y exportación de reportes | `Reporting and Analytics` es un read side con proyecciones propias y no define Aggregate Roots. | Resuelto por ahora. Se revisará si se exige almacenar, versionar o aprobar reportes. |
+| Origen de las variables operativas | Los clientes autenticados ingresan lecturas mediante `RegisterOperationalReading`. | REST implementado. La frecuencia depende del cliente. |
+| Criterios y umbrales de evaluación | Los criterios configurados determinan cuándo se crea una `OperationalAnomaly`. | Implementado. |
+| Ciclo de vida de alertas | La alerta se vincula con una anomalía y el técnico puede confirmar su recepción o cerrarla. | Implementado. |
+| Contratación y tenancy del SaaS | Commercial administra el pago y las suscripciones. IAM da de alta al propietario y al molino y controla las membresías. | Implementado en el flujo local con Stripe sandbox. |
+| Corrección de información productiva | El comando genera un evento de actualización. Quality consulta registros mediante la fachada y Reporting recibe métricas. | Implementado. |
+| Persistencia y exportación de reportes | Reporting guarda proyecciones de métricas por molino para responder consultas. | Proyecciones implementadas. |
 
 | Decisión estructural | Motivo |
 |:--|:--|
 | Los Bounded Contexts se implementan como módulos de un monolito modular con un único backend desplegable. | El análisis no presupone microservicios, y cada módulo conserva su modelo sin acceder a los Aggregates de otro contexto. |
 | `Profiles` se incluye dentro de `Identity and Access Management`. | La información de perfil forma parte del ciclo de vida del `User`. |
 | `Shared` no es un Bounded Context; solo se comparte un Shared Kernel con `Weight` y `MeasurementUnit`. | Production y Quality usan la misma magnitud, pero el Shared Kernel no incluye identificadores, Aggregates, repositorios, servicios de infraestructura ni clases base. |
-| Los Aggregates son pequeños, se referencian por identificador local y se sincronizan con consistencia eventual. | Cada Aggregate protege sus invariantes dentro de una transacción. Compartir el mismo dato físico no implica compartir la misma clase. |
-| Los módulos se comunican con eventos internos en memoria, sin broker de mensajería. | El sistema es un monolito modular y no necesita HTTP ni mensajería entre módulos. |
-| Los sistemas externos quedan fuera del dominio, detrás de adaptadores y puertos. | `Rice Mill Sensor Gateway` y `Notification Delivery Service` no son Bounded Contexts; un adaptador y un puerto protegen el modelo de dominio. |
+| Los Aggregates se referencian por identificador. | Las fachadas y los eventos internos comunican los contextos. |
+| Los módulos se comunican mediante fachadas Java y eventos internos de Spring. | Las consultas síncronas y las proyecciones funcionan dentro del monolito. |
+| Los sistemas externos se conectan en los límites del backend. | Lecturas REST, adaptador de pagos y receptor HTTP de alertas. |
 
 #### Trazabilidad con las User Stories
 
-Las tablas vinculan cada comando, consulta y flujo entre contextos con las User Stories (US) y Technical Stories (TS) del Product Backlog. Las historias TS-01 a TS-04 exponen mediante la RESTful API los mismos casos de uso.
+Las tablas conservan la trazabilidad con el backlog original. Las entradas identificadas como diseño inicial corresponden a ese backlog y las demás describen los contratos de los diagramas actuales cuando existe una correspondencia.
 
 La primera tabla relaciona cada comando con el Domain Event que produce y con las historias que lo sustentan.
 
@@ -1938,7 +1952,7 @@ La primera tabla relaciona cada comando con el Domain Event que produce y con la
 | `Commercial Engagement` | `SubmitCommercialInquiry` | `CommercialInquirySubmitted` | US-36 |
 | `Identity and Access Management` | `RegisterUser` | `UserRegistered` | US-01 |
 | `Identity and Access Management` | `AuthenticateUser` | `UserAuthenticated` | US-02 |
-| `Identity and Access Management` | `AssignRole` | `RoleAssigned` | US-03 |
+| `Identity and Access Management` | `ChangeUserRole` | `UserRoleChanged` | US-03 |
 | `Identity and Access Management` | `UpdateUserProfile` | `UserProfileUpdated` | US-04 |
 | `Production Management` | `RecordRawMaterialReception` | `RawMaterialReceptionRecorded` | US-05, TS-01 |
 | `Production Management` | `RegisterProductionBatch` | `ProductionBatchRegistered` | US-06, TS-01 |
@@ -1946,11 +1960,11 @@ La primera tabla relaciona cada comando con el Domain Event que produce y con la
 | `Production Management` | `UpdateProductionInformation` | `ProductionInformationUpdated` | US-10, TS-01 |
 | `Quality and Yield Control` | `RecordQualityResults` | `QualityResultsRecorded` | US-11 |
 | `Quality and Yield Control` | `RecordProductionWaste` | `ProductionWasteRecorded` | US-14 |
-| `Quality and Yield Control` | `IdentifyQualityDeviation` | `QualityDeviationIdentified` | US-16 |
+| `Quality and Yield Control` | `IdentifyQualityDeviation` (diseño inicial) | `QualityDeviationIdentified` (diseño inicial) | US-16 |
 | `Asset and Maintenance Management` | `RegisterMachine` | `MachineRegistered` | US-17 |
 | `Asset and Maintenance Management` | `RecordPreventiveMaintenance` | `PreventiveMaintenanceRecorded` | US-19, TS-03 |
 | `Asset and Maintenance Management` | `RecordCorrectiveMaintenance` | `CorrectiveMaintenanceRecorded` | US-20, TS-03 |
-| `Operational Intelligence` | `RecordOperationalVariable` | `OperationalVariableRecorded` | Sin historia explícita (ver brecha 1) |
+| `Operational Intelligence` | `RegisterOperationalReading` | `OperationalReadingRecorded` | US-22 y US-23 cubren la consulta y evaluación en el backlog. |
 | `Operational Intelligence` | `DetectOperationalAnomaly` | `OperationalAnomalyDetected` | US-23 |
 | `Operational Intelligence` | `GenerateOperationalAlert` | `OperationalAlertGenerated` | US-24 (la historia presupone que el sistema genera las alertas) |
 
@@ -1971,19 +1985,17 @@ Los flujos entre Bounded Contexts del Context Map también se apoyan en historia
 | Flujo entre contextos | Contrato o evento | User Stories involucradas |
 |:--|:--|:--|
 | `Identity and Access Management` hacia los módulos operativos | `AuthenticatedPrincipal` y claims de autorización | US-02 y US-03; condición de acceso de TS-01 a TS-04 |
-| `Production Management` hacia `Quality and Yield Control` | `ProductionInformationRecorded` y `ProductionInformationUpdated` | US-07 y US-10 originan el flujo; US-11 y US-14 lo usan al vincular calidad y merma con el proceso |
-| `Quality and Yield Control` hacia `Operational Intelligence` | `QualityDeviationIdentified` | US-16 origina el flujo y puede alimentar las recomendaciones de US-26 |
-| `Asset and Maintenance Management` y `Operational Intelligence` | Eventos e identificadores locales de máquina y anomalía | US-20 y US-21 se coordinan con US-23 y US-25 |
-| Módulos operativos hacia `Reporting and Analytics` | Eventos publicados | US-05 a US-26 aportan los datos; US-27 a US-30 los consumen |
-| `Commercial Engagement` y `Identity and Access Management` | Separate Ways, sin contrato | US-36 no crea cuenta, tenant ni suscripción |
+| `Quality and Yield Control` hacia `Production Management` | `ProductionContextFacade` | US-07 y US-10 documentan los registros. US-11 y US-14 los validan al registrar calidad y merma. |
+| `Quality and Yield Control` hacia `Operational Intelligence` (diseño inicial) | `QualityDeviationIdentified` (diseño inicial) | US-16 y US-26 |
+| `Operational Intelligence` hacia `Asset and Maintenance Management` | `AssetContextFacade` | US-20, US-21, US-23 y US-25 |
+| Módulos operativos hacia `Reporting and Analytics` | `PublishedMetricEvent` | US-05 a US-26 aportan datos y US-27 a US-30 los consultan. |
+| `Commercial Engagement` y `Identity and Access Management` | `CustomerIdentityFacade` y `PaidPurchaseFacade` | US-36 conserva el flujo de contacto. Las fachadas cubren el alta posterior a la compra. |
 
-Con estas tablas, las 36 User Stories y las 4 Technical Stories quedan cubiertas al menos una vez. La trazabilidad también dejó tres brechas:
+La implementación actual amplía tres flujos del backlog original.
 
-1. `RecordOperationalVariable` no tiene historia explícita. US-22 solo consulta variables y US-23 las evalúa, pero ninguna historia define quién registra la variable ni cómo llegan las mediciones.
-2. TS-04 exige actualizar el estado de una anomalía o alerta, pero el modelo no incluye un comando para ese cambio.
-3. US-24 da por hecho que las alertas ya fueron generadas, y `GenerateOperationalAlert` no tiene un criterio de aceptación propio.
-
-Las dos primeras dependen de los hotspots "Origen de las variables operativas" y "Ciclo de vida de alertas", que siguen abiertos en la sección 2.4. Conviene cerrarlas con nuevas historias o criterios de aceptación antes de implementar esos flujos.
+1. `RegisterOperationalReading` cubre el ingreso de lecturas. US-22 y US-23 describen su consulta y evaluación.
+2. `AcknowledgeAnomaly`, `ResolveAnomaly` y `AttendAlert` cubren las transiciones de estado mencionadas en TS-04.
+3. `GenerateOperationalAlert` responde a una anomalía detectada. US-24 se centra en consultar las alertas.
 
 ### 4.6.2 Software Architecture Context Diagram
 

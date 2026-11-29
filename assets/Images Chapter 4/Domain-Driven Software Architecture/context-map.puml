@@ -1,79 +1,52 @@
 @startuml
+title Molinex - DDD Context Map
+caption Context dependencies in the Spring Boot modular monolith
+top to bottom direction
 skinparam backgroundColor #F7FAFC
 skinparam defaultFontName Arial
 skinparam defaultFontSize 13
 skinparam shadowing false
-skinparam linetype ortho
-skinparam ArrowColor #334E68
-skinparam ArrowThickness 1.4
-skinparam RectangleBorderColor #486581
-skinparam RectangleFontColor #102A43
+skinparam defaultTextAlignment center
 skinparam rectangle {
   RoundCorner 12
   Padding 12
 }
 
-title Molinex - DDD Context Map
-caption Strategic model relationships inside the modular monolith
+rectangle "Production Management\n<<Core>>" as production #D8F0DF
+rectangle "Quality and Yield Control\n<<Core>>" as quality #D8F0DF
+rectangle "Operational Intelligence\n<<Core>>" as intelligence #D8F0DF
+rectangle "Asset and Maintenance Management\n<<Core>>" as assets #D8F0DF
+rectangle "Production-Quality Shared Kernel\nWeight and MeasurementUnit" as kernel #FFE27A
+rectangle "Commercial Engagement\n<<Supporting>>" as commercial #E8EEF5
+rectangle "Reporting and Analytics\n<<Supporting / Read Side>>" as reporting #E8EEF5
+rectangle "Identity and Access Management\n<<Generic>>" as iam #E8EEF5
+rectangle "Shared infrastructure and contracts\nCurrentMillContext / PublishedMetricEvent" as shared #DCE9F5
 
-top to bottom direction
+quality -[#A66D29]-> production : production snapshots
+intelligence -[#A66D29]-> assets : machine context
+iam -[#A66D29]-> commercial : PaidPurchaseFacade
+commercial -[#A66D29]-> iam : CustomerIdentityFacade
+production -[#997015]- kernel
+quality -[#997015]- kernel
+production -[#485C79]-> commercial : plan entitlements
+quality -[#485C79]-> commercial : plan entitlements
+assets -[#485C79]-> commercial : plan entitlements
+intelligence -[#485C79]-> commercial : plan entitlements
+reporting -[#485C79]-> commercial : plan entitlements
 
-rectangle "Production Management\n<<Core Subdomain>>" as production #D8F0DF
-rectangle "Quality and Yield Control\n<<Core Subdomain>>" as quality #D8F0DF
-rectangle "Operational Intelligence\n<<Core Subdomain>>" as intelligence #D8F0DF
-rectangle "Asset and Maintenance Management\n<<Core Subdomain>>" as maintenance #D8F0DF
-
-rectangle "Production-Quality Shared Kernel\nWeight · MeasurementUnit" as shared_kernel #FFE27A
-rectangle "Commercial Engagement\n<<Supporting Subdomain>>" as commercial #E8EEF5
-rectangle "Reporting and Analytics\n<<Supporting Subdomain / Read Side>>" as reporting #E8EEF5
-rectangle "Identity and Access Management\n<<Generic Subdomain>>" as iam #E8EEF5
-
-' Core collaboration: upstream to downstream.
-production -[#A66D29]right-> quality
-quality -[#2F6B9A]right-> intelligence
-intelligence <-[#7A5195]right-> maintenance
-
-' Deliberately small Shared Kernel owned only by Production and Quality.
-production -[#C69214]down- shared_kernel
-quality -[#C69214]down- shared_kernel
-
-' IAM publishes one authorization contract to every consuming context.
-iam -[#334E68]up-> production
-iam -[#334E68]up-> quality
-iam -[#334E68]up-> intelligence
-iam -[#334E68]up-> maintenance
-iam -[#334E68]up-> reporting
-
-' Reporting consumes published events and builds independent projections.
-production -[#2F6B9A]down-> reporting
-quality -[#2F6B9A]down-> reporting
-intelligence -[#2F6B9A]down-> reporting
-maintenance -[#2F6B9A]down-> reporting
-
-' Commercial onboarding is intentionally independent from IAM.
-commercial .[#7B8794]down. iam
-
-' Stable reading order: supporting/generic, core, shared/read side.
-production -[hidden]right-> quality
-quality -[hidden]right-> intelligence
-intelligence -[hidden]right-> maintenance
-shared_kernel -[hidden]right-> commercial
-commercial -[hidden]right-> reporting
-quality -[hidden]down-> shared_kernel
-intelligence -[hidden]down-> reporting
-reporting -[hidden]down-> iam
+production -[#2F6B9A]-> reporting : metrics
+quality -[#2F6B9A]-> reporting : metrics
+assets -[#2F6B9A]-> reporting : metrics
+intelligence -[#2F6B9A]-> reporting : metrics
+iam .[#687B91].> shared : supplies request mill context
+reporting .[#687B91].> shared : restores event mill context
 
 legend bottom
-|= Color / notation |= Meaning |
-|<#D8F0DF>| Core Subdomain |
-|<#E8EEF5>| Supporting or Generic Subdomain |
-|<#FFE27A>| Shared Kernel |
-| Amber directed line | Implemented: Supplier/Customer + published facade + consumer ACL |
-| Implemented contract | ProductionContextFacade / ExternalProductionService (ACL) |
-| Blue directed line | Customer/Supplier + Published Language (target event integrations) |
-| Dark directed line from IAM | Open Host Service / Published Language |
-| Purple bidirectional line | Partnership + Published Language |
-| Gold line | Shared Kernel |
-| Gray dotted line | Separate Ways; no integration contract |
+|= Notation |= Meaning |
+| Amber | Consumer calls a published facade via an application ACL |
+| Slate | Consumer uses CommercialContextFacade through a local access adapter |
+| Blue | Producer publishes PublishedMetricEvent for the Reporting read side |
+| Gold | Production and Quality share domain value types |
+| Dotted | Shared application contract |
 endlegend
 @enduml

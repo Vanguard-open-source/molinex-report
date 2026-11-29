@@ -1,11 +1,10 @@
 @startuml
-title Production Management — Detailed Design-Level Event Storming
+title Production Management - Detailed Design-Level Event Storming
 left to right direction
 skinparam backgroundColor #F7FAFC
 skinparam defaultFontName Arial
 skinparam defaultFontSize 12
 skinparam shadowing false
-skinparam linetype ortho
 skinparam ArrowColor #334E68
 skinparam ArrowThickness 1.3
 skinparam packageStyle rectangle
@@ -14,66 +13,55 @@ skinparam rectangle {
   Padding 8
 }
 
-rectangle "Production\nOperator" as operator #FFF3A6
-rectangle "Administrator" as administrator #FFF3A6
-
-package "Production Management · Core Subdomain" #E6F4EA {
-  rectangle "Record Raw Material\nReception" as cmdReception #A9C7F7
-  rectangle "RawMaterialReception" as aggReception #FFE27A
-  rectangle "RawMaterialReception\nRecorded" as evtReception #FFB26B
-
-  rectangle "Register Production\nBatch" as cmdBatch #A9C7F7
-  rectangle "ProductionBatch" as aggBatch #FFE27A
-  rectangle "ProductionBatch\nRegistered" as evtBatch #FFB26B
-
-  rectangle "Record Production\nInformation" as cmdRecord #A9C7F7
-  rectangle "ProductionRecord" as aggRecord #FFE27A
-  rectangle "ProductionInformation\nRecorded" as evtRecorded #FFB26B
-
-  rectangle "Update Production\nInformation" as cmdUpdate #A9C7F7
-  rectangle "ProductionInformation\nUpdated" as evtUpdated #FFB26B
-
-  rectangle "Production Processes" as readProcesses #B9D98A
-  rectangle "Production History" as readHistory #B9D98A
+package "Production Management - Core" as bc_production #F1F5F9 {
+  rectangle "Production operator" as operator #FFF3A6
+  rectangle "RecordRawMaterial\nReceptionCommand" as receive #A9C7F7
+  rectangle "RawMaterialReception" as reception #FFE27A
+  rectangle "RawMaterialReception\nRecorded" as receivingRecorded #FFB26B
+  rectangle "RegisterProduction\nBatchCommand" as registerBatch #A9C7F7
+  rectangle "ProductionBatch" as batch #FFE27A
+  rectangle "ProductionBatchRegistered" as batchRegistered #FFB26B
+  rectangle "RecordProduction\nInformationCommand" as recordProduction #A9C7F7
+  rectangle "UpdateProduction\nInformationCommand" as updateProduction #A9C7F7
+  rectangle "ProductionRecord" as productionRecord #FFE27A
+  rectangle "ProductionInformation\nRecorded" as productionRecorded #FFB26B
+  rectangle "ProductionInformation\nUpdated" as productionUpdated #FFB26B
+  rectangle "ProductionMetrics\nEventHandler" as productionMetrics #D9C3F0
+  rectangle "ProductionInformation\nEventHandler" as productionInformation #D9C3F0
+  rectangle "ProductionInformationRecordedIntegrationEvent\n/ ProductionInformationUpdatedIntegrationEvent" as productionChange #F8CDA9
+  rectangle "Production history\nand traceability" as history #B9D98A
 }
 
-operator --> cmdReception
-cmdReception --> aggReception
-aggReception --> evtReception
-
-operator --> cmdBatch
-cmdBatch --> aggBatch
-aggBatch --> evtBatch
-
-operator --> cmdRecord
-cmdRecord --> aggRecord
-aggRecord --> evtRecorded
-
-operator --> cmdUpdate
-cmdUpdate --> aggRecord
-aggRecord --> evtUpdated
-
-operator ..> readProcesses : queries
-administrator ..> readHistory : queries
-
-cmdReception -[hidden]down-> cmdBatch
-cmdBatch -[hidden]down-> cmdRecord
-cmdRecord -[hidden]down-> cmdUpdate
-cmdUpdate -[hidden]down-> readProcesses
-readProcesses -[hidden]right-> readHistory
-
-note bottom of aggBatch
-  The batch code is unique and the referenced
-  reception must exist. Rejected commands do
-  not change the aggregate or emit an event.
-end note
+operator --> receive
+operator --> registerBatch
+operator --> recordProduction
+operator --> updateProduction
+receive --> reception
+reception --> receivingRecorded
+registerBatch --> batch
+batch --> batchRegistered
+recordProduction --> productionRecord
+updateProduction --> productionRecord
+productionRecord --> productionRecorded : create
+productionRecord --> productionUpdated : edit
+productionRecorded --> productionMetrics : before commit
+productionUpdated --> productionMetrics : before commit
+productionRecorded --> productionInformation : after commit
+productionUpdated --> productionInformation : after commit
+productionInformation --> productionChange
+operator --> history : queries
 
 legend bottom
-|= Color |= EventStorming element |
+|= Color |= Event Storming element |
 |<#FFF3A6>| Actor |
 |<#A9C7F7>| Command |
-|<#FFE27A>| Aggregate Root |
-|<#FFB26B>| Domain Event |
-|<#B9D98A>| Read Model |
+|<#FFE27A>| Aggregate |
+|<#FFB26B>| Published domain event |
+|<#D9C3F0>| Application policy / coordinator |
+|<#B9D98A>| Read model / query result |
+|<#F8CDA9>| Published integration event (Spring) |
 endlegend
+
+' ProductionInformationEventHandler publishes integration events; ProductionMetricsEventHandler publishes reporting metrics.
+' ProductionContextFacade exposes a synchronous snapshot to Quality.
 @enduml
