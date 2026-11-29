@@ -2364,15 +2364,15 @@ El diagrama representa el diseño objetivo del bounded context **Identity and Ac
 
 ##### Identity and Access Management Frontend Class Diagram
 
-El diagrama representa el diseño objetivo del bounded context **Identity and Access Management** para el frontend Angular. `IdentityAccessStore` conserva mediante Signals la sesión autenticada y los usuarios, coordina los comandos de acceso y registro, y utiliza `TokenStorage` para persistir el token. `IamApi`, los assemblers, el guard y el interceptor aíslan las responsabilidades de comunicación, transformación y protección de rutas.
-
-`User` es el Aggregate Root y encapsula su identidad, correo, perfil, rol y estado mediante tipos del dominio. `UserId` contiene un `number`, en correspondencia con identificadores `Long` y columnas `BIGINT`. `AuthenticatedSession` permanece como Value Object del contexto y referencia al usuario por identidad; las credenciales aparecen como datos primitivos únicamente en Commands y Resources de las fronteras de aplicación e infraestructura.
+`IamStore`, `MillsStore` y `TeamStore` coordinan la cuenta, los molinos y el equipo del molino. `IamApi` comunica estas operaciones al backend. Los guards y el interceptor aplican los requisitos de sesión y acceso a las rutas privadas.
 
 <p align="center">
   <img src="assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/frontend-identity-access-management-class-diagram.svg" alt="Identity and Access Management Frontend Class Diagram" width="100%">
 </p>
 
 **Figura: Identity and Access Management Frontend Class Diagram. Fuente: elaboración propia en PlantUML.**
+
+[Fuente PlantUML](assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/frontend-identity-access-management-class-diagram.puml)
 
 #### Backend Shared Components Class Diagram
 
