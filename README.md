@@ -3345,6 +3345,37 @@ Las comprobaciones se ejecutaron sobre copias locales de las revisiones anterior
 
 La comprobación E-S4-12 utiliza exclusivamente datos sintéticos y una base nueva dentro del área de trabajo; Stripe permanece deshabilitado. La combinación de E-S4-05 y E-S4-12 acredita por separado el comportamiento del formulario ante errores y la persistencia real del transporte local. La comprobación del formulario publicado contra su API queda condicionada a la publicación de la landing candidata y a la aceptación del equipo.
 
+#### 5.2.4.6 Services Documentation Evidence for Sprint Review
+
+El 29-11-2026, aproximadamente a las 14:20 (America/Lima), se consultaron los servicios públicos mediante solicitudes de lectura y preflight. [public-http-checks.json](assets/evidence/sprint4/public-http-checks.json) conserva fecha, URL, método, HTTP, tipo de contenido, cabeceras relevantes y SHA-256 del cuerpo recibido. El [OpenAPI público conservado](assets/evidence/sprint4/openapi-public.json), evidencia E-S4-07, declara **OpenAPI 3.1.0, 59 rutas y 73 operaciones**. Su `info.version` es `v0`: ese metadato no identifica por sí solo la versión Maven 2.0.0 ni el commit desplegado.
+
+| Contexto / flujo | Contrato público observado | Acceso y respuestas documentadas |
+| --- | --- | --- |
+| Comercial / contacto | `POST /api/v1/commercial-inquiries` | Público; 201, 400 y 500. El recurso confirmado incluye ID; el transporte y persistencia locales se comprobaron en E-S4-12. |
+| Comercial / planes | `GET /api/v1/plans` | Público; 200, 400 y 500. La [respuesta pública guardada](assets/evidence/sprint4/public-plans.json) presenta los planes y sus condiciones; solo prueba lectura. |
+| Comercial / compra | `POST /api/v1/purchases` y recursos de recuperación | Contrato con recuperación de compra; 201, 400, 404, 409, 422, 503 y 500. No se iniciaron compras o pagos públicos en esta revisión. |
+| IAM | `POST /api/v1/tokens`, molinos y membresías | El contrato distingue acceso público a tokens de operaciones protegidas; no se publican credenciales ni tokens en las evidencias. |
+| Producción | Recepciones, lotes, registros e historial | Operaciones descritas en OpenAPI y cubiertas localmente en E-S4-04; no se crearon registros públicos. |
+| Calidad | Resultados, merma, indicadores y composición | Consultas y registros con restricciones documentadas; pruebas de ausencia de datos y fuentes en E-S4-04. |
+| Activos | `GET /api/v1/machines/{id}/status`, historial y mantenimiento | Bearer; la consulta de estado documenta 200, 400, 404, 500, 403 y 401. |
+| Inteligencia y reportes | Lecturas operativas, anomalías, alertas, recomendaciones y `GET /api/v1/reports/summary` | Endpoints protegidos; filtros, permisos y datos por molino se verificaron en las suites locales, no mediante una cuenta productiva. |
+
+E-S4-08 registra HTTP 200 para GET de planes y OPTIONS de contacto, con `Origin: https://vanguard-open-source.github.io`, método solicitado POST y cabecera `content-type`. El preflight respondió `Access-Control-Allow-Origin: *`, métodos `GET,POST,PUT,DELETE,OPTIONS` y la cabecera solicitada. Esto acredita la negociación para ese origen y método, sin demostrar que el formulario publicado haya enviado o persistido datos. E-S4-07 registra también HTTP 200 para Swagger UI.
+
+El recuento de operaciones se obtuvo de las claves HTTP de `paths` en el documento descargado. Los esquemas, códigos y seguridad pueden revisarse en el archivo conservado; se distinguen de la versión histórica de 21 rutas y 29 operaciones del Sprint 3.
+
+#### 5.2.4.7 Software Deployment Evidence for Sprint Review
+
+La revisión consultó los despliegues existentes y no publicó aplicaciones, releases ni tags. La evidencia de una URL disponible, el código integrado y el identificador de un artefacto desplegado son datos diferentes.
+
+| Código | Producto y entorno público | Resultado del 29-11-2026 | Relación con la revisión fuente |
+| --- | --- | --- | --- |
+| E-S4-07 / E-S4-08 | [Backend Azure / Swagger](https://molinex-platform-backend-vanguard.azurewebsites.net/swagger-ui/index.html), [OpenAPI](https://molinex-platform-backend-vanguard.azurewebsites.net/v3/api-docs) y catálogo `/api/v1/plans` | HTTP 200 en los tres recursos; contrato de 73 operaciones | El repositorio está en 2.0.0, pero OpenAPI declara `v0`; falta un SHA/digest verificable que vincule exactamente el proceso público con E-S4-01. No se reutiliza como digest actual el de la release histórica 1.0.0. |
+| E-S4-09 | [Angular en Azure Static Web Apps](https://lemon-meadow-06ea8a41e.1.azurestaticapps.net/) | HTTP 200; cabecera `Last-Modified: Sun, 29 Nov 2026 13:52:54 GMT` | La compilación local de 3.0.0 pasó; la respuesta pública por sí sola no prueba identidad binaria con `011e1ff` ni todos los flujos de aceptación. |
+| E-S4-10 | [Landing Page en GitHub Pages](https://vanguard-open-source.github.io/molinex-website/) | HTTP 200; `Last-Modified: Mon, 05 Oct 2026 18:18:03 GMT`; el HTML no carga `landing-api.js`, `contact.js` ni `media.js` | main sigue en `32dd6e3`, mientras develop está en `1aa0bb2`. El candidato nuevo está integrado y probado localmente; no está acreditada su publicación en esta URL. |
+
+Para el traspaso a Luisa se registra como terminado el trabajo documental y las verificaciones ejecutadas, manteniendo Done como estado de implementación declarado por el equipo. La aceptación del despliegue de la landing candidata requiere una evidencia posterior del responsable de publicación. La identificación exacta del backend y del frontend desplegados también debe adjuntarse si el criterio de aceptación exige reproducir una versión concreta. Estas diferencias no se ocultan bajo una captura ni un HTTP 200.
+
 ## 5.3 Validation Interviews
 ### 5.3.1 Diseño de Entrevistas
 #### Objetivo general
