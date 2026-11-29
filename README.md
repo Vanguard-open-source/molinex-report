@@ -2196,15 +2196,15 @@ Cada Bounded Context reúne sus diagramas de clases de backend y frontend. El or
 
 ##### Production Management Backend Class Diagram
 
-El diagrama representa el diseño objetivo del bounded context **Production Management** para el backend Java con Spring Boot. La capa `interfaces.rest` expone recursos y assemblers REST; `application` separa comandos y consultas mediante CQRS; `domain` mantiene Aggregates, Value Objects, eventos y contratos de repositorio sin dependencias de JPA; e `infrastructure.persistence.jpa` implementa entidades de persistencia, mappers, repositorios Spring Data y adapters.
-
-`RawMaterialReception`, `ProductionBatch` y `ProductionRecord` son Aggregates independientes. Un lote conserva un `RawMaterialReceptionId` y un registro productivo conserva un `ProductionBatchId`; ninguno contiene otro Aggregate Root. Sus identificadores de dominio encapsulan `Long`, mientras que las entidades de persistencia los mapean a columnas MySQL `BIGINT`. `Weight` y `MeasurementUnit` pertenecen al Shared Kernel acordado con Quality and Yield Control. La integración implementada añade `ProductionContextFacade`, `ProductionRecordSnapshot` y `ProductionContextFacadeImpl`, junto con sus dependencias reales `ProductionRecordQueryService` y `ProductionBatchQueryService`. La fachada devuelve datos publicados con IDs primitivos y no expone los Aggregates.
+Los controllers delegan los comandos y consultas a los servicios de aplicación. El diagrama muestra las recepciones, los lotes y los registros como Aggregates separados, sus entidades JPA y la fachada que publica snapshots para Quality. `ProductionMetricsEventHandler` transforma eventos productivos en métricas.
 
 <p align="center">
   <img src="assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/backend-production-management-class-diagram.svg" alt="Production Management Backend Class Diagram" width="100%">
 </p>
 
 **Figura: Production Management Backend Class Diagram. Fuente: elaboración propia en PlantUML.**
+
+[Fuente PlantUML](assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/backend-production-management-class-diagram.puml)
 
 ##### Production Management Frontend Class Diagram
 
