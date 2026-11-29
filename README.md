@@ -2300,15 +2300,15 @@ El diagrama representa el diseño objetivo del bounded context **Operational Int
 
 ##### Commercial Engagement Backend Class Diagram
 
-El diagrama representa el diseño objetivo del bounded context **Commercial Engagement** para el backend Java con Spring Boot. Los controllers REST delegan comandos y consultas en servicios de aplicación; el dominio conserva el Aggregate y sus Value Objects sin dependencias JPA; el repository adapter traduce hacia una entidad de persistencia separada; y el catálogo comercial se obtiene mediante un puerto de consulta para no acoplar el dominio a su fuente de configuración.
-
-`CommercialInquiry` es el único Aggregate Root transaccional. Su identificador encapsula un `Long` y se almacena como `BIGINT` en MySQL. Los planes y la propuesta de valor se mantienen como modelos de lectura porque el alcance no confirma contratación, pago ni activación de suscripciones.
+Commercial reúne `CommercialInquiry`, `PlanPurchase` y `Subscription`. Los controllers y servicios coordinan el catálogo, la compra previa al registro, los beneficios del plan y los webhooks de Stripe. `PaidPurchaseFacade` enlaza la compra pagada con el alta del propietario en IAM.
 
 <p align="center">
   <img src="assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/backend-commercial-engagement-class-diagram.svg" alt="Commercial Engagement Backend Class Diagram" width="100%">
 </p>
 
 **Figura: Commercial Engagement Backend Class Diagram. Fuente: elaboración propia en PlantUML.**
+
+[Fuente PlantUML](assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/backend-commercial-engagement-class-diagram.puml)
 
 ##### Commercial Engagement Frontend Class Diagram
 
