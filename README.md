@@ -2338,15 +2338,15 @@ Reporting and Analytics se modela como un *read side*: no se introduce un Aggreg
 
 ##### Reporting and Analytics Frontend Class Diagram
 
-El diagrama representa el diseño objetivo del bounded context **Reporting and Analytics** para el frontend Angular. `ReportingStore` conserva mediante Signals el resumen operativo, los reportes de producción y mantenimiento, las tendencias y el periodo seleccionado. `ReportingApi` ejecuta consultas de solo lectura y los assemblers reconstruyen las proyecciones desde recursos REST serializables.
-
-Este bounded context se modela como un *read side*: `OperationalSummary`, `ProductionReport`, `MaintenanceReport` y `OperationalTrend` son modelos de lectura, no Aggregate Roots. Los periodos, métricas, dimensiones, filas y puntos de tendencia se expresan mediante Value Objects. De esta manera el frontend consume proyecciones propias sin importar los Aggregates de los bounded contexts que originan la información.
+`ReportingStore` coordina el periodo y los datos del resumen, los reportes de detalle y las tendencias. `ReportingApi` consulta las proyecciones a través de la API. Los componentes de presentación muestran los resultados.
 
 <p align="center">
   <img src="assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/frontend-reporting-analytics-class-diagram.svg" alt="Reporting and Analytics Frontend Class Diagram" width="100%">
 </p>
 
 **Figura: Reporting and Analytics Frontend Class Diagram. Fuente: elaboración propia en PlantUML.**
+
+[Fuente PlantUML](assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/frontend-reporting-analytics-class-diagram.puml)
 
 #### Identity and Access Management Bounded Context
 
