@@ -641,6 +641,23 @@ El registro reúne seis entrevistas iniciales, dos por segmento.
 |Diego Rantería Saavedra|34 años| Piura|Segmento 3:Operarios de maquinaria y producción|10:54 - 30:21 | Ingeniero agroindustrial (Universidad Nacional de Piura), 5 años en la industria arrocera. Describe el proceso completo (elevadores, descascaradoras, padi, conos pulidores, Rotex, selectora, envasado). Señala cortes eléctricos, desgaste de fajas/rodamientos y fallas en la cámara óptica de la selectora como problemas frecuentes. El reporte de fallas es informal (olor, sonido, atascos visibles). El mantenimiento preventivo se basa en calendarios fijos por horas de uso, no en monitoreo en tiempo real.| ![Entrevista3-Diego.png](assets/Screenshot%20of%20the%20interview/Entrevista3-Diego.png)                      | https://upcedupe-my.sharepoint.com/:v:/g/personal/u202424008_upc_edu_pe/IQA1Y0bOVQqMS58ji1Bp3xT4AQ4MQdly8z0rIGqPegnDtNs?e=irXdUI&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D |
 | Jose Luis Ramírez Torres | 28 años. Operario en el área de pilado de arroz, con ocho años de experiencia en molinos. | Lambayeque | Segmento 3: Operarios de maquinaria y producción | 0:00 - 5:26 | Operario de un molino de arroz que describe la supervisión de las máquinas y el aviso al encargado ante ruidos o interrupciones. Señala que las observaciones del turno anterior y las fallas deben quedar registradas y ser fáciles de consultar. Pide capacitación con ejemplos y acompañamiento, información del lote y del avance del proceso, y una interfaz sencilla con confirmación de guardado y búsqueda por código. Aclara que registrar una observación debe acompañar el aviso de seguridad. | ![Jose Luis Ramírez Torres — entrevista inicial 6](assets/Screenshot%20of%20the%20interview/Entrevista6-Segmento3.png) | [Video de la entrevista](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202420031_upc_edu_pe/IQDjYrcP3vEzTINEhZ7YM1QmATXqYAzwX3v1B8gMWI9iLxc?e=6ewLXy) |
 
+#### Entrevista inicial 5 — Diego Rantería Saavedra
+
+- **Perfil.** 34 años, ubicado en Piura. Ingeniero agroindustrial de la Universidad Nacional de Piura, con cinco años de experiencia en la industria arrocera. Pertenece al segmento 3, operarios de maquinaria y producción.
+- **Intervalo de la evidencia.** La fuente sitúa la entrevista entre 10:54 y 30:21 del video compartido. El intervalo comprende 19 minutos y 27 segundos.
+- **Video y captura.** [Video completo de la entrevista](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202424008_upc_edu_pe/IQA1Y0bOVQqMS58ji1Bp3xT4AQ4MQdly8z0rIGqPegnDtNs?e=irXdUI&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D) y [captura del entrevistado](assets/Screenshot%20of%20the%20interview/Entrevista3-Diego.png).
+- **Procedencia documental.** Registro y análisis de las secciones 2.2.2 y 2.2.3 del reporte de Aplicaciones Web. Se reutiliza la misma entrevista en ambos cursos.
+
+Las respuestas siguientes conservan el contenido del resumen y del análisis documentados en la fuente.
+
+| Tema | Respuesta documentada |
+|:--|:--|
+| Proceso productivo | Describe elevadores, descascaradoras, máquina padi, conos pulidores, Rotex, selectora y envasado. |
+| Fallas de maquinaria | Señala cortes eléctricos, desgaste de chumaceras, rodamientos y rodajes, rotura de fajas y fallas en la cámara de la selectora. Identifica los cortes eléctricos como el problema más frecuente y los demás como esporádicos, aproximadamente una vez al mes o menos. |
+| Detección y reporte | Los operarios reconocen indicios como olor a caucho quemado, silbidos y atascos en los elevadores. El reporte de fallas es informal. |
+| Mantenimiento preventivo | Se organiza por tiempo de uso. Las fajas se cambian cada tres meses, los rodillos descascaradores cada 72 horas de trabajo, algunos rodajes cada tres a cinco años y el aceite de los motorreductores cada seis meses. |
+| Atención especializada | Las fallas eléctricas o electrónicas especializadas requieren técnicos externos de Chiclayo o Trujillo. La capacitación interna no cubre esa especialización. |
+
 #### Entrevista inicial 6 — Jose Luis Ramírez Torres
 
 - **Identificación y perfil.** Jose Luis Ramírez Torres, de 28 años, reside en el distrito de Lambayeque y trabaja como operario en el área de pilado de arroz. Tiene ocho años de experiencia en molinos. Empezó apoyando en la recepción y el traslado del arroz y después aprendió las etapas de descascarado y pulido. Estos datos proceden de la presentación del entrevistado facilitada para completar el registro.
