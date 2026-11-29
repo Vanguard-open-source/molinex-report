@@ -2248,15 +2248,15 @@ El diagrama representa el diseño objetivo del bounded context **Quality and Yie
 
 ##### Asset and Maintenance Management Backend Class Diagram
 
-El diagrama representa el diseño objetivo del bounded context **Asset and Maintenance Management** para el backend Java con Spring Boot. Los controllers y assemblers REST dependen de servicios CQRS de aplicación; el dominio conserva sus reglas sin dependencias de frameworks; y la infraestructura implementa la persistencia mediante entidades JPA separadas, mappers, repositorios Spring Data y repository adapters.
-
-`Machine` y `MaintenanceRecord` evolucionan como Aggregates independientes y se relacionan mediante `MachineId`. Un mantenimiento correctivo puede conservar una `AnomalyReference` informativa, pero no importa el Aggregate `OperationalAnomaly` de Operational Intelligence. Los identificadores `Long` se corresponden con columnas MySQL `BIGINT`, incluidas las referencias foráneas.
+`Machine` y `MaintenanceRecord` son Aggregates separados. Los servicios gestionan el inventario y los mantenimientos preventivos y correctivos. `AssetContextFacade` publica el contexto de la máquina y `MaintenanceMetricsEventHandler` produce las métricas de mantenimiento.
 
 <p align="center">
   <img src="assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/backend-asset-maintenance-management-class-diagram.svg" alt="Asset and Maintenance Management Backend Class Diagram" width="100%">
 </p>
 
 **Figura: Asset and Maintenance Management Backend Class Diagram. Fuente: elaboración propia en PlantUML.**
+
+[Fuente PlantUML](assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/backend-asset-maintenance-management-class-diagram.puml)
 
 ##### Asset and Maintenance Management Frontend Class Diagram
 

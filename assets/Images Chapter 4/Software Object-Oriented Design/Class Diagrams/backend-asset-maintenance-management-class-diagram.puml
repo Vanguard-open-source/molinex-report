@@ -6,295 +6,349 @@ hide empty members
 skinparam classAttributeIconSize 0
 skinparam shadowing false
 skinparam packageStyle rectangle
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam nodesep 28
+' Selected declarations from the current source; method bodies and framework wiring are omitted.
 
-package "interfaces.rest" #DCEEF8 {
-  class MachinesController <<REST Controller>> {
-    -#commandService : MaintenanceCommandService
-    -#queryService : MaintenanceQueryService
-    +create(resource : RegisterMachineResource) : ResponseEntity
-    +changeStatus(id : Long, resource : ChangeMachineStatusResource) : ResponseEntity
-    +getAll() : ResponseEntity
+package "assets.interfaces" as P0 #DCEEF8 {
+  ' com/molinex/platform/assets/interfaces/acl/AssetContextFacade.java
+  interface "AssetContextFacade" as T005 <<ACL>> {
+    +machineExists(machineId : Long) : boolean
   }
-  class MaintenanceRecordsController <<REST Controller>> {
-    -#commandService : MaintenanceCommandService
-    -#queryService : MaintenanceQueryService
-    +create(resource : RecordMaintenanceResource) : ResponseEntity
-    +getHistory(machineId : Long) : ResponseEntity
+  ' com/molinex/platform/assets/interfaces/rest/MachinesController.java
+  class "MachinesController" as T006 <<REST Controller>> {
+    -commands : MachineCommandService
+    -queries : MachineQueryService
+    +create(resource : RegisterMachineResource, acceptLanguage : String) : ResponseEntity<?>
+    +getAll(acceptLanguage : String) : ResponseEntity<List<MachineResource>>
+    +getById(id : Long, acceptLanguage : String) : ResponseEntity<?>
+    +status(id : Long, acceptLanguage : String) : ResponseEntity<?>
   }
-  record RegisterMachineResource <<Request Resource>> {
-    +code : String
-    +name : String
-    +model : String
+  ' com/molinex/platform/assets/interfaces/rest/MaintenanceRecordsController.java
+  class "MaintenanceRecordsController" as T007 <<REST Controller>> {
+    -commands : MaintenanceRecordCommandService
+    -queries : MaintenanceRecordQueryService
+    +create(r : RecordMaintenanceResource, acceptLanguage : String) : ResponseEntity<?>
+    +getById(id : Long, acceptLanguage : String) : ResponseEntity<?>
+    +getAll(machineId : Long, acceptLanguage : String) : ResponseEntity<?>
+    +byMachine(machineId : Long, acceptLanguage : String) : ResponseEntity<?>
   }
-  record ChangeMachineStatusResource <<Request Resource>> {
-    +status : String
-    +changedAt : Instant
-  }
-  record RecordMaintenanceResource <<Request Resource>> {
+  ' com/molinex/platform/assets/interfaces/rest/resources/RecordMaintenanceResource.java
+  class "RecordMaintenanceResource" as T038 <<record / REST Resource>> {
     +machineId : Long
-    +type : String
+    +type : MaintenanceType
     +performedAt : Instant
     +description : String
-    +technicianId : Long
-    +technicianName : String
+    +responsiblePrincipalId : Long
+    +responsibleDisplayName : String
     +anomalyId : Long
     +failure : String
     +cause : String
     +actionTaken : String
-    +downtimeMinutes : Long
+    +downtimeMinutes : Integer
   }
-  record MaintenanceResource <<Response Resource>> {
-    +id : Long
-    +machineId : Long
-    +type : String
-    +description : String
-  }
-  class MaintenanceResourceAssembler <<Assembler>> {
-    +toCommand(resource : RegisterMachineResource) : RegisterMachineCommand
-    +toCommand(id : Long, resource : ChangeMachineStatusResource) : ChangeMachineStatusCommand
-    +toCommand(resource : RecordMaintenanceResource) : RecordMaintenanceCommand
-    +toResource(model : Object) : MaintenanceResource
+  ' com/molinex/platform/assets/interfaces/rest/resources/RegisterMachineResource.java
+  class "RegisterMachineResource" as T039 <<record / REST Resource>> {
+    +code : String
+    +name : String
+    +model : String
+    +status : MachineStatus
+    +statusChangedAt : Instant
   }
 }
 
-package "application" #EAF3F8 {
-  interface MaintenanceCommandService <<Application Port>> {
-    +handle(command : RegisterMachineCommand) : Result<MachineId, ApplicationError>
-    +handle(command : ChangeMachineStatusCommand) : Result<MachineId, ApplicationError>
-    +handle(command : RecordMaintenanceCommand) : Result<MaintenanceRecordId, ApplicationError>
+package "assets.application" as P1 #EAF3F8 {
+  ' com/molinex/platform/assets/application/acl/AssetContextFacadeImpl.java
+  class "AssetContextFacadeImpl" as T000 <<ACL>> {
+    -machines : MachineRepository
+    +machineExists(machineId : Long) : boolean
   }
-  interface MaintenanceQueryService <<Application Port>> {
-    +handle(query : GetMachinesQuery) : List<Machine>
+  ' com/molinex/platform/assets/application/commandservices/MachineCommandService.java
+  interface "MachineCommandService" as T012 <<Application Service>> {
+    +handle(command : RegisterMachineCommand) : Result<Machine,ApplicationError>
+  }
+  ' com/molinex/platform/assets/application/commandservices/MaintenanceRecordCommandService.java
+  interface "MaintenanceRecordCommandService" as T013 <<Application Service>> {
+    +handle(command : RecordPreventiveMaintenanceCommand) : Result<MaintenanceRecord,ApplicationError>
+    +handle(command : RecordCorrectiveMaintenanceCommand) : Result<MaintenanceRecord,ApplicationError>
+  }
+  ' com/molinex/platform/assets/application/internal/commandservices/MachineCommandServiceImpl.java
+  class "MachineCommandServiceImpl" as T020 <<Application Service>> {
+    -repository : MachineRepository
+    +handle(command : RegisterMachineCommand) : Result<Machine,ApplicationError>
+  }
+  ' com/molinex/platform/assets/application/internal/commandservices/MaintenanceRecordCommandServiceImpl.java
+  class "MaintenanceRecordCommandServiceImpl" as T021 <<Application Service>> {
+    -repository : MaintenanceRecordRepository
+    -machines : MachineRepository
+    +handle(command : RecordPreventiveMaintenanceCommand) : Result<MaintenanceRecord,ApplicationError>
+    +handle(command : RecordCorrectiveMaintenanceCommand) : Result<MaintenanceRecord,ApplicationError>
+  }
+  ' com/molinex/platform/assets/application/internal/eventhandlers/MaintenanceMetricsEventHandler.java
+  class "MaintenanceMetricsEventHandler" as T001 <<Event Handler>> {
+    -records : MaintenanceRecordRepository
+    -events : ApplicationEventPublisher
+    -currentMill : CurrentMillProvider
+    -mills : MillDirectory
+    -scopes : MillScope
+    -transactions : TransactionTemplate
+    -rebuild : boolean
+    +on(e : PreventiveMaintenanceRecorded) : void
+    +on(e : CorrectiveMaintenanceRecorded) : void
+    +rebuild() : void
+  }
+  ' com/molinex/platform/assets/application/internal/queryservices/MachineQueryServiceImpl.java
+  class "MachineQueryServiceImpl" as T022 <<Application Service>> {
+    -repository : MachineRepository
+    +handle(query : GetAllMachinesQuery) : List<Machine>
     +handle(query : GetMachineByIdQuery) : Optional<Machine>
+    +handle(query : GetMachineStatusQuery) : Optional<Machine>
+  }
+  ' com/molinex/platform/assets/application/internal/queryservices/MaintenanceRecordQueryServiceImpl.java
+  class "MaintenanceRecordQueryServiceImpl" as T023 <<Application Service>> {
+    -repository : MaintenanceRecordRepository
+    -machines : MachineRepository
+    +handle(query : GetMaintenanceRecordByIdQuery) : Optional<MaintenanceRecord>
     +handle(query : GetMaintenanceHistoryQuery) : List<MaintenanceRecord>
+    +handle(query : GetMachineMaintenanceHistoryQuery) : Result<List<MaintenanceRecord>,ApplicationError>
   }
-  class MaintenanceCommandServiceImpl <<Application Service>> {
-    -#machineRepository : MachineRepository
-    -#maintenanceRepository : MaintenanceRecordRepository
-    -#eventPublisher : DomainEventPublisher
+  ' com/molinex/platform/assets/application/queryservices/MachineQueryService.java
+  interface "MachineQueryService" as T014 <<Application Service>> {
+    +handle(query : GetAllMachinesQuery) : List<Machine>
+    +handle(query : GetMachineByIdQuery) : Optional<Machine>
+    +handle(query : GetMachineStatusQuery) : Optional<Machine>
   }
-  class MaintenanceQueryServiceImpl <<Application Service>> {
-    -#machineRepository : MachineRepository
-    -#maintenanceRepository : MaintenanceRecordRepository
-  }
-  record RegisterMachineCommand <<Command>> {
-    +code : String
-    +name : String
-    +model : String
-  }
-  record ChangeMachineStatusCommand <<Command>> {
-    +machineId : Long
-    +status : String
-    +changedAt : Instant
-  }
-  record RecordMaintenanceCommand <<Command>> {
-    +machineId : Long
-    +type : String
-    +performedAt : Instant
-    +description : String
-    +technicianId : Long
-    +technicianName : String
-    +anomalyId : Long
-    +failure : String
-    +cause : String
-    +actionTaken : String
-    +downtimeMinutes : Long
-  }
-  record GetMachinesQuery <<Query>>
-  record GetMachineByIdQuery <<Query>> {
-    +machineId : Long
-  }
-  record GetMaintenanceHistoryQuery <<Query>> {
-    +machineId : Long
+  ' com/molinex/platform/assets/application/queryservices/MaintenanceRecordQueryService.java
+  interface "MaintenanceRecordQueryService" as T015 <<Application Service>> {
+    +handle(query : GetMaintenanceRecordByIdQuery) : Optional<MaintenanceRecord>
+    +handle(query : GetMaintenanceHistoryQuery) : List<MaintenanceRecord>
+    +handle(query : GetMachineMaintenanceHistoryQuery) : Result<List<MaintenanceRecord>,ApplicationError>
   }
 }
 
-package "domain" #E8F4D4 {
-  class Machine <<Aggregate Root>> {
-    -#id : MachineId
-    -#code : MachineCode
-    -#name : MachineName
-    -#model : MachineModel
-    -#status : MachineStatus
-    -#statusChangedAt : StatusChangeDateTime
-    +{static} register(code, name, model) : Machine
-    +changeStatus(status : MachineStatus, changedAt : StatusChangeDateTime) : void
+package "assets.domain" as P2 #E8F4D4 {
+  ' com/molinex/platform/assets/domain/model/aggregates/Machine.java
+  class "Machine" as T008 <<Aggregate Root>> {
+    -id : MachineId
+    -code : MachineCode
+    -name : MachineName
+    -model : MachineModel
+    -status : MachineStatus
+    -statusChangedAt : Instant
+    +assignId(id : MachineId) : void
+    +onCreated() : void
+    +Machine(id : MachineId, code : MachineCode, name : MachineName, model : MachineModel, status : MachineStatus, statusChangedAt : Instant)
   }
-  class MaintenanceRecord <<Aggregate Root>> {
-    -#id : MaintenanceRecordId
-    -#machineId : MachineId
-    -#type : MaintenanceType
-    -#performedAt : MaintenanceDateTime
-    -#description : MaintenanceDescription
-    -#responsible : TechnicianReference
-    -#anomalyReference : AnomalyReference
-    -#correctiveDetails : CorrectiveMaintenanceDetails
-    +{static} recordPreventive(machineId, performedAt, description, responsible) : MaintenanceRecord
-    +{static} recordCorrective(machineId, performedAt, description, responsible, anomaly, details) : MaintenanceRecord
+  ' com/molinex/platform/assets/domain/model/aggregates/MaintenanceRecord.java
+  class "MaintenanceRecord" as T009 <<Aggregate Root>> {
+    -id : MaintenanceRecordId
+    -machineId : MachineId
+    -type : MaintenanceType
+    -performedAt : Instant
+    -description : MaintenanceDescription
+    -responsible : TechnicianReference
+    -anomalyId : AnomalyReference
+    -correctiveDetails : CorrectiveMaintenanceDetails
+    +assignId(id : MaintenanceRecordId) : void
+    +onCreated() : void
   }
-  record MachineId <<Value Object>> {
+  ' com/molinex/platform/assets/domain/model/commands/RegisterMachineCommand.java
+  class "RegisterMachineCommand" as T035 <<record / Command>> {
+    +code : String
+    +name : String
+    +model : String
+    +status : MachineStatus
+    +statusChangedAt : Instant
+  }
+  ' com/molinex/platform/assets/domain/model/events/CorrectiveMaintenanceRecorded.java
+  class "CorrectiveMaintenanceRecorded" as T002 <<record / Domain Event>> {
+    +id : Long
+  }
+  ' com/molinex/platform/assets/domain/model/events/MachineRegistered.java
+  class "MachineRegistered" as T003 <<record / Domain Event>> {
+    +id : Long
+  }
+  ' com/molinex/platform/assets/domain/model/events/PreventiveMaintenanceRecorded.java
+  class "PreventiveMaintenanceRecorded" as T004 <<record / Domain Event>> {
+    +id : Long
+  }
+  ' com/molinex/platform/assets/domain/model/queries/GetMachineByIdQuery.java
+  class "GetMachineByIdQuery" as T036 <<record / Query>> {
+    +id : Long
+  }
+  ' com/molinex/platform/assets/domain/model/queries/GetMaintenanceHistoryQuery.java
+  class "GetMaintenanceHistoryQuery" as T037 <<record / Query>> {
+    +machineId : Long
+  }
+  ' com/molinex/platform/assets/domain/model/valueobjects/AnomalyReference.java
+  class "AnomalyReference" as T026 <<record / Value Object>> {
     +value : Long
   }
-  record MaintenanceRecordId <<Value Object>> {
-    +value : Long
-  }
-  record MachineCode <<Value Object>> {
-    +value : String
-  }
-  record MachineName <<Value Object>> {
-    +value : String
-  }
-  record MachineModel <<Value Object>> {
-    +value : String
-  }
-  record StatusChangeDateTime <<Value Object>> {
-    +value : Instant
-  }
-  record MaintenanceDateTime <<Value Object>> {
-    +value : Instant
-  }
-  record MaintenanceDescription <<Value Object>> {
-    +value : String
-    +isBlank() : boolean
-  }
-  record TechnicianReference <<Value Object>> {
-    +principalId : Long
-    +displayName : String
-  }
-  record AnomalyReference <<Value Object>> {
-    +anomalyId : Long
-  }
-  record CorrectiveMaintenanceDetails <<Value Object>> {
+  ' com/molinex/platform/assets/domain/model/valueobjects/CorrectiveMaintenanceDetails.java
+  class "CorrectiveMaintenanceDetails" as T027 <<record / Value Object>> {
     +failure : String
     +cause : String
     +actionTaken : String
-    +downtimeMinutes : Long
-    +hasValidDowntime() : boolean
+    +downtimeMinutes : Integer
   }
-  enum MachineStatus <<Enumeration>> {
+  ' com/molinex/platform/assets/domain/model/valueobjects/MachineCode.java
+  class "MachineCode" as T028 <<record / Value Object>> {
+    +value : String
+  }
+  ' com/molinex/platform/assets/domain/model/valueobjects/MachineId.java
+  class "MachineId" as T029 <<record / Value Object>> {
+    +value : Long
+  }
+  ' com/molinex/platform/assets/domain/model/valueobjects/MachineModel.java
+  class "MachineModel" as T030 <<record / Value Object>> {
+    +value : String
+  }
+  ' com/molinex/platform/assets/domain/model/valueobjects/MachineName.java
+  class "MachineName" as T031 <<record / Value Object>> {
+    +value : String
+  }
+  ' com/molinex/platform/assets/domain/model/valueobjects/MachineStatus.java
+  enum "MachineStatus" as T024 <<Value Object>> {
     OPERATIONAL
     REQUIRES_ATTENTION
     UNDER_MAINTENANCE
     OUT_OF_SERVICE
   }
-  enum MaintenanceType <<Enumeration>> {
+  ' com/molinex/platform/assets/domain/model/valueobjects/MaintenanceDescription.java
+  class "MaintenanceDescription" as T032 <<record / Value Object>> {
+    +value : String
+  }
+  ' com/molinex/platform/assets/domain/model/valueobjects/MaintenanceRecordId.java
+  class "MaintenanceRecordId" as T033 <<record / Value Object>> {
+    +value : Long
+  }
+  ' com/molinex/platform/assets/domain/model/valueobjects/MaintenanceType.java
+  enum "MaintenanceType" as T025 <<Value Object>> {
     PREVENTIVE
     CORRECTIVE
   }
-  interface MachineRepository <<Repository Port>> {
-    +save(machine : Machine) : Machine
+  ' com/molinex/platform/assets/domain/model/valueobjects/TechnicianReference.java
+  class "TechnicianReference" as T034 <<record / Value Object>> {
+    +principalId : Long
+    +displayName : String
+  }
+  ' com/molinex/platform/assets/domain/repositories/MachineRepository.java
+  interface "MachineRepository" as T016 <<Repository>> {
+    +save(aggregate : Machine) : Machine
     +findById(id : MachineId) : Optional<Machine>
     +findAll() : List<Machine>
     +existsByCode(code : MachineCode) : boolean
   }
-  interface MaintenanceRecordRepository <<Repository Port>> {
-    +save(record : MaintenanceRecord) : MaintenanceRecord
+  ' com/molinex/platform/assets/domain/repositories/MaintenanceRecordRepository.java
+  interface "MaintenanceRecordRepository" as T017 <<Repository>> {
+    +save(aggregate : MaintenanceRecord) : MaintenanceRecord
     +findById(id : MaintenanceRecordId) : Optional<MaintenanceRecord>
-    +findByMachineId(id : MachineId) : List<MaintenanceRecord>
-  }
-  record MachineRegistered <<Domain Event>> {
-    +machineId : MachineId
-    +occurredAt : Instant
-  }
-  record MachineStatusChanged <<Domain Event>> {
-    +machineId : MachineId
-    +status : MachineStatus
-    +occurredAt : Instant
-  }
-  record MaintenanceRecorded <<Domain Event>> {
-    +recordId : MaintenanceRecordId
-    +machineId : MachineId
-    +occurredAt : Instant
+    +findAll() : List<MaintenanceRecord>
   }
 }
 
-package "infrastructure.persistence.jpa" #F0E6FA {
-  class MachinePersistenceEntity <<JPA Entity>> {
-    -id : Long <<BIGINT>>
-    -code : String
-    -name : String
-    -model : String
-    -status : String
+package "assets.infrastructure" as P3 #F0E6FA {
+  ' com/molinex/platform/assets/infrastructure/persistence/jpa/adapters/MachineRepositoryImpl.java
+  class "MachineRepositoryImpl" as T040 {
+    -persistence : MachinePersistenceRepository
+    -events : DomainEventPublisher
+    +save(aggregate : Machine) : Machine
+    +findById(id : MachineId) : Optional<Machine>
+    +findAll() : List<Machine>
+    +existsByCode(code : MachineCode) : boolean
+  }
+  ' com/molinex/platform/assets/infrastructure/persistence/jpa/adapters/MaintenanceRecordRepositoryImpl.java
+  class "MaintenanceRecordRepositoryImpl" as T041 {
+    -persistence : MaintenanceRecordPersistenceRepository
+    -events : DomainEventPublisher
+    +save(aggregate : MaintenanceRecord) : MaintenanceRecord
+    +findById(id : MaintenanceRecordId) : Optional<MaintenanceRecord>
+    +findAll() : List<MaintenanceRecord>
+  }
+  ' com/molinex/platform/assets/infrastructure/persistence/jpa/assemblers/MachinePersistenceAssembler.java
+  class "MachinePersistenceAssembler" as T042 <<Assembler>> {
+    +{static} toDomainFromPersistence(entity : MachinePersistenceEntity) : Machine
+    +{static} toPersistenceFromDomain(aggregate : Machine) : MachinePersistenceEntity
+  }
+  ' com/molinex/platform/assets/infrastructure/persistence/jpa/entities/MachinePersistenceEntity.java
+  class "MachinePersistenceEntity" as T010 <<JPA Entity>> {
+    -id : Long
+    -code : MachineCode
+    -name : MachineName
+    -model : MachineModel
+    -status : MachineStatus
     -statusChangedAt : Instant
   }
-  class MaintenanceRecordPersistenceEntity <<JPA Entity>> {
-    -id : Long <<BIGINT>>
-    -machineId : Long <<BIGINT REF>>
-    -type : String
+  ' com/molinex/platform/assets/infrastructure/persistence/jpa/entities/MaintenanceRecordPersistenceEntity.java
+  class "MaintenanceRecordPersistenceEntity" as T011 <<JPA Entity>> {
+    -id : Long
+    -machineId : MachineId
+    -type : MaintenanceType
     -performedAt : Instant
-    -description : String
-    -technicianId : Long <<BIGINT>>
-    -technicianName : String
-    -anomalyId : Long <<BIGINT>>
-    -failure : String
-    -cause : String
-    -actionTaken : String
-    -downtimeMinutes : Long
+    -description : MaintenanceDescription
+    -responsible : TechnicianReferencePersistenceEmbeddable
+    -anomalyId : AnomalyReference
+    -correctiveDetails : CorrectiveMaintenanceDetailsPersistenceEmbeddable
   }
-  class MachinePersistenceAssembler <<Data Mapper>> {
-    +toPersistence(domain : Machine) : MachinePersistenceEntity
-    +toDomain(entity : MachinePersistenceEntity) : Machine
+  ' com/molinex/platform/assets/infrastructure/persistence/jpa/repositories/MachinePersistenceRepository.java
+  interface "MachinePersistenceRepository" as T018 <<Repository>> {
+    +existsByCode(code : MachineCode) : boolean
   }
-  class MaintenanceRecordPersistenceAssembler <<Data Mapper>> {
-    +toPersistence(domain : MaintenanceRecord) : MaintenanceRecordPersistenceEntity
-    +toDomain(entity : MaintenanceRecordPersistenceEntity) : MaintenanceRecord
+  ' com/molinex/platform/assets/infrastructure/persistence/jpa/repositories/MaintenanceRecordPersistenceRepository.java
+  interface "MaintenanceRecordPersistenceRepository" as T019 <<Repository>> {
   }
-  interface MachinePersistenceRepository <<Spring Data Repository>>
-  interface MaintenanceRecordPersistenceRepository <<Spring Data Repository>>
-  class MachineRepositoryImpl <<Repository Adapter>>
-  class MaintenanceRecordRepositoryImpl <<Repository Adapter>>
 }
 
-package "shared (reference)" #FFF2CC {
-  abstract class AbstractDomainAggregateRoot <<Shared Base Aggregate>>
-  class DomainEventPublisher <<Shared Component>>
-  class Result <<Shared Result>>
-  class ApplicationError <<Shared Value Object>>
-}
-
-MachinesController ..> MaintenanceCommandService
-MachinesController ..> MaintenanceQueryService
-MaintenanceRecordsController ..> MaintenanceCommandService
-MaintenanceRecordsController ..> MaintenanceQueryService
-MachinesController ..> MaintenanceResourceAssembler
-MaintenanceRecordsController ..> MaintenanceResourceAssembler
-MaintenanceCommandServiceImpl ..|> MaintenanceCommandService
-MaintenanceQueryServiceImpl ..|> MaintenanceQueryService
-MaintenanceCommandServiceImpl ..> MachineRepository
-MaintenanceCommandServiceImpl ..> MaintenanceRecordRepository
-MaintenanceCommandServiceImpl ..> DomainEventPublisher
-MaintenanceQueryServiceImpl ..> MachineRepository
-MaintenanceQueryServiceImpl ..> MaintenanceRecordRepository
-Machine --|> AbstractDomainAggregateRoot
-MaintenanceRecord --|> AbstractDomainAggregateRoot
-Machine *-- MachineId
-Machine *-- MachineCode
-Machine *-- MachineName
-Machine *-- MachineModel
-Machine --> MachineStatus
-Machine *-- StatusChangeDateTime
-MaintenanceRecord *-- MaintenanceRecordId
-MaintenanceRecord *-- MachineId : references by identity
-MaintenanceRecord --> MaintenanceType
-MaintenanceRecord *-- MaintenanceDateTime
-MaintenanceRecord *-- MaintenanceDescription
-MaintenanceRecord *-- TechnicianReference
-MaintenanceRecord o-- AnomalyReference
-MaintenanceRecord o-- CorrectiveMaintenanceDetails
-Machine ..> MachineRegistered : raises
-Machine ..> MachineStatusChanged : raises
-MaintenanceRecord ..> MaintenanceRecorded : raises
-MachineRepositoryImpl ..|> MachineRepository
-MaintenanceRecordRepositoryImpl ..|> MaintenanceRecordRepository
-MachineRepositoryImpl --> MachinePersistenceRepository
-MaintenanceRecordRepositoryImpl --> MaintenanceRecordPersistenceRepository
-MachineRepositoryImpl ..> MachinePersistenceAssembler
-MaintenanceRecordRepositoryImpl ..> MaintenanceRecordPersistenceAssembler
-MachinePersistenceRepository --|> JpaRepository
-MaintenanceRecordPersistenceRepository --|> JpaRepository
-
-note right of MachinePersistenceEntity
-  @Id @GeneratedValue
-  Java Long -> MySQL BIGINT
-end note
+T000 ..|> T005
+T020 ..|> T012
+T021 ..|> T013
+T022 ..|> T014
+T023 ..|> T015
+T040 ..|> T016
+T041 ..|> T017
+T000 --> T016
+T001 --> T017
+T006 --> T012
+T006 --> T014
+T007 --> T013
+T007 --> T015
+T008 --> T029
+T008 --> T028
+T008 --> T031
+T008 --> T030
+T008 --> T024
+T009 --> T033
+T009 --> T029
+T009 --> T025
+T009 --> T032
+T009 --> T034
+T009 --> T026
+T009 --> T027
+T010 --> T028
+T010 --> T031
+T010 --> T030
+T010 --> T024
+T011 --> T029
+T011 --> T025
+T011 --> T032
+T011 --> T026
+T020 --> T016
+T021 --> T017
+T021 --> T016
+T022 --> T016
+T023 --> T017
+T023 --> T016
+T040 --> T018
+T041 --> T019
+T001 ..> T004
+T001 ..> T002
+T006 ..> T039
+T007 ..> T038
+T012 ..> T035
+T014 ..> T036
+T015 ..> T037
+T020 ..> T035
+T022 ..> T036
+T023 ..> T037
 @enduml
