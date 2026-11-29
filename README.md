@@ -2173,24 +2173,16 @@ La ACL implementada es `ExternalProductionService`, ubicada en `quality.applicat
 
 ### 4.7.1 Class Diagrams
 
-Cada Bounded Context reúne sus diagramas de clases de backend y frontend. El orden coincide con el de 4.6.4, de modo que cada pareja se puede consultar junto con las vistas de componentes del mismo módulo. Las vistas muestran el diseño objetivo de las clases y contratos de las capas de aplicación, dominio e infraestructura, además de las interfaces REST del backend. Los atributos se mantienen privados, las operaciones públicas expresan comportamientos que protegen invariantes y cada Aggregate Root dispone de su propio contrato de repositorio. Las referencias hacia otros Aggregates se expresan mediante identificadores tipados. Cuando dos contextos representan la misma identidad, cada uno define su propio tipo local en lugar de importar el modelo interno del otro.
+Cada Bounded Context reúne los diagramas de clases de backend y frontend en el mismo orden que las vistas de componentes de la sección 4.6.4. Los diagramas destacan las declaraciones y dependencias que explican cómo se organiza cada contexto. Cada fuente PlantUML conserva los nombres y las firmas de las declaraciones representadas. La sección 4.8 documenta las claves físicas del esquema.
 
-| Notación | Significado en el diseño |
+| Notación | Significado |
 |:--|:--|
-| `<<Aggregate Root>>` | Entidad que controla los cambios del aggregate y protege sus invariantes. |
-| `<<Value Object>>`, `<<Shared Value Object>>` | Objeto definido por sus valores. La variante compartida se reutiliza entre contextos dentro del Shared Kernel correspondiente. |
-| `<<Domain Service>>`, `<<Domain Event>>` | Un servicio contiene una regla que abarca varios objetos. Un evento comunica un hecho ocurrido en el dominio. |
-| `<<Command>>`, `<<Query>>`, `<<Read Model>>` | Un comando solicita un cambio, una consulta solicita información y un modelo de lectura organiza los datos para responder consultas. |
-| `<<Application Service>>`, `<<Application Port>>`, `<<Outbound Port>>` | El servicio coordina un caso de uso. Los puertos definen contratos de la aplicación con sus consumidores o sus dependencias externas. |
-| `<<Repository Port>>`, `<<Repository Adapter>>` | El puerto define el contrato de persistencia del dominio y el adaptador lo implementa en la infraestructura. |
-| `<<BIGINT REF>>` | Identificador persistido como referencia; no implica una FK física ni propiedad sobre el aggregate referenciado. |
-| `<<Published Language>>`, `<<Anti-Corruption Layer>>`, `<<Facade>>` | Contrato de integración, adaptador consumidor que traduce datos al modelo local y fachada que expone operaciones del contexto proveedor, respectivamente. |
-| `<<REST Controller>>`, `<<Integration Controller>>` | Punto de entrada HTTP para clientes de la API o para sistemas externos. |
-| `<<Resource>>`, `<<Request Resource>>`, `<<Response Resource>>` | Estructuras serializables que representan los datos enviados o recibidos a través de la API REST. |
-| `<<Assembler>>`, `<<Data Mapper>>` | El assembler traduce recursos o mensajes de integración. El mapper relaciona el modelo de dominio con las clases de persistencia. |
-| `<<JPA Entity>>`, `<<Spring Data Repository>>` | Entidad de persistencia y contrato Spring Data usado para consultar y guardar datos, respectivamente. |
-| `<<Angular Signals Store>>`, `<<Angular HTTP Service>>` | El store mantiene estado reactivo y coordina operaciones. El servicio HTTP ejecuta solicitudes a la API. |
-| `<<Angular Router Guard>>`, `<<Angular HTTP Interceptor>>` | El guard controla el acceso a rutas. El interceptor aplica comportamiento común a las solicitudes HTTP. |
+| `Aggregate Root` y `Value Object` | Raíz que protege las invariantes del Aggregate y tipo definido por su valor. |
+| `Command`, `Query` y `Domain Event` | Solicitud de cambio, solicitud de datos y hecho del dominio. |
+| `REST Controller`, `Application Service` y `Repository` | Entrada REST, coordinación del caso de uso y contrato de persistencia. |
+| `JPA Entity` y `JPA Embeddable` | Entidad persistida y tipo embebido por JPA. |
+| `Angular Component`, `Angular Signals Store` y `Angular Service` | Componentes de interfaz, estado reactivo y servicios del frontend. |
+| Línea continua, discontinua o con triángulo | Referencia entre tipos, dependencia, extensión o implementación según la punta de la relación. |
 
 #### Production Management Bounded Context
 
