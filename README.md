@@ -2210,15 +2210,15 @@ Cada Bounded Context reúne sus diagramas de clases de backend y frontend. El or
 
 ##### Production Management Backend Class Diagram
 
-El diagrama representa el diseño objetivo del bounded context **Production Management** para el backend Java con Spring Boot. La capa `interfaces.rest` expone recursos y assemblers REST; `application` separa comandos y consultas mediante CQRS; `domain` mantiene Aggregates, Value Objects, eventos y contratos de repositorio sin dependencias de JPA; e `infrastructure.persistence.jpa` implementa entidades de persistencia, mappers, repositorios Spring Data y adapters.
-
-`RawMaterialReception`, `ProductionBatch` y `ProductionRecord` son Aggregates independientes. Un lote conserva un `RawMaterialReceptionId` y un registro productivo conserva un `ProductionBatchId`; ninguno contiene otro Aggregate Root. Sus identificadores de dominio encapsulan `Long`, mientras que las entidades de persistencia los mapean a columnas MySQL `BIGINT`. `Weight` y `MeasurementUnit` pertenecen al Shared Kernel acordado con Quality and Yield Control. La integración implementada añade `ProductionContextFacade`, `ProductionRecordSnapshot` y `ProductionContextFacadeImpl`, junto con sus dependencias reales `ProductionRecordQueryService` y `ProductionBatchQueryService`. La fachada devuelve datos publicados con IDs primitivos y no expone los Aggregates.
+Los controllers delegan los comandos y consultas a los servicios de aplicación. El diagrama muestra las recepciones, los lotes y los registros como Aggregates separados, sus entidades JPA y la fachada que publica snapshots para Quality. `ProductionMetricsEventHandler` transforma eventos productivos en métricas.
 
 <p align="center">
   <img src="assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/backend-production-management-class-diagram.svg" alt="Production Management Backend Class Diagram" width="100%">
 </p>
 
 **Figura: Production Management Backend Class Diagram. Fuente: elaboración propia en PlantUML.**
+
+[Fuente PlantUML](assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/backend-production-management-class-diagram.puml)
 
 ##### Production Management Frontend Class Diagram
 
@@ -2236,15 +2236,15 @@ El diagrama representa el diseño objetivo del bounded context **Production Mana
 
 ##### Quality and Yield Control Backend Class Diagram
 
-El diagrama representa el diseño objetivo del bounded context **Quality and Yield Control** para el backend Java con Spring Boot. Las operaciones REST se traducen a comandos y consultas en `application`; el modelo de dominio permanece libre de anotaciones JPA; y la infraestructura utiliza entidades de persistencia paralelas, mappers, repositorios Spring Data y adapters para implementar los contratos del dominio.
-
-`QualityAssessment`, `WasteRecord` y `QualityDeviation` protegen invariantes distintas y permanecen como Aggregates separados. El `ProductionRecordId` mostrado pertenece al lenguaje local de Quality; no importa la clase homónima de Production Management. Los identificadores se expresan con `Long` en Java y se persisten como `BIGINT` en MySQL. El diagrama incluye la ACL `ExternalProductionService`, sus tres servicios consumidores implementados y las referencias al contrato publicado de Production. El consumidor transforma los snapshots a identificadores locales antes de operar con su modelo.
+`QualityAssessment` y `WasteRecord` contienen las reglas para las evaluaciones y la merma. Las interfaces REST exponen las operaciones de registro y las consultas de rendimiento y composición. `QualityMetricsEventHandler` publica métricas a partir de los eventos del módulo.
 
 <p align="center">
   <img src="assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/backend-quality-yield-control-class-diagram.svg" alt="Quality and Yield Control Backend Class Diagram" width="100%">
 </p>
 
 **Figura: Quality and Yield Control Backend Class Diagram. Fuente: elaboración propia en PlantUML.**
+
+[Fuente PlantUML](assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/backend-quality-yield-control-class-diagram.puml)
 
 ##### Quality and Yield Control Frontend Class Diagram
 
@@ -2262,15 +2262,15 @@ El diagrama representa el diseño objetivo del bounded context **Quality and Yie
 
 ##### Asset and Maintenance Management Backend Class Diagram
 
-El diagrama representa el diseño objetivo del bounded context **Asset and Maintenance Management** para el backend Java con Spring Boot. Los controllers y assemblers REST dependen de servicios CQRS de aplicación; el dominio conserva sus reglas sin dependencias de frameworks; y la infraestructura implementa la persistencia mediante entidades JPA separadas, mappers, repositorios Spring Data y repository adapters.
-
-`Machine` y `MaintenanceRecord` evolucionan como Aggregates independientes y se relacionan mediante `MachineId`. Un mantenimiento correctivo puede conservar una `AnomalyReference` informativa, pero no importa el Aggregate `OperationalAnomaly` de Operational Intelligence. Los identificadores `Long` se corresponden con columnas MySQL `BIGINT`, incluidas las referencias foráneas.
+`Machine` y `MaintenanceRecord` son Aggregates separados. Los servicios gestionan el inventario y los mantenimientos preventivos y correctivos. `AssetContextFacade` publica el contexto de la máquina y `MaintenanceMetricsEventHandler` produce las métricas de mantenimiento.
 
 <p align="center">
   <img src="assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/backend-asset-maintenance-management-class-diagram.svg" alt="Asset and Maintenance Management Backend Class Diagram" width="100%">
 </p>
 
 **Figura: Asset and Maintenance Management Backend Class Diagram. Fuente: elaboración propia en PlantUML.**
+
+[Fuente PlantUML](assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/backend-asset-maintenance-management-class-diagram.puml)
 
 ##### Asset and Maintenance Management Frontend Class Diagram
 
@@ -2288,15 +2288,15 @@ El diagrama representa el diseño objetivo del bounded context **Asset and Maint
 
 ##### Operational Intelligence Backend Class Diagram
 
-El diagrama representa el diseño objetivo del bounded context **Operational Intelligence** para el backend Java con Spring Boot. La capa REST delega en servicios CQRS; el dominio contiene Aggregates, Value Objects, servicios y puertos sin dependencias de infraestructura; y los adapters de persistencia e integración conectan Spring Data JPA, el proveedor de sensores y el servicio de notificaciones sin contaminar el modelo del dominio.
-
-`OperationalReading`, `OperationalAnomaly` y `Alert` mantienen ciclos de vida separados. `AnomalyDetectionService` concentra la evaluación que involucra una lectura y un criterio. `SensorGatewayPort` actúa como Anti-Corruption Layer frente al proveedor de sensores, mientras que `NotificationPort` evita acoplar el dominio al servicio de entrega de notificaciones. Los identificadores y referencias usan `Long` en Java y columnas `BIGINT` en MySQL.
+`OperationalReading`, `OperationalAnomaly` y `Alert` representan etapas distintas del flujo. Las políticas de aplicación inician la detección y la generación de alertas. El modelo incluye las interfaces REST para registrar las lecturas y atender las anomalías y alertas, junto con el puerto y adaptador de notificaciones.
 
 <p align="center">
   <img src="assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/backend-operational-intelligence-class-diagram.svg" alt="Operational Intelligence Backend Class Diagram" width="100%">
 </p>
 
 **Figura: Operational Intelligence Backend Class Diagram. Fuente: elaboración propia en PlantUML.**
+
+[Fuente PlantUML](assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/backend-operational-intelligence-class-diagram.puml)
 
 ##### Operational Intelligence Frontend Class Diagram
 
@@ -2314,15 +2314,15 @@ El diagrama representa el diseño objetivo del bounded context **Operational Int
 
 ##### Commercial Engagement Backend Class Diagram
 
-El diagrama representa el diseño objetivo del bounded context **Commercial Engagement** para el backend Java con Spring Boot. Los controllers REST delegan comandos y consultas en servicios de aplicación; el dominio conserva el Aggregate y sus Value Objects sin dependencias JPA; el repository adapter traduce hacia una entidad de persistencia separada; y el catálogo comercial se obtiene mediante un puerto de consulta para no acoplar el dominio a su fuente de configuración.
-
-`CommercialInquiry` es el único Aggregate Root transaccional. Su identificador encapsula un `Long` y se almacena como `BIGINT` en MySQL. Los planes y la propuesta de valor se mantienen como modelos de lectura porque el alcance no confirma contratación, pago ni activación de suscripciones.
+Commercial reúne `CommercialInquiry`, `PlanPurchase` y `Subscription`. Los controllers y servicios coordinan el catálogo, la compra previa al registro, los beneficios del plan y los webhooks de Stripe. `PaidPurchaseFacade` enlaza la compra pagada con el alta del propietario en IAM.
 
 <p align="center">
   <img src="assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/backend-commercial-engagement-class-diagram.svg" alt="Commercial Engagement Backend Class Diagram" width="100%">
 </p>
 
 **Figura: Commercial Engagement Backend Class Diagram. Fuente: elaboración propia en PlantUML.**
+
+[Fuente PlantUML](assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/backend-commercial-engagement-class-diagram.puml)
 
 ##### Commercial Engagement Frontend Class Diagram
 
@@ -2340,15 +2340,15 @@ El diagrama representa el diseño objetivo del bounded context **Commercial Enga
 
 ##### Reporting and Analytics Backend Class Diagram
 
-El diagrama representa el diseño objetivo del bounded context **Reporting and Analytics** para el backend Java con Spring Boot. El controller REST expone exclusivamente consultas; los servicios de aplicación construyen los modelos de lectura; un subscriber consume eventos mediante Published Language; y un Anti-Corruption Layer traduce los mensajes externos antes de actualizar proyecciones JPA propias. Esta integración por eventos es diseño objetivo: el backend revisado no contiene aún el módulo Reporting ni `PublishedDomainEventAssembler`; la ACL implementada y comprobada es la de Quality hacia Production.
-
-Reporting and Analytics se modela como un *read side*: no se introduce un Aggregate Root para los reportes porque el alcance actual no establece identidad, versionado, aprobación ni ciclo de vida transaccional para ellos. Cada proyección usa un identificador `Long`, persistido como `BIGINT`, y conserva las referencias de los Aggregates de origen también como `BIGINT`, sin importar sus modelos internos.
+`ReportingController` expone consultas de resumen, detalle y tendencias. `ReportingDomainEventSubscriber` recibe métricas de los otros módulos y `ReportingProjectionService` actualiza las proyecciones. `MetricProjectionPersistenceEntity` conserva el origen de cada métrica y el molino al que pertenece.
 
 <p align="center">
   <img src="assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/backend-reporting-analytics-class-diagram.svg" alt="Reporting and Analytics Backend Class Diagram" width="100%">
 </p>
 
 **Figura: Reporting and Analytics Backend Class Diagram. Fuente: elaboración propia en PlantUML.**
+
+[Fuente PlantUML](assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/backend-reporting-analytics-class-diagram.puml)
 
 ##### Reporting and Analytics Frontend Class Diagram
 
@@ -2366,15 +2366,15 @@ Este bounded context se modela como un *read side*: `OperationalSummary`, `Produ
 
 ##### Identity and Access Management Backend Class Diagram
 
-El diagrama representa el diseño objetivo del bounded context **Identity and Access Management** para el backend Java con Spring Boot. Los controllers REST delegan autenticación, comandos y consultas en servicios de aplicación; el dominio conserva el usuario, sus políticas y su lenguaje publicado sin dependencias de Spring; la persistencia utiliza una entidad JPA separada; y los adapters de seguridad encapsulan BCrypt, JWT y Spring Security.
-
-`User` protege la validez de la cuenta, el perfil y el rol asignado. La unicidad global del correo se evalúa mediante `UniqueEmailPolicy`, que consulta el contrato `UserRepository`, porque una instancia aislada de `User` no puede conocer las demás cuentas. `UserId` encapsula un `Long` y `UserPersistenceEntity` lo almacena como `BIGINT`. Los otros contextos no reciben el Aggregate: consumen únicamente `AuthenticatedPrincipal`, cuyo `subject` también utiliza `Long`, definido como Published Language.
+`User` y `Mill` representan la cuenta y el molino. Los controllers y servicios coordinan el alta tras el pago, la autenticación y la administración de molinos y membresías. La infraestructura de Spring Security aplica JWT y verifica los permisos del molino seleccionado.
 
 <p align="center">
   <img src="assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/backend-identity-access-management-class-diagram.svg" alt="Identity and Access Management Backend Class Diagram" width="100%">
 </p>
 
 **Figura: Identity and Access Management Backend Class Diagram. Fuente: elaboración propia en PlantUML.**
+
+[Fuente PlantUML](assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/backend-identity-access-management-class-diagram.puml)
 
 ##### Identity and Access Management Frontend Class Diagram
 
@@ -2390,15 +2390,15 @@ El diagrama representa el diseño objetivo del bounded context **Identity and Ac
 
 #### Backend Shared Components Class Diagram
 
-El diagrama separa explícitamente el **Production-Quality Shared Kernel** de los componentes técnicos reutilizables del backend. El Shared Kernel de DDD contiene únicamente `Weight` y `MeasurementUnit`, acordados entre Production Management y Quality and Yield Control. No contiene identificadores, Aggregates ni repositorios de otros bounded contexts.
-
-Las bases de Aggregate, los contratos de eventos, `Result`, `ApplicationError`, la respuesta REST común, la auditoría JPA y el publicador de eventos se muestran en paquetes técnicos independientes. Se reutilizan para evitar duplicación, pero no forman parte del Shared Kernel del dominio. La base de persistencia utiliza `Long` y lo mapea a `BIGINT` en MySQL.
+El Production-Quality Shared Kernel agrupa `Weight` y `MeasurementUnit`. Los paquetes técnicos compartidos incluyen resultados de aplicación, contexto de molino, contratos de eventos y clases base de persistencia. El diagrama presenta ambos conjuntos en paquetes separados.
 
 <p align="center">
   <img src="assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/backend-shared-components-class-diagram.svg" alt="Backend Shared Components Class Diagram" width="100%">
 </p>
 
 **Figura: Backend Shared Components Class Diagram. Fuente: elaboración propia en PlantUML.**
+
+[Fuente PlantUML](assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/backend-shared-components-class-diagram.puml)
 
 #### Frontend Shared Kernel Class Diagram
 

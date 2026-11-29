@@ -6,241 +6,268 @@ hide empty members
 skinparam classAttributeIconSize 0
 skinparam shadowing false
 skinparam packageStyle rectangle
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam nodesep 28
+' Selected declarations from the current source; method bodies and framework wiring are omitted.
 
-package "interfaces.rest" #DCEEF8 {
-  class ReportingController <<REST Controller>> {
-    -#queryService : ReportingQueryService
-    +getOperationalSummary(start : LocalDate, end : LocalDate) : ResponseEntity
-    +getProductionReport(start : LocalDate, end : LocalDate) : ResponseEntity
-    +getMaintenanceReport(start : LocalDate, end : LocalDate) : ResponseEntity
-    +getOperationalTrend(indicator : String, start : LocalDate, end : LocalDate) : ResponseEntity
+package "reporting.interfaces" as P0 #DCEEF8 {
+  ' com/molinex/platform/reporting/interfaces/rest/ReportingController.java
+  class "ReportingController" as T001 <<REST Controller>> {
+    -queries : ReportingQueryService
+    +getOperationalSummary(start : LocalDate, end : LocalDate, acceptLanguage : String) : OperationalSummaryResource
+    +getProductionReport(start : LocalDate, end : LocalDate, acceptLanguage : String) : ReportResource
+    +getMaintenanceReport(start : LocalDate, end : LocalDate, acceptLanguage : String) : ReportResource
+    +getOperationalTrend(indicator : String, start : LocalDate, end : LocalDate, unit : String, acceptLanguage : String) : OperationalTrendResource
   }
-  record OperationalSummaryResource <<Response Resource>> {
-    +start : LocalDate
-    +end : LocalDate
-    +metrics : List<MetricResource>
-  }
-  record ReportResource <<Response Resource>> {
-    +start : LocalDate
-    +end : LocalDate
-    +rows : List<ReportRowResource>
-  }
-  record OperationalTrendResource <<Response Resource>> {
-    +indicator : String
-    +points : List<TrendPointResource>
-  }
-  record MetricResource <<Response Resource>> {
+  ' com/molinex/platform/reporting/interfaces/rest/resources/MetricResource.java
+  class "MetricResource" as T023 <<record / REST Resource>> {
     +name : String
-    +value : BigDecimal
+    +value : java.math.BigDecimal
     +unit : String
   }
-  record ReportRowResource <<Response Resource>> {
-    +dimensions : Map<String, String>
-    +metrics : List<MetricResource>
+  ' com/molinex/platform/reporting/interfaces/rest/resources/OperationalSummaryResource.java
+  class "OperationalSummaryResource" as T024 <<record / REST Resource>> {
+    +start : java.time.LocalDate
+    +end : java.time.LocalDate
+    +metrics : java.util.List<MetricResource>
   }
-  record TrendPointResource <<Response Resource>> {
-    +recordedAt : Instant
-    +value : BigDecimal
+  ' com/molinex/platform/reporting/interfaces/rest/resources/OperationalTrendResource.java
+  class "OperationalTrendResource" as T025 <<record / REST Resource>> {
+    +indicator : String
+    +start : java.time.LocalDate
+    +end : java.time.LocalDate
+    +unit : String
+    +points : java.util.List<TrendPointResource>
   }
-  class ReportingResourceAssembler <<Assembler>> {
-    +toResource(summary : OperationalSummary) : OperationalSummaryResource
-    +toResource(report : ProductionReport) : ReportResource
-    +toResource(report : MaintenanceReport) : ReportResource
-    +toResource(trend : OperationalTrend) : OperationalTrendResource
+  ' com/molinex/platform/reporting/interfaces/rest/resources/ReportResource.java
+  class "ReportResource" as T026 <<record / REST Resource>> {
+    +start : java.time.LocalDate
+    +end : java.time.LocalDate
+    +rows : java.util.List<ReportRowResource>
+  }
+  ' com/molinex/platform/reporting/interfaces/rest/resources/ReportRowResource.java
+  class "ReportRowResource" as T027 <<record / REST Resource>> {
+    +dimensions : java.util.Map<String,String>
+    +metrics : java.util.List<MetricResource>
+  }
+  ' com/molinex/platform/reporting/interfaces/rest/resources/TrendPointResource.java
+  class "TrendPointResource" as T028 <<record / REST Resource>> {
+    +recordedAt : java.time.Instant
+    +value : java.math.BigDecimal
+  }
+  ' com/molinex/platform/reporting/interfaces/rest/transform/ReportingResourceAssembler.java
+  class "ReportingResourceAssembler" as T032 <<Assembler>> {
+    +{static} toResource(metric : MetricValue) : MetricResource
+    +{static} toResource(summary : OperationalSummary) : OperationalSummaryResource
+    +{static} toResource(report : ProductionReport) : ReportResource
+    +{static} toResource(report : MaintenanceReport) : ReportResource
+    +{static} toResource(trend : OperationalTrend) : OperationalTrendResource
   }
 }
 
-package "application" #EAF3F8 {
-  interface ReportingQueryService <<Application Port>> {
+package "reporting.application" as P1 #EAF3F8 {
+  ' com/molinex/platform/reporting/application/internal/eventhandlers/ReportingDomainEventSubscriber.java
+  class "ReportingDomainEventSubscriber" as T000 <<Event Handler>> {
+    -projections : ReportingProjectionService
+    -scopes : MillScope
+    +on(event : PublishedMetricEvent) : void
+  }
+  ' com/molinex/platform/reporting/application/internal/outboundservices/acl/ReportingSubscriptionAccess.java
+  class "ReportingSubscriptionAccess" as T033 <<ACL>> {
+    -commercial : CommercialContextFacade
+    +dashboard() : boolean
+    +reports() : boolean
+    +trends() : boolean
+  }
+  ' com/molinex/platform/reporting/application/internal/projectionservices/ReportingProjectionServiceImpl.java
+  class "ReportingProjectionServiceImpl" as T006 <<Application Service>> {
+    -projections : ReportingProjectionRepository
+    -currentMill : CurrentMillProvider
+    +handle(event : PublishedMetricEvent) : void
+  }
+  ' com/molinex/platform/reporting/application/internal/queryservices/ReportingQueryServiceImpl.java
+  class "ReportingQueryServiceImpl" as T007 <<Application Service>> {
+    -projections : ReportingProjectionRepository
+    +handle(q : GetOperationalSummaryQuery) : OperationalSummary
+    +handle(q : GenerateProductionReportQuery) : ProductionReport
+    +handle(q : GenerateMaintenanceReportQuery) : MaintenanceReport
+    +handle(q : GetOperationalTrendQuery) : OperationalTrend
+  }
+  ' com/molinex/platform/reporting/application/projectionservices/ReportingProjectionService.java
+  interface "ReportingProjectionService" as T029 {
+    +handle(event : PublishedMetricEvent) : void
+  }
+  ' com/molinex/platform/reporting/application/queryservices/ReportingQueryService.java
+  interface "ReportingQueryService" as T003 <<Application Service>> {
     +handle(query : GetOperationalSummaryQuery) : OperationalSummary
     +handle(query : GenerateProductionReportQuery) : ProductionReport
     +handle(query : GenerateMaintenanceReportQuery) : MaintenanceReport
     +handle(query : GetOperationalTrendQuery) : OperationalTrend
   }
-  interface ReportingProjectionService <<Application Port>> {
-    +handle(event : PublishedDomainEvent) : Result<ProjectionMetricId, ApplicationError>
-  }
-  class ReportingQueryServiceImpl <<Application Service>> {
-    -#projectionRepository : ReportingProjectionRepository
-  }
-  class ReportingProjectionServiceImpl <<Application Service>> {
-    -#projectionRepository : ReportingProjectionRepository
-  }
-  record GetOperationalSummaryQuery <<Query>> {
-    +start : LocalDate
-    +end : LocalDate
-  }
-  record GenerateProductionReportQuery <<Query>> {
-    +start : LocalDate
-    +end : LocalDate
-  }
-  record GenerateMaintenanceReportQuery <<Query>> {
-    +start : LocalDate
-    +end : LocalDate
-  }
-  record GetOperationalTrendQuery <<Query>> {
-    +indicator : String
-    +start : LocalDate
-    +end : LocalDate
-  }
-  class ReportingDomainEventSubscriber <<Event Subscriber>> {
-    -#projectionService : ReportingProjectionService
-    +on(event : PublishedDomainEvent) : void
-  }
 }
 
-package "domain" #E8F4D4 {
-  record ProjectionMetricId <<Value Object>> {
-    +value : Long
+package "reporting.domain" as P2 #E8F4D4 {
+  ' com/molinex/platform/reporting/domain/model/projections/MetricProjection.java
+  class "MetricProjection" as T009 <<record>> {
+    +id : Long
+    +sourceContext : String
+    +sourceAggregateId : Long
+    +category : ReportCategory
+    +metric : MetricValue
+    +lastEventAt : Instant
+    +dimensions : Map<String,String>
   }
-  record DateRange <<Value Object>> {
+  ' com/molinex/platform/reporting/domain/model/queries/GenerateMaintenanceReportQuery.java
+  class "GenerateMaintenanceReportQuery" as T019 <<record / Query>> {
+    +start : java.time.LocalDate
+    +end : java.time.LocalDate
+  }
+  ' com/molinex/platform/reporting/domain/model/queries/GenerateProductionReportQuery.java
+  class "GenerateProductionReportQuery" as T020 <<record / Query>> {
+    +start : java.time.LocalDate
+    +end : java.time.LocalDate
+  }
+  ' com/molinex/platform/reporting/domain/model/queries/GetOperationalSummaryQuery.java
+  class "GetOperationalSummaryQuery" as T021 <<record / Query>> {
+    +start : java.time.LocalDate
+    +end : java.time.LocalDate
+  }
+  ' com/molinex/platform/reporting/domain/model/queries/GetOperationalTrendQuery.java
+  class "GetOperationalTrendQuery" as T022 <<record / Query>> {
+    +indicator : String
+    +start : java.time.LocalDate
+    +end : java.time.LocalDate
+    +unit : String
+  }
+  ' com/molinex/platform/reporting/domain/model/readmodels/MaintenanceReport.java
+  class "MaintenanceReport" as T010 <<record>> {
+    +period : DateRange
+    +rows : java.util.List<ReportRow>
+  }
+  ' com/molinex/platform/reporting/domain/model/readmodels/OperationalSummary.java
+  class "OperationalSummary" as T011 <<record>> {
+    +period : DateRange
+    +metrics : java.util.List<MetricValue>
+  }
+  ' com/molinex/platform/reporting/domain/model/readmodels/OperationalTrend.java
+  class "OperationalTrend" as T012 <<record>> {
+    +indicator : MetricName
+    +period : DateRange
+    +unit : String
+    +points : java.util.List<TrendPoint>
+  }
+  ' com/molinex/platform/reporting/domain/model/readmodels/ProductionReport.java
+  class "ProductionReport" as T013 <<record>> {
+    +period : DateRange
+    +rows : java.util.List<ReportRow>
+  }
+  ' com/molinex/platform/reporting/domain/model/valueobjects/DateRange.java
+  class "DateRange" as T014 <<record / Value Object>> {
     +start : LocalDate
     +end : LocalDate
-    +isValid() : boolean
+    +fromInclusive() : Instant
+    +toExclusive() : Instant
   }
-  record MetricName <<Value Object>> {
+  ' com/molinex/platform/reporting/domain/model/valueobjects/MetricName.java
+  class "MetricName" as T015 <<record / Value Object>> {
     +value : String
   }
-  record MetricValue <<Value Object>> {
+  ' com/molinex/platform/reporting/domain/model/valueobjects/MetricValue.java
+  class "MetricValue" as T016 <<record / Value Object>> {
     +name : MetricName
     +value : BigDecimal
     +unit : String
     +measuredAt : Instant
   }
-  record ReportRow <<Value Object>> {
-    +dimensions : Map<String, String>
-    +metrics : List<MetricValue>
-  }
-  record TrendPoint <<Value Object>> {
-    +recordedAt : Instant
-    +value : BigDecimal
-  }
-  record OperationalSummary <<Read Model>> {
-    +period : DateRange
-    +metrics : List<MetricValue>
-  }
-  record ProductionReport <<Read Model>> {
-    +period : DateRange
-    +rows : List<ReportRow>
-  }
-  record MaintenanceReport <<Read Model>> {
-    +period : DateRange
-    +rows : List<ReportRow>
-  }
-  record OperationalTrend <<Read Model>> {
-    +indicator : MetricName
-    +period : DateRange
-    +points : List<TrendPoint>
-  }
-  record PublishedDomainEvent <<Published Language>> {
-    +eventName : String
-    +sourceContext : String
-    +aggregateReference : Long
-    +occurredAt : Instant
-    +payloadVersion : Integer
-    +payload : Map<String, String>
-  }
-  interface ReportingProjectionRepository <<Projection Port>> {
-    +save(metric : MetricProjection) : MetricProjection
-    +findMetrics(period : DateRange) : List<MetricProjection>
-    +findByCategory(category : ReportCategory, period : DateRange) : List<MetricProjection>
-    +findTrend(indicator : MetricName, period : DateRange) : List<MetricProjection>
-  }
-  class MetricProjection <<Projection Model>> {
-    -#id : ProjectionMetricId
-    -#sourceContext : String
-    -#sourceAggregateId : Long
-    -#category : ReportCategory
-    -#metric : MetricValue
-    -#dimensions : Map<String, String>
-  }
-  enum ReportCategory <<Enumeration>> {
+  ' com/molinex/platform/reporting/domain/model/valueobjects/ReportCategory.java
+  enum "ReportCategory" as T008 <<Value Object>> {
     OPERATIONAL
     PRODUCTION
     QUALITY
     MAINTENANCE
   }
+  ' com/molinex/platform/reporting/domain/model/valueobjects/ReportRow.java
+  class "ReportRow" as T017 <<record / Value Object>> {
+    +dimensions : Map<String,String>
+    +metrics : List<MetricValue>
+  }
+  ' com/molinex/platform/reporting/domain/model/valueobjects/TrendPoint.java
+  class "TrendPoint" as T018 <<record / Value Object>> {
+    +recordedAt : Instant
+    +value : BigDecimal
+  }
+  ' com/molinex/platform/reporting/domain/repositories/ReportingProjectionRepository.java
+  interface "ReportingProjectionRepository" as T004 <<Repository>> {
+    +upsert(projection : MetricProjection) : void
+    +findMetrics(period : DateRange) : List<MetricProjection>
+  }
 }
 
-package "infrastructure.persistence.jpa" #F0E6FA {
-  class MetricProjectionPersistenceEntity <<JPA Entity>> {
-    -id : Long <<BIGINT>>
+package "reporting.infrastructure" as P3 #F0E6FA {
+  ' com/molinex/platform/reporting/infrastructure/persistence/jpa/adapters/ReportingProjectionRepositoryImpl.java
+  class "ReportingProjectionRepositoryImpl" as T030 {
+    -persistence : MetricProjectionPersistenceRepository
+    +upsert(p : MetricProjection) : void
+    +findMetrics(p : DateRange) : List<MetricProjection>
+  }
+  ' com/molinex/platform/reporting/infrastructure/persistence/jpa/assemblers/MetricProjectionPersistenceAssembler.java
+  class "MetricProjectionPersistenceAssembler" as T031 <<Assembler>> {
+    +{static} toDomain(e : MetricProjectionPersistenceEntity) : MetricProjection
+    +{static} copy(p : MetricProjection, e : MetricProjectionPersistenceEntity) : void
+  }
+  ' com/molinex/platform/reporting/infrastructure/persistence/jpa/entities/MetricProjectionPersistenceEntity.java
+  class "MetricProjectionPersistenceEntity" as T002 <<JPA Entity>> {
+    -id : Long
+    -version : Long
     -sourceContext : String
-    -sourceAggregateId : Long <<BIGINT>>
-    -category : String
+    -sourceAggregateId : Long
+    -category : ReportCategory
     -metricName : String
     -metricValue : BigDecimal
     -unit : String
     -measuredAt : Instant
-    -dimensionsJson : String
+    -lastEventAt : Instant
+    -dimensions : Map<String,String>
   }
-  class MetricProjectionPersistenceAssembler <<Data Mapper>> {
-    +toPersistence(domain : MetricProjection) : MetricProjectionPersistenceEntity
-    +toDomain(entity : MetricProjectionPersistenceEntity) : MetricProjection
-  }
-  interface MetricProjectionPersistenceRepository <<Spring Data Repository>>
-  class ReportingProjectionRepositoryImpl <<Repository Adapter>>
-}
-
-package "infrastructure.messaging" #FCE4D6 {
-  class SpringDomainEventListenerAdapter <<Messaging Adapter>> {
-    -#subscriber : ReportingDomainEventSubscriber
-    +consume(message : DomainEventMessage) : void
-  }
-  record DomainEventMessage <<Integration Message>> {
-    +eventName : String
-    +sourceContext : String
-    +aggregateReference : Long
-    +occurredAt : Instant
-    +payloadVersion : Integer
-    +payload : Map<String, String>
-  }
-  class PublishedDomainEventAssembler <<Anti-Corruption Layer>> {
-    +toPublishedLanguage(message : DomainEventMessage) : PublishedDomainEvent
+  ' com/molinex/platform/reporting/infrastructure/persistence/jpa/repositories/MetricProjectionPersistenceRepository.java
+  interface "MetricProjectionPersistenceRepository" as T005 <<Repository>> {
+    +findBySourceContextAndSourceAggregateIdAndMetricName(context : String, aggregate : Long, name : String) : Optional<MetricProjectionPersistenceEntity>
+    +findByMeasuredAtGreaterThanEqualAndMeasuredAtLessThanOrderByMeasuredAtAscIdAsc(from : Instant, to : Instant) : List<MetricProjectionPersistenceEntity>
   }
 }
 
-package "shared (reference)" #FFF2CC {
-  class Result <<Shared Result>>
-  class ApplicationError <<Shared Value Object>>
-}
-
-ReportingController ..> ReportingQueryService
-ReportingController ..> ReportingResourceAssembler
-ReportingQueryServiceImpl ..|> ReportingQueryService
-ReportingProjectionServiceImpl ..|> ReportingProjectionService
-ReportingQueryServiceImpl ..> ReportingProjectionRepository
-ReportingProjectionServiceImpl ..> ReportingProjectionRepository
-ReportingDomainEventSubscriber ..> ReportingProjectionService
-ReportingDomainEventSubscriber ..> PublishedDomainEvent
-ReportingResourceAssembler ..> OperationalSummary
-ReportingResourceAssembler ..> ProductionReport
-ReportingResourceAssembler ..> MaintenanceReport
-ReportingResourceAssembler ..> OperationalTrend
-MetricProjection *-- ProjectionMetricId
-MetricProjection *-- MetricValue
-MetricProjection --> ReportCategory
-MetricValue *-- MetricName
-OperationalSummary *-- DateRange
-OperationalSummary *-- MetricValue
-ProductionReport *-- DateRange
-ProductionReport *-- ReportRow
-MaintenanceReport *-- DateRange
-MaintenanceReport *-- ReportRow
-OperationalTrend *-- MetricName
-OperationalTrend *-- DateRange
-OperationalTrend *-- TrendPoint
-ReportRow *-- MetricValue
-ReportingProjectionRepositoryImpl ..|> ReportingProjectionRepository
-ReportingProjectionRepositoryImpl --> MetricProjectionPersistenceRepository
-ReportingProjectionRepositoryImpl ..> MetricProjectionPersistenceAssembler
-MetricProjectionPersistenceRepository --|> JpaRepository
-SpringDomainEventListenerAdapter ..> ReportingDomainEventSubscriber
-SpringDomainEventListenerAdapter ..> PublishedDomainEventAssembler
-PublishedDomainEventAssembler ..> PublishedDomainEvent
-
-note right of MetricProjectionPersistenceEntity
-  @Id @GeneratedValue
-  Java Long -> MySQL BIGINT
-end note
+T006 ..|> T029
+T007 ..|> T003
+T030 ..|> T004
+T000 --> T029
+T001 --> T003
+T002 --> T008
+T006 --> T004
+T007 --> T004
+T009 --> T008
+T009 --> T016
+T010 --> T014
+T010 --> T017
+T011 --> T014
+T011 --> T016
+T012 --> T015
+T012 --> T014
+T012 --> T018
+T013 --> T014
+T013 --> T017
+T016 --> T015
+T017 --> T016
+T030 --> T005
+T001 ..> T024
+T001 ..> T026
+T001 ..> T025
+T003 ..> T021
+T003 ..> T020
+T003 ..> T019
+T003 ..> T022
+T007 ..> T021
+T007 ..> T020
+T007 ..> T019
+T007 ..> T022
 @enduml
