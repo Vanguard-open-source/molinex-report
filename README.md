@@ -3306,6 +3306,45 @@ Durante el Sprint 3, los cinco integrantes participaron en el repositorio del ba
 
 El cierre utilizó GitFlow: las features se integraron en `develop`, la rama `release/1.0.0` preparó la versión, se realizaron merges `--no-ff` hacia `main` y `develop`, se eliminó la rama de release y se publicó el tag anotado y la [GitHub Release `v1.0.0`](https://github.com/Vanguard-open-source/molinex-platform-backend/releases/tag/v1.0.0). La evidencia gráfica completa se presenta en [Project Report Collaboration Insights – Entrega AV2](#entrega-av2).
 
+### 5.2.4 Sprint 4
+
+Las evidencias técnicas siguientes se recopilaron el **29-11-2026, zona America/Lima**. El alcance contrastado incluye backend Java, Web Application Angular y Landing Page. Las fechas de esta revisión y de los commits no sustituyen la planificación histórica del sprint. Las secciones 5.2.4.1 a 5.2.4.3 (planificación, responsables y backlog), el índice y la consolidación final corresponden a la siguiente etapa documental de Luisa.
+
+#### 5.2.4.4 Development Evidence for Sprint Review
+
+Se contrastaron los repositorios públicos de Vanguard con sus revisiones de `develop`, preservando sus autores. El [registro de revisiones y commits](assets/evidence/sprint4/source-revisions.json) contiene SHA completos, fechas, autores originales y enlaces a cada cambio. El intervalo técnico observado desde el 14-11-2026 hasta la recopilación permite identificar continuidad posterior al Sprint 3; no es una declaración de fechas de planificación.
+
+| Código | Producto y revisión fuente | Versión y entorno | Desarrollo acreditado |
+| --- | --- | --- | --- |
+| E-S4-01 | [Backend `4161c8a`](https://github.com/Vanguard-open-source/molinex-platform-backend/tree/4161c8a75e269e2d0c2e9ab3aeca07246df6681c) | `pom.xml`: 2.0.0; main y develop coinciden al recopilar | Siete contextos, eventos y proyecciones, autorización por rol/molino, indicadores, mantenimiento, planes, compra y pagos sandbox. El código y sus pruebas no acreditan por sí solos proveedor real ni versión desplegada. |
+| E-S4-02 | [Angular `011e1ff`](https://github.com/Vanguard-open-source/molinex-webapp/tree/011e1ffd8ba8bbe9cdb0e2650ecde80da4385969) | `package.json`: 3.0.0; árbol equivalente a main `efe644f` | APIs y modelos reales, autenticación y selección de molino, producción, calidad, maquinaria, inteligencia, reportes y recuperación de compra. El entorno de producción configura la URL Azure del backend. |
+| E-S4-03 | [Landing `1aa0bb2`](https://github.com/Vanguard-open-source/molinex-website/tree/1aa0bb21991d1a52319458d10904d2309942585e) | Candidato integrado en develop, identificado por SHA; sin nueva versión publicada | Catálogo desde API, contacto con confirmación 201/ID, secciones de producto/equipo, enlaces a compra y reproductores configurables EN/ES. Los videos definitivos siguen sin configurarse; main continúa en `32dd6e3` de octubre. |
+
+Antony aporta a la implementación original según los commits preservados en E-S4-01 a E-S4-03. Este trabajo agrega evidencia al informe: no modifica el código de las aplicaciones ni atribuye a Antony la implementación de otros autores. La relación con los estados declarados de los sprints anteriores está en la [matriz de reconciliación](assets/evidence/sprint-reconciliation.md).
+
+#### 5.2.4.5 Execution Evidence for Sprint Review
+
+Las comprobaciones se ejecutaron sobre copias locales de las revisiones anteriores el 29-11-2026. Se conservaron los resultados en [execution-results.json](assets/evidence/sprint4/execution-results.json), con desglose de las 37 suites Java y separación entre pruebas del servidor, adaptadores HTTP simulados y navegador.
+
+| Código / flujo | Comando y entorno | Resultado observado | Límite de la evidencia |
+| --- | --- | --- | --- |
+| E-S4-04 / backend: producción, calidad, activos, inteligencia, reportes, IAM y comercial | Maven 3.9.11 `verify`, JDK 27.0.1; H2 2.4.240, MockMvc y filtros; [resumen Maven](assets/evidence/sprint4/backend-verify.txt) | **224 pruebas, 0 fallos, 0 errores, 0 omitidas; BUILD SUCCESS**. Incluye roles/molinos, validaciones, eventos, proyecciones, compra y escenarios de Stripe. | Pruebas locales: algunos escenarios emplean Mockito y proveedor HTTP simulado; no son una nueva prueba de MySQL o Stripe conectado. Los resultados históricos de MySQL/sandbox descritos por el backend conservan esa condición de fuente previa. |
+| E-S4-04 / Web Application | `npm test -- --watch=false`; [resultado Vitest](assets/evidence/sprint4/webapp-tests.txt) | **205 pruebas aprobadas en 73 archivos**, sin fallos. | Las pruebas de HTTP usan adaptadores de test; no sustituyen aceptación completa desde navegador contra Azure. |
+| E-S4-04 / compilación Angular | `npm run build`; [salida de compilación](assets/evidence/sprint4/webapp-build.txt) | Build de producción correcto; inicial 503,19 kB. Advertencia: supera el presupuesto de 500 kB en 3,19 kB. | Build correcto con advertencia; no acredita publicación ni identifica el SHA servido por Azure. |
+| E-S4-05 / Landing Page | `npm run verify`, Node.js y Playwright con Chrome; [resultado](assets/evidence/sprint4/landing-verify.txt) | **46 pruebas aprobadas, 0 fallidas, 0 omitidas**. Sintaxis, contacto, catálogo, navegación, medios, teclado y tamaños 360/768/1440 px, EN/ES. | Tráfico del navegador interceptado, respuestas de API y videos de prueba simulados; no se enviaron consultas remotas. |
+| E-S4-06 / evidencia visual local | Escenario responsive de la suite, repetido para guardar capturas del candidato `1aa0bb2` | Contacto móvil y navegación de producto/equipo/planes legibles; imágenes revisadas visualmente. | Capturas de la aplicación real con servicios interceptados y fuentes de respaldo; no son capturas de la landing publicada. |
+| E-S4-12 / contacto con API real local | Adaptador `landing-api.js` sin cambios, `fetch` nativo de Node, proceso Spring Boot 2.0.0 en loopback y H2 en archivo independiente; [registro](assets/evidence/sprint4/local-contact-integration.json) | POST devuelve **201**, ID positivo y fecha; una petición con correo inválido devuelve **400**, sin ID. Tras detener la API y reabrir H2 en otra JVM, se comprueba una única solicitud persistida con el ID devuelto. | Integración de transporte y servidor local; no es un flujo de navegador extremo a extremo ni MySQL productivo. Los rechazos y la conservación de datos de UI se cubren por separado en E-S4-05. |
+
+![Formulario de contacto en español a 360 px, candidato local de landing](assets/evidence/sprint4/contact-360-es.png)
+
+**Figura E-S4-06a.** Contacto móvil del candidato `1aa0bb2`, 29-11-2026. Fuente: suite Playwright local del repositorio de landing; tráfico interceptado, sin envío a producción. Campos, mensaje de confirmación y botón visibles.
+
+![Navegación a producto, equipo y planes en español a 1440 px](assets/evidence/sprint4/homepage-links-1440-es.png)
+
+**Figura E-S4-06b.** Navegación de la portada del candidato `1aa0bb2`, 29-11-2026. Fuente: la misma suite local, servicios interceptados. Esta figura no prueba el estado de GitHub Pages.
+
+La comprobación E-S4-12 utiliza exclusivamente datos sintéticos y una base nueva dentro del área de trabajo; Stripe permanece deshabilitado. La combinación de E-S4-05 y E-S4-12 acredita por separado el comportamiento del formulario ante errores y la persistencia real del transporte local. La comprobación del formulario publicado contra su API queda condicionada a la publicación de la landing candidata y a la aceptación del equipo.
+
 ## 5.3 Validation Interviews
 ### 5.3.1 Diseño de Entrevistas
 #### Objetivo general

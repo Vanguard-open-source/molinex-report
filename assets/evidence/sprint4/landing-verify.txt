@@ -1,0 +1,66 @@
+
+> verify
+> npm run check:syntax && npm test
+
+
+> check:syntax
+> node --check app-links.js && node --check config.js && node --check contact.js && node --check landing-api.js && node --check media.js && node --check plans.js && node --check preview-server.cjs && node --check product-video.js && node --check script.js && node --check team.js
+
+
+> test
+> node --test
+
+✔ visitor and existing account routes use the configured application base (2.3669ms)
+✔ initialization updates every application entry without changing account intent (1.5994ms)
+✔ invalid plan codes and unavailable public configuration cannot create unsafe links (2.4038ms)
+✔ startup keeps local settings separate from public defaults (3.9415ms)
+✔ explicit invalid URLs are disabled without replacing them with a different destination (1.3257ms)
+✔ public overrides and endpoint joining preserve the configured base path (2.6674ms)
+✔ browser startup publishes configuration before shared consumers (5.8899ms)
+✔ only confirmed success clears the exact contract fields (4.8028ms)
+✔ pending requests prevent duplicates and retain translated busy feedback (0.705ms)
+✔ 400, network errors, timeout and absent adapter preserve input and allow retry (4.9773ms)
+✔ unconfirmed or malformed resources never clear input or claim success (1.1468ms)
+✔ blank, malformed email and overlong fields do not submit (0.5456ms)
+✔ catalog uses the real API, requested language and no browser credentials (4.4881ms)
+✔ 201 confirms one POST with the exact Commercial Engagement resource (4.5604ms)
+✔ 400 retains the backend detail, status and field errors (4.0159ms)
+✔ 200, missing IDs and malformed resources cannot confirm a POST (5.0222ms)
+✔ contract validation rejects invalid input before contacting the server (1.0552ms)
+✔ valid optional phone and trimmed strings are serialized without unrelated fields (0.6969ms)
+✔ network failures are reported once, without retrying the POST (0.5979ms)
+✔ timeout covers both a hung fetch and an unreadable stalled body (17.4856ms)
+✔ catalog cannot silently accept a non-catalog response (0.8289ms)
+✔ missing public configuration disables contact explicitly (0.604ms)
+✔ homepage keeps every public section in the intended order (1.5436ms)
+✔ internal anchors resolve and local images and scripts exist (6.989ms)
+✔ external links are HTTPS and translated page keys exist in both languages (3.1631ms)
+✔ shared players keep posters inert and load only after Enter or Space without page errors (4567.6881ms)
+✔ approved YouTube IDs and explicit HTTPS hosts normalize to a single ID (1.9087ms)
+✔ empty, malformed, arbitrary domain, credential and HTML sources are rejected (3.0517ms)
+✔ posters use local assets and remain visible with no configured source (0.5688ms)
+✔ one explicit activation creates a focusable privacy player with localized titles and no autoplay (2.014ms)
+✔ a missing consumer section is safe during partial integration (0.471ms)
+✔ requests the selected language and renders the server currency, period and included benefits (64.2395ms)
+✔ shows quotation and unavailable price states without substituting a price (1.6128ms)
+✔ purchasable plans preserve the selected server code in the application route (4.1863ms)
+✔ clears previously loaded prices on HTTP error and handles an empty catalog (1.3652ms)
+✔ a delayed earlier response cannot replace the latest language or status (1.5855ms)
+✔ the landing shows the local poster after the hero with inert controls by default (3.303ms)
+✔ missing or invalid YouTube IDs leave the poster visible and links inactive (2.6519ms)
+✔ valid IDs enable accessible controls and create the private embed only on activation (1.9007ms)
+✔ 360, 768 and 1440 px in EN/ES: no horizontal scroll, intact fields and 16:9 videos (8117.8178ms)
+✔ keyboard navigation closes mobile menu, focuses anchors and honors reduced motion (433.2608ms)
+✔ valid test video starts by keyboard only and keeps the team accessible title (664.488ms)
+✔ contact remains honest without adapter and preserves sending state through language switches (1093.0869ms)
+✔ five exact members, local poster and team block precede contact on the homepage (3.0479ms)
+✔ missing and invalid team sources remain inert through repeated language changes (3.5735ms)
+✔ native button activation loads a privacy embed with team labels and transfers focus (0.4512ms)
+ℹ tests 46
+ℹ suites 0
+ℹ pass 46
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 11553.142

@@ -1,0 +1,22 @@
+
+> molinex-webapp@3.0.0 test
+> ng test --watch=false
+
+> Building...
+√ Building...
+Application bundle generation complete. [7.780 seconds] - 2026-11-29T19:20:43.129Z
+
+
+ RUN  v5.0.3 <workspace>/work/webapp
+
+
+ Test Files  73 passed (73)
+      Tests  205 passed (205)
+   Start at  14:20:44
+   Duration  12.09s (environment 81%, setup 7%, import 5%, tests 4%, transform 3%)
+
+npm notice
+npm notice New major version of npm available! 11.17.0 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
