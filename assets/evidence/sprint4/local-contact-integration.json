@@ -1,0 +1,21 @@
+{
+  "transport": "unchanged landing-api.js with native Node fetch and real local HTTP",
+  "creation_status": 201,
+  "id": 1,
+  "submitted_at_present": true,
+  "invalid_status": 400,
+  "invalid_has_id": false,
+  "evidence_id": "E-S4-12",
+  "checked_at": "2026-11-29T14:25:06.218070-05:00",
+  "backend_revision": "4161c8a75e269e2d0c2e9ab3aeca07246df6681c",
+  "landing_revision": "1aa0bb21991d1a52319458d10904d2309942585e",
+  "database": "fresh isolated H2 2.4.240 file, MySQL compatibility mode",
+  "persistence_verification": "API process stopped, database reopened in a separate JVM; exactly one stored inquiry with returned ID",
+  "sql_result": "PERSISTED_INQUIRIES\n1\n(1 row, 12 ms)\nID\n1\n(1 row, 0 ms)",
+  "limitations": [
+    "Node HTTP adapter, not a browser end-to-end session",
+    "H2, not production MySQL",
+    "UI failure feedback is covered separately by simulated browser/unit tests",
+    "No production writes or payment providers"
+  ]
+}

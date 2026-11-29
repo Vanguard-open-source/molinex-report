@@ -1,0 +1,42 @@
+
+> molinex-webapp@3.0.0 build
+> ng build
+
+> Building...
+√ Building...
+Initial chunk files | Names                       |  Raw size | Estimated transfer size
+chunk-3O-80e8J.js   | -                           | 246.52 kB |                70.64 kB
+main-PFOYCLRI.js    | main                        | 244.12 kB |                56.12 kB
+styles-MYQEHYWG.css | styles                      |  10.58 kB |                 2.05 kB
+chunk-BXmt7aAj.js   | -                           | 963 bytes |               963 bytes
+chunk-ln_YtJw8.js   | -                           | 579 bytes |               579 bytes
+chunk-CiDvavuW.js   | -                           | 343 bytes |               343 bytes
+chunk-BEzl3P4j.js   | -                           |  89 bytes |                89 bytes
+
+                    | Initial total               | 503.19 kB |               130.78 kB
+
+Lazy chunk files    | Names                       |  Raw size | Estimated transfer size
+chunk-CvENCccK.js   | -                           |  88.54 kB |                20.10 kB
+chunk-CTz_Lddf.js   | -                           |  82.37 kB |                17.81 kB
+chunk-Aa1NxSF-.js   | -                           |  63.43 kB |                10.31 kB
+chunk-BKBk4esU.js   | -                           |  42.00 kB |                 5.54 kB
+chunk-DRrD82T0.js   | production-overview         |  26.32 kB |                 5.46 kB
+chunk-D2Nc5JQX.js   | production-history          |  15.15 kB |                 3.98 kB
+chunk-BPm9MUdL.js   | maintenance-overview        |  14.33 kB |                 3.63 kB
+chunk-BictgF-B.js   | user-list                   |  14.05 kB |                 3.76 kB
+chunk-C5zkDrfj.js   | production-batch-list       |  13.13 kB |                 3.62 kB
+chunk-Moog2nSZ.js   | production-record-form      |  12.69 kB |                 3.65 kB
+chunk-CHr9k_rl.js   | readings                    |  11.94 kB |                 3.38 kB
+chunk-J27A9w2o.js   | raw-material-reception-list |  11.90 kB |                 3.35 kB
+chunk-D695GAL8.js   | trends                      |  11.78 kB |                 3.98 kB
+chunk-DgWyizrG.js   | waste-overview              |  11.27 kB |                 3.27 kB
+chunk-C-9ZPYG2.js   | quality-overview            |  11.23 kB |                 2.88 kB
+...and 56 more lazy chunks files. Use "--verbose" to show all the files.
+
+Application bundle generation complete. [7.437 seconds] - 2026-11-29T19:21:09.139Z
+
+▲ [WARNING] bundle initial exceeded maximum budget. Budget 500.00 kB was not met by 3.19 kB with a total of 503.19 kB.
+
+
+Output location: <workspace>\work\webapp\dist\molinex-webapp
+

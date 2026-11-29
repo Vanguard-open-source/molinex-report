@@ -3306,6 +3306,112 @@ Durante el Sprint 3, los cinco integrantes participaron en el repositorio del ba
 
 El cierre utilizó GitFlow: las features se integraron en `develop`, la rama `release/1.0.0` preparó la versión, se realizaron merges `--no-ff` hacia `main` y `develop`, se eliminó la rama de release y se publicó el tag anotado y la [GitHub Release `v1.0.0`](https://github.com/Vanguard-open-source/molinex-platform-backend/releases/tag/v1.0.0). La evidencia gráfica completa se presenta en [Project Report Collaboration Insights – Entrega AV2](#entrega-av2).
 
+### 5.2.4 Sprint 4
+
+Las evidencias técnicas siguientes se recopilaron el **29-11-2026, zona America/Lima**. El alcance contrastado incluye backend Java, Web Application Angular y Landing Page. Las fechas de esta revisión y de los commits no sustituyen la planificación histórica del sprint. Las secciones 5.2.4.1 a 5.2.4.3 (planificación, responsables y backlog), el índice y la consolidación final corresponden a la siguiente etapa documental de Luisa.
+
+#### 5.2.4.4 Development Evidence for Sprint Review
+
+Se contrastaron los repositorios públicos de Vanguard con sus revisiones de `develop`, preservando sus autores. El [registro de revisiones y commits](assets/evidence/sprint4/source-revisions.json) contiene SHA completos, fechas, autores originales y enlaces a cada cambio. El intervalo técnico observado desde el 14-11-2026 hasta la recopilación permite identificar continuidad posterior al Sprint 3; no es una declaración de fechas de planificación.
+
+| Código | Producto y revisión fuente | Versión y entorno | Desarrollo acreditado |
+| --- | --- | --- | --- |
+| E-S4-01 | [Backend `4161c8a`](https://github.com/Vanguard-open-source/molinex-platform-backend/tree/4161c8a75e269e2d0c2e9ab3aeca07246df6681c) | `pom.xml`: 2.0.0; main y develop coinciden al recopilar | Siete contextos, eventos y proyecciones, autorización por rol/molino, indicadores, mantenimiento, planes, compra y pagos sandbox. El código y sus pruebas no acreditan por sí solos proveedor real ni versión desplegada. |
+| E-S4-02 | [Angular `011e1ff`](https://github.com/Vanguard-open-source/molinex-webapp/tree/011e1ffd8ba8bbe9cdb0e2650ecde80da4385969) | `package.json`: 3.0.0; árbol equivalente a main `efe644f` | APIs y modelos reales, autenticación y selección de molino, producción, calidad, maquinaria, inteligencia, reportes y recuperación de compra. El entorno de producción configura la URL Azure del backend. |
+| E-S4-03 | [Landing `1aa0bb2`](https://github.com/Vanguard-open-source/molinex-website/tree/1aa0bb21991d1a52319458d10904d2309942585e) | Candidato integrado en develop, identificado por SHA; sin nueva versión publicada | Catálogo desde API, contacto con confirmación 201/ID, secciones de producto/equipo, enlaces a compra y reproductores configurables EN/ES. Los videos definitivos siguen sin configurarse; main continúa en `32dd6e3` de octubre. |
+
+Antony aporta a la implementación original según los commits preservados en E-S4-01 a E-S4-03. Este trabajo agrega evidencia al informe: no modifica el código de las aplicaciones ni atribuye a Antony la implementación de otros autores. La relación con los estados declarados de los sprints anteriores está en la [matriz de reconciliación](assets/evidence/sprint-reconciliation.md).
+
+#### 5.2.4.5 Execution Evidence for Sprint Review
+
+Las comprobaciones se ejecutaron sobre copias locales de las revisiones anteriores el 29-11-2026. Se conservaron los resultados en [execution-results.json](assets/evidence/sprint4/execution-results.json), con desglose de las 37 suites Java y separación entre pruebas del servidor, adaptadores HTTP simulados y navegador.
+
+| Código / flujo | Comando y entorno | Resultado observado | Límite de la evidencia |
+| --- | --- | --- | --- |
+| E-S4-04 / backend: producción, calidad, activos, inteligencia, reportes, IAM y comercial | Maven 3.9.11 `verify`, JDK 27.0.1; H2 2.4.240, MockMvc y filtros; [resumen Maven](assets/evidence/sprint4/backend-verify.txt) | **224 pruebas, 0 fallos, 0 errores, 0 omitidas; BUILD SUCCESS**. Incluye roles/molinos, validaciones, eventos, proyecciones, compra y escenarios de Stripe. | Pruebas locales: algunos escenarios emplean Mockito y proveedor HTTP simulado; no son una nueva prueba de MySQL o Stripe conectado. Los resultados históricos de MySQL/sandbox descritos por el backend conservan esa condición de fuente previa. |
+| E-S4-04 / Web Application | `npm test -- --watch=false`; [resultado Vitest](assets/evidence/sprint4/webapp-tests.txt) | **205 pruebas aprobadas en 73 archivos**, sin fallos. | Las pruebas de HTTP usan adaptadores de test; no sustituyen aceptación completa desde navegador contra Azure. |
+| E-S4-04 / compilación Angular | `npm run build`; [salida de compilación](assets/evidence/sprint4/webapp-build.txt) | Build de producción correcto; inicial 503,19 kB. Advertencia: supera el presupuesto de 500 kB en 3,19 kB. | Build correcto con advertencia; no acredita publicación ni identifica el SHA servido por Azure. |
+| E-S4-05 / Landing Page | `npm run verify`, Node.js y Playwright con Chrome; [resultado](assets/evidence/sprint4/landing-verify.txt) | **46 pruebas aprobadas, 0 fallidas, 0 omitidas**. Sintaxis, contacto, catálogo, navegación, medios, teclado y tamaños 360/768/1440 px, EN/ES. | Tráfico del navegador interceptado, respuestas de API y videos de prueba simulados; no se enviaron consultas remotas. |
+| E-S4-06 / evidencia visual local | Escenario responsive de la suite, repetido para guardar capturas del candidato `1aa0bb2` | Contacto móvil y navegación de producto/equipo/planes legibles; imágenes revisadas visualmente. | Capturas de la aplicación real con servicios interceptados y fuentes de respaldo; no son capturas de la landing publicada. |
+| E-S4-12 / contacto con API real local | Adaptador `landing-api.js` sin cambios, `fetch` nativo de Node, proceso Spring Boot 2.0.0 en loopback y H2 en archivo independiente; [registro](assets/evidence/sprint4/local-contact-integration.json) | POST devuelve **201**, ID positivo y fecha; una petición con correo inválido devuelve **400**, sin ID. Tras detener la API y reabrir H2 en otra JVM, se comprueba una única solicitud persistida con el ID devuelto. | Integración de transporte y servidor local; no es un flujo de navegador extremo a extremo ni MySQL productivo. Los rechazos y la conservación de datos de UI se cubren por separado en E-S4-05. |
+
+![Formulario de contacto en español a 360 px, candidato local de landing](assets/evidence/sprint4/contact-360-es.png)
+
+**Figura E-S4-06a.** Contacto móvil del candidato `1aa0bb2`, 29-11-2026. Fuente: suite Playwright local del repositorio de landing; tráfico interceptado, sin envío a producción. Campos, mensaje de confirmación y botón visibles.
+
+![Navegación a producto, equipo y planes en español a 1440 px](assets/evidence/sprint4/homepage-links-1440-es.png)
+
+**Figura E-S4-06b.** Navegación de la portada del candidato `1aa0bb2`, 29-11-2026. Fuente: la misma suite local, servicios interceptados. Esta figura no prueba el estado de GitHub Pages.
+
+La comprobación E-S4-12 utiliza exclusivamente datos sintéticos y una base nueva dentro del área de trabajo; Stripe permanece deshabilitado. La combinación de E-S4-05 y E-S4-12 acredita por separado el comportamiento del formulario ante errores y la persistencia real del transporte local. La comprobación del formulario publicado contra su API queda condicionada a la publicación de la landing candidata y a la aceptación del equipo.
+
+#### 5.2.4.6 Services Documentation Evidence for Sprint Review
+
+El 29-11-2026, aproximadamente a las 14:20 (America/Lima), se consultaron los servicios públicos mediante solicitudes de lectura y preflight. [public-http-checks.json](assets/evidence/sprint4/public-http-checks.json) conserva fecha, URL, método, HTTP, tipo de contenido, cabeceras relevantes y SHA-256 del cuerpo recibido. El [OpenAPI público conservado](assets/evidence/sprint4/openapi-public.json), evidencia E-S4-07, declara **OpenAPI 3.1.0, 59 rutas y 73 operaciones**. Su `info.version` es `v0`: ese metadato no identifica por sí solo la versión Maven 2.0.0 ni el commit desplegado.
+
+| Contexto / flujo | Contrato público observado | Acceso y respuestas documentadas |
+| --- | --- | --- |
+| Comercial / contacto | `POST /api/v1/commercial-inquiries` | Público; 201, 400 y 500. El recurso confirmado incluye ID; el transporte y persistencia locales se comprobaron en E-S4-12. |
+| Comercial / planes | `GET /api/v1/plans` | Público; 200, 400 y 500. La [respuesta pública guardada](assets/evidence/sprint4/public-plans.json) presenta los planes y sus condiciones; solo prueba lectura. |
+| Comercial / compra | `POST /api/v1/purchases` y recursos de recuperación | Contrato con recuperación de compra; 201, 400, 404, 409, 422, 503 y 500. No se iniciaron compras o pagos públicos en esta revisión. |
+| IAM | `POST /api/v1/tokens`, molinos y membresías | El contrato distingue acceso público a tokens de operaciones protegidas; no se publican credenciales ni tokens en las evidencias. |
+| Producción | Recepciones, lotes, registros e historial | Operaciones descritas en OpenAPI y cubiertas localmente en E-S4-04; no se crearon registros públicos. |
+| Calidad | Resultados, merma, indicadores y composición | Consultas y registros con restricciones documentadas; pruebas de ausencia de datos y fuentes en E-S4-04. |
+| Activos | `GET /api/v1/machines/{id}/status`, historial y mantenimiento | Bearer; la consulta de estado documenta 200, 400, 404, 500, 403 y 401. |
+| Inteligencia y reportes | Lecturas operativas, anomalías, alertas, recomendaciones y `GET /api/v1/reports/summary` | Endpoints protegidos; filtros, permisos y datos por molino se verificaron en las suites locales, no mediante una cuenta productiva. |
+
+E-S4-08 registra HTTP 200 para GET de planes y OPTIONS de contacto, con `Origin: https://vanguard-open-source.github.io`, método solicitado POST y cabecera `content-type`. El preflight respondió `Access-Control-Allow-Origin: *`, métodos `GET,POST,PUT,DELETE,OPTIONS` y la cabecera solicitada. Esto acredita la negociación para ese origen y método, sin demostrar que el formulario publicado haya enviado o persistido datos. E-S4-07 registra también HTTP 200 para Swagger UI.
+
+El recuento de operaciones se obtuvo de las claves HTTP de `paths` en el documento descargado. Los esquemas, códigos y seguridad pueden revisarse en el archivo conservado; se distinguen de la versión histórica de 21 rutas y 29 operaciones del Sprint 3.
+
+#### 5.2.4.7 Software Deployment Evidence for Sprint Review
+
+La revisión consultó los despliegues existentes y no publicó aplicaciones, releases ni tags. La evidencia de una URL disponible, el código integrado y el identificador de un artefacto desplegado son datos diferentes.
+
+| Código | Producto y entorno público | Resultado del 29-11-2026 | Relación con la revisión fuente |
+| --- | --- | --- | --- |
+| E-S4-07 / E-S4-08 | [Backend Azure / Swagger](https://molinex-platform-backend-vanguard.azurewebsites.net/swagger-ui/index.html), [OpenAPI](https://molinex-platform-backend-vanguard.azurewebsites.net/v3/api-docs) y catálogo `/api/v1/plans` | HTTP 200 en los tres recursos; contrato de 73 operaciones | El repositorio está en 2.0.0, pero OpenAPI declara `v0`; falta un SHA/digest verificable que vincule exactamente el proceso público con E-S4-01. No se reutiliza como digest actual el de la release histórica 1.0.0. |
+| E-S4-09 | [Angular en Azure Static Web Apps](https://lemon-meadow-06ea8a41e.1.azurestaticapps.net/) | HTTP 200; cabecera `Last-Modified: Sun, 29 Nov 2026 13:52:54 GMT` | La compilación local de 3.0.0 pasó; la respuesta pública por sí sola no prueba identidad binaria con `011e1ff` ni todos los flujos de aceptación. |
+| E-S4-10 | [Landing Page en GitHub Pages](https://vanguard-open-source.github.io/molinex-website/) | HTTP 200; `Last-Modified: Mon, 05 Oct 2026 18:18:03 GMT`; el HTML no carga `landing-api.js`, `contact.js` ni `media.js` | main sigue en `32dd6e3`, mientras develop está en `1aa0bb2`. El candidato nuevo está integrado y probado localmente; no está acreditada su publicación en esta URL. |
+
+Para el traspaso a Luisa se registra como terminado el trabajo documental y las verificaciones ejecutadas, manteniendo Done como estado de implementación declarado por el equipo. La aceptación del despliegue de la landing candidata requiere una evidencia posterior del responsable de publicación. La identificación exacta del backend y del frontend desplegados también debe adjuntarse si el criterio de aceptación exige reproducir una versión concreta. Estas diferencias no se ocultan bajo una captura ni un HTTP 200.
+
+#### 5.2.4.8 Team Collaboration Insights during Sprint
+
+E-S4-11 conserva el [historial por revisión](assets/evidence/sprint4/source-revisions.json) y su [resumen por autor](assets/evidence/sprint4/collaboration-summary.json). Se contaron commits **sin merges**, alcanzables desde los SHA de develop de E-S4-01/02/03, cuya fecha de autor es posterior al inicio del 14-11-2026 y anterior o igual a la recopilación. No es un porcentaje de esfuerzo, una certificación de liderazgo ni un conteo de toda la vida del repositorio; tampoco sustituye las fechas reales del Sprint Planning. La atribución usa los nombres conservados por Git.
+
+| Autor original / usuario Git | Backend | Angular | Landing | Alcance identificable en el historial |
+| --- | ---: | ---: | ---: | --- |
+| `Giova2725` | 6 | 35 | 2 | Compra recuperable y contratos comerciales; IAM/producción e integración de portada. |
+| `brayanjk22` | 8 | 0 | 9 | Evolución técnica de servicios; adaptador comercial/configuración y medios de la landing. Cero significa sin commits en esa ventana y revisión, no ausencia de colaboración. |
+| `Fabricio1924` | 13 | 12 | 9 | Pagos/runtime y verificaciones integradas; configuración de API, build y preparación de versiones; integridad y revisión de landing. |
+| `saavedraantony-max` | 10 | 32 | 9 | Maquinaria/mantenimiento, inteligencia, molino/equipo y navegación en Angular; contacto, equipo y responsive en landing; pruebas y evolución del backend según commits originales. |
+| `lulu22nhiri` | 9 | 31 | 9 | Calidad/reportes, traducciones y planes; contenido y beneficios de landing, catálogo y sección de video del producto. |
+| **Total de la ventana técnica observada** | **46** | **110** | **38** | El JSON conserva el commit individual para verificar cada atribución. |
+
+Los 24 commits del backend de Sprint 3 permanecen como evidencia histórica en 5.2.3.8. Los conteos anteriores corresponden a otra ventana, sin trasladarlos a esa entrega. Las comprobaciones ejecutadas por Antony para este informe tampoco transfieren la autoría del código probado.
+
+##### Entrega documental de Antony y GitFlow
+
+| Feature de este informe | Cambios reales y archivos | Commits de contenido |
+| --- | --- | --- |
+| `feature/sprint-evidence-reconciliation` | `README.md`, secciones 5.2.1 a 5.2.3; `assets/evidence/sprint-reconciliation.md` | `docs(sprints): reconcile backlog status with available evidence.`; `docs(sprints): clarify commercial inquiry integration history.` |
+| `feature/sprint4-review-evidence` | `README.md`, secciones 5.2.4.4 a 5.2.4.8; resultados, imágenes, OpenAPI e inventario bajo `assets/evidence/sprint4/` | `docs(sprint4): add development and execution evidence.`; `docs(sprint4): document verified services and deployment.`; `docs(sprint4): add traceable team collaboration evidence.` |
+
+Cada feature parte de develop después de integrar su predecesora. Se conserva un merge `--no-ff` con el mensaje `Merge branch 'feature/…' into develop` y los commits individuales. El ciclo solicitado publica las features, integra sus cambios en develop y elimina las ramas temporales de este aporte; el destino final es develop. Los mensajes de contenido usan Conventional Commits en inglés, minúsculas y punto final; los merges conservan el formato solicitado de Git. Las [convenciones GitFlow, releases, hotfixes y SemVer](assets/evidence/sprint4/gitflow-workflow.md) detallan la política sin crear una release ni modificar main. No se presentan estos merges como Pull Requests.
+
+El [inventario para Luisa](assets/evidence/sprint4/evidence-index.md) relaciona códigos, archivos, versiones, entornos y límites. Los cinco cambios documentales de Antony están terminados y respaldados en ese inventario; la integración remota se verifica al entregar con los SHA reales, sin atribuirla a una fecha anterior.
+
+| Dato o aceptación pendiente | Responsable para confirmarlo | Evidencia requerida |
+| --- | --- | --- |
+| Fechas, reunión, capacidad, historias y aceptación del Sprint 4 | Luisa con el equipo y responsables originales | Datos confirmados para 5.2.4.1 a 5.2.4.3; relacionar cada criterio con E-S4, sin inferir horas desde commits. |
+| Publicación de la landing candidata | Fabricio y Giovanni, con el equipo | Revisión/artefacto servido, configuración pública real y prueba del formulario publicado; E-S4-10 observa todavía octubre. |
+| Identidad exacta de los artefactos Azure | Fabricio | SHA de build y digest/versionado verificable del backend y del frontend; OpenAPI `v0` y HTTP 200 no bastan. |
+| Videos definitivos de producto y equipo | Brayan y responsables de contenido, con el equipo | URLs aprobadas, contenido/duración y comprobación real de ambos reproductores; las fuentes actuales permanecen null. |
+| Aceptación de criterios no cubiertos por los registros conservados | Responsable original de cada tarea; Luisa consolida | Adjuntar resultado específico del escenario y su entorno; no convertir un test simulado en aceptación productiva. |
+
+El desarrollo comunicado como Done y la preparación documental de Antony no implican declarar aceptado todo el Sprint 4: faltan la etapa de Luisa y las comprobaciones de publicación indicadas. La conversión completa del informe se reserva para esa consolidación final, según la distribución del trabajo.
+
 ## 5.3 Validation Interviews
 ### 5.3.1 Diseño de Entrevistas
 #### Objetivo general

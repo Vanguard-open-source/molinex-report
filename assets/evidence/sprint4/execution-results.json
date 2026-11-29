@@ -1,0 +1,342 @@
+{
+  "evidence_id": "E-S4-04",
+  "date": "2026-11-29",
+  "backend": {
+    "revision": "4161c8a75e269e2d0c2e9ab3aeca07246df6681c",
+    "version": "2.0.0",
+    "java": "27.0.1",
+    "maven": "3.9.11",
+    "command": "mvn -Dmaven.repo.local=<isolated-cache> verify",
+    "environment": "Windows, H2 2.4.240, MockMvc; payment provider simulations where applicable",
+    "tests": 224,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "suites": [
+      {
+        "name": "com.molinex.platform.assets.CorrectiveMaintenanceScenarioTests",
+        "tests": "3",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "time": "0.971"
+      },
+      {
+        "name": "com.molinex.platform.assets.MachineRegistrationScenarioTests",
+        "tests": "4",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "time": "0.017"
+      },
+      {
+        "name": "com.molinex.platform.assets.MachineStatusScenarioTests",
+        "tests": "3",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "time": "0.07"
+      },
+      {
+        "name": "com.molinex.platform.assets.MaintenanceHistoryScenarioTests",
+        "tests": "3",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "time": "0.021"
+      },
+      {
+        "name": "com.molinex.platform.assets.MaintenanceHttpScenarioTests",
+        "tests": "5",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "time": "2.626"
+      },
+      {
+        "name": "com.molinex.platform.assets.PreventiveMaintenanceScenarioTests",
+        "tests": "3",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "time": "0.015"
+      },
+      {
+        "name": "com.molinex.platform.commercial.CommercialInquiryIntegrationTests",
+        "tests": "2",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "time": "18.298"
+      },
+      {
+        "name": "com.molinex.platform.commercial.infrastructure.integration.stripe.StripePaymentGatewayTests",
+        "tests": "9",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "time": "4.918"
+      },
+      {
+        "name": "com.molinex.platform.commercial.infrastructure.integration.stripe.StripeWebhookVerifierTests",
+        "tests": "6",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "time": "0.02"
+      },
+      {
+        "name": "com.molinex.platform.commercial.InquiryScenarioTests",
+        "tests": "4",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "time": "0.087"
+      },
+      {
+        "name": "com.molinex.platform.commercial.PlanCatalogIntegrationTests",
+        "tests": "5",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "time": "7.116"
+      },
+      {
+        "name": "com.molinex.platform.commercial.PurchaseBeforeRegistrationIntegrationTests",
+        "tests": "10",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "time": "5.131"
+      },
+      {
+        "name": "com.molinex.platform.commercial.StripeCheckoutIntegrationTests",
+        "tests": "17",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "time": "6.025"
+      },
+      {
+        "name": "com.molinex.platform.commercial.SubscriptionAccessIntegrationTests",
+        "tests": "9",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "time": "6.25"
+      },
+      {
+        "name": "com.molinex.platform.commercial.SubscriptionDomainTests",
+        "tests": "11",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "time": "0.014"
+      },
+      {
+        "name": "com.molinex.platform.commercial.SubscriptionIntegrationTests",
+        "tests": "8",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "time": "4.112"
+      },
+      {
+        "name": "com.molinex.platform.iam.AuthenticationIntegrationTests",
+        "tests": "3",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "time": "3.177"
+      },
+      {
+        "name": "com.molinex.platform.iam.HttpSecurityIntegrationTests",
+        "tests": "10",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "time": "4.778"
+      },
+      {
+        "name": "com.molinex.platform.iam.MillOnboardingIsolationIntegrationTests",
+        "tests": "10",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "time": "5.712"
+      },
+      {
+        "name": "com.molinex.platform.iam.OperationalAuthorizationIntegrationTests",
+        "tests": "8",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "time": "5.767"
+      },
+      {
+        "name": "com.molinex.platform.iam.UserManagementIntegrationTests",
+        "tests": "10",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "time": "4.003"
+      },
+      {
+        "name": "com.molinex.platform.intelligence.IntelligenceDomainTests",
+        "tests": "4",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "time": "0.002"
+      },
+      {
+        "name": "com.molinex.platform.production.application.internal.commandservices.BatchScenarioTests",
+        "tests": "9",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "time": "0.77"
+      },
+      {
+        "name": "com.molinex.platform.production.interfaces.rest.ProductionRailwayControllerTests",
+        "tests": "2",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "time": "0.247"
+      },
+      {
+        "name": "com.molinex.platform.production.ProductionBatchIntegrationTests",
+        "tests": "2",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "time": "4.732"
+      },
+      {
+        "name": "com.molinex.platform.production.ProductionDomainEventsIntegrationTests",
+        "tests": "8",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "time": "3.527"
+      },
+      {
+        "name": "com.molinex.platform.production.ProductionPersistenceAuditingIntegrationTests",
+        "tests": "4",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "time": "4.229"
+      },
+      {
+        "name": "com.molinex.platform.production.ProductionRecordsIntegrationTests",
+        "tests": "3",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "time": "3.037"
+      },
+      {
+        "name": "com.molinex.platform.production.RawMaterialReceptionIntegrationTests",
+        "tests": "2",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "time": "2.71"
+      },
+      {
+        "name": "com.molinex.platform.quality.QualityIntegrationTests",
+        "tests": "1",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "time": "2.822"
+      },
+      {
+        "name": "com.molinex.platform.shared.ApiContractIntegrationTests",
+        "tests": "6",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "time": "5.533"
+      },
+      {
+        "name": "com.molinex.platform.shared.CompletedContextsIntegrationTests",
+        "tests": "14",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "time": "5.193"
+      },
+      {
+        "name": "com.molinex.platform.shared.DomainValidationI18nIntegrationTests",
+        "tests": "5",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "time": "2.552"
+      },
+      {
+        "name": "com.molinex.platform.shared.GuideStyleI18nTests",
+        "tests": "11",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "time": "0.413"
+      },
+      {
+        "name": "com.molinex.platform.shared.MillPersistenceIsolationIntegrationTests",
+        "tests": "2",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "time": "2.175"
+      },
+      {
+        "name": "com.molinex.platform.shared.ModularArchitectureTests",
+        "tests": "3",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "time": "0.083"
+      },
+      {
+        "name": "com.molinex.platform.shared.ResultRailwayTests",
+        "tests": "5",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "time": "0.006"
+      }
+    ]
+  },
+  "angular": {
+    "revision": "011e1ffd8ba8bbe9cdb0e2650ecde80da4385969",
+    "version": "3.0.0",
+    "commands": [
+      "npm ci --ignore-scripts --no-audit --no-fund",
+      "npm test -- --watch=false",
+      "npm run build"
+    ],
+    "tests": 205,
+    "test_files": 73,
+    "failed": 0,
+    "build": "passed",
+    "warning": "Initial bundle 503.19 kB exceeds 500.00 kB budget by 3.19 kB",
+    "environment": "Angular/Vitest unit and HTTP testing adapters, not live browser-to-Azure acceptance"
+  },
+  "landing": {
+    "evidence_id": "E-S4-05",
+    "revision": "1aa0bb21991d1a52319458d10904d2309942585e",
+    "commands": [
+      "npm ci --ignore-scripts --no-audit --no-fund",
+      "npm run verify"
+    ],
+    "tests": 46,
+    "failed": 0,
+    "skipped": 0,
+    "environment": "Node tests and Playwright with installed Chrome, intercepted network; 360/768/1440 px, EN/ES; synthetic video IDs",
+    "limitation": "Browser scenarios simulate API, catalog and contact confirmation; not proof of production persistence"
+  }
+}
