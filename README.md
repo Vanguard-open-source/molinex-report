@@ -3308,7 +3308,37 @@ El cierre utilizó GitFlow: las features se integraron en `develop`, la rama `re
 
 ### 5.2.4 Sprint 4
 
-Las evidencias técnicas siguientes se recopilaron el **29-11-2026, zona America/Lima**. El alcance contrastado incluye backend Java, Web Application Angular y Landing Page. Las fechas de esta revisión y de los commits no sustituyen la planificación histórica del sprint. Las secciones 5.2.4.1 a 5.2.4.3 (planificación, responsables y backlog), el índice y la consolidación final corresponden a la siguiente etapa documental de Luisa.
+La revisión técnica del 29-11-2026 (America/Lima) abarcó el backend Java, la aplicación web Angular y la Landing Page. La planificación se documenta a partir del cierre del Sprint 3 y las evidencias de las revisiones posteriores.
+
+#### 5.2.4.1 Sprint Planning 4
+
+La continuidad del Sprint 3 se centra en verificar los flujos operativos de Molinex y la integración del formulario comercial.
+
+| Sprint # | Sprint 4 |
+|:--|:--|
+| **Sprint Planning Background** | |
+| **Date** | Pendiente de confirmación por el equipo. |
+| **Time** | Pendiente de confirmación por el equipo. |
+| **Location** | Modalidad y ubicación pendientes de confirmación. |
+| **Prepared By** | Casalino Berrocal, Luisa Nhiriel (preparación de esta sección del informe). |
+| **Attendees (to planning meeting)** | Pendiente de confirmar si hubo reunión formal, quiénes participaron y cómo se acordó el alcance. |
+| **Sprint 3 Review Summary** | El backend 1.0.0 quedó documentado con pruebas y OpenAPI. Al cierre del 13-11-2026 quedaba por acreditar la integración de Angular y del formulario comercial con la API. La [matriz de reconciliación](assets/evidence/sprint-reconciliation.md) detalla el cierre histórico. La retroalimentación del Product Owner queda pendiente de confirmación. |
+| **Sprint 3 Retrospective Summary** | La revisión documental identificó que cada cierre debe indicar qué se probó, en qué versión y en qué entorno. Se propone aplicar esa mejora al Sprint 4. Los acuerdos de la retrospectiva quedan pendientes de confirmación. |
+| **Sprint 4 Goal** | **Propuesta para validación del equipo.** Consolidar los flujos de acceso, producción, calidad y mantenimiento para que el personal consulte información de su propio molino, y permitir que los visitantes envíen consultas comerciales con confirmación de registro. Se verificará cuando todos los casos comprometidos de éxito y rechazo tengan evidencia en las versiones aceptadas, incluida la persistencia de una solicitud comercial válida. |
+| **Sprint 4 Velocity** | Capacidad en Story Points pendiente de confirmación por el equipo. |
+| **Sum of Story Points** | Pendiente de confirmar las historias comprometidas y sus Story Points. |
+
+#### 5.2.4.2 Aspect Leaders and Collaborators
+
+La matriz se basa en los aportes de backend, Angular y Landing detallados en 5.2.4.8. **C** indica contribución documentada y **—** indica que no se consigna un aporte en esa celda. El liderazgo y las asignaciones formales del Sprint 4 están pendientes de confirmación.
+
+| Team Member (Last Name, First Name) | GitHub Username | Acceso y producción | Calidad y reportes | Activos e integración web | Landing y comercial | Entorno y verificación |
+|:--|:--|:--:|:--:|:--:|:--:|:--:|
+| Casalino Berrocal, Luisa Nhiriel | lulu22nhiri | — | C | — | C | — |
+| Gallegos De La Cruz, Giovanni Marcelo | Giova2725 | C | — | — | C | — |
+| Huerta Cardenas, Brayan Benjamin | Brayanjk22 | — | — | — | C | — |
+| Jimenez Saavedra, Antony Alexander | saavedraantony-max | — | — | C | C | C |
+| Rivera Rupay, Fabricio Jose | Fabricio1924 | — | — | — | C | C |
 
 #### 5.2.4.4 Development Evidence for Sprint Review
 
