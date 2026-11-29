@@ -17,3 +17,11 @@ Fecha de revisión: 29-11-2026 (America/Lima). Autor de esta revisión: Antony A
 ## Lectura de los estados
 
 Done en el backlog es el estado comunicado por el equipo. Esta auditoría no convierte la ausencia de evidencia en una prueba aprobada. El inventario E-S4 y las limitaciones de ejecución/despliegue indican el nivel de comprobación; los datos faltantes deben adjuntarse antes de declarar aceptado el sprint completo. Las tareas documentales de Antony se entregan con sus propios commits. La planificación, el desglose y la aceptación final de Sprint 4 corresponden a Luisa y al equipo.
+
+## Cronología comercial y criterio de aceptación
+
+- AV1: interfaz local; 5.2.1.6 confirma que aún no había API integrada.
+- 13-11-2026: Brayan implementó el backend comercial (`f698c08`, `ceba070`). La suite histórica mezcla pruebas de servicio con repositorio Mockito y pruebas HTTP MockMvc/H2; no se describe como envío desde GitHub Pages.
+- 29-11-2026: Antony completó experiencia del contacto (`03aaf80`, `0e24d27`, `9737c39`); Brayan integró transporte (`787b433`, `81a9620`, `200c956`). La fecha corresponde a los commits reales.
+- Aceptación técnica de envío: POST real, `201`, ID positivo, persistencia consultable; ante error no mostrar confirmación ni borrar los datos. El resultado local se conserva en E-S4-12; los errores de UI y transporte simulado se conservan en E-S4-05. No confundir estos niveles.
+- Publicación: GitHub Pages conserva `Last-Modified` del 05-10-2026 y no incluye `landing-api.js`, `contact.js` ni `media.js` (E-S4-10). Fabricio y Giovanni deben adjuntar la evidencia de la futura publicación del candidato; Brayan debe contrastar su transporte contra ese entorno. No se publica una aplicación dentro de este trabajo documental.
