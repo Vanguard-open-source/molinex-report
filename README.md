@@ -2326,15 +2326,15 @@ El diagrama representa el diseño objetivo del bounded context **Commercial Enga
 
 ##### Reporting and Analytics Backend Class Diagram
 
-El diagrama representa el diseño objetivo del bounded context **Reporting and Analytics** para el backend Java con Spring Boot. El controller REST expone exclusivamente consultas; los servicios de aplicación construyen los modelos de lectura; un subscriber consume eventos mediante Published Language; y un Anti-Corruption Layer traduce los mensajes externos antes de actualizar proyecciones JPA propias. Esta integración por eventos es diseño objetivo: el backend revisado no contiene aún el módulo Reporting ni `PublishedDomainEventAssembler`; la ACL implementada y comprobada es la de Quality hacia Production.
-
-Reporting and Analytics se modela como un *read side*: no se introduce un Aggregate Root para los reportes porque el alcance actual no establece identidad, versionado, aprobación ni ciclo de vida transaccional para ellos. Cada proyección usa un identificador `Long`, persistido como `BIGINT`, y conserva las referencias de los Aggregates de origen también como `BIGINT`, sin importar sus modelos internos.
+`ReportingController` expone consultas de resumen, detalle y tendencias. `ReportingDomainEventSubscriber` recibe métricas de los otros módulos y `ReportingProjectionService` actualiza las proyecciones. `MetricProjectionPersistenceEntity` conserva el origen de cada métrica y el molino al que pertenece.
 
 <p align="center">
   <img src="assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/backend-reporting-analytics-class-diagram.svg" alt="Reporting and Analytics Backend Class Diagram" width="100%">
 </p>
 
 **Figura: Reporting and Analytics Backend Class Diagram. Fuente: elaboración propia en PlantUML.**
+
+[Fuente PlantUML](assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/backend-reporting-analytics-class-diagram.puml)
 
 ##### Reporting and Analytics Frontend Class Diagram
 
