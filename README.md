@@ -2400,13 +2400,15 @@ El Shared Kernel no es un bounded context y por ello se presenta después de los
 
 ## 4.8 Database Design
 
-El modelo de datos de Molinex se organiza en siete Bounded Contexts. Cada contexto es propietario de sus tablas y mantiene las referencias necesarias para relacionarse con los demás módulos.
+El esquema MySQL contiene 20 tablas de siete contextos y 6 claves foráneas físicas. Los diagramas distinguen estas claves de las referencias lógicas validadas por la aplicación. El DDL se generó con los mappings JPA del backend en los perfiles `dev,demo` y se verificó sobre esquemas vacíos de MySQL 8.0.
+
+[SQL consolidado](assets/Images%20Chapter%204/Database%20Design/Database%20Diagrams/molinex-schema.sql)
 
 ### 4.8.1 Database Diagrams
 
 #### Production Management Database Diagram
 
-El modelo relaciona las recepciones de materia prima con los lotes y los registros de producción, conservando la trazabilidad del proceso.
+Las claves foráneas vinculan la recepción con el lote y el lote con el registro de producción. El alcance del molino se aplica mediante `mill_id`.
 
 <p align="center">
   <img src="assets/Images%20Chapter%204/Database%20Design/Database%20Diagrams/production-management-database.svg" alt="Production Management Database Diagram" width="100%">
@@ -2418,7 +2420,7 @@ El modelo relaciona las recepciones de materia prima con los lotes y los registr
 
 #### Quality and Yield Control Database Diagram
 
-El modelo reúne las evaluaciones de calidad, sus mediciones y los registros de merma. Las evaluaciones y mermas se vinculan al proceso productivo mediante su identificador.
+Las evaluaciones de calidad y sus mediciones se vinculan mediante una clave foránea. Las evaluaciones y las mermas guardan sus referencias a los registros de producción como identificadores validados por la aplicación.
 
 <p align="center">
   <img src="assets/Images%20Chapter%204/Database%20Design/Database%20Diagrams/quality-yield-control-database.svg" alt="Quality and Yield Control Database Diagram" width="100%">
@@ -2430,7 +2432,7 @@ El modelo reúne las evaluaciones de calidad, sus mediciones y los registros de 
 
 #### Asset and Maintenance Management Database Diagram
 
-El modelo organiza el inventario de máquinas y el historial de mantenimientos, incluyendo al técnico responsable y los detalles de las intervenciones correctivas.
+El esquema guarda el inventario y el historial de mantenimiento. `machine_id` y `mill_id` son referencias que comprueba la aplicación.
 
 <p align="center">
   <img src="assets/Images%20Chapter%204/Database%20Design/Database%20Diagrams/asset-maintenance-management-database.svg" alt="Asset and Maintenance Management Database Diagram" width="100%">
@@ -2442,7 +2444,7 @@ El modelo organiza el inventario de máquinas y el historial de mantenimientos, 
 
 #### Operational Intelligence Database Diagram
 
-El modelo relaciona las lecturas operativas con las anomalías detectadas y las alertas generadas, conservando los criterios de evaluación y sus estados.
+Las claves foráneas enlazan la anomalía con su lectura y la alerta con su anomalía. Los índices únicos limitan la cantidad de anomalías por lectura y de alertas por anomalía.
 
 <p align="center">
   <img src="assets/Images%20Chapter%204/Database%20Design/Database%20Diagrams/operational-intelligence-database.svg" alt="Operational Intelligence Database Diagram" width="100%">
@@ -2454,7 +2456,7 @@ El modelo relaciona las lecturas operativas con las anomalías detectadas y las 
 
 #### Commercial Engagement Database Diagram
 
-El modelo almacena las consultas comerciales y los datos de contacto de las personas y empresas interesadas.
+El esquema almacena consultas comerciales, compras, suscripciones, checkouts y recibos de eventos de pago. Las suscripciones conservan el identificador del molino.
 
 <p align="center">
   <img src="assets/Images%20Chapter%204/Database%20Design/Database%20Diagrams/commercial-engagement-database.svg" alt="Commercial Engagement Database Diagram" width="100%">
@@ -2466,7 +2468,7 @@ El modelo almacena las consultas comerciales y los datos de contacto de las pers
 
 #### Reporting and Analytics Database Diagram
 
-El modelo reúne las proyecciones de métricas para los reportes y conserva su origen, valores, unidades y dimensiones.
+`metric_projections` conserva el molino, el contexto y el Aggregate de origen, además de los valores, las unidades y las dimensiones de cada métrica.
 
 <p align="center">
   <img src="assets/Images%20Chapter%204/Database%20Design/Database%20Diagrams/reporting-analytics-database.svg" alt="Reporting and Analytics Database Diagram" width="100%">
@@ -2478,7 +2480,7 @@ El modelo reúne las proyecciones de métricas para los reportes y conserva su o
 
 #### Identity and Access Management Database Diagram
 
-El modelo concentra los datos de acceso, el perfil, el rol y el estado de las cuentas de usuario.
+`users` conserva la cuenta y el perfil. `mills` registra el molino y su propietario. `user_memberships` vincula la cuenta con el rol asignado en cada molino y tiene una clave foránea hacia `users`.
 
 <p align="center">
   <img src="assets/Images%20Chapter%204/Database%20Design/Database%20Diagrams/identity-access-management-database.svg" alt="Identity and Access Management Database Diagram" width="100%">

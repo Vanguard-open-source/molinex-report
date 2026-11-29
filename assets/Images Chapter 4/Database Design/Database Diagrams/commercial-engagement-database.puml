@@ -5,33 +5,105 @@ hide methods
 skinparam backgroundColor #FFFFFF
 skinparam shadowing false
 skinparam defaultFontName Arial
-skinparam defaultFontSize 14
+skinparam defaultFontSize 13
 skinparam classAttributeIconSize 0
 skinparam packageStyle rectangle
 skinparam ArrowColor #486581
-skinparam nodesep 50
-skinparam ranksep 75
+skinparam nodesep 40
+skinparam ranksep 65
 skinparam classBorderColor #486581
 skinparam packageBorderColor #8296A8
 title Molinex - Commercial Engagement\nDatabase Diagram
-package "Aggregate: CommercialInquiry" as aggregate_0 #F7FAFC {
-entity "commercial_inquiries" as commercial_inquiries <<Root table>> #DCEEF8 {
-  * id : BIGINT <<PK, AI>>
-  --
-  * created_at : DATETIME(6)
-  * updated_at : DATETIME(6)
-  * company_name : VARCHAR(150)
-  * email : VARCHAR(254)
-  * full_name : VARCHAR(150)
-  phone_number : VARCHAR(30)
-  * message : VARCHAR(2000)
-  * submitted_at : DATETIME(6)
-}
+package "Commercial Engagement - MySQL" #F7FAFC {
+  ' com/molinex/platform/commercial/infrastructure/persistence/jpa/entities/CommercialInquiryPersistenceEntity.java
+  entity "commercial_inquiries" as commercial_inquiries <<JPA table>> #DCEEF8 {
+    * created_at : datetime(6)
+    * id : bigint <<PK, AI>>
+    * submitted_at : datetime(6)
+    * updated_at : datetime(6)
+      phone_number : varchar(30)
+    * company_name : varchar(150)
+    * full_name : varchar(150)
+    * email : varchar(254)
+    * message : varchar(2000)
+  }
+  ' com/molinex/platform/commercial/infrastructure/persistence/jpa/entities/PaymentEventReceiptPersistenceEntity.java
+  entity "payment_event_receipts" as payment_event_receipts <<JPA table>> #DCEEF8 {
+    * processed_at : datetime(6)
+    * correlation_key : varchar(36)
+    * event_id : varchar(255) <<PK>>
+  }
+  ' com/molinex/platform/commercial/infrastructure/persistence/jpa/entities/PlanPurchasePersistenceEntity.java
+  entity "plan_purchases" as plan_purchases <<JPA table>> #DCEEF8 {
+    * amount : decimal(19,4)
+    * currency : varchar(3)
+    * created_at : datetime(6)
+      expires_at : datetime(6)
+    * id : bigint <<PK, AI>>
+      mill_id : bigint
+      user_id : bigint
+    * version : bigint
+    * public_id : varchar(36)
+    * token_hash : varchar(64)
+    * email : varchar(254)
+      reserved_email : varchar(254)
+    * features : varchar(1000)
+      checkout_url : varchar(2048)
+      session_id : varchar(255)
+    * billing_period : ENUM('MONTHLY','YEARLY')
+    * plan_code : ENUM('BASIC','ENTERPRISE','PROFESSIONAL')
+    * state : ENUM('EXPIRED','PAID','PENDING_PAYMENT','REGISTERED')
+    --
+    UQ (reserved_email)
+    UQ (public_id)
+    UQ (session_id)
+  }
+  ' com/molinex/platform/commercial/infrastructure/persistence/jpa/entities/PaymentCheckoutPersistenceEntity.java
+  entity "subscription_checkouts" as subscription_checkouts <<JPA table>> #DCEEF8 {
+    * created_at : datetime(6)
+      expires_at : datetime(6)
+    * mill_id : bigint
+    * subscription_id : bigint
+    * correlation_key : varchar(36) <<PK>>
+      url : varchar(4096)
+      session_id : varchar(255)
+    --
+    UQ (session_id)
+    UQ (mill_id, subscription_id)
+  }
+  ' com/molinex/platform/commercial/infrastructure/persistence/jpa/entities/SubscriptionPersistenceEntity.java
+  entity "subscriptions" as subscriptions <<JPA table>> #DCEEF8 {
+    * amount : decimal(19,4)
+    * currency : varchar(3)
+      current_slot : int
+      activated_at : datetime(6)
+      cancellation_effective_at : datetime(6)
+    * created_at : datetime(6)
+      ended_at : datetime(6)
+    * id : bigint <<PK, AI>>
+    * mill_id : bigint
+      period_end : datetime(6)
+      period_start : datetime(6)
+    * requested_at : datetime(6)
+    * updated_at : datetime(6)
+    * version : bigint
+    * features : varchar(1000)
+      external_reference : varchar(255)
+    * billing_period : ENUM('MONTHLY','YEARLY')
+    * plan_code : ENUM('BASIC','ENTERPRISE','PROFESSIONAL')
+    * status : ENUM('ACTIVE','CANCELED','EXPIRED','PAST_DUE','PENDING_PAYMENT')
+    --
+    IDX (mill_id, requested_at)
+    UQ (external_reference)
+    UQ (mill_id, current_slot)
+  }
 }
 legend bottom
 |= Notation |= Meaning |
-| PK / AI | Primary key / auto increment |
 | * | NOT NULL |
-| Aggregate box | Consistency boundary |
+| PK / FK | Primary key / foreign key |
+| AI / UQ / IDX | Auto increment / unique index / index |
+| Relationship lines | Physical foreign keys |
+| IDs | Subscriptions and checkout ownership use mill_id; payment and purchase identifiers are application references. |
 endlegend
 @enduml

@@ -5,55 +5,55 @@ hide methods
 skinparam backgroundColor #FFFFFF
 skinparam shadowing false
 skinparam defaultFontName Arial
-skinparam defaultFontSize 14
+skinparam defaultFontSize 13
 skinparam classAttributeIconSize 0
 skinparam packageStyle rectangle
 skinparam ArrowColor #486581
-skinparam nodesep 50
-skinparam ranksep 75
+skinparam nodesep 40
+skinparam ranksep 65
 skinparam classBorderColor #486581
 skinparam packageBorderColor #8296A8
 title Molinex - Asset and Maintenance Management\nDatabase Diagram
-package "Aggregate: Machine" as aggregate_0 #F7FAFC {
-entity "machines" as machines <<Root table>> #DCEEF8 {
-  * id : BIGINT <<PK, AI>>
-  --
-  * created_at : DATETIME(6)
-  * updated_at : DATETIME(6)
-  * code : VARCHAR(50) <<UQ>>
-  * model : VARCHAR(120)
-  * name : VARCHAR(120)
-  * status : ENUM
-  status_changed_at : DATETIME(6)
+package "Asset and Maintenance Management - MySQL" #F7FAFC {
+  ' com/molinex/platform/assets/infrastructure/persistence/jpa/entities/MachinePersistenceEntity.java
+  entity "machines" as machines <<JPA table>> #DCEEF8 {
+    * created_at : datetime(6)
+    * id : bigint <<PK, AI>>
+    * mill_id : bigint
+      status_changed_at : datetime(6)
+    * updated_at : datetime(6)
+    * code : varchar(50)
+    * model : varchar(120)
+    * name : varchar(120)
+    * status : ENUM('OPERATIONAL','OUT_OF_SERVICE','REQUIRES_ATTENTION','UNDER_MAINTENANCE')
+    --
+    UQ (mill_id, code)
+  }
+  ' com/molinex/platform/assets/infrastructure/persistence/jpa/entities/MaintenanceRecordPersistenceEntity.java
+  entity "maintenance_records" as maintenance_records <<JPA table>> #DCEEF8 {
+      downtime_minutes : int
+      anomaly_id : bigint
+    * created_at : datetime(6)
+    * id : bigint <<PK, AI>>
+    * machine_id : bigint
+    * mill_id : bigint
+    * performed_at : datetime(6)
+    * principal_id : bigint
+    * updated_at : datetime(6)
+    * display_name : varchar(150)
+      action_taken : varchar(2000)
+      cause : varchar(2000)
+    * description : varchar(2000)
+      failure : varchar(2000)
+    * type : ENUM('CORRECTIVE','PREVENTIVE')
+  }
 }
-}
-package "Aggregate: MaintenanceRecord" as aggregate_1 #F7FAFC {
-entity "maintenance_records" as maintenance_records <<Root table>> #DCEEF8 {
-  * id : BIGINT <<PK, AI>>
-  --
-  * created_at : DATETIME(6)
-  * updated_at : DATETIME(6)
-  anomaly_id : BIGINT <<REF>>
-  action_taken : VARCHAR(2000)
-  cause : VARCHAR(2000)
-  downtime_minutes : INT
-  failure : VARCHAR(2000)
-  * description : VARCHAR(2000)
-  * machine_id : BIGINT <<REF>>
-  * performed_at : DATETIME(6)
-  * display_name : VARCHAR(150)
-  * principal_id : BIGINT <<REF>>
-  * type : ENUM
-}
-}
-aggregate_0 -[hidden]-> aggregate_1
 legend bottom
 |= Notation |= Meaning |
-| PK / AI | Primary key / auto increment |
 | * | NOT NULL |
-| REF | ID only; no physical FK |
-| UQ | Unique constraint |
-| Aggregate box | Consistency boundary |
-| ENUM | Allowed values in SQL |
+| PK / FK | Primary key / foreign key |
+| AI / UQ / IDX | Auto increment / unique index / index |
+| Relationship lines | Physical foreign keys |
+| IDs | machine_id and mill_id are scalar IDs checked by application logic. |
 endlegend
 @enduml
