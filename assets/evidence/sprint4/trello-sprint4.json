@@ -1,0 +1,180 @@
+{
+  "recorded_on": "2026-11-29",
+  "timezone": "America/Lima",
+  "board": "https://trello.com/b/Z3PdSki2/molinex",
+  "filtered_board": "https://trello.com/b/Z3PdSki2/molinex?filter=T-S4-",
+  "method": "Created through Trello UI after user authorization; 16 descriptions verified in board accessibility state. Screenshots captured directly from the native browser.",
+  "scope": "Only T-S4 cards created; pre-existing cards retained. This is a later documentary registration, not a historical planning screenshot.",
+  "assignment_method": "Names in card title and description; no invitations or fabricated account membership.",
+  "access": "Board requires Trello access; public evaluator access remains to be confirmed.",
+  "counts": {
+    "Done": 7,
+    "To-Review": 9
+  },
+  "tasks": [
+    {
+      "story": "US-02",
+      "id": "T-S4-IAM-01",
+      "title": "Verificar inicio de sesión",
+      "description": "Comprobar que las credenciales válidas crean una sesión y que las incorrectas, incompletas o de una cuenta inactiva no la crean. E-S4-02/04 documentan código y pruebas locales. Falta registrar cada escenario desde el navegador contra la API del entorno de aceptación.",
+      "hours": "2",
+      "responsible": "Giovanni y Fabricio",
+      "status": "To-Review",
+      "url": "https://trello.com/c/RnuC3kL9/162-t-s4-iam-01-verificar-inicio-de-sesi%C3%B3n-giovanni-y-fabricio-2-h"
+    },
+    {
+      "story": "US-02",
+      "id": "T-S4-IAM-02",
+      "title": "Verificar permisos por molino",
+      "description": "Confirmar desde la aplicación que un usuario autorizado accede a su molino y que la API rechaza el acceso a un molino ajeno. E-S4-04 cubre roles y molinos localmente. Falta la validación integrada en el entorno de aceptación.",
+      "hours": "2",
+      "responsible": "Giovanni y Fabricio",
+      "status": "To-Review",
+      "url": "https://trello.com/c/2COYzH4n/163-t-s4-iam-02-verificar-permisos-por-molino-giovanni-y-fabricio-2-h"
+    },
+    {
+      "story": "TS-01",
+      "id": "T-S4-PROD-01",
+      "title": "Contrastar integración de producción",
+      "description": "Identificar en el código de Angular las llamadas a la API propia para recepciones, lotes y registros, y contrastarlas con las revisiones y pruebas locales del servidor. E-S4-01/02/04.",
+      "hours": "1",
+      "responsible": "Giovanni",
+      "status": "Done",
+      "url": "https://trello.com/c/ADdFKA4k/155-t-s4-prod-01-contrastar-integraci%C3%B3n-de-producci%C3%B3n-giovanni-1-h"
+    },
+    {
+      "story": "TS-01",
+      "id": "T-S4-PROD-02",
+      "title": "Verificar trazabilidad desde la web",
+      "description": "Validar en un entorno identificado que una recepción se vincula con su lote y registro, que el historial conserva esa relación y que un rechazo evita registros inválidos. E-S4-04 aporta pruebas locales. Falta el recorrido integrado desde el navegador.",
+      "hours": "3",
+      "responsible": "Giovanni",
+      "status": "To-Review",
+      "url": "https://trello.com/c/wHQysRs6/164-t-s4-prod-02-verificar-trazabilidad-desde-la-web-giovanni-3-h"
+    },
+    {
+      "story": "US-12",
+      "id": "T-S4-CAL-01",
+      "title": "Revisar contrato de rendimiento",
+      "description": "Identificar en OpenAPI las operaciones de rendimiento y relacionarlas con las suites locales de calidad. E-S4-04/07.",
+      "hours": "1",
+      "responsible": "Luisa",
+      "status": "Done",
+      "url": "https://trello.com/c/iTsuY5Ss/156-t-s4-cal-01-revisar-contrato-de-rendimiento-luisa-1-h"
+    },
+    {
+      "story": "US-12",
+      "id": "T-S4-CAL-02",
+      "title": "Verificar rendimiento en la vista",
+      "description": "Comprobar que la vista muestra el valor y contexto cuando hay datos y un estado explícito cuando faltan datos o la base es inválida. E-S4-02/04 aportan evidencia local. Falta registrar los tres casos en el entorno de aceptación.",
+      "hours": "2",
+      "responsible": "Luisa",
+      "status": "To-Review",
+      "url": "https://trello.com/c/wfqeU3Uh/165-t-s4-cal-02-verificar-rendimiento-en-la-vista-luisa-2-h"
+    },
+    {
+      "story": "US-13",
+      "id": "T-S4-CAL-03",
+      "title": "Revisar consulta de composición",
+      "description": "Identificar la operación de composición en el contrato público y la integración de calidad en el código de Angular. E-S4-02/07.",
+      "hours": "1",
+      "responsible": "Luisa",
+      "status": "Done",
+      "url": "https://trello.com/c/IK85iuzd/157-t-s4-cal-03-revisar-consulta-de-composici%C3%B3n-luisa-1-h"
+    },
+    {
+      "story": "US-13",
+      "id": "T-S4-CAL-04",
+      "title": "Verificar composición por lote",
+      "description": "Comprobar que los porcentajes corresponden al lote seleccionado y que un lote sin resultados muestra un estado de ausencia. E-S4-04 aporta pruebas locales. Falta registrar ambos escenarios desde el navegador.",
+      "hours": "2",
+      "responsible": "Luisa",
+      "status": "To-Review",
+      "url": "https://trello.com/c/71Gy6tnP/166-t-s4-cal-04-verificar-composici%C3%B3n-por-lote-luisa-2-h"
+    },
+    {
+      "story": "US-18",
+      "id": "T-S4-ACT-01",
+      "title": "Contrastar contrato de estado",
+      "description": "Identificar la operación protegida de estado de máquina y sus respuestas de éxito, equipo inexistente y acceso denegado. E-S4-07.",
+      "hours": "1",
+      "responsible": "Antony",
+      "status": "Done",
+      "url": "https://trello.com/c/d3ckbLz1/158-t-s4-act-01-contrastar-contrato-de-estado-antony-1-h"
+    },
+    {
+      "story": "US-18",
+      "id": "T-S4-ACT-02",
+      "title": "Verificar estados en la vista",
+      "description": "Comprobar que la aplicación muestra estado y fecha, y distingue falta de actualización de máquina inexistente. E-S4-02/04 documentan código y verificación local. Falta la aceptación integrada.",
+      "hours": "2",
+      "responsible": "Antony",
+      "status": "To-Review",
+      "url": "https://trello.com/c/XBSRXW1a/167-t-s4-act-02-verificar-estados-en-la-vista-antony-2-h"
+    },
+    {
+      "story": "US-21",
+      "id": "T-S4-MANT-01",
+      "title": "Identificar integración de mantenimiento",
+      "description": "Ubicar las consultas de historial en el contrato y la integración de activos y mantenimiento en las revisiones de backend y Angular. E-S4-01/02/07.",
+      "hours": "1",
+      "responsible": "Antony",
+      "status": "Done",
+      "url": "https://trello.com/c/WaPfKYGi/159-t-s4-mant-01-identificar-integraci%C3%B3n-de-mantenimiento-antony-1-h"
+    },
+    {
+      "story": "US-21",
+      "id": "T-S4-MANT-02",
+      "title": "Verificar historial por máquina",
+      "description": "Comprobar que se muestran tipo, fecha, descripción y responsable, y que la vista distingue historial vacío de máquina inexistente. E-S4-04 aporta pruebas locales. Falta el resultado integrado para los tres escenarios.",
+      "hours": "2",
+      "responsible": "Antony",
+      "status": "To-Review",
+      "url": "https://trello.com/c/jg6WK29p/168-t-s4-mant-02-verificar-historial-por-m%C3%A1quina-antony-2-h"
+    },
+    {
+      "story": "US-36",
+      "id": "T-S4-COM-01",
+      "title": "Verificar registro local",
+      "description": "Enviar una solicitud válida con el adaptador del candidato de Landing Page contra Spring Boot local. El servicio debe responder 201 con ID positivo y conservar una fila con ese ID tras reabrir H2. E-S4-12.",
+      "hours": "2",
+      "responsible": "Antony y Brayan",
+      "status": "Done",
+      "url": "https://trello.com/c/qNwE0Nss/160-t-s4-com-01-verificar-registro-local-antony-y-brayan-2-h"
+    },
+    {
+      "story": "US-36",
+      "id": "T-S4-COM-02",
+      "title": "Verificar rechazo y conservación de campos",
+      "description": "Comprobar que el correo inválido devuelve 400 sin ID en la API local y que ante rechazo o falla de red la interfaz conserva los campos sin confirmar el envío. E-S4-05 (navegador con red simulada) y E-S4-12 (API local).",
+      "hours": "2",
+      "responsible": "Antony y Brayan",
+      "status": "Done",
+      "url": "https://trello.com/c/wM3wN9Q6/161-t-s4-com-02-verificar-rechazo-y-conservaci%C3%B3n-de-campos-antony-y-brayan-2-h"
+    },
+    {
+      "story": "US-36",
+      "id": "T-S4-COM-03",
+      "title": "Aceptar el formulario publicado",
+      "description": "Identificar el SHA servido de la Landing Page y registrar un envío desde el navegador contra la API del entorno autorizado, con confirmación y persistencia. E-S4-10 aún identifica la versión de octubre.",
+      "hours": "3",
+      "responsible": "Fabricio y Giovanni",
+      "status": "To-Review",
+      "url": "https://trello.com/c/ZFhcSohF/169-t-s4-com-03-aceptar-el-formulario-publicado-fabricio-y-giovanni-3-h"
+    },
+    {
+      "story": "—",
+      "id": "T-S4-DEP-01",
+      "title": "Identificar artefactos en Azure",
+      "description": "Vincular el backend y la aplicación web servidos a un SHA o digest de despliegue verificable. E-S4-07/09 acreditan disponibilidad pública. Falta relacionarla con los artefactos exactos.",
+      "hours": "2",
+      "responsible": "Fabricio",
+      "status": "To-Review",
+      "url": "https://trello.com/c/SKuUVjdD/170-t-s4-dep-01-identificar-artefactos-en-azure-fabricio-2-h"
+    }
+  ],
+  "screenshots": [
+    "trello-sprint4-general.jpg",
+    "trello-sprint4-revision.jpg"
+  ]
+}
