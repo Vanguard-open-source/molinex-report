@@ -2222,15 +2222,15 @@ Los controllers delegan los comandos y consultas a los servicios de aplicación.
 
 ##### Production Management Frontend Class Diagram
 
-El diagrama representa el diseño objetivo del bounded context **Production Management** para el frontend Angular. `ProductionManagementStore` conserva el estado reactivo mediante Signals y coordina las operaciones expuestas por `ProductionManagementApi`. Los endpoints y assemblers traducen entre los recursos REST —que utilizan tipos serializables— y el modelo de dominio del frontend.
-
-`RawMaterialReception`, `ProductionBatch` y `ProductionRecord` se modelan como Aggregate Roots independientes. Sus identidades se expresan mediante `RawMaterialReceptionId`, `ProductionBatchId` y `ProductionRecordId`, objetos de valor que encapsulan un `number` para mantener correspondencia con identificadores `Long` y columnas `BIGINT` en backend y base de datos. De igual manera, fechas, códigos, proveedor, origen, nombre del proceso y periodo productivo se representan mediante Value Objects. `ProductionDetails` reutiliza `Weight` y `MeasurementUnit` del Shared Kernel acordado entre Production Management y Quality and Yield Control.
+`ProductionManagementStore` mantiene el estado de recepciones, lotes y registros productivos. `ProductionManagementApi` y los assemblers traducen los recursos HTTP. Los componentes de presentación realizan el registro y consultan el historial y la trazabilidad.
 
 <p align="center">
   <img src="assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/frontend-production-management-class-diagram.svg" alt="Production Management Frontend Class Diagram" width="100%">
 </p>
 
 **Figura: Production Management Frontend Class Diagram. Fuente: elaboración propia en PlantUML.**
+
+[Fuente PlantUML](assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/frontend-production-management-class-diagram.puml)
 
 #### Quality and Yield Control Bounded Context
 
@@ -2248,15 +2248,15 @@ El diagrama representa el diseño objetivo del bounded context **Production Mana
 
 ##### Quality and Yield Control Frontend Class Diagram
 
-El diagrama representa el diseño objetivo del bounded context **Quality and Yield Control** para el frontend Angular. `QualityControlStore` mantiene mediante Signals las evaluaciones, los registros de merma, los indicadores, la composición del arroz, las comparaciones y las desviaciones; `QualityApi` coordina las solicitudes HTTP y los assemblers traducen entre recursos REST serializables y el modelo del dominio frontend.
-
-`QualityAssessment`, `WasteRecord` y `QualityDeviation` conservan ciclos de vida independientes como Aggregate Roots. Sus identificadores y la referencia local a `ProductionRecord` se expresan mediante Value Objects que encapsulan un `number`, en correspondencia con identificadores `Long` y columnas `BIGINT` del backend y la base de datos. Porcentajes, rangos, mediciones, fechas y fuentes de desviación también se modelan como Value Objects. `Weight` y `MeasurementUnit` se reutilizan desde el Shared Kernel acordado con Production Management, mientras que los indicadores, la composición y las comparaciones se representan como modelos de lectura.
+`QualityControlStore` y `QualityControlApi` coordinan las evaluaciones y la merma. Los componentes de presentación consultan el rendimiento y la composición del arroz.
 
 <p align="center">
   <img src="assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/frontend-quality-yield-control-class-diagram.svg" alt="Quality and Yield Control Frontend Class Diagram" width="100%">
 </p>
 
 **Figura: Quality and Yield Control Frontend Class Diagram. Fuente: elaboración propia en PlantUML.**
+
+[Fuente PlantUML](assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/frontend-quality-yield-control-class-diagram.puml)
 
 #### Asset and Maintenance Management Bounded Context
 
@@ -2274,15 +2274,15 @@ El diagrama representa el diseño objetivo del bounded context **Quality and Yie
 
 ##### Asset and Maintenance Management Frontend Class Diagram
 
-El diagrama representa el diseño objetivo del bounded context **Asset and Maintenance Management** para el frontend Angular. `AssetMaintenanceStore` mantiene mediante Signals las máquinas y los registros de mantenimiento, mientras `AssetMaintenanceApi` coordina las operaciones HTTP. Los assemblers aíslan al dominio frontend de los recursos serializables intercambiados con la RESTful API.
-
-`Machine` y `MaintenanceRecord` se modelan como Aggregate Roots independientes y se relacionan únicamente mediante el Value Object `MachineId`. Sus identificadores encapsulan un `number`, en correspondencia con identificadores `Long` y columnas `BIGINT` del backend y la base de datos. El código, nombre, modelo, fechas, descripción, responsable y referencia de anomalía también se expresan mediante Value Objects. `CorrectiveMaintenanceDetails` agrupa la falla, la causa, la acción ejecutada y el tiempo de inactividad, y solo acompaña a los mantenimientos correctivos.
+`AssetMaintenanceStore` y `AssetMaintenanceApi` coordinan los formularios de registro de máquinas y de mantenimiento preventivo y correctivo, y las vistas de inventario e historial.
 
 <p align="center">
   <img src="assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/frontend-asset-maintenance-management-class-diagram.svg" alt="Asset and Maintenance Management Frontend Class Diagram" width="100%">
 </p>
 
 **Figura: Asset and Maintenance Management Frontend Class Diagram. Fuente: elaboración propia en PlantUML.**
+
+[Fuente PlantUML](assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/frontend-asset-maintenance-management-class-diagram.puml)
 
 #### Operational Intelligence Bounded Context
 
@@ -2300,15 +2300,15 @@ El diagrama representa el diseño objetivo del bounded context **Asset and Maint
 
 ##### Operational Intelligence Frontend Class Diagram
 
-El diagrama representa el diseño objetivo del bounded context **Operational Intelligence** para el frontend Angular. `OperationalIntelligenceStore` mantiene mediante Signals las lecturas, anomalías, alertas y recomendaciones, mientras `IntelligenceApi` coordina las solicitudes HTTP. Los assemblers reconstruyen el modelo frontend a partir de recursos REST serializables y preparan las actualizaciones de alertas.
-
-`OperationalReading`, `OperationalAnomaly` y `Alert` mantienen ciclos de vida independientes como Aggregate Roots y se relacionan únicamente mediante identificadores locales. Estos identificadores encapsulan un `number`, en correspondencia con identificadores `Long` y columnas `BIGINT` del backend y la base de datos. Las mediciones, los criterios, las fechas y la acción sugerida se expresan mediante Value Objects. `MaintenanceRecommendation` permanece como modelo de lectura y referencia una máquina y una anomalía sin importar Aggregates de otros bounded contexts.
+`OperationalIntelligenceStore` y `OperationalIntelligenceApi` coordinan las lecturas, anomalías, alertas y recomendaciones. Las vistas filtran la información por máquina y permiten atender anomalías y alertas.
 
 <p align="center">
   <img src="assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/frontend-operational-intelligence-class-diagram.svg" alt="Operational Intelligence Frontend Class Diagram" width="100%">
 </p>
 
 **Figura: Operational Intelligence Frontend Class Diagram. Fuente: elaboración propia en PlantUML.**
+
+[Fuente PlantUML](assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/frontend-operational-intelligence-class-diagram.puml)
 
 #### Commercial Engagement Bounded Context
 
@@ -2326,15 +2326,15 @@ Commercial reúne `CommercialInquiry`, `PlanPurchase` y `Subscription`. Los cont
 
 ##### Commercial Engagement Frontend Class Diagram
 
-El diagrama representa el diseño objetivo del bounded context **Commercial Engagement** para el frontend Angular. `CommercialStore` mantiene mediante Signals el catálogo de planes, la propuesta de valor y el estado de la consulta comercial. `CommercialApi` coordina las solicitudes HTTP y los assemblers traducen los recursos REST al modelo frontend.
-
-`CommercialInquiry` es el único Aggregate Root transaccional y encapsula la información de contacto, el mensaje y la fecha de envío mediante Value Objects. Su identificador y el de los planes encapsulan un `number`, en correspondencia con identificadores `Long` y columnas `BIGINT`. `Plan` y `ValueProposition` permanecen como modelos de lectura, ya que el alcance actual no incorpora contratación ni activación de suscripciones.
+`CommercialStore` mantiene el catálogo y las consultas comerciales. `PlanPurchaseStore` y `PlanPurchaseApi` coordinan la reserva y el checkout. `SubscriptionStore` y `SubscriptionAccessStore` mantienen la información de suscripción y sus beneficios para el molino.
 
 <p align="center">
   <img src="assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/frontend-commercial-engagement-class-diagram.svg" alt="Commercial Engagement Frontend Class Diagram" width="100%">
 </p>
 
 **Figura: Commercial Engagement Frontend Class Diagram. Fuente: elaboración propia en PlantUML.**
+
+[Fuente PlantUML](assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/frontend-commercial-engagement-class-diagram.puml)
 
 #### Reporting and Analytics Bounded Context
 
@@ -2352,15 +2352,15 @@ El diagrama representa el diseño objetivo del bounded context **Commercial Enga
 
 ##### Reporting and Analytics Frontend Class Diagram
 
-El diagrama representa el diseño objetivo del bounded context **Reporting and Analytics** para el frontend Angular. `ReportingStore` conserva mediante Signals el resumen operativo, los reportes de producción y mantenimiento, las tendencias y el periodo seleccionado. `ReportingApi` ejecuta consultas de solo lectura y los assemblers reconstruyen las proyecciones desde recursos REST serializables.
-
-Este bounded context se modela como un *read side*: `OperationalSummary`, `ProductionReport`, `MaintenanceReport` y `OperationalTrend` son modelos de lectura, no Aggregate Roots. Los periodos, métricas, dimensiones, filas y puntos de tendencia se expresan mediante Value Objects. De esta manera el frontend consume proyecciones propias sin importar los Aggregates de los bounded contexts que originan la información.
+`ReportingStore` coordina el periodo y los datos del resumen, los reportes de detalle y las tendencias. `ReportingApi` consulta las proyecciones a través de la API. Los componentes de presentación muestran los resultados.
 
 <p align="center">
   <img src="assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/frontend-reporting-analytics-class-diagram.svg" alt="Reporting and Analytics Frontend Class Diagram" width="100%">
 </p>
 
 **Figura: Reporting and Analytics Frontend Class Diagram. Fuente: elaboración propia en PlantUML.**
+
+[Fuente PlantUML](assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/frontend-reporting-analytics-class-diagram.puml)
 
 #### Identity and Access Management Bounded Context
 
@@ -2378,15 +2378,15 @@ Este bounded context se modela como un *read side*: `OperationalSummary`, `Produ
 
 ##### Identity and Access Management Frontend Class Diagram
 
-El diagrama representa el diseño objetivo del bounded context **Identity and Access Management** para el frontend Angular. `IdentityAccessStore` conserva mediante Signals la sesión autenticada y los usuarios, coordina los comandos de acceso y registro, y utiliza `TokenStorage` para persistir el token. `IamApi`, los assemblers, el guard y el interceptor aíslan las responsabilidades de comunicación, transformación y protección de rutas.
-
-`User` es el Aggregate Root y encapsula su identidad, correo, perfil, rol y estado mediante tipos del dominio. `UserId` contiene un `number`, en correspondencia con identificadores `Long` y columnas `BIGINT`. `AuthenticatedSession` permanece como Value Object del contexto y referencia al usuario por identidad; las credenciales aparecen como datos primitivos únicamente en Commands y Resources de las fronteras de aplicación e infraestructura.
+`IamStore`, `MillsStore` y `TeamStore` coordinan la cuenta, los molinos y el equipo del molino. `IamApi` comunica estas operaciones al backend. Los guards y el interceptor aplican los requisitos de sesión y acceso a las rutas privadas.
 
 <p align="center">
   <img src="assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/frontend-identity-access-management-class-diagram.svg" alt="Identity and Access Management Frontend Class Diagram" width="100%">
 </p>
 
 **Figura: Identity and Access Management Frontend Class Diagram. Fuente: elaboración propia en PlantUML.**
+
+[Fuente PlantUML](assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/frontend-identity-access-management-class-diagram.puml)
 
 #### Backend Shared Components Class Diagram
 
@@ -2402,15 +2402,15 @@ El Production-Quality Shared Kernel agrupa `Weight` y `MeasurementUnit`. Los paq
 
 #### Frontend Shared Kernel Class Diagram
 
-El Shared Kernel del frontend reúne únicamente contratos y capacidades realmente reutilizados por varios bounded contexts. `Weight` y `MeasurementUnit` constituyen el modelo compartido acordado entre Production Management y Quality and Yield Control. `BaseApi`, `BaseApiEndpoint`, los contratos base de recursos y respuestas, el interceptor de autenticación y `ApiErrorHandler` proporcionan la infraestructura común basada en Angular `HttpClient` y RxJS.
-
-El Shared Kernel no es un bounded context y por ello se presenta después de los contextos core, supporting y generic. Su alcance se mantiene reducido para evitar que los modelos particulares de negocio se conviertan en dependencias globales.
+El módulo `shared` reúne el layout, la coordinación de acceso y sesión y las clases base HTTP y de ensamblado. Los tipos `Weight` y `MeasurementUnit` pertenecen al paquete `production-quality-shared-kernel`, usado por Production y Quality.
 
 <p align="center">
-  <img src="assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/frontend-shared-kernel-class-diagram.svg" alt="Frontend Shared Kernel Class Diagram" width="100%">
+  <img src="assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/frontend-shared-kernel-class-diagram.svg" alt="Frontend Shared Modules Class Diagram" width="100%">
 </p>
 
-**Figura: Frontend Shared Kernel Class Diagram. Fuente: elaboración propia en PlantUML.**
+**Figura: Frontend Shared Modules Class Diagram. Fuente: elaboración propia en PlantUML.**
+
+[Fuente PlantUML](assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/frontend-shared-kernel-class-diagram.puml)
 
 ## 4.8 Database Design
 

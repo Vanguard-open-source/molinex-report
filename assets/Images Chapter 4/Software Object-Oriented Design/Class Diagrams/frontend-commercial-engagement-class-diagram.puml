@@ -6,191 +6,342 @@ hide empty members
 skinparam classAttributeIconSize 0
 skinparam shadowing false
 skinparam packageStyle rectangle
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam nodesep 28
+' Selected declarations from the current source; method bodies and framework wiring are omitted.
 
-package "Application" #EAF3F8 {
-  class CommercialStore <<Angular Signals Store>> {
-    -#commercialApi : CommercialApi
-    -#plansSignal : WritableSignal<Plan[]>
-    -#valuePropositionSignal : WritableSignal<ValueProposition?>
-    -#inquirySignal : WritableSignal<CommercialInquiry?>
+package "commercial-engagement/presentation" as P0 #DCEEF8 {
+  ' commercial-engagement/presentation/views/commercial-inquiry-form/commercial-inquiry-form.ts
+  class "CommercialInquiryForm" as T008 <<Angular Component>> {
+    #store : CommercialStore
+    #iam : IamStore
+    -element : ElementRef<HTMLElement>
+    #errorKey : (error: ApiError | null) => string
+    #submit(view : FormGroupDirective) : void
+  }
+  ' commercial-engagement/presentation/views/plan-catalog/plan-catalog.ts
+  class "PlanCatalog" as T009 <<Angular Component>> {
+    #store : CommercialStore
+    #iam : IamStore
+    #features : Signal<readonly PlanFeatureEntry[]>
+    #canSubscribe : Signal<boolean>
+    #includes(plan : Plan, code : string) : boolean
+  }
+  ' commercial-engagement/presentation/views/plan-purchase/plan-purchase.ts
+  class "PlanPurchaseView" as T010 <<Angular Component>> {
+    #store : PlanPurchaseStore
+    -route : ActivatedRoute
+    -destroy : DestroyRef
+    #busy : WritableSignal<boolean>
+    #error : WritableSignal<boolean>
+    #plan : string
+    #canceled : boolean
+    #form : FormGroup<ɵNonNullableFormControls<{ email: (string | ((control: AbstractControl) => ValidationErrors | null)[])[]; }>>
+    #start() : void
+    #refresh() : void
+    #cancel() : void
+    #pay() : void
+    #downloadRecovery() : void
+    #restore(event : Event) : Promise<void>
+  }
+  ' commercial-engagement/presentation/views/subscription-overview/subscription-overview.ts
+  class "SubscriptionOverview" as T011 <<Angular Component>> {
+    #store : SubscriptionStore
+    #commercial : CommercialStore
+    -translate : TranslateService
+    -query : Signal<ParamMap | undefined>
+    #preselected : () => string | null
+    #returnedFromPayment : () => string | null
+    #badges : Record<SubscriptionStatus, string>
+    +ngOnInit() : void
+    #choose(plan : PlanCode) : void
+    #cancelRequest(subscription : Subscription) : void
+    #scheduleCancellation(subscription : Subscription) : void
+    #refresh() : void
+  }
+  ' commercial-engagement/presentation/views/value-proposition/value-proposition.ts
+  class "ValuePropositionView" as T012 <<Angular Component>> {
+    #store : CommercialStore
+    #iam : IamStore
+  }
+}
+
+package "commercial-engagement/application" as P1 #EAF3F8 {
+  ' commercial-engagement/application/commercial.store.ts
+  class "CommercialStore" as T000 <<Angular Signals Store>> {
+    -api : CommercialApi
+    +value : Signal<ValueProposition>
+    -plans : WritableSignal<Plan[]>
     +plans : Signal<Plan[]>
-    +valueProposition : Signal<ValueProposition?>
-    +inquiry : Signal<CommercialInquiry?>
-    +loading : Signal<boolean>
-    +error : Signal<CommercialOperationError?>
-    --
-    +reloadPlans() : void
-    +reloadValueProposition() : void
-    +submitInquiry(inquiry : CommercialInquiry) : void
+    +plansState : RequestState<"load">
+    +loading : WritableSignal<boolean>
+    +receipt : WritableSignal<CommercialInquiry | null>
+    +error : WritableSignal<ApiError | null>
+    +loadPlans() : void
+    +submit(command : SubmitCommercialInquiryCommand) : Observable<CommercialInquiry>
+  }
+  ' commercial-engagement/application/plan-purchase.store.ts
+  class "PlanPurchaseStore" as T001 <<Angular Signals Store>> {
+    -api : PlanPurchaseApi
+    +purchase : WritableSignal<PlanPurchase | null>
+    +recovery : WritableSignal<PurchaseRecovery | null>
+    +restore(text : string) : boolean
+    +start(email : string, plan : string) : Observable<PlanPurchase>
+    +refresh() : Observable<PlanPurchase>
+    +cancel() : Observable<PlanPurchase>
+    +checkout() : Observable<{ url: string; }>
+    +forgetCompleted() : void
+  }
+  ' commercial-engagement/application/subscription-access.store.ts
+  class "SubscriptionAccessStore" as T002 <<Angular Signals Store>> {
+    -api : SubscriptionAccessApi
+    -access : AccessCoordinator
+    -current : WritableSignal<SubscriptionAccess | null>
+    +current : Signal<SubscriptionAccess | null>
+    +error : WritableSignal<ApiError | null>
+    +load() : Observable<boolean>
+    +ensureLoaded() : Observable<boolean>
+  }
+  ' commercial-engagement/application/subscription.store.ts
+  class "SubscriptionOperation" as T031 <<Type alias>> {
+    'load' | 'request' | 'checkout' | 'cancel' | 'schedule'
+  }
+  ' commercial-engagement/application/subscription.store.ts
+  class "SubscriptionStore" as T003 <<Angular Signals Store>> {
+    -api : CommercialApi
+    -access : SubscriptionAccessStore
+    -reload : SessionReload
+    -current : WritableSignal<Subscription | null>
+    +current : Signal<Subscription | null>
+    -history : WritableSignal<Subscription[]>
+    +history : Signal<Subscription[]>
+    +loaded : WritableSignal<boolean>
+    +state : RequestState<SubscriptionOperation>
+    +load() : void
+    +request(planCode : PlanCode) : void
+    +cancelRequest(id : number) : void
+    +scheduleCancellation(id : number) : void
+    +pay(id : number) : void
   }
 }
 
-package "Domain Model" #E8F4D4 {
-  class CommercialInquiry <<Aggregate Root>> {
-    -#id : CommercialInquiryId
-    -#contact : ContactInformation
-    -#message : InquiryMessage
-    -#submittedAt : SubmissionDateTime
-    --
-    +id : CommercialInquiryId
-    +contact : ContactInformation
-    +message : InquiryMessage
-    +submittedAt : SubmissionDateTime
-    +{static} submit(contact, message, submittedAt) : CommercialInquiry
+package "commercial-engagement/domain" as P2 #E8F4D4 {
+  ' commercial-engagement/domain/model/checkout.ts
+  interface "Checkout" as T013 <<Domain Model>> {
+    +sessionId : string
+    +url : string
+    +expiresAt : string
   }
-
-  class Plan <<Read Model>> {
-    +id : PlanId
-    +name : PlanName
-    +price : PriceLabel
-    +features : PlanFeature[]
-  }
-  class ValueProposition <<Read Model>> {
-    +headline : PropositionHeadline
-    +benefits : PropositionBenefit[]
-  }
-
-  class CommercialInquiryId <<Value Object>> {
-    -#value : number
-    +value : number
-  }
-  class PlanId <<Value Object>> {
-    -#value : number
-    +value : number
-  }
-  class PlanName <<Value Object>> {
-    -#value : string
-    +value : string
-  }
-  class PriceLabel <<Value Object>> {
-    -#value : string
-    +value : string
-  }
-  class PlanFeature <<Value Object>> {
-    -#description : string
-    +description : string
-  }
-  class PropositionHeadline <<Value Object>> {
-    -#value : string
-    +value : string
-  }
-  class PropositionBenefit <<Value Object>> {
-    -#description : string
-    +description : string
-  }
-  class FullName <<Value Object>> {
-    -#value : string
-    +value : string
-  }
-  class CompanyName <<Value Object>> {
-    -#value : string
-    +value : string
-  }
-  class EmailAddress <<Value Object>> {
-    -#value : string
-    +value : string
-    +isValid() : boolean
-  }
-  class PhoneNumber <<Value Object>> {
-    -#value : string
-    +value : string
-    +isValid() : boolean
-  }
-  class InquiryMessage <<Value Object>> {
-    -#value : string
-    +value : string
-    +isBlank() : boolean
-  }
-  class SubmissionDateTime <<Value Object>> {
-    -#value : Date
-    +value : Date
-  }
-  class ContactInformation <<Value Object>> {
-    -#fullName : FullName
-    -#email : EmailAddress
-    -#phone : PhoneNumber?
-    -#companyName : CompanyName
-    +fullName : FullName
-    +email : EmailAddress
-    +phone : PhoneNumber?
-    +companyName : CompanyName
-  }
-}
-
-package "Infrastructure" #F0E6FA {
-  class CommercialApi <<Angular HTTP Service>> {
-    -#plansEndpoint : PlansApiEndpoint
-    -#valuePropositionEndpoint : ValuePropositionApiEndpoint
-    -#inquiriesEndpoint : CommercialInquiriesApiEndpoint
-    --
-    +getPlans() : Observable<Plan[]>
-    +getValueProposition() : Observable<ValueProposition>
-    +createInquiry(inquiry : CommercialInquiry) : Observable<CommercialInquiry>
-  }
-
-  class PlanAssembler <<Assembler>> {
-    +toModelFromResource(resource : PlanResource) : Plan
-  }
-  class ValuePropositionAssembler <<Assembler>> {
-    +toModelFromResource(resource : ValuePropositionResource) : ValueProposition
-  }
-  class CommercialInquiryAssembler <<Assembler>> {
-    +toEntityFromResource(resource : CommercialInquiryResource) : CommercialInquiry
-    +toResourceFromEntity(entity : CommercialInquiry) : CommercialInquiryResource
-  }
-
-  interface PlanResource <<Resource>> {
+  ' commercial-engagement/domain/model/commercial-inquiry.entity.ts
+  class "CommercialInquiry" as T014 <<Domain Model>> {
+    +constructor(id : number, contact : SubmitCommercialInquiryCommand, submittedAt : Date)
     +id : number
+    +contact : SubmitCommercialInquiryCommand
+    +submittedAt : Date
+  }
+  ' commercial-engagement/domain/model/plan.ts
+  interface "Plan" as T015 <<Domain Model>> {
+    +code : PlanCode
     +name : string
-    +priceLabel : string
-    +features : string[]
+    +description : string
+    +price : PlanPrice | null
+    +quotationRequired : boolean
+    +quotationMessage : string | null
+    +features : readonly PlanFeatureEntry[]
   }
-  interface ValuePropositionResource <<Resource>> {
-    +headline : string
-    +benefits : string[]
+  ' commercial-engagement/domain/model/plan-code.ts
+  class "PlanCode" as T016 <<Type alias>> {
+    'BASIC' | 'PROFESSIONAL' | 'ENTERPRISE'
   }
-  interface CommercialInquiryResource <<Resource>> {
-    +id : number
+  ' commercial-engagement/domain/model/plan-feature-entry.ts
+  interface "PlanFeatureEntry" as T017 <<Domain Model>> {
+    +code : PlanFeature
+    +label : string
+    +included : boolean
+  }
+  ' commercial-engagement/domain/model/plan-price.ts
+  interface "PlanPrice" as T018 <<Domain Model>> {
+    +amount : number
+    +currency : string
+    +billingPeriod : 'MONTHLY' | 'YEARLY'
+  }
+  ' commercial-engagement/domain/model/plan-purchase.ts
+  interface "PlanPurchase" as T019 <<Domain Model>> {
+    +id : string
+    +email : string
+    +planCode : string
+    +state : 'PENDING_PAYMENT' | 'PAID' | 'REGISTERED' | 'EXPIRED'
+  }
+  ' commercial-engagement/domain/model/plan-purchase.ts
+  interface "PurchaseRecovery" as T020 <<Domain Model>> {
+    +id : string
+    +token : string
+  }
+  ' commercial-engagement/domain/model/submit-commercial-inquiry.command.ts
+  interface "SubmitCommercialInquiryCommand" as T021 <<Domain Model>> {
     +fullName : string
     +email : string
-    +phone : string?
+    +phoneNumber : string | null
     +companyName : string
     +message : string
-    +submittedAt : string
+  }
+  ' commercial-engagement/domain/model/subscription.entity.ts
+  class "Subscription" as T022 <<Domain Model>> {
+    +id : number
+    +millId : number
+    +planCode : PlanCode
+    +price : PlanPrice
+    +features : readonly PlanFeatureEntry[]
+    +status : SubscriptionStatus
+    +requestedAt : Date
+    +activatedAt : Date | null
+    +periodStart : Date | null
+    +periodEnd : Date | null
+    +endedAt : Date | null
+    +cancellationScheduled : boolean
+    +cancellationEffectiveAt : Date | null
+    +canCancelRequest : boolean
+    +canScheduleCancellation : boolean
+    +canPay : boolean
+  }
+  ' commercial-engagement/domain/model/subscription-access.ts
+  interface "SubscriptionAccess" as T023 <<Domain Model>> {
+    +active : boolean
+    +features : readonly PlanFeatureEntry[]
+  }
+  ' commercial-engagement/domain/model/subscription.entity.ts
+  class "SubscriptionStatus" as T024 <<Type alias>> {
+    'PENDING_PAYMENT' | 'ACTIVE' | 'PAST_DUE' | 'CANCELED' | 'EXPIRED'
+  }
+  ' commercial-engagement/domain/model/value-proposition.ts
+  interface "ValueProposition" as T025 <<Domain Model>> {
+    +titleKey : string
+    +descriptionKey : string
+    +benefitKeys : readonly string[]
   }
 }
 
-package "Shared References" #FFF2CC {
-  abstract class BaseApi <<Shared Infrastructure>>
-  abstract class BaseApiEndpoint <<Shared Infrastructure>>
+package "commercial-engagement/infrastructure" as P3 #F0E6FA {
+  ' commercial-engagement/infrastructure/commercial-api.ts
+  class "CommercialApi" as T004 <<Angular Service>> {
+    -inquiries : CommercialInquiriesApiEndpoint
+    -subscriptions : SubscriptionsApiEndpoint
+    +submit(command : SubmitCommercialInquiryCommand) : Observable<CommercialInquiry>
+    +getPlans() : Observable<Plan[]>
+    +getCurrentSubscription() : Observable<Subscription | null>
+    +getSubscriptions() : Observable<Subscription[]>
+    +requestSubscription(planCode : PlanCode) : Observable<Subscription>
+    +openCheckout(id : number) : Observable<Checkout>
+    +cancelSubscriptionRequest(id : number) : Observable<void>
+    +scheduleCancellation(id : number) : Observable<Subscription>
+  }
+  ' commercial-engagement/infrastructure/commercial-inquiries-api-endpoint.ts
+  class "CommercialInquiriesApiEndpoint" as T026 {
+    -assembler : CommercialInquiryAssembler
+    +constructor(http : HttpClient)
+    +http : HttpClient
+    +submit(command : SubmitCommercialInquiryCommand) : Observable<CommercialInquiry>
+  }
+  ' commercial-engagement/infrastructure/commercial-inquiry-assembler.ts
+  class "CommercialInquiryAssembler" as T027 <<Assembler>> {
+    +toRequest(command : SubmitCommercialInquiryCommand) : SubmitCommercialInquiryCommand
+    +toEntity(resource : CommercialInquiryResource) : CommercialInquiry
+  }
+  ' commercial-engagement/infrastructure/commercial-inquiries.response.ts
+  interface "CommercialInquiryResource" as T030 <<HTTP Contract>> {
+    +submittedAt : string
+  }
+  ' commercial-engagement/infrastructure/plan-purchase-api.ts
+  class "PlanPurchaseApi" as T005 <<Angular Service>> {
+    -http : HttpClient
+    +start(key : PurchaseRecovery, email : string, planCode : string) : Observable<PlanPurchase>
+    +get(key : PurchaseRecovery) : Observable<PlanPurchase>
+    +cancel(key : PurchaseRecovery) : Observable<PlanPurchase>
+    +checkout(key : PurchaseRecovery) : Observable<{ url: string; }>
+  }
+  ' commercial-engagement/infrastructure/subscription-access-api.ts
+  class "SubscriptionAccessApi" as T006 <<Angular Service>> {
+    +getSubscriptionAccess() : Observable<SubscriptionAccess>
+  }
+  ' commercial-engagement/infrastructure/subscription-assembler.ts
+  class "SubscriptionAssembler" as T028 <<Assembler>> {
+    +toEntitiesFromResponse(response : SubscriptionsResponse) : Subscription[]
+    +toEntityFromResource(resource : SubscriptionResource) : Subscription
+    +toResourceFromEntity(entity : Subscription) : SubscriptionResource
+  }
+  ' commercial-engagement/infrastructure/subscriptions.response.ts
+  interface "SubscriptionResource" as T032 <<HTTP Contract>> {
+    +millId : number
+    +planCode : PlanCode
+    +price : PlanPrice
+    +features : PlanFeatureEntry[]
+    +status : SubscriptionStatus
+    +requestedAt : string
+    +activatedAt : string | null
+    +periodStart : string | null
+    +periodEnd : string | null
+    +endedAt : string | null
+    +cancellationScheduled : boolean
+    +cancellationEffectiveAt : string | null
+  }
+  ' commercial-engagement/infrastructure/subscriptions-api-endpoint.ts
+  class "SubscriptionsApiEndpoint" as T029 {
+    +constructor(http : HttpClient)
+    +getCurrent() : Observable<Subscription | null>
+    +request(planCode : PlanCode) : Observable<Subscription>
+    +checkout(id : number) : Observable<Checkout>
+    +scheduleCancellation(id : number) : Observable<Subscription>
+  }
+  ' commercial-engagement/infrastructure/subscriptions.response.ts
+  interface "SubscriptionsResponse" as T033 <<HTTP Contract>> {
+    +subscriptions : SubscriptionResource[]
+  }
+  ' commercial-engagement/infrastructure/subscription-feature.guard.ts
+  class "subscriptionFeatureGuard" as T007 <<Function>> {
+    +contract : CanActivateFn
+  }
 }
 
-CommercialStore o-- "0..*" Plan : holds
-CommercialStore o-- "0..1" ValueProposition : holds
-CommercialStore o-- "0..1" CommercialInquiry : holds
-CommercialStore ..> CommercialApi : uses
-
-CommercialInquiry *-- CommercialInquiryId
-CommercialInquiry *-- ContactInformation
-CommercialInquiry *-- InquiryMessage
-CommercialInquiry *-- SubmissionDateTime
-ContactInformation *-- FullName
-ContactInformation *-- EmailAddress
-ContactInformation o-- "0..1" PhoneNumber
-ContactInformation *-- CompanyName
-Plan *-- PlanId
-Plan *-- PlanName
-Plan *-- PriceLabel
-Plan *-- "1..*" PlanFeature
-ValueProposition *-- PropositionHeadline
-ValueProposition *-- "1..*" PropositionBenefit
-
-CommercialApi --|> BaseApi
-CommercialApi *-- BaseApiEndpoint : composes one per resource
-PlanAssembler ..> PlanResource : maps
-PlanAssembler ..> Plan : builds
-ValuePropositionAssembler ..> ValuePropositionResource : maps
-ValuePropositionAssembler ..> ValueProposition : builds
-CommercialInquiryAssembler ..> CommercialInquiryResource : maps
-CommercialInquiryAssembler ..> CommercialInquiry : builds
+T030 --|> T021
+T000 --> T004
+T000 --> T025
+T000 --> T015
+T000 --> T014
+T001 --> T005
+T001 --> T019
+T001 --> T020
+T002 --> T006
+T002 --> T023
+T003 --> T004
+T003 --> T002
+T003 --> T022
+T003 --> T031
+T004 --> T026
+T004 --> T029
+T008 --> T000
+T009 --> T000
+T009 --> T017
+T010 --> T001
+T011 --> T003
+T011 --> T000
+T011 --> T024
+T012 --> T000
+T014 --> T021
+T015 --> T016
+T015 --> T018
+T015 --> T017
+T022 --> T016
+T022 --> T018
+T022 --> T017
+T022 --> T024
+T023 --> T017
+T026 --> T027
+T032 --> T016
+T032 --> T018
+T032 --> T017
+T032 --> T024
+T033 --> T032
+T000 ..> T021
+T004 ..> T021
 @enduml

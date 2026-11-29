@@ -6,201 +6,211 @@ hide empty members
 skinparam classAttributeIconSize 0
 skinparam shadowing false
 skinparam packageStyle rectangle
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam nodesep 28
+' Selected declarations from the current source; method bodies and framework wiring are omitted.
 
-package "Application" #EAF3F8 {
-  class ReportingStore <<Angular Signals Store>> {
-    -#reportingApi : ReportingApi
-    -#summarySignal : WritableSignal<OperationalSummary?>
-    -#productionReportSignal : WritableSignal<ProductionReport?>
-    -#maintenanceReportSignal : WritableSignal<MaintenanceReport?>
-    -#trendSignal : WritableSignal<OperationalTrend?>
-    -#periodSignal : WritableSignal<DateRange?>
-    +summary : Signal<OperationalSummary?>
-    +productionReport : Signal<ProductionReport?>
-    +maintenanceReport : Signal<MaintenanceReport?>
-    +trend : Signal<OperationalTrend?>
-    +period : Signal<DateRange?>
+package "reporting-analytics/presentation" as P0 #DCEEF8 {
+  ' reporting-analytics/presentation/components/report-header/report-header.ts
+  class "ReportHeader" as T002 <<Angular Component>> {
+    #store : ReportingStore
+    -access : AccessCoordinator
+    +titleKey : InputSignal<string>
+    +descriptionKey : InputSignal<string>
+    +periodChange : OutputEmitterRef<void>
+    #tabs : Signal<ReportTab[]>
+    #start : WritableSignal<string>
+    #end : WritableSignal<string>
+    #invalid : Signal<boolean>
+    #apply() : void
+    #inputValue(event : Event) : string
+  }
+  ' reporting-analytics/presentation/components/report-header/report-header.ts
+  interface "ReportTab" as T018 {
+    +path : string
+    +key : string
+    +feature : PlanFeature
+  }
+  ' reporting-analytics/presentation/components/trend-chart/trend-chart.ts
+  class "TrendChart" as T003 <<Angular Component>> {
+    +points : InputSignal<TrendPoint[]>
+    +unit : InputSignal<string>
+    +label : InputSignal<string>
+    -frame : Signal<ElementRef<HTMLElement>>
+    #height : 260
+    #margin : { top: number; right: number; bottom: number; left: number; }
+    #width : WritableSignal<number>
+    #active : WritableSignal<number | null>
+    -ticks : Signal<number[]>
+    -xPositions : Signal<number[]>
+    #gridLines : Signal<{ value: number; y: number; }[]>
+    #marks : Signal<{ x: number; y: number; recordedAt: Date; value: number; }[]>
+    #path : Signal<string>
+    #selected : Signal<{ x: number; y: number; recordedAt: Date; value: number; } | null>
+    #showsDots : Signal<boolean>
+    #point(event : PointerEvent) : void
+    #step(event : Event, offset : number) : void
+  }
+  ' reporting-analytics/presentation/utils/report-labels.ts
+  interface "DimensionLabel" as T019 {
+    +label : string
+    +value : string
+  }
+  ' reporting-analytics/presentation/views/detail-report/detail-report.ts
+  class "DetailReport" as T004 <<Angular Component>> {
+    #store : ReportingStore
+    #category : ReportCategory
+    #metricKey : (name: string) => string
+    #unitSymbol : (unit: string | null) => string
+    #rows : Signal<{ dimensions: DimensionLabel[]; metrics: Metric[]; }[]>
+    #load() : void
+  }
+  ' reporting-analytics/presentation/views/summary/summary.ts
+  class "OperationalSummaryReport" as T005 <<Angular Component>> {
+    #store : ReportingStore
+    #metricKey : (name: string) => string
+    #unitSymbol : (unit: string | null) => string
+    #load() : void
+  }
+  ' reporting-analytics/presentation/views/trends/trends.ts
+  interface "IndicatorOption" as T020 {
+    +id : string
+  }
+  ' reporting-analytics/presentation/views/trends/trends.ts
+  class "OperationalTrends" as T006 <<Angular Component>> {
+    #store : ReportingStore
+    -access : AccessCoordinator
+    -translate : TranslateService
+    #metricKey : (name: string) => string
+    #unitSymbol : (unit: string | null) => string
+    #selectedId : WritableSignal<string | null>
+    -language : Signal<LangChangeEvent | undefined>
+    #options : Signal<IndicatorOption[]>
+    #selected : Signal<IndicatorOption | null>
+    #chartLabel : Signal<any>
+    #select(id : string) : void
+    #reload() : void
+    #loadTrend() : void
+  }
+}
+
+package "reporting-analytics/application" as P1 #EAF3F8 {
+  ' reporting-analytics/application/reporting.store.ts
+  class "ReportingOperation" as T017 <<Type alias>> {
+    'load-summary' | 'load-report' | 'load-trend'
+  }
+  ' reporting-analytics/application/reporting.store.ts
+  class "ReportingStore" as T000 <<Angular Signals Store>> {
+    -api : ReportingApi
+    -requests : RequestState<ReportingOperation>
     +loading : Signal<boolean>
-    +error : Signal<ReportingOperationError?>
-    --
-    +loadSummary(period : DateRange) : void
-    +loadProductionReport(period : DateRange) : void
-    +loadMaintenanceReport(period : DateRange) : void
-    +loadTrend(indicator : MetricName, period : DateRange) : void
+    +period : WritableSignal<ReportPeriod>
+    -summary : WritableSignal<OperationalSummary | null>
+    +summary : Signal<OperationalSummary | null>
+    -report : WritableSignal<Report | null>
+    +report : Signal<Report | null>
+    -trend : WritableSignal<OperationalTrend | null>
+    +trend : Signal<OperationalTrend | null>
+    -observedMetrics : WritableSignal<Metric[]>
+    +observedMetrics : Signal<Metric[]>
+    +failed(...operations : ReportingOperation[]) : ApiError | null
+    +setPeriod(period : ReportPeriod) : void
+    +loadSummary() : void
+    +loadReport(category : ReportCategory) : void
+    +loadObservedMetrics() : void
+    +loadTrend(query : TrendQuery) : void
+    +clearTrend() : void
   }
 }
 
-package "Domain Model" #E8F4D4 {
-  class DateRange <<Value Object>> {
-    -#start : Date
-    -#end : Date
-    +start : Date
-    +end : Date
-    +isValid() : boolean
-  }
-  class MetricName <<Value Object>> {
-    -#value : string
-    +value : string
-  }
-  class MetricAmount <<Value Object>> {
-    -#value : number
-    +value : number
-  }
-  class UnitSymbol <<Value Object>> {
-    -#value : string
-    +value : string
-  }
-  class MetricDateTime <<Value Object>> {
-    -#value : Date
-    +value : Date
-  }
-  class MetricValue <<Value Object>> {
-    -#name : MetricName
-    -#value : MetricAmount
-    -#unit : UnitSymbol
-    -#measuredAt : MetricDateTime
-    +name : MetricName
-    +value : MetricAmount
-    +unit : UnitSymbol
-    +measuredAt : MetricDateTime
-  }
-  class ReportDimension <<Value Object>> {
-    -#name : string
-    -#value : string
-    +name : string
-    +value : string
-  }
-  class ReportRow <<Value Object>> {
-    -#dimensions : ReportDimension[]
-    -#metrics : MetricValue[]
-    +dimensions : ReportDimension[]
-    +metrics : MetricValue[]
-  }
-  class TrendPoint <<Value Object>> {
-    -#recordedAt : MetricDateTime
-    -#value : MetricAmount
-    +recordedAt : MetricDateTime
-    +value : MetricAmount
-  }
-
-  class OperationalSummary <<Read Model>> {
-    +period : DateRange
-    +metrics : MetricValue[]
-  }
-  class ProductionReport <<Read Model>> {
-    +period : DateRange
-    +rows : ReportRow[]
-  }
-  class MaintenanceReport <<Read Model>> {
-    +period : DateRange
-    +rows : ReportRow[]
-  }
-  class OperationalTrend <<Read Model>> {
-    +indicator : MetricName
-    +period : DateRange
-    +points : TrendPoint[]
-  }
-}
-
-package "Infrastructure" #F0E6FA {
-  class ReportingApi <<Angular HTTP Service>> {
-    -#summaryEndpoint : OperationalSummaryApiEndpoint
-    -#reportsEndpoint : ReportsApiEndpoint
-    -#trendsEndpoint : OperationalTrendsApiEndpoint
-    --
-    +getSummary(period : DateRange) : Observable<OperationalSummary>
-    +getProductionReport(period : DateRange) : Observable<ProductionReport>
-    +getMaintenanceReport(period : DateRange) : Observable<MaintenanceReport>
-    +getTrend(indicator : MetricName, period : DateRange) : Observable<OperationalTrend>
-  }
-
-  class OperationalSummaryAssembler <<Assembler>> {
-    +toModelFromResource(resource : OperationalSummaryResource) : OperationalSummary
-  }
-  class ReportAssembler <<Assembler>> {
-    +toProductionReport(resource : ReportResource) : ProductionReport
-    +toMaintenanceReport(resource : ReportResource) : MaintenanceReport
-  }
-  class OperationalTrendAssembler <<Assembler>> {
-    +toModelFromResource(resource : OperationalTrendResource) : OperationalTrend
-  }
-
-  interface MetricResource <<Resource>> {
+package "reporting-analytics/domain" as P2 #E8F4D4 {
+  ' reporting-analytics/domain/model/metric.ts
+  interface "Metric" as T007 <<Domain Model>> {
     +name : string
     +value : number
     +unit : string
-    +measuredAt : string
   }
-  interface ReportDimensionResource <<Resource>> {
-    +name : string
-    +value : string
+  ' reporting-analytics/domain/model/operational-summary.ts
+  interface "OperationalSummary" as T008 <<Domain Model>> {
+    +metrics : Metric[]
   }
-  interface ReportRowResource <<Resource>> {
-    +dimensions : ReportDimensionResource[]
-    +metrics : MetricResource[]
+  ' reporting-analytics/domain/model/operational-trend.ts
+  interface "OperationalTrend" as T009 <<Domain Model>> {
+    +indicator : string
+    +unit : string | null
+    +points : TrendPoint[]
   }
-  interface TrendPointResource <<Resource>> {
-    +recordedAt : string
+  ' reporting-analytics/domain/model/report.ts
+  interface "Report" as T010 <<Domain Model>> {
+    +rows : ReportRow[]
+  }
+  ' reporting-analytics/domain/model/report.ts
+  class "ReportCategory" as T011 <<Type alias>> {
+    'production' | 'maintenance'
+  }
+  ' reporting-analytics/domain/model/report-period.ts
+  interface "ReportPeriod" as T012 <<Domain Model>> {
+    +start : string
+    +end : string
+  }
+  ' reporting-analytics/domain/model/report.ts
+  interface "ReportRow" as T013 <<Domain Model>> {
+    +dimensions : Record<string, string>
+    +metrics : Metric[]
+  }
+  ' reporting-analytics/domain/model/operational-trend.ts
+  interface "TrendPoint" as T014 <<Domain Model>> {
+    +recordedAt : Date
     +value : number
   }
-  interface OperationalSummaryResource <<Resource>> {
-    +start : string
-    +end : string
-    +metrics : MetricResource[]
-  }
-  interface ReportResource <<Resource>> {
-    +start : string
-    +end : string
-    +rows : ReportRowResource[]
-  }
-  interface OperationalTrendResource <<Resource>> {
+  ' reporting-analytics/domain/model/operational-trend.ts
+  interface "TrendQuery" as T015 <<Domain Model>> {
     +indicator : string
-    +start : string
-    +end : string
-    +points : TrendPointResource[]
+    +unit : string | null
   }
 }
 
-package "Shared References" #FFF2CC {
-  abstract class BaseApi <<Shared Infrastructure>>
-  abstract class BaseApiEndpoint <<Shared Infrastructure>>
+package "reporting-analytics/infrastructure" as P3 #F0E6FA {
+  ' reporting-analytics/infrastructure/reporting.response.ts
+  interface "OperationalTrendResource" as T016 <<HTTP Contract>> {
+    +indicator : string
+    +unit : string | null
+    +points : { recordedAt: string; value: number }[]
+  }
+  ' reporting-analytics/infrastructure/reporting-api.ts
+  class "ReportingApi" as T001 <<Angular Service>> {
+    -baseUrl : string
+    +getSummary(period : ReportPeriod) : Observable<OperationalSummary>
+    +getReport(category : ReportCategory, period : ReportPeriod) : Observable<Report>
+    +getTrend(period : ReportPeriod, query : TrendQuery) : Observable<OperationalTrend>
+  }
 }
 
-ReportingStore o-- "0..1" OperationalSummary : holds
-ReportingStore o-- "0..1" ProductionReport : holds
-ReportingStore o-- "0..1" MaintenanceReport : holds
-ReportingStore o-- "0..1" OperationalTrend : holds
-ReportingStore o-- "0..1" DateRange : filters by
-ReportingStore ..> ReportingApi : uses
-
-OperationalSummary *-- DateRange
-OperationalSummary *-- "0..*" MetricValue
-ProductionReport *-- DateRange
-ProductionReport *-- "0..*" ReportRow
-MaintenanceReport *-- DateRange
-MaintenanceReport *-- "0..*" ReportRow
-OperationalTrend *-- MetricName
-OperationalTrend *-- DateRange
-OperationalTrend *-- "0..*" TrendPoint
-MetricValue *-- MetricName
-MetricValue *-- MetricAmount
-MetricValue *-- UnitSymbol
-MetricValue *-- MetricDateTime
-ReportRow *-- "0..*" ReportDimension
-ReportRow *-- "0..*" MetricValue
-TrendPoint *-- MetricDateTime
-TrendPoint *-- MetricAmount
-
-ReportingApi --|> BaseApi
-ReportingApi *-- BaseApiEndpoint : composes one per resource
-OperationalSummaryAssembler ..> OperationalSummaryResource : maps
-OperationalSummaryAssembler ..> MetricResource : maps
-OperationalSummaryAssembler ..> OperationalSummary : builds
-ReportAssembler ..> ReportResource : maps
-ReportAssembler ..> ReportRowResource : maps
-ReportAssembler ..> ProductionReport : builds
-ReportAssembler ..> MaintenanceReport : builds
-OperationalTrendAssembler ..> OperationalTrendResource : maps
-OperationalTrendAssembler ..> TrendPointResource : maps
-OperationalTrendAssembler ..> OperationalTrend : builds
+T008 --|> T012
+T010 --|> T012
+T020 --|> T015
+T000 --> T001
+T000 --> T017
+T000 --> T012
+T000 --> T008
+T000 --> T010
+T000 --> T009
+T000 --> T007
+T002 --> T000
+T002 --> T018
+T003 --> T014
+T004 --> T000
+T004 --> T011
+T004 --> T019
+T004 --> T007
+T005 --> T000
+T006 --> T000
+T006 --> T020
+T008 --> T007
+T009 --> T014
+T010 --> T013
+T013 --> T007
+T000 ..> T015
+T001 ..> T015
 @enduml

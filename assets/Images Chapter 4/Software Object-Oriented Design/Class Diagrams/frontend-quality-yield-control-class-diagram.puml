@@ -6,303 +6,371 @@ hide empty members
 skinparam classAttributeIconSize 0
 skinparam shadowing false
 skinparam packageStyle rectangle
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam nodesep 28
+' Selected declarations from the current source; method bodies and framework wiring are omitted.
 
-package "Application" #EAF3F8 {
-  class QualityControlStore <<Angular Signals Store>> {
-    -#qualityApi : QualityApi
-    -#assessmentsSignal : WritableSignal<QualityAssessment[]>
-    -#wasteRecordsSignal : WritableSignal<WasteRecord[]>
-    -#indicatorsSignal : WritableSignal<YieldIndicator[]>
-    -#compositionSignal : WritableSignal<RiceComposition?>
-    -#comparisonsSignal : WritableSignal<QualityComparison[]>
-    -#deviationsSignal : WritableSignal<QualityDeviation[]>
-    +assessments : Signal<QualityAssessment[]>
-    +wasteRecords : Signal<WasteRecord[]>
-    +indicators : Signal<YieldIndicator[]>
-    +composition : Signal<RiceComposition?>
-    +comparisons : Signal<QualityComparison[]>
-    +deviations : Signal<QualityDeviation[]>
-    +loading : Signal<boolean>
-    +error : Signal<QualityOperationError?>
-    --
-    +addAssessment(assessment : QualityAssessment) : void
-    +addWasteRecord(record : WasteRecord) : void
-    +reloadQualityData() : void
+package "quality-yield-control/presentation" as P0 #DCEEF8 {
+  ' quality-yield-control/presentation/views/quality-assessment-form/quality-assessment-form.ts
+  class "QualityAssessmentForm" as T002 <<Angular Component>> {
+    #store : QualityControlStore
+    #indicatorRows : readonly { indicator: QualityIndicator; label: string; }[]
+    #minimumPercentage : 0
+    #maximumPercentage : 100
+    -formBuilder : FormBuilder
+    -route : ActivatedRoute
+    -router : Router
+    -rangesSuggested : boolean
+    #isOutsideExpectedRange(indicator : QualityIndicator) : boolean
+    #submit() : void
+    #navigateToOverview() : void
+  }
+  ' quality-yield-control/presentation/views/quality-overview/quality-overview.ts
+  class "QualityOverview" as T003 <<Angular Component>> {
+    #store : QualityControlStore
+    #indicatorRows : readonly { indicator: QualityIndicator; label: string; }[]
+    -session : SessionCoordinator
+    #showsIndicators : Signal<boolean>
+    #recentAssessments : Signal<QualityAssessment[]>
+    #deviationCount : Signal<number>
+    #averageWholeGrain : Signal<number>
+    #averageBrokenGrain : Signal<number>
+    #averageYield : Signal<number>
+    #load() : void
+    #isOutsideRange(assessment : QualityAssessment, indicator : QualityIndicator) : boolean
+  }
+  ' quality-yield-control/presentation/views/rice-composition/rice-composition.ts
+  class "RiceCompositionView" as T004 <<Angular Component>> {
+    #store : QualityControlStore
+    #batchId : WritableSignal<number | null>
+    #indicatorRows : readonly { indicator: QualityIndicator; label: string; }[]
+    #reasonKey : (reason: string | null) => string
+    #load() : void
+    #select(batchId : number) : void
+  }
+  ' quality-yield-control/presentation/views/waste-overview/waste-overview.ts
+  class "WasteOverview" as T005 <<Angular Component>> {
+    #store : QualityControlStore
+    #batchFilter : WritableSignal<number | null>
+    #fromFilter : WritableSignal<string>
+    #toFilter : WritableSignal<string>
+    #availableBatchIds : Signal<number[]>
+    #filteredWasteRecords : Signal<WasteRecord[]>
+    #totalWasteInKilograms : Signal<number>
+    #averageWastePercentage : Signal<number | null>
+    #load() : void
+    #updateBatchFilter(value : number | null) : void
+    #updateFromFilter(event : Event) : void
+    #updateToFilter(event : Event) : void
+    #clearFilters() : void
+    #unitSymbol(unit : MeasurementUnit) : string
+  }
+  ' quality-yield-control/presentation/views/waste-record-form/waste-record-form.ts
+  class "WasteRecordForm" as T006 <<Angular Component>> {
+    #store : QualityControlStore
+    #units : MeasurementUnit[]
+    -formBuilder : FormBuilder
+    -router : Router
+    #selectedProductionRecord() : ProductionRecordReference | undefined
+    #previewPercentage() : number | null
+    #submit() : void
+    #navigateToWasteOverview() : void
+    #unitSymbol(unit : MeasurementUnit) : string
+  }
+  ' quality-yield-control/presentation/views/yield-indicators/yield-indicators.ts
+  class "YieldIndicators" as T007 <<Angular Component>> {
+    #store : QualityControlStore
+    #from : WritableSignal<string>
+    #to : WritableSignal<string>
+    #productionRecordId : WritableSignal<number | null>
+    #invalidPeriod : Signal<boolean>
+    #observations : Signal<YieldIndicator[]>
+    #unavailable : Signal<YieldIndicator[]>
+    #reasonKey : (reason: string | null) => string
+    #load() : void
+    #query() : void
+    #inputValue(event : Event) : string
   }
 }
 
-package "Domain Model" #E8F4D4 {
-  class QualityAssessment <<Aggregate Root>> {
-    -#id : QualityAssessmentId
-    -#productionRecordId : ProductionRecordId
-    -#measurements : QualityMeasurement[]
-    -#assessedAt : AssessmentDateTime
-    --
-    +id : QualityAssessmentId
-    +productionRecordId : ProductionRecordId
-    +measurements : QualityMeasurement[]
-    +assessedAt : AssessmentDateTime
-    +{static} assess(productionRecordId, measurements, assessedAt) : QualityAssessment
-    +recordMeasurement(measurement : QualityMeasurement) : void
-    +hasValidPercentages() : boolean
+package "quality-yield-control/application" as P1 #EAF3F8 {
+  ' quality-yield-control/application/quality-control.store.ts
+  class "QualityControlStore" as T000 <<Angular Signals Store>> {
+    -api : QualityControlApi
+    -requests : RequestState<QualityOperation>
+    -assessments : WritableSignal<QualityAssessment[]>
+    +assessments : Signal<QualityAssessment[]>
+    +assessmentCount : Signal<number>
+    -wasteRecords : WritableSignal<WasteRecord[]>
+    +wasteRecords : Signal<WasteRecord[]>
+    +wasteRecordCount : Signal<number>
+    -productionRecords : WritableSignal<ProductionRecordReference[]>
+    +productionRecords : Signal<ProductionRecordReference[]>
+    +productionRecordMap : Signal<Map<number, ProductionRecordReference>>
+    -batches : WritableSignal<ProductionBatchReference[]>
+    +batches : Signal<ProductionBatchReference[]>
+    +batchCodes : Signal<Map<number, string>>
+    -riceComposition : WritableSignal<RiceComposition | null>
+    +riceComposition : Signal<RiceComposition | null>
+    -yieldIndicators : WritableSignal<YieldIndicator[] | null>
+    +yieldIndicators : Signal<YieldIndicator[] | null>
+    +loading : Signal<boolean>
+    +failed(...operations : QualityOperation[]) : ApiError | null
+    +loadAssessments() : void
+    +loadWasteRecords() : void
+    +loadProductionRecords() : void
+    +loadBatches() : void
+    +loadRiceComposition(batchId : number) : void
+    +clearRiceComposition() : void
+    +loadYieldIndicators(query : YieldIndicatorQuery) : void
+    +addAssessment(assessment : QualityAssessment) : Observable<QualityAssessment>
+    +addWasteRecord(wasteRecord : WasteRecord) : Observable<WasteRecord>
   }
+  ' quality-yield-control/application/quality-control.store.ts
+  class "QualityOperation" as T027 <<Type alias>> {
+    | 'create-assessment' | 'create-waste' | 'load-assessments' | 'load-processes' | 'load-batches' | 'load-waste' | 'load-composition' | 'load-indicators'
+  }
+}
 
-  class WasteRecord <<Aggregate Root>> {
-    -#id : WasteRecordId
-    -#productionRecordId : ProductionRecordId
-    -#quantity : Weight
-    -#baseWeight : Weight?
-    -#percentage : Percentage?
-    -#recordedAt : WasteRecordDateTime
-    --
-    +id : WasteRecordId
-    +productionRecordId : ProductionRecordId
-    +quantity : Weight
-    +baseWeight : Weight?
-    +percentage : Percentage?
-    +recordedAt : WasteRecordDateTime
-    +{static} record(productionRecordId, quantity, baseWeight, recordedAt) : WasteRecord
-    +calculatePercentage() : Percentage?
-  }
-
-  class QualityDeviation <<Aggregate Root>> {
-    -#id : QualityDeviationId
-    -#source : DeviationSource
-    -#measurement : QualityMeasurement
-    -#detectedAt : DetectionDateTime
-    --
-    +id : QualityDeviationId
-    +source : DeviationSource
-    +measurement : QualityMeasurement
-    +detectedAt : DetectionDateTime
-    +{static} identify(source, measurement, detectedAt) : QualityDeviation
-  }
-
-  class QualityAssessmentId <<Value Object>> {
-    -#value : number
+package "quality-yield-control/domain" as P2 #E8F4D4 {
+  ' quality-yield-control/domain/model/percentage.ts
+  class "Percentage" as T008 <<Domain Model>> {
+    -value : number
+    +constructor(value : number)
     +value : number
   }
-  class WasteRecordId <<Value Object>> {
-    -#value : number
-    +value : number
+  ' quality-yield-control/domain/model/production-batch-reference.ts
+  interface "ProductionBatchReference" as T009 <<Domain Model>> {
+    +id : number
+    +code : string
   }
-  class QualityDeviationId <<Value Object>> {
-    -#value : number
-    +value : number
+  ' quality-yield-control/domain/model/production-record-reference.ts
+  interface "ProductionRecordReference" as T010 <<Domain Model>> {
+    +id : number
+    +batchId : number
+    +processName : string
+    +processedWeightValue : number
+    +processedWeightUnit : 'KILOGRAM' | 'METRIC_TON'
+    +startedAt : Date
   }
-  class ProductionRecordId <<Value Object>> {
-    -#value : number
-    +value : number
+  ' quality-yield-control/domain/model/quality-assessment.entity.ts
+  class "QualityAssessment" as T011 <<Domain Model>> {
+    -id : number
+    -productionRecordId : number
+    -measurements : readonly QualityMeasurement[]
+    -assessedAt : Date
+    +constructor(props : { id: number; productionRecordId: number; measurements: QualityMeasurement[]; assessedAt: Date; })
+    +id : number
+    +id(value : number) : void
+    +productionRecordId : number
+    +measurements : readonly QualityMeasurement[]
+    +assessedAt : Date
+    +measurementValue(indicator : QualityMeasurement['indicator']) : number | null
   }
-  class AssessmentDateTime <<Value Object>> {
-    -#value : Date
-    +value : Date
-    +isNotInFuture() : boolean
+  ' quality-yield-control/domain/model/quality-indicator.ts
+  class "QualityIndicator" as T012 <<Type alias>> {
+    'WHOLE_GRAIN_PERCENTAGE' | 'BROKEN_GRAIN_PERCENTAGE' | 'YIELD_PERCENTAGE'
   }
-  class WasteRecordDateTime <<Value Object>> {
-    -#value : Date
-    +value : Date
-    +isNotInFuture() : boolean
-  }
-  class DetectionDateTime <<Value Object>> {
-    -#value : Date
-    +value : Date
-  }
-  class Percentage <<Value Object>> {
-    -#value : number
-    +value : number
-    +isValid() : boolean
-  }
-  class QualityRange <<Value Object>> {
-    -#minimum : Percentage
-    -#maximum : Percentage
-    +minimum : Percentage
-    +maximum : Percentage
-    +contains(value : Percentage) : boolean
-  }
-  class QualityMeasurement <<Value Object>> {
-    -#indicator : QualityIndicator
-    -#value : Percentage
-    -#expectedRange : QualityRange
+  ' quality-yield-control/domain/model/quality-measurement.ts
+  class "QualityMeasurement" as T013 <<Domain Model>> {
+    -indicator : QualityIndicator
+    -value : Percentage
+    -expectedRange : QualityRange
+    +constructor(indicator : QualityIndicator, value : Percentage, expectedRange : QualityRange)
     +indicator : QualityIndicator
     +value : Percentage
     +expectedRange : QualityRange
     +isOutsideExpectedRange() : boolean
   }
-  class DeviationSource <<Value Object>> {
-    -#sourceId : number
-    -#sourceType : DeviationSourceType
-    +sourceId : number
-    +sourceType : DeviationSourceType
+  ' quality-yield-control/domain/model/quality-range.ts
+  class "QualityRange" as T014 <<Domain Model>> {
+    -minimum : Percentage
+    -maximum : Percentage
+    +constructor(minimum : Percentage, maximum : Percentage)
+    +minimum : Percentage
+    +maximum : Percentage
+    +contains(value : Percentage) : boolean
   }
-
-  class YieldIndicator <<Read Model>> {
-    +name : string
-    +value : Percentage
+  ' quality-yield-control/domain/model/rice-composition.ts
+  interface "RiceComposition" as T015 <<Domain Model>> {
+    +batchId : number
+    +available : boolean
+    +reason : string | null
+    +assessments : QualityAssessment[]
   }
-  class RiceComposition <<Read Model>> {
-    +wholeGrain : Percentage
-    +brokenGrain : Percentage
+  ' quality-yield-control/domain/model/waste-record.entity.ts
+  class "WasteRecord" as T016 <<Domain Model>> {
+    -id : number
+    -productionRecordId : number
+    -quantity : Weight
+    -baseWeight : Weight | null
+    -percentage : Percentage | null
+    -recordedAt : Date
+    +constructor(props : { id: number; productionRecordId: number; quantity: Weight; baseWeight: Weight | null; recordedAt: Date; })
+    +id : number
+    +id(value : number) : void
+    +productionRecordId : number
+    +quantity : Weight
+    +baseWeight : Weight | null
+    +percentage : Percentage | null
+    +recordedAt : Date
+    +quantityInKilograms() : number
   }
-  class QualityComparison <<Read Model>> {
-    +current : Percentage
-    +previous : Percentage
+  ' quality-yield-control/domain/model/yield-indicator.ts
+  interface "YieldIndicator" as T017 <<Domain Model>> {
+    +indicator : string
+    +value : number | null
+    +unit : string | null
+    +available : boolean
+    +reason : string | null
+    +source : string
+    +productionRecordId : number | null
+    +observedAt : Date | null
   }
-
-  enum QualityIndicator <<Enumeration>> {
-    WHOLE_GRAIN_PERCENTAGE
-    BROKEN_GRAIN_PERCENTAGE
-    YIELD_PERCENTAGE
-  }
-  enum DeviationSourceType <<Enumeration>> {
-    QUALITY_ASSESSMENT
-    WASTE_RECORD
+  ' quality-yield-control/domain/model/yield-indicator.ts
+  interface "YieldIndicatorQuery" as T018 <<Domain Model>> {
+    +from : string | null
+    +to : string | null
+    +productionRecordId : number | null
   }
 }
 
-package "Infrastructure" #F0E6FA {
-  class QualityApi <<Angular HTTP Service>> {
-    -#qualityAssessmentsEndpoint : QualityAssessmentsApiEndpoint
-    -#wasteRecordsEndpoint : WasteRecordsApiEndpoint
-    -#yieldIndicatorsEndpoint : YieldIndicatorsApiEndpoint
-    -#qualityComparisonsEndpoint : QualityComparisonsApiEndpoint
-    -#qualityDeviationsEndpoint : QualityDeviationsApiEndpoint
-    --
-    +getAssessments() : Observable<QualityAssessment[]>
-    +createAssessment(assessment : QualityAssessment) : Observable<QualityAssessment>
-    +getWasteRecords() : Observable<WasteRecord[]>
-    +createWasteRecord(record : WasteRecord) : Observable<WasteRecord>
-    +getIndicators() : Observable<YieldIndicator[]>
-    +getComposition() : Observable<RiceComposition>
-    +getComparisons() : Observable<QualityComparison[]>
-    +getDeviations() : Observable<QualityDeviation[]>
+package "quality-yield-control/infrastructure" as P3 #F0E6FA {
+  ' quality-yield-control/infrastructure/quality-insights.response.ts
+  interface "IndicatorResource" as T028 <<HTTP Contract>> {
+    +indicator : string
+    +value : number | null
+    +unit : string | null
+    +available : boolean
+    +reason : string | null
+    +source : string
+    +sourceId : number | null
+    +productionRecordId : number | null
+    +observedAt : string | null
   }
-
-  class QualityAssessmentAssembler <<Assembler>> {
+  ' quality-yield-control/infrastructure/quality-insights.response.ts
+  interface "IndicatorSetResource" as T029 <<HTTP Contract>> {
+    +indicators : IndicatorResource[]
+  }
+  ' quality-yield-control/infrastructure/quality-assessments.response.ts
+  interface "ProductionRecordReferenceResource" as T030 <<HTTP Contract>> {
+    +id : number
+    +batchId : number
+    +processName : string
+    +processedWeightValue : number
+    +processedWeightUnit : MeasurementUnit
+    +startedAt : string
+  }
+  ' quality-yield-control/infrastructure/quality-assessment-assembler.ts
+  class "QualityAssessmentAssembler" as T019 <<Assembler>> {
+    +toEntitiesFromResponse(response : QualityAssessmentsResponse) : QualityAssessment[]
     +toEntityFromResource(resource : QualityAssessmentResource) : QualityAssessment
     +toResourceFromEntity(entity : QualityAssessment) : QualityAssessmentResource
   }
-  class WasteRecordAssembler <<Assembler>> {
-    +toEntityFromResource(resource : WasteRecordResource) : WasteRecord
-    +toResourceFromEntity(entity : WasteRecord) : WasteRecordResource
-  }
-  class YieldIndicatorAssembler <<Assembler>> {
-    +toModelFromResource(resource : YieldIndicatorResource) : YieldIndicator
-  }
-  class RiceCompositionAssembler <<Assembler>> {
-    +toModelFromResource(resource : RiceCompositionResource) : RiceComposition
-  }
-  class QualityComparisonAssembler <<Assembler>> {
-    +toModelFromResource(resource : QualityComparisonResource) : QualityComparison
-  }
-  class QualityDeviationAssembler <<Assembler>> {
-    +toEntityFromResource(resource : QualityDeviationResource) : QualityDeviation
-  }
-
-  interface QualityAssessmentResource <<Resource>> {
-    +id : number
+  ' quality-yield-control/infrastructure/quality-assessments.response.ts
+  interface "QualityAssessmentResource" as T023 <<HTTP Contract>> {
     +productionRecordId : number
     +measurements : QualityMeasurementResource[]
     +assessedAt : string
   }
-  interface QualityMeasurementResource <<Resource>> {
-    +indicator : string
+  ' quality-yield-control/infrastructure/quality-assessments-api-endpoint.ts
+  class "QualityAssessmentsApiEndpoint" as T020 {
+    +constructor(http : HttpClient)
+  }
+  ' quality-yield-control/infrastructure/quality-assessments.response.ts
+  interface "QualityAssessmentsResponse" as T031 <<HTTP Contract>> {
+    +qualityAssessments : QualityAssessmentResource[]
+  }
+  ' quality-yield-control/infrastructure/quality-control-api.ts
+  class "QualityControlApi" as T001 <<Angular Service>> {
+    -qualityAssessmentsEndpoint : QualityAssessmentsApiEndpoint
+    -wasteRecordsEndpoint : WasteRecordsApiEndpoint
+    +getQualityAssessments() : Observable<QualityAssessment[]>
+    +createQualityAssessment(assessment : QualityAssessment) : Observable<QualityAssessment>
+    +getWasteRecords() : Observable<WasteRecord[]>
+    +createWasteRecord(wasteRecord : WasteRecord) : Observable<WasteRecord>
+    +getProductionRecordReferences() : Observable<ProductionRecordReference[]>
+    +getProductionBatchReferences() : Observable<ProductionBatchReference[]>
+    +getRiceComposition(batchId : number) : Observable<RiceComposition>
+    +getYieldIndicators(query : YieldIndicatorQuery) : Observable<YieldIndicator[]>
+  }
+  ' quality-yield-control/infrastructure/quality-assessments.response.ts
+  interface "QualityMeasurementResource" as T024 <<HTTP Contract>> {
+    +indicator : QualityIndicator
     +value : number
     +expectedMinimum : number
     +expectedMaximum : number
   }
-  interface WasteRecordResource <<Resource>> {
-    +id : number
+  ' quality-yield-control/infrastructure/quality-insights.response.ts
+  interface "RiceCompositionResource" as T025 <<HTTP Contract>> {
+    +batchId : number
+    +available : boolean
+    +reason : string | null
+    +assessments : QualityAssessmentResource[] | null
+  }
+  ' quality-yield-control/infrastructure/waste-record-assembler.ts
+  class "WasteRecordAssembler" as T021 <<Assembler>> {
+    +toEntitiesFromResponse(response : WasteRecordsResponse) : WasteRecord[]
+    +toEntityFromResource(resource : WasteRecordResource) : WasteRecord
+    +toResourceFromEntity(entity : WasteRecord) : WasteRecordResource
+  }
+  ' quality-yield-control/infrastructure/waste-records.response.ts
+  interface "WasteRecordResource" as T026 <<HTTP Contract>> {
     +productionRecordId : number
     +quantityValue : number
-    +quantityUnit : string
-    +baseWeightValue : number?
-    +baseWeightUnit : string?
-    +percentage : number?
+    +quantityUnit : MeasurementUnit
+    +baseWeightValue : number | null
+    +baseWeightUnit : MeasurementUnit | null
+    +percentage : number | null
     +recordedAt : string
   }
-  interface YieldIndicatorResource <<Resource>> {
-    +name : string
-    +value : number
+  ' quality-yield-control/infrastructure/waste-records-api-endpoint.ts
+  class "WasteRecordsApiEndpoint" as T022 {
+    +constructor(http : HttpClient)
+    #toRequestBody(entity : WasteRecord) : object
   }
-  interface RiceCompositionResource <<Resource>> {
-    +wholeGrain : number
-    +brokenGrain : number
-  }
-  interface QualityComparisonResource <<Resource>> {
-    +current : number
-    +previous : number
-  }
-  interface QualityDeviationResource <<Resource>> {
-    +id : number
-    +sourceId : number
-    +sourceType : string
-    +indicator : string
-    +observedValue : number
-    +expectedMinimum : number
-    +expectedMaximum : number
-    +detectedAt : string
+  ' quality-yield-control/infrastructure/waste-records.response.ts
+  interface "WasteRecordsResponse" as T032 <<HTTP Contract>> {
+    +wasteRecords : WasteRecordResource[]
   }
 }
 
-package "Shared References" #FFF2CC {
-  class Weight <<Shared Value Object>> {
-    -#value : number
-    -#unit : MeasurementUnit
-  }
-  enum MeasurementUnit <<Enumeration>> {
-    KILOGRAM
-    METRIC_TON
-  }
-  abstract class BaseApi <<Shared Infrastructure>>
-  abstract class BaseApiEndpoint <<Shared Infrastructure>>
-}
-
-QualityControlStore o-- "0..*" QualityAssessment : holds
-QualityControlStore o-- "0..*" WasteRecord : holds
-QualityControlStore o-- "0..*" YieldIndicator : holds
-QualityControlStore o-- "0..1" RiceComposition : holds
-QualityControlStore o-- "0..*" QualityComparison : holds
-QualityControlStore o-- "0..*" QualityDeviation : holds
-QualityControlStore ..> QualityApi : uses
-
-QualityAssessment *-- QualityAssessmentId
-QualityAssessment *-- ProductionRecordId : references by identity
-QualityAssessment *-- "1..*" QualityMeasurement
-QualityAssessment *-- AssessmentDateTime
-WasteRecord *-- WasteRecordId
-WasteRecord *-- ProductionRecordId : references by identity
-WasteRecord *-- Weight
-WasteRecord o-- "0..1" Weight : base weight
-WasteRecord o-- "0..1" Percentage
-WasteRecord *-- WasteRecordDateTime
-QualityDeviation *-- QualityDeviationId
-QualityDeviation *-- DeviationSource
-QualityDeviation *-- QualityMeasurement
-QualityDeviation *-- DetectionDateTime
-QualityMeasurement *-- Percentage
-QualityMeasurement *-- QualityRange
-QualityMeasurement --> QualityIndicator
-QualityRange *-- "2" Percentage
-DeviationSource --> DeviationSourceType
-YieldIndicator *-- Percentage
-RiceComposition *-- "2" Percentage
-QualityComparison *-- "2" Percentage
-Weight --> MeasurementUnit
-
-QualityApi --|> BaseApi
-QualityApi *-- BaseApiEndpoint : composes one per resource
-QualityAssessmentAssembler ..> QualityAssessmentResource : maps
-QualityAssessmentAssembler ..> QualityMeasurementResource : maps
-QualityAssessmentAssembler ..> QualityAssessment : builds
-WasteRecordAssembler ..> WasteRecordResource : maps
-WasteRecordAssembler ..> WasteRecord : builds
-YieldIndicatorAssembler ..> YieldIndicatorResource : maps
-YieldIndicatorAssembler ..> YieldIndicator : builds
-RiceCompositionAssembler ..> RiceCompositionResource : maps
-RiceCompositionAssembler ..> RiceComposition : builds
-QualityComparisonAssembler ..> QualityComparisonResource : maps
-QualityComparisonAssembler ..> QualityComparison : builds
-QualityDeviationAssembler ..> QualityDeviationResource : maps
-QualityDeviationAssembler ..> QualityDeviation : builds
+T000 --> T001
+T000 --> T027
+T000 --> T011
+T000 --> T016
+T000 --> T010
+T000 --> T009
+T000 --> T015
+T000 --> T017
+T001 --> T020
+T001 --> T022
+T002 --> T000
+T002 --> T012
+T003 --> T000
+T003 --> T012
+T003 --> T011
+T004 --> T000
+T004 --> T012
+T005 --> T000
+T005 --> T016
+T006 --> T000
+T007 --> T000
+T007 --> T017
+T011 --> T013
+T013 --> T012
+T013 --> T008
+T013 --> T014
+T014 --> T008
+T015 --> T011
+T016 --> T008
+T023 --> T024
+T024 --> T012
+T025 --> T023
+T029 --> T028
+T031 --> T023
+T032 --> T026
+T000 ..> T018
+T001 ..> T018
 @enduml
