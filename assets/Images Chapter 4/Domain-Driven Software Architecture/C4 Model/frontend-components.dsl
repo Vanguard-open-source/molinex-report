@@ -1,52 +1,66 @@
-commercialFeature = component "Commercial Engagement" "Frontend module for plan discovery, the value proposition and commercial inquiries." "Angular Feature Area" {
+// Angular source groups and components.
+feCommercialOverview = component "Commercial Engagement" "Plan catalog, inquiries, Stripe checkout, paid registration and mill subscription access." "Angular feature" {
     tags "Frontend Context"
 }
-identityFeature = component "Identity and Access Management" "Frontend module for sign-in, user administration, roles, permissions and profiles." "Angular Feature Area" {
+
+feIdentityOverview = component "Identity and Access Management" "Authentication, account, mill selection and administration, and paid registration." "Angular feature" {
     tags "Frontend Context"
 }
-productionFeature = component "Production Management" "Frontend module for raw material receptions, batches and production records." "Angular Feature Area" {
+
+feProductionOverview = component "Production Management" "Raw material intake, batches, production recording, history and traceability." "Angular feature" {
     tags "Frontend Context"
 }
-qualityFeature = component "Quality and Yield Control" "Frontend module for quality results, yield indicators, rice composition and waste." "Angular Feature Area" {
+
+feQualityOverview = component "Quality and Yield Control" "Rice quality assessments, production waste, rice composition, and yield indicators." "Angular feature" {
     tags "Frontend Context"
 }
-maintenanceFeature = component "Asset and Maintenance Management" "Frontend module for machine inventory and preventive and corrective maintenance." "Angular Feature Area" {
+
+feMaintenanceOverview = component "Asset and Maintenance Management" "Machinery overview, machine registration and preventive or corrective maintenance." "Angular feature" {
     tags "Frontend Context"
 }
-intelligenceFeature = component "Operational Intelligence" "Frontend module for operational variables, anomalies, alerts and recommendations." "Angular Feature Area" {
+
+feIntelligenceOverview = component "Operational Intelligence" "Machine-filtered telemetry, anomaly acknowledgement, alert handling and recommendations." "Angular feature" {
     tags "Frontend Context"
 }
-reportingFeature = component "Reporting and Analytics" "Frontend module for summaries, reports and operational trends." "Angular Feature Area" {
-    tags "Frontend Context" "Read Side"
+
+feReportingOverview = component "Reporting and Analytics" "Operational summary, detail reports and trends for the selected mill." "Angular feature" {
+    tags "Frontend Context"
 }
-frontendSharedKernel = component "Shared Kernel" "Shared presentation, domain values and infrastructure reused across the frontend." "Angular and TypeScript Shared Area" {
-    tags "Shared Kernel"
+
+feSharedKernelOverview = component "Frontend Shared Modules" "Reusable UI, HTTP and session/access coordination; separate production-quality value types." "Angular feature" {
+    tags "Frontend Context"
 }
 
 group "Commercial Engagement" {
     group "Presentation" {
-        planCatalog = component "PlanCatalog" "plan-catalog.ts/html/css: presents the available plans and their features." "Angular Component and Angular Material" {
+        feCommercialCommercialInquiryForm = component "CommercialInquiryForm" "Files: commercial-inquiry-form.ts, commercial-inquiry-form.html, commercial-inquiry-form.css." "Angular component" {
             tags "Frontend Presentation"
         }
-        valuePropositionView = component "ValuePropositionView" "value-proposition.ts/html/css: presents the benefits and capabilities offered by Molinex." "Angular Component and Angular Material" {
+        feCommercialPlanCatalog = component "PlanCatalog" "Files: plan-catalog.ts, plan-catalog.html, plan-catalog.css." "Angular component" {
             tags "Frontend Presentation"
         }
-        commercialInquiryForm = component "CommercialInquiryForm" "commercial-inquiry-form.ts/html/css: collects and validates a visitor's contact request." "Angular Component and Angular Material" {
+        feCommercialPlanPurchaseView = component "PlanPurchaseView" "Files: plan-purchase.ts, plan-purchase.html, plan-purchase.css." "Angular component" {
+            tags "Frontend Presentation"
+        }
+        feCommercialSubscriptionOverview = component "SubscriptionOverview" "Files: subscription-overview.ts, subscription-overview.html." "Angular component" {
+            tags "Frontend Presentation"
+        }
+        feCommercialValuePropositionView = component "ValuePropositionView" "Files: value-proposition.ts, value-proposition.html, value-proposition.css." "Angular component" {
             tags "Frontend Presentation"
         }
     }
     group "Application" {
-        commercialApplication = component "CommercialStore" "CommercialStore holds plans, the value proposition, inquiry state, loaded flags and errors." "Angular Signals Store" {
-            tags "Frontend Application"
+        feCommercialState = component "commercial-engagement/application" "CommercialStore, PlanPurchaseStore, SubscriptionAccessStore, SubscriptionStore." "Angular Signals / TypeScript" {
+            tags "Frontend Application Layer"
         }
     }
     group "Domain" {
-        commercialDomain = component "commercial-engagement/domain/model" "Plan, ValueProposition and CommercialInquiry: represent the public offer and a visitor's commercial request." "Entities and Read Models" {
+        feCommercialModel = component "commercial-engagement/domain" "Checkout, CommercialInquiry, PlanCode, PlanFeatureEntry, PlanPrice, PlanPurchase and related declarations." "TypeScript types" {
             tags "Frontend Domain"
         }
     }
     group "Infrastructure" {
-        commercialInfrastructure = component "commercial-engagement/infrastructure" "CommercialApi, PlanAssembler, ValuePropositionAssembler and CommercialInquiryAssembler communicate with the API and map resources to and from models." "HTTP and Assemblers" {
+        feCommercialHttp = component "commercial-engagement/infrastructure" "CommercialApi, CommercialInquiriesApiEndpoint, PlanPurchaseApi, SubscriptionAccessApi, subscriptionFeatureGuard, SubscriptionsApiEndpoint." "Angular / TypeScript" {
             tags "Frontend Infrastructure"
         }
     }
@@ -54,37 +68,37 @@ group "Commercial Engagement" {
 
 group "Identity and Access Management" {
     group "Presentation" {
-        authenticationSection = component "AuthenticationSection" "authentication-section.ts/html/css: presents the active user and authentication actions." "Angular Component and Angular Material" {
+        feIdentityAuthenticationSection = component "AuthenticationSection" "Files: authentication-section.ts, authentication-section.html, authentication-section.css." "Angular component" {
             tags "Frontend Presentation"
         }
-        signInForm = component "SignInForm" "sign-in-form.ts/html/css: collects and validates registered-user credentials." "Angular Component and Angular Material" {
+        feIdentityMillList = component "MillList" "Files: mill-list.ts, mill-list.html." "Angular component" {
             tags "Frontend Presentation"
         }
-        userList = component "UserList" "user-list.ts/html/css: lists users and exposes administration actions." "Angular Component and Angular Material" {
+        feIdentityProfile = component "Profile" "Files: profile.ts, profile.html." "Angular component" {
             tags "Frontend Presentation"
         }
-        userForm = component "UserForm" "user-form.ts/html/css: registers or updates a user and profile information." "Angular Component and Angular Material" {
+        feIdentityRegisterMill = component "RegisterMill" "Files: register-mill.ts, register-mill.html." "Angular component" {
             tags "Frontend Presentation"
         }
-        roleAssignmentForm = component "RoleAssignmentForm" "role-assignment-form.ts/html/css: assigns roles and permissions to a user." "Angular Component and Angular Material" {
+        feIdentitySignIn = component "SignIn" "Files: sign-in.ts, sign-in.html." "Angular component" {
             tags "Frontend Presentation"
         }
-        profileView = component "ProfileView" "profile-view.ts/html/css: presents and updates the current user's profile." "Angular Component and Angular Material" {
+        feIdentityUserList = component "UserList" "Files: user-list.ts, user-list.html." "Angular component" {
             tags "Frontend Presentation"
         }
     }
     group "Application" {
-        identityApplication = component "IdentityAccessStore" "IdentityAccessStore holds the authenticated user, token, users, roles, permissions, loaded flags and errors." "Angular Signals Store" {
-            tags "Frontend Application"
+        feIdentityState = component "identity-access-management/application" "IamStore, MillsStore, TeamStore." "Angular Signals / TypeScript" {
+            tags "Frontend Application Layer"
         }
     }
     group "Domain" {
-        identityDomain = component "identity-access-management/domain/model" "User, Profile, Role, Permission and AuthenticatedSession: represent identity, authorization and the active session." "Entities and Value Objects" {
+        feIdentityModel = component "identity-access-management/domain" "AccountStatus, AuthenticatedSession, CreateMillCommand, Mill, RegisterMillOwnerCommand, RegisterUserCommand and related declarations." "TypeScript types" {
             tags "Frontend Domain"
         }
     }
     group "Infrastructure" {
-        identityInfrastructure = component "identity-access-management/infrastructure" "IamApi, authentication assemblers, TokenStorage, authenticationGuard and iamInterceptor communicate with the API and protect authenticated navigation." "HTTP, Assemblers, Storage, Guard and Interceptor" {
+        feIdentityHttp = component "identity-access-management/infrastructure" "IamApi, iamGuard, iamInterceptor, millGuard, MillsApiEndpoint, roleGuard and related declarations." "Angular / TypeScript" {
             tags "Frontend Infrastructure"
         }
     }
@@ -92,40 +106,46 @@ group "Identity and Access Management" {
 
 group "Production Management" {
     group "Presentation" {
-        rawMaterialReceptionList = component "RawMaterialReceptionList" "raw-material-reception-list.ts/html/css: lists registered raw material receptions and their available actions." "Angular Component and Angular Material" {
+        feProductionProductionProcessFlow = component "ProductionProcessFlow" "Files: production-process-flow.ts, production-process-flow.html, production-process-flow.css." "Angular component" {
             tags "Frontend Presentation"
         }
-        rawMaterialReceptionForm = component "RawMaterialReceptionForm" "raw-material-reception-form.ts/html/css: registers a raw material reception and validates its required information." "Angular Component and Angular Material" {
+        feProductionProductionTraceability = component "ProductionTraceability" "Files: production-traceability.ts, production-traceability.html, production-traceability.css." "Angular component" {
             tags "Frontend Presentation"
         }
-        productionBatchList = component "ProductionBatchList" "production-batch-list.ts/html/css: lists production batches and their associated receptions." "Angular Component and Angular Material" {
+        feProductionProductionBatchForm = component "ProductionBatchForm" "Files: production-batch-form.ts, production-batch-form.html, production-batch-form.css." "Angular component" {
             tags "Frontend Presentation"
         }
-        productionBatchForm = component "ProductionBatchForm" "production-batch-form.ts/html/css: registers a production batch for an available reception." "Angular Component and Angular Material" {
+        feProductionProductionBatchList = component "ProductionBatchList" "Files: production-batch-list.ts, production-batch-list.html, production-batch-list.css." "Angular component" {
             tags "Frontend Presentation"
         }
-        productionRecordList = component "ProductionRecordList" "production-record-list.ts/html/css: lists production records and their available update actions." "Angular Component and Angular Material" {
+        feProductionProductionHistory = component "ProductionHistory" "Files: production-history.ts, production-history.html, production-history.css." "Angular component" {
             tags "Frontend Presentation"
         }
-        productionRecordForm = component "ProductionRecordForm" "production-record-form.ts/html/css: registers or updates production information for a selected batch." "Angular Component and Angular Material" {
+        feProductionProductionOverview = component "ProductionOverview" "Files: production-overview.ts, production-overview.html, production-overview.css." "Angular component" {
             tags "Frontend Presentation"
         }
-        productionHistoryView = component "ProductionHistory" "production-history.ts/html/css: presents production history and its available filters." "Angular Component and Angular Material" {
+        feProductionProductionRecordForm = component "ProductionRecordForm" "Files: production-record-form.ts, production-record-form.html, production-record-form.css." "Angular component" {
+            tags "Frontend Presentation"
+        }
+        feProductionRawMaterialReceptionForm = component "RawMaterialReceptionForm" "Files: raw-material-reception-form.ts, raw-material-reception-form.html, raw-material-reception-form.css." "Angular component" {
+            tags "Frontend Presentation"
+        }
+        feProductionRawMaterialReceptionList = component "RawMaterialReceptionList" "Files: raw-material-reception-list.ts, raw-material-reception-list.html, raw-material-reception-list.css." "Angular component" {
             tags "Frontend Presentation"
         }
     }
     group "Application" {
-        productionApplication = component "ProductionManagementStore" "ProductionManagementStore holds receptions, batches, production records, loaded flags and errors, and coordinates production operations." "Angular Signals Store" {
-            tags "Frontend Application"
+        feProductionState = component "production-management/application" "ProductionManagementStore." "Angular Signals / TypeScript" {
+            tags "Frontend Application Layer"
         }
     }
     group "Domain" {
-        productionDomain = component "production-management/domain/model" "RawMaterialReception, ProductionBatch and ProductionRecord: represent reception, batching and the production process." "Entities" {
+        feProductionModel = component "production-management/domain" "ProductionBatch, ProductionDetails, ProductionRecord, ProductionStatus, RawMaterialReception." "TypeScript types" {
             tags "Frontend Domain"
         }
     }
     group "Infrastructure" {
-        productionInfrastructure = component "production-management/infrastructure" "ProductionApi, RawMaterialReceptionAssembler, ProductionBatchAssembler and ProductionRecordAssembler communicate with the API and map resources to and from entities." "HTTP and Assemblers" {
+        feProductionHttp = component "production-management/infrastructure" "ProductionBatchesApiEndpoint, ProductionManagementApi, ProductionRecordsApiEndpoint, RawMaterialReceptionsApiEndpoint." "Angular / TypeScript" {
             tags "Frontend Infrastructure"
         }
     }
@@ -133,40 +153,37 @@ group "Production Management" {
 
 group "Quality and Yield Control" {
     group "Presentation" {
-        qualityAssessmentList = component "QualityAssessmentList" "quality-assessment-list.ts/html/css: lists quality assessments and their results." "Angular Component and Angular Material" {
+        feQualityQualityAssessmentForm = component "QualityAssessmentForm" "Files: quality-assessment-form.ts, quality-assessment-form.html, quality-assessment-form.css." "Angular component" {
             tags "Frontend Presentation"
         }
-        qualityAssessmentForm = component "QualityAssessmentForm" "quality-assessment-form.ts/html/css: records measurements and quality results for production." "Angular Component and Angular Material" {
+        feQualityQualityOverview = component "QualityOverview" "Files: quality-overview.ts, quality-overview.html, quality-overview.css." "Angular component" {
             tags "Frontend Presentation"
         }
-        wasteRecordList = component "WasteRecordList" "waste-record-list.ts/html/css: lists registered waste and its production references." "Angular Component and Angular Material" {
+        feQualityRiceCompositionView = component "RiceCompositionView" "Files: rice-composition.ts, rice-composition.html." "Angular component" {
             tags "Frontend Presentation"
         }
-        wasteRecordForm = component "WasteRecordForm" "waste-record-form.ts/html/css: records waste and validates its measured quantity." "Angular Component and Angular Material" {
+        feQualityWasteOverview = component "WasteOverview" "Files: waste-overview.ts, waste-overview.html, waste-overview.css." "Angular component" {
             tags "Frontend Presentation"
         }
-        yieldIndicatorDashboard = component "YieldIndicatorDashboard" "yield-indicator-dashboard.ts/html/css: presents yield, composition and quality indicators." "Angular Component and Angular Material" {
+        feQualityWasteRecordForm = component "WasteRecordForm" "Files: waste-record-form.ts, waste-record-form.html, waste-record-form.css." "Angular component" {
             tags "Frontend Presentation"
         }
-        qualityComparisonView = component "QualityComparisonView" "quality-comparison.ts/html/css: compares quality results across periods or production records." "Angular Component and Angular Material" {
-            tags "Frontend Presentation"
-        }
-        qualityDeviationList = component "QualityDeviationList" "quality-deviation-list.ts/html/css: presents identified quality deviations." "Angular Component and Angular Material" {
+        feQualityYieldIndicators = component "YieldIndicators" "Files: yield-indicators.ts, yield-indicators.html." "Angular component" {
             tags "Frontend Presentation"
         }
     }
     group "Application" {
-        qualityApplication = component "QualityControlStore" "QualityControlStore holds assessments, waste records, indicators, comparisons, deviations, loaded flags and errors." "Angular Signals Store" {
-            tags "Frontend Application"
+        feQualityState = component "quality-yield-control/application" "QualityControlStore." "Angular Signals / TypeScript" {
+            tags "Frontend Application Layer"
         }
     }
     group "Domain" {
-        qualityDomain = component "quality-yield-control/domain/model" "QualityAssessment, WasteRecord, QualityDeviation, YieldIndicator and RiceComposition: represent quality and yield results." "Entities and Read Models" {
+        feQualityModel = component "quality-yield-control/domain" "Percentage, ProductionBatchReference, ProductionRecordReference, QualityAssessment, QualityIndicator, QualityMeasurement and related declarations." "TypeScript types" {
             tags "Frontend Domain"
         }
     }
     group "Infrastructure" {
-        qualityInfrastructure = component "quality-yield-control/infrastructure" "QualityApi and the assessment, waste, indicator, comparison and deviation assemblers communicate with the API and map resources to and from models." "HTTP and Assemblers" {
+        feQualityHttp = component "quality-yield-control/infrastructure" "QualityAssessmentsApiEndpoint, QualityControlApi, WasteRecordsApiEndpoint." "Angular / TypeScript" {
             tags "Frontend Infrastructure"
         }
     }
@@ -174,34 +191,34 @@ group "Quality and Yield Control" {
 
 group "Asset and Maintenance Management" {
     group "Presentation" {
-        machineList = component "MachineList" "machine-list.ts/html/css: lists machines, their status and available actions." "Angular Component and Angular Material" {
+        feMaintenanceCorrectiveMaintenanceForm = component "CorrectiveMaintenanceForm" "Files: corrective-maintenance-form.ts, corrective-maintenance-form.html, corrective-maintenance-form.css." "Angular component" {
             tags "Frontend Presentation"
         }
-        machineForm = component "MachineForm" "machine-form.ts/html/css: registers or updates a machine." "Angular Component and Angular Material" {
+        feMaintenanceMachineForm = component "MachineForm" "Files: machine-form.ts, machine-form.html, machine-form.css." "Angular component" {
             tags "Frontend Presentation"
         }
-        machineStatusView = component "MachineStatusView" "machine-status.ts/html/css: presents a machine's current operational and maintenance status." "Angular Component and Angular Material" {
+        feMaintenanceMachineryOverview = component "MachineryOverview" "Files: machinery-overview.ts, machinery-overview.html, machinery-overview.css." "Angular component" {
             tags "Frontend Presentation"
         }
-        maintenanceRecordForm = component "MaintenanceRecordForm" "maintenance-record-form.ts/html/css: records preventive or corrective maintenance." "Angular Component and Angular Material" {
+        feMaintenanceMaintenanceOverview = component "MaintenanceOverview" "Files: maintenance-overview.ts, maintenance-overview.html, maintenance-overview.css." "Angular component" {
             tags "Frontend Presentation"
         }
-        maintenanceHistoryView = component "MaintenanceHistoryView" "maintenance-history.ts/html/css: lists maintenance history with machine and date filters." "Angular Component and Angular Material" {
+        feMaintenancePreventiveMaintenanceForm = component "PreventiveMaintenanceForm" "Files: preventive-maintenance-form.ts, preventive-maintenance-form.html, preventive-maintenance-form.css." "Angular component" {
             tags "Frontend Presentation"
         }
     }
     group "Application" {
-        maintenanceApplication = component "AssetMaintenanceStore" "AssetMaintenanceStore holds machines, maintenance records, status, history, loaded flags and errors." "Angular Signals Store" {
-            tags "Frontend Application"
+        feMaintenanceState = component "asset-maintenance-management/application" "AssetMaintenanceStore." "Angular Signals / TypeScript" {
+            tags "Frontend Application Layer"
         }
     }
     group "Domain" {
-        maintenanceDomain = component "asset-maintenance-management/domain/model" "Machine, MaintenanceRecord, TechnicianReference and AnomalyReference: represent assets and maintenance work." "Entities and Value Objects" {
+        feMaintenanceModel = component "asset-maintenance-management/domain" "CorrectiveMaintenanceDetails, MachineCode, MachineStatus, Machine, MaintenanceDescription, MaintenanceRecord and related declarations." "TypeScript types" {
             tags "Frontend Domain"
         }
     }
     group "Infrastructure" {
-        maintenanceInfrastructure = component "asset-maintenance-management/infrastructure" "MaintenanceApi, MachineAssembler and MaintenanceRecordAssembler communicate with the API and map resources to and from entities." "HTTP and Assemblers" {
+        feMaintenanceHttp = component "asset-maintenance-management/infrastructure" "AssetMaintenanceApi, MachinesApiEndpoint, MaintenanceRecordsApiEndpoint." "Angular / TypeScript" {
             tags "Frontend Infrastructure"
         }
     }
@@ -209,31 +226,34 @@ group "Asset and Maintenance Management" {
 
 group "Operational Intelligence" {
     group "Presentation" {
-        operationalVariableDashboard = component "OperationalVariableDashboard" "operational-variable-dashboard.ts/html/css: presents current and historical operational readings." "Angular Component and Angular Material" {
+        feIntelligenceMachineFilter = component "MachineFilter" "Files: machine-filter.ts." "Angular component" {
             tags "Frontend Presentation"
         }
-        anomalyList = component "AnomalyList" "anomaly-list.ts/html/css: lists detected operational anomalies and their details." "Angular Component and Angular Material" {
+        feIntelligenceAlertList = component "AlertList" "Files: alerts.ts, alerts.html." "Angular component" {
             tags "Frontend Presentation"
         }
-        alertList = component "AlertList" "alert-list.ts/html/css: lists operational alerts and exposes attention actions." "Angular Component and Angular Material" {
+        feIntelligenceOperationalAnomalies = component "OperationalAnomalies" "Files: anomalies.ts, anomalies.html." "Angular component" {
             tags "Frontend Presentation"
         }
-        maintenanceRecommendationList = component "MaintenanceRecommendationList" "maintenance-recommendation-list.ts/html/css: presents recommendations derived from anomalies and alerts." "Angular Component and Angular Material" {
+        feIntelligenceOperationalReadings = component "OperationalReadings" "Files: readings.ts, readings.html." "Angular component" {
+            tags "Frontend Presentation"
+        }
+        feIntelligenceMaintenanceRecommendations = component "MaintenanceRecommendations" "Files: recommendations.ts, recommendations.html." "Angular component" {
             tags "Frontend Presentation"
         }
     }
     group "Application" {
-        intelligenceApplication = component "OperationalIntelligenceStore" "OperationalIntelligenceStore holds readings, anomalies, alerts, recommendations, loaded flags and errors." "Angular Signals Store" {
-            tags "Frontend Application"
+        feIntelligenceState = component "operational-intelligence/application" "OperationalIntelligenceStore." "Angular Signals / TypeScript" {
+            tags "Frontend Application Layer"
         }
     }
     group "Domain" {
-        intelligenceDomain = component "operational-intelligence/domain/model" "OperationalReading, OperationalAnomaly, Alert and MaintenanceRecommendation: represent monitoring results and required attention." "Entities and Read Models" {
+        feIntelligenceModel = component "operational-intelligence/domain" "AlertPriority, AlertStatus, Alert, AnomalyStatus, MachineReference, MaintenanceRecommendation and related declarations." "TypeScript types" {
             tags "Frontend Domain"
         }
     }
     group "Infrastructure" {
-        intelligenceInfrastructure = component "operational-intelligence/infrastructure" "IntelligenceApi and the reading, anomaly, alert and recommendation assemblers communicate with the API and map resources to and from models." "HTTP and Assemblers" {
+        feIntelligenceHttp = component "operational-intelligence/infrastructure" "AlertsApiEndpoint, OperationalAnomaliesApiEndpoint, OperationalIntelligenceApi, OperationalReadingsApiEndpoint." "Angular / TypeScript" {
             tags "Frontend Infrastructure"
         }
     }
@@ -241,59 +261,82 @@ group "Operational Intelligence" {
 
 group "Reporting and Analytics" {
     group "Presentation" {
-        operationalSummaryView = component "OperationalSummaryView" "operational-summary.ts/html/css: presents consolidated production, quality and maintenance indicators." "Angular Component and Angular Material" {
+        feReportingReportHeader = component "ReportHeader" "Files: report-header.ts, report-header.html, report-header.css." "Angular component" {
             tags "Frontend Presentation"
         }
-        productionReportView = component "ProductionReportView" "production-report.ts/html/css: presents filterable production report rows." "Angular Component and Angular Material" {
+        feReportingTrendChart = component "TrendChart" "Files: trend-chart.ts, trend-chart.html, trend-chart.css." "Angular component" {
             tags "Frontend Presentation"
         }
-        maintenanceReportView = component "MaintenanceReportView" "maintenance-report.ts/html/css: presents filterable maintenance report rows." "Angular Component and Angular Material" {
+        feReportingDetailReport = component "DetailReport" "Files: detail-report.ts, detail-report.html." "Angular component" {
             tags "Frontend Presentation"
         }
-        trendDashboard = component "TrendDashboard" "trend-dashboard.ts/html/css: visualizes operational metrics and trends over time." "Angular Component and Angular Material" {
+        feReportingOperationalSummaryReport = component "OperationalSummaryReport" "Files: summary.ts, summary.html." "Angular component" {
+            tags "Frontend Presentation"
+        }
+        feReportingOperationalTrends = component "OperationalTrends" "Files: trends.ts, trends.html." "Angular component" {
             tags "Frontend Presentation"
         }
     }
     group "Application" {
-        reportingApplication = component "ReportingStore" "ReportingStore holds summaries, report rows, filters, trends, loaded flags and errors." "Angular Signals Store" {
-            tags "Frontend Application"
+        feReportingState = component "reporting-analytics/application" "ReportingStore." "Angular Signals / TypeScript" {
+            tags "Frontend Application Layer"
         }
     }
     group "Domain" {
-        reportingDomain = component "reporting-analytics/domain/model" "OperationalSummary, ReportRow, MetricValue, DateRange and TrendPoint: represent read-only reporting projections." "Read Models" {
-            tags "Frontend Domain" "Read Side"
+        feReportingModel = component "reporting-analytics/domain" "Metric, OperationalSummary, TrendPoint, OperationalTrend, TrendQuery, ReportPeriod and related declarations." "TypeScript types" {
+            tags "Frontend Domain"
         }
     }
     group "Infrastructure" {
-        reportingInfrastructure = component "reporting-analytics/infrastructure" "ReportingApi and the summary, report and trend assemblers query the API and map resources to read models." "HTTP and Assemblers" {
+        feReportingHttp = component "reporting-analytics/infrastructure" "ReportingApi." "Angular / TypeScript" {
             tags "Frontend Infrastructure"
         }
     }
 }
 
-group "Shared Kernel" {
+group "Shared" {
     group "Presentation" {
-        appLayout = component "Layout" "app-layout.ts/html/css: hosts the application shell, toolbar, navigation and routed content." "Angular Component and Angular Material" {
-            tags "Frontend Presentation" "Shared Kernel"
+        feSharedKernelAsyncState = component "AsyncState" "Files: async-state.ts, async-state.html, async-state.css." "Angular component" {
+            tags "Frontend Presentation"
         }
-        navigationMenu = component "SideNavigation" "navigation-menu.ts/html/css: presents role-aware access to the application's feature areas." "Angular Component and Angular Material" {
-            tags "Frontend Presentation" "Shared Kernel"
+        feSharedKernelFooterContent = component "FooterContent" "Files: footer-content.ts, footer-content.html, footer-content.css." "Angular component" {
+            tags "Frontend Presentation"
         }
-        sharedViews = component "shared/presentation/views" "Home, access-denied and page-not-found views that do not belong to a business bounded context." "Angular Views" {
-            tags "Frontend Presentation" "Shared Kernel"
+        feSharedKernelLanguageSwitcher = component "LanguageSwitcher" "Files: language-switcher.ts, language-switcher.html, language-switcher.css." "Angular component" {
+            tags "Frontend Presentation"
         }
-        feedbackMessage = component "FeedbackMessage" "feedback-message.ts/html/css: presents reusable success, warning and error feedback." "Angular Component and Angular Material" {
-            tags "Frontend Presentation" "Shared Kernel"
+        feSharedKernelLayout = component "Layout" "Files: layout.ts, layout.html, layout.css." "Angular component" {
+            tags "Frontend Presentation"
+        }
+        feSharedKernelSectionOverview = component "SectionOverview" "Files: section-overview.ts, section-overview.html, section-overview.css." "Angular component" {
+            tags "Frontend Presentation"
+        }
+        feSharedKernelSideNavigation = component "SideNavigation" "Files: side-navigation.ts, side-navigation.html, side-navigation.css." "Angular component" {
+            tags "Frontend Presentation"
+        }
+        feSharedKernelTopBar = component "TopBar" "Files: top-bar.ts, top-bar.html, top-bar.css." "Angular component" {
+            tags "Frontend Presentation"
+        }
+        feSharedKernelPageNotFound = component "PageNotFound" "Files: page-not-found.ts, page-not-found.html, page-not-found.css." "Angular component" {
+            tags "Frontend Presentation"
+        }
+    }
+    group "Application" {
+        feSharedKernelState = component "shared/application" "AccessCoordinator, SessionCoordinator." "Angular Signals / TypeScript" {
+            tags "Frontend Application Layer"
         }
     }
     group "Domain" {
-        sharedKernelDomain = component "shared/domain/model" "Weight and MeasurementUnit: shared value objects used by Production Management and Quality and Yield Control." "Value Objects" {
-            tags "Frontend Domain" "Shared Kernel"
+        feSharedKernelModel = component "shared/domain" "EntityId, BaseEntity, PlanFeature." "TypeScript types" {
+            tags "Frontend Domain"
+        }
+        feSharedKernelProductionQualityValues = component "production-quality-shared-kernel" "MeasurementUnit, Weight." "TypeScript value types" {
+            tags "Frontend Domain"
         }
     }
     group "Infrastructure" {
-        sharedInfrastructure = component "shared/infrastructure" "BaseApi, authenticated HTTP configuration, request interceptors and ApiErrorHandler provide common API communication and error handling." "HTTP, Base Classes and Interceptors" {
-            tags "Frontend Infrastructure" "Shared Kernel"
+        feSharedKernelHttp = component "shared/infrastructure" "BaseApiEndpoint, BaseApi, languageInterceptor." "Angular / TypeScript" {
+            tags "Frontend Infrastructure"
         }
     }
 }

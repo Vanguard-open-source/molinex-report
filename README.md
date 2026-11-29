@@ -1987,7 +1987,7 @@ Las dos primeras dependen de los hotspots "Origen de las variables operativas" y
 
 ### 4.6.2 Software Architecture Context Diagram
 
-El diagrama de contexto presenta a Molinex como un único sistema de software, muestra los objetivos principales de sus actores e incorpora `Rice Mill Sensor Gateway` y `Notification Delivery Service` como integraciones externas. No expone decisiones internas de implementación.
+El diagrama de contexto muestra a los visitantes y compradores, a los usuarios del molino y a tres sistemas externos: Stripe para pagos, el cliente de sensores que envía lecturas y el receptor HTTP de alertas configurables.
 
 <p align="center">
   <img src="assets/Images%20Chapter%204/Domain-Driven%20Software%20Architecture/C4%20Model/software-system-context.svg" alt="Software Architecture Context Diagram de Molinex" width="100%">
@@ -1995,9 +1995,11 @@ El diagrama de contexto presenta a Molinex como un único sistema de software, m
 
 **Figura: Software Architecture Context Diagram de Molinex. Fuente: elaboración propia en Structurizr.**
 
+[Modelo Structurizr DSL](assets/Images%20Chapter%204/Domain-Driven%20Software%20Architecture/C4%20Model/workspace.dsl)
+
 ### 4.6.3 Software Architecture Container Diagrams
 
-El administrador, el técnico de mantenimiento y el operario de producción acceden a Molinex por HTTPS mediante el contenedor Web Application, desplegado en Azure Static Web Apps. Este contenedor entrega la Single-Page Application desarrollada con Angular 22, TypeScript, Angular Signals y Angular Material; la SPA se ejecuta en el navegador y consume la RESTful API de Spring Boot mediante JSON sobre HTTPS. La Landing Page presenta la oferta pública, redirige a la aplicación y envía las solicitudes comerciales directamente a la API. El diagrama separa el acceso público y operativo de las conexiones que la API establece con MySQL y los sistemas externos.
+En la ejecución local, la landing consulta el catálogo, envía solicitudes comerciales a la API y enlaza a la aplicación web. La SPA usa Angular 22, TypeScript, Angular Signals y Angular Material. La API de Spring Boot aplica JWT y el alcance del molino en las operaciones que lo requieren, persiste datos en MySQL y recibe lecturas por REST. Stripe gestiona Checkout y envía webhooks firmados. El envío de alertas por HTTP depende de la configuración.
 
 <p align="center">
   <img src="assets/Images%20Chapter%204/Domain-Driven%20Software%20Architecture/C4%20Model/container-diagram.svg" alt="Software Architecture Container Diagram de Molinex" width="100%">
@@ -2013,7 +2015,7 @@ Dentro de cada producto, los Bounded Contexts se presentan según su tipo de sub
 
 #### Frontend Component Diagrams
 
-La vista general muestra qué Bounded Contexts de la Single-Page Application utiliza cada actor. Cada uno de los siete componentes depende del Shared Kernel para capacidades comunes y se comunica con la RESTful API mediante JSON sobre HTTPS. En las vistas detalladas, cada contexto se organiza mediante los límites Presentation, Application, Domain e Infrastructure. Presentation contiene componentes Angular; Application coordina el estado mediante stores basados en Signals; Domain expresa entidades, objetos de valor y modelos de lectura; e Infrastructure concentra la comunicación HTTP y el ensamblaje de recursos. El Shared Kernel reúne las capacidades transversales del frontend y los objetos de valor `Weight` y `MeasurementUnit` compartidos por Production Management y Quality and Yield Control.
+La vista general presenta los siete contextos de la SPA, sus usuarios y la API REST. Las vistas detalladas agrupan componentes Angular en Presentation, stores en Application, tipos en Domain y clientes HTTP, guards y assemblers en Infrastructure. Los módulos compartidos reúnen la interfaz y la infraestructura reutilizables y, en un paquete separado, los tipos compartidos por Production y Quality.
 
 ##### Frontend Component Overview
 
@@ -2031,7 +2033,7 @@ La vista general muestra qué Bounded Contexts de la Single-Page Application uti
 
 **Figura: Production Management Frontend Component Diagram. Fuente: elaboración propia en Structurizr.**
 
-En el Bounded Context **Production Management**, los componentes de Presentation permiten consultar y registrar recepciones de materia prima, lotes y registros de producción. Estos componentes coordinan las operaciones mediante `ProductionManagementStore`, trabajan con el modelo de dominio del contexto y delegan la comunicación remota a `production-management/infrastructure`. Esta última agrupa `ProductionApi` y los assemblers que transforman los recursos de la RESTful API de Spring Boot en entidades del frontend y viceversa.
+Los componentes de **Production Management** permiten registrar recepciones, lotes e información productiva y consultar el historial y la trazabilidad. `ProductionManagementStore` coordina el estado. `ProductionManagementApi` y los assemblers adaptan los recursos REST.
 
 ##### Quality and Yield Control Frontend Components
 
@@ -2081,17 +2083,17 @@ En el Bounded Context **Production Management**, los componentes de Presentation
 
 **Figura: Identity and Access Management Frontend Component Diagram. Fuente: elaboración propia en Structurizr.**
 
-##### Frontend Shared Kernel Components
+##### Frontend Shared Modules Components
 
 <p align="center">
-  <img src="assets/Images%20Chapter%204/Domain-Driven%20Software%20Architecture/C4%20Model/frontend-shared-module-component-diagram.svg" alt="Frontend Shared Kernel Component Diagram" width="100%">
+  <img src="assets/Images%20Chapter%204/Domain-Driven%20Software%20Architecture/C4%20Model/frontend-shared-module-component-diagram.svg" alt="Frontend Shared Modules Component Diagram" width="100%">
 </p>
 
-**Figura: Frontend Shared Kernel Component Diagram. Fuente: elaboración propia en Structurizr.**
+**Figura: Frontend Shared Modules Component Diagram. Fuente: elaboración propia en Structurizr.**
 
 #### Backend Component Diagrams
 
-La vista general muestra los módulos de la RESTful API, la llamada implementada de Quality a Production mediante fachada y ACL, las integraciones por eventos del diseño objetivo y las dependencias con el Shared Kernel. El diagrama de contenedores y las vistas detalladas muestran el acceso de los clientes, la persistencia y las integraciones externas. Cada vista detallada separa Interfaces, Application, Domain e Infrastructure: las interfaces REST se implementan con Spring Web MVC, los servicios de aplicación coordinan comandos y consultas, el modelo de dominio conserva las reglas del negocio y la infraestructura utiliza Spring Data JPA para persistencia. El Production-Quality Shared Kernel constituye una excepción intencional: contiene solo objetos de valor de Domain, por lo que no se inventan capas de Interfaces, Application o Infrastructure.
+La vista general muestra los módulos del monolito Spring Boot. Quality consulta Production mediante una fachada y una ACL. Operational Intelligence consulta el contexto de las máquinas en Assets. IAM y Commercial colaboran en el alta tras el pago. Los módulos operativos consultan los beneficios del plan y publican métricas que Reporting proyecta por molino. Las vistas detalladas agrupan responsabilidades en Interfaces, Application, Domain e Infrastructure. El Production-Quality Shared Kernel contiene `Weight` y `MeasurementUnit`.
 
 ##### Backend Component Overview
 
