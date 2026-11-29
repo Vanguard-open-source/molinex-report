@@ -2690,7 +2690,7 @@ A continuación se presenta el cuadro resumen del Sprint Planning Meeting, con e
 
 #### 5.2.1.3 Sprint Backlog 1
 
-La tabla conserva el alcance comprometido durante la planificación y actualiza sus identificadores para mantener la correspondencia con el Product Backlog vigente. El estado de cada Work-Item utiliza exclusivamente los valores definidos en el enunciado: `To-do`, `In-Process`, `To-Review` y `Done`.
+La tabla conserva el alcance comprometido y los estados declarados por el equipo; utiliza `To-do`, `In-Process`, `To-Review` y `Done`. La revisión documental del 29-11-2026 distingue ese registro de la evidencia disponible en cada entrega. AV1 presentó una Landing Page y un prototipo local: las tareas que describen persistencia, JWT o servicios propios no deben interpretarse como servicios desplegados en Sprint 1. Su implementación posterior se contrasta con Sprint 3 y con la continuidad documentada en Sprint 4. La [matriz de reconciliación](assets/evidence/sprint-reconciliation.md) identifica evidencia, alcance y datos pendientes por flujo.
 
 | Story Id | Story Title | Task Id | Task Title | Task Description | Estimation (Hours) | Assigned To | Status |
 |:--|:--|:--|:--|:--|--:|:--|:--|
@@ -2740,7 +2740,7 @@ La tabla conserva el alcance comprometido durante la planificación y actualiza 
 
 ![Tablero de Trello del Sprint 1 con el Product Backlog y las tareas hechas](assets/Images%20Chapter%205/Sprint%20Backlog%201.png)
 
-**Figura:** Captura histórica del Board al cierre del AV1. La tabla anterior presenta la corrección consolidada para TB1, con los identificadores vigentes y los estados verificados frente a la implementación disponible.
+**Figura:** Captura histórica del Board al cierre del AV1. Los identificadores y estados de la tabla son el registro consolidado del equipo; la captura no acredita por sí sola cada criterio técnico ni permite fechar servicios backend en AV1. Véase la matriz de reconciliación para su correspondencia con evidencias posteriores.
 
 
 #### 5.2.1.4 Development Evidence for Sprint Review
@@ -2836,7 +2836,7 @@ L = Líder del aspecto, C = Colaborador.
 #### 5.2.2.3 Sprint Backlog 2
 El Sprint Product Backlog del Sprint 2 está conformado por las User Stories seleccionadas del Product Backlog para implementar las funcionalidades operativas iniciales de Molinex. Las historias fueron priorizadas considerando su relación con el registro y gestión de información necesaria para las operaciones de un molino de arroz.
 
-Los estados utilizan el vocabulario `To-do`, `In-Process`, `To-Review` y `Done` definido para el Sprint Backlog. Los Work-Items de este sprint se mantienen en `Done` porque las vistas, formularios, recursos de la API simulada, compilación y despliegue cuentan con evidencia en las secciones 5.2.2.4 a 5.2.2.7. En este contexto, `Done` se limita al alcance de integración con JSON Server y no implica que la RESTful API definitiva esté implementada.
+Los estados utilizan `To-do`, `In-Process`, `To-Review` y `Done`. Se conserva el Done declarado para el alcance de JSON Server, con vistas, recursos simulados, compilación y despliegue documentados en 5.2.2.4 a 5.2.2.7. Esta evidencia no certifica reglas de un servidor Java ni todas las variantes de aceptación descritas posteriormente. La [matriz de reconciliación](assets/evidence/sprint-reconciliation.md) separa ese alcance histórico de las pruebas e integración propias de Sprints 3 y 4.
 
 | Story Id | Story Title | Task Id | Task Title | Task Description | Estimation (Hours) | Assigned To | Status |
 |:--|:--|:--|:--|:--|--:|:--|:--|
@@ -3069,6 +3069,8 @@ Los aspectos del Sprint 3 son los Web Services (producción y calidad; mantenimi
 | Jimenez Saavedra, Antony Alexander | saavedraantony-max | C | C| L | C | C |
 | Rivera Rupay, Fabricio Jose | Fabricio1924 | C | C | C | C | L |
 #### 5.2.3.3 Sprint Backlog 3
+Los estados Done se conservan como declaración del equipo. El cierre técnico del backend `v1.0.0` se respalda con las evidencias de 5.2.3.4 a 5.2.3.7; las pruebas H2/MockMvc, las capturas del frontend y la disponibilidad HTTP tienen alcances diferentes. La integración Angular y Landing Page que no estaba acreditada al cierre del 13-11-2026 se documenta con sus commits reales del 29-11-2026 en 5.2.4.4 y 5.2.4.5, sin retrotraer su fecha. Véase la [matriz por flujo](assets/evidence/sprint-reconciliation.md).
+
 | Story Id | Story Title | Task Id | Task Title | Task Description | Estimation (Hours) | Assigned To | Status |
 |:--|:--|:--|:--|:--|--:|:--|:--|
 | TS-01 | Gestionar recursos de producción mediante API | T-S3-PROD-01 | Persistir Aggregates productivos separados | Contexto: Production Management. Implementar adapters de RawMaterialReceptionRepository, ProductionBatchRepository y ProductionRecordRepository con entidades JPA y mappers separados del dominio; usar IDs Long/BIGINT y restricción de código único. | 8 | Gallegos De La Cruz, Giovanni Marcelo | Done |
@@ -3151,7 +3153,20 @@ La rama indica la rama de origen cuando el merge permite identificarla. Para los
 | `molinex-platform-backend` | `feature/azure-production-deployment` | [`a25ac66`](https://github.com/Vanguard-open-source/molinex-platform-backend/commit/a25ac66a35260c471bf235842a83a2095e3be2aa) | `build(docker): add Azure production compose stack` | Documenta la ejecución del contenedor contra Azure Database for MySQL mediante variables de entorno. | 2026-11-13T21:35:33-05:00 |
 | `molinex-platform-backend` | `release/1.0.0` | [`66e702c`](https://github.com/Vanguard-open-source/molinex-platform-backend/commit/66e702c2e3f17a04a1405744783b05f930838c59) | `chore(release): prepare version 1.0.0` | Establece la versión Maven final utilizada por la imagen desplegada y prepara el cierre GitFlow. | 2026-11-13T22:43:48-05:00 |
 
-Las ramas principales publicadas de [`molinex-webapp`](https://github.com/Vanguard-open-source/molinex-webapp) y [`molinex-website`](https://github.com/Vanguard-open-source/molinex-website) todavía registran como últimos cambios commits de octubre. La integración de Angular y del formulario de la Landing Page con la API queda por sustentar con cambios en sus respectivos repositorios. Los commits del backend acreditan el desarrollo de los servicios y deben complementarse con las evidencias de ejecución y despliegue.
+Al cierre documentado del Sprint 3, el 13-11-2026, los cambios de Angular y del formulario de la Landing Page con la API propia aún requerían respaldo en sus repositorios. La consulta del 29-11-2026 sí identifica implementación posterior: Angular `develop` en `011e1ff` y Landing Page `develop` en `1aa0bb2`, además del backend `2.0.0` en `4161c8a`. Esa continuidad se registra en Sprint 4 (5.2.4.4 y 5.2.4.5). La Landing Page publicada en GitHub Pages sigue sirviendo la versión de octubre (5.2.4.7); no debe confundirse con su candidato integrado en `develop`.
+
+##### Continuidad de US-36: formulario, servicio e integración
+
+La revisión del 29-11-2026 conserva los estados Done comunicados por el equipo y aclara su alcance temporal. El formulario visible del Sprint 1 no acreditaba una solicitud persistida; la API Java del Sprint 3 incorporó ese servicio, y el transporte de la landing se integró posteriormente.
+
+| Fecha y etapa | Evidencia de código o ejecución | Qué acredita y qué queda fuera |
+| --- | --- | --- |
+| AV1 / Sprint 1 | Formulario y capturas de 5.2.1; declaración expresa de ausencia de API en 5.2.1.6 | Interfaz y prototipo; no acredita persistencia ni un POST a la API definitiva. |
+| 13-11-2026 / Sprint 3 | Backend: [`f698c08`](https://github.com/Vanguard-open-source/molinex-platform-backend/commit/f698c08) y [`ceba070`](https://github.com/Vanguard-open-source/molinex-platform-backend/commit/ceba070), de Brayan; suite histórica de 5.2.3.5 | Modelo, servicio, persistencia y respuesta del backend. Los escenarios con Mockito simulan el repositorio; los de MockMvc/H2 ejecutan el servidor dentro del proceso de pruebas. Ninguno acredita por sí solo un navegador conectado a Azure. |
+| 29-11-2026 / continuidad técnica hacia Sprint 4 | Landing: [`03aaf80`](https://github.com/Vanguard-open-source/molinex-website/commit/03aaf80), [`0e24d27`](https://github.com/Vanguard-open-source/molinex-website/commit/0e24d27) y [`9737c39`](https://github.com/Vanguard-open-source/molinex-website/commit/9737c39), de Antony; [`787b433`](https://github.com/Vanguard-open-source/molinex-website/commit/787b433), [`81a9620`](https://github.com/Vanguard-open-source/molinex-website/commit/81a9620) y [`200c956`](https://github.com/Vanguard-open-source/molinex-website/commit/200c956), de Brayan | UI validada y transporte HTTP hacia `/api/v1/commercial-inquiries`; el adapter exige `201` y un identificador positivo, no reintenta automáticamente y conserva los datos ante rechazo. Las pruebas con `fetch` sustituido verifican contratos y errores, no una persistencia remota. |
+| 29-11-2026 / comprobación pública | Swagger/OpenAPI, GET de planes y preflight OPTIONS comercial: HTTP 200 (E-S4-07/E-S4-08) | Disponibilidad y negociación CORS; un OPTIONS exitoso no significa que se haya registrado una solicitud. La evidencia de envío y persistencia se registra por separado en 5.2.4.5. |
+
+T-36-02/03 y T-S3-COM-01 deben leerse con esa continuidad: implementación del servicio, pruebas del contrato, integración local y publicación son hitos distintos. No se ha reescrito la fecha histórica del Sprint 3 ni se ha creado una solicitud en producción para obtener evidencia. La matriz completa permanece en [reconciliación de estados](assets/evidence/sprint-reconciliation.md).
 
 #### 5.2.3.5 Execution Evidence for Sprint Review
 
