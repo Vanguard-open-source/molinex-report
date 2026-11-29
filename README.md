@@ -2274,15 +2274,15 @@ El diagrama representa el diseño objetivo del bounded context **Asset and Maint
 
 ##### Operational Intelligence Backend Class Diagram
 
-El diagrama representa el diseño objetivo del bounded context **Operational Intelligence** para el backend Java con Spring Boot. La capa REST delega en servicios CQRS; el dominio contiene Aggregates, Value Objects, servicios y puertos sin dependencias de infraestructura; y los adapters de persistencia e integración conectan Spring Data JPA, el proveedor de sensores y el servicio de notificaciones sin contaminar el modelo del dominio.
-
-`OperationalReading`, `OperationalAnomaly` y `Alert` mantienen ciclos de vida separados. `AnomalyDetectionService` concentra la evaluación que involucra una lectura y un criterio. `SensorGatewayPort` actúa como Anti-Corruption Layer frente al proveedor de sensores, mientras que `NotificationPort` evita acoplar el dominio al servicio de entrega de notificaciones. Los identificadores y referencias usan `Long` en Java y columnas `BIGINT` en MySQL.
+`OperationalReading`, `OperationalAnomaly` y `Alert` representan etapas distintas del flujo. Las políticas de aplicación inician la detección y la generación de alertas. El modelo incluye las interfaces REST para registrar las lecturas y atender las anomalías y alertas, junto con el puerto y adaptador de notificaciones.
 
 <p align="center">
   <img src="assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/backend-operational-intelligence-class-diagram.svg" alt="Operational Intelligence Backend Class Diagram" width="100%">
 </p>
 
 **Figura: Operational Intelligence Backend Class Diagram. Fuente: elaboración propia en PlantUML.**
+
+[Fuente PlantUML](assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/backend-operational-intelligence-class-diagram.puml)
 
 ##### Operational Intelligence Frontend Class Diagram
 
