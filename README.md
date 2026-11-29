@@ -3376,6 +3376,42 @@ La revisión consultó los despliegues existentes y no publicó aplicaciones, re
 
 Para el traspaso a Luisa se registra como terminado el trabajo documental y las verificaciones ejecutadas, manteniendo Done como estado de implementación declarado por el equipo. La aceptación del despliegue de la landing candidata requiere una evidencia posterior del responsable de publicación. La identificación exacta del backend y del frontend desplegados también debe adjuntarse si el criterio de aceptación exige reproducir una versión concreta. Estas diferencias no se ocultan bajo una captura ni un HTTP 200.
 
+#### 5.2.4.8 Team Collaboration Insights during Sprint
+
+E-S4-11 conserva el [historial por revisión](assets/evidence/sprint4/source-revisions.json) y su [resumen por autor](assets/evidence/sprint4/collaboration-summary.json). Se contaron commits **sin merges**, alcanzables desde los SHA de develop de E-S4-01/02/03, cuya fecha de autor es posterior al inicio del 14-11-2026 y anterior o igual a la recopilación. No es un porcentaje de esfuerzo, una certificación de liderazgo ni un conteo de toda la vida del repositorio; tampoco sustituye las fechas reales del Sprint Planning. La atribución usa los nombres conservados por Git.
+
+| Autor original / usuario Git | Backend | Angular | Landing | Alcance identificable en el historial |
+| --- | ---: | ---: | ---: | --- |
+| `Giova2725` | 6 | 35 | 2 | Compra recuperable y contratos comerciales; IAM/producción e integración de portada. |
+| `brayanjk22` | 8 | 0 | 9 | Evolución técnica de servicios; adaptador comercial/configuración y medios de la landing. Cero significa sin commits en esa ventana y revisión, no ausencia de colaboración. |
+| `Fabricio1924` | 13 | 12 | 9 | Pagos/runtime y verificaciones integradas; configuración de API, build y preparación de versiones; integridad y revisión de landing. |
+| `saavedraantony-max` | 10 | 32 | 9 | Maquinaria/mantenimiento, inteligencia, molino/equipo y navegación en Angular; contacto, equipo y responsive en landing; pruebas y evolución del backend según commits originales. |
+| `lulu22nhiri` | 9 | 31 | 9 | Calidad/reportes, traducciones y planes; contenido y beneficios de landing, catálogo y sección de video del producto. |
+| **Total de la ventana técnica observada** | **46** | **110** | **38** | El JSON conserva el commit individual para verificar cada atribución. |
+
+Los 24 commits del backend de Sprint 3 permanecen como evidencia histórica en 5.2.3.8. Los conteos anteriores corresponden a otra ventana, sin trasladarlos a esa entrega. Las comprobaciones ejecutadas por Antony para este informe tampoco transfieren la autoría del código probado.
+
+##### Entrega documental de Antony y GitFlow
+
+| Feature de este informe | Cambios reales y archivos | Commits de contenido |
+| --- | --- | --- |
+| `feature/sprint-evidence-reconciliation` | `README.md`, secciones 5.2.1 a 5.2.3; `assets/evidence/sprint-reconciliation.md` | `docs(sprints): reconcile backlog status with available evidence.`; `docs(sprints): clarify commercial inquiry integration history.` |
+| `feature/sprint4-review-evidence` | `README.md`, secciones 5.2.4.4 a 5.2.4.8; resultados, imágenes, OpenAPI e inventario bajo `assets/evidence/sprint4/` | `docs(sprint4): add development and execution evidence.`; `docs(sprint4): document verified services and deployment.`; `docs(sprint4): add traceable team collaboration evidence.` |
+
+Cada feature parte de develop después de integrar su predecesora. Se conserva un merge `--no-ff` con el mensaje `Merge branch 'feature/…' into develop` y los commits individuales. El ciclo solicitado publica las features, integra sus cambios en develop y elimina las ramas temporales de este aporte; el destino final es develop. Los mensajes de contenido usan Conventional Commits en inglés, minúsculas y punto final; los merges conservan el formato solicitado de Git. Las [convenciones GitFlow, releases, hotfixes y SemVer](assets/evidence/sprint4/gitflow-workflow.md) detallan la política sin crear una release ni modificar main. No se presentan estos merges como Pull Requests.
+
+El [inventario para Luisa](assets/evidence/sprint4/evidence-index.md) relaciona códigos, archivos, versiones, entornos y límites. Los cinco cambios documentales de Antony están terminados y respaldados en ese inventario; la integración remota se verifica al entregar con los SHA reales, sin atribuirla a una fecha anterior.
+
+| Dato o aceptación pendiente | Responsable para confirmarlo | Evidencia requerida |
+| --- | --- | --- |
+| Fechas, reunión, capacidad, historias y aceptación del Sprint 4 | Luisa con el equipo y responsables originales | Datos confirmados para 5.2.4.1 a 5.2.4.3; relacionar cada criterio con E-S4, sin inferir horas desde commits. |
+| Publicación de la landing candidata | Fabricio y Giovanni, con el equipo | Revisión/artefacto servido, configuración pública real y prueba del formulario publicado; E-S4-10 observa todavía octubre. |
+| Identidad exacta de los artefactos Azure | Fabricio | SHA de build y digest/versionado verificable del backend y del frontend; OpenAPI `v0` y HTTP 200 no bastan. |
+| Videos definitivos de producto y equipo | Brayan y responsables de contenido, con el equipo | URLs aprobadas, contenido/duración y comprobación real de ambos reproductores; las fuentes actuales permanecen null. |
+| Aceptación de criterios no cubiertos por los registros conservados | Responsable original de cada tarea; Luisa consolida | Adjuntar resultado específico del escenario y su entorno; no convertir un test simulado en aceptación productiva. |
+
+El desarrollo comunicado como Done y la preparación documental de Antony no implican declarar aceptado todo el Sprint 4: faltan la etapa de Luisa y las comprobaciones de publicación indicadas. La conversión completa del informe se reserva para esa consolidación final, según la distribución del trabajo.
+
 ## 5.3 Validation Interviews
 ### 5.3.1 Diseño de Entrevistas
 #### Objetivo general
