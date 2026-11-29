@@ -81,6 +81,14 @@ Proyecto<br>
 |1.5|05-10-2026|Fabricio Rivera|Se alinearon los identificadores y estados del Sprint Backlog, se documentó el i18n de la Landing Page y se corrigieron las referencias de repositorios para TB1.|
 | AV2 |  |  |  |
 |1.6|14-11-2026|Equipo Vanguard|Se consolidaron las evidencias del Sprint 3, el despliegue del backend v1.0.0, la documentación de servicios, los Insights de colaboración y los enlaces verificables de los productos desplegados.|
+| TB2 |  |  |  |
+|1.7|29-11-2026|Antony Alexander Jimenez Saavedra|Se registraron sus aportes a maquinaria, mantenimiento e inteligencia en Angular y al formulario de contacto de la Landing Page. También se incorporaron la reconciliación de estados y las evidencias de revisión del Sprint 4. Commits del informe: `78cb12d`, `1e3180b`, `a2a954f`, `09e87e5` y `35d391d`.|
+|1.8|29-11-2026|Luisa Nhiriel Casalino Berrocal|Se registraron sus aportes a calidad, reportes, traducciones y planes, y al catálogo, contenido y sección de video de la Landing Page. También se incorporaron la planificación, la matriz y el backlog del Sprint 4. Commits del informe: `a30cbe3`, `678153f` y `e234a27`.|
+|1.9|29-11-2026|Giovanni Marcelo Gallegos De La Cruz|Se registraron sus aportes a la recuperación de compras, los contratos comerciales, el acceso y la producción en Angular, y la integración de la portada. Véase [colaboración del Sprint 4](#5248-team-collaboration-insights-during-sprint).|
+|1.10|29-11-2026|Brayan Benjamin Huerta Cardenas|Se registraron sus aportes a los servicios, al adaptador del formulario comercial y a la configuración y los medios de la Landing Page. Véase [colaboración del Sprint 4](#5248-team-collaboration-insights-during-sprint).|
+|1.11|29-11-2026|Fabricio Jose Rivera Rupay|Se registraron sus aportes a pagos y verificaciones integradas, configuración de API, compilación y preparación de versiones, y revisión de la Landing Page. Véase [colaboración del Sprint 4](#5248-team-collaboration-insights-during-sprint).|
+|1.12|29-11-2026|Luisa Nhiriel Casalino Berrocal|Se actualizaron el índice, las referencias cruzadas y los pies de figura del Sprint 4.|
+
 <div style="page-break-after: always;"></div>
 
 
@@ -271,6 +279,15 @@ El conteo refleja los commits que GitHub atribuye a cada colaborador en el backe
     - [5.2.3.6 Services Documentation Evidence for Sprint Review](#5236-services-documentation-evidence-for-sprint-review)
     - [5.2.3.7 Software Deployment Evidence for Sprint Review](#5237-software-deployment-evidence-for-sprint-review)
     - [5.2.3.8 Team Collaboration Insights during Sprint](#5238-team-collaboration-insights-during-sprint)
+  - [5.2.4 Sprint 4](#524-sprint-4)
+    - [5.2.4.1 Sprint Planning 4](#5241-sprint-planning-4)
+    - [5.2.4.2 Aspect Leaders and Collaborators](#5242-aspect-leaders-and-collaborators)
+    - [5.2.4.3 Sprint Backlog 4](#5243-sprint-backlog-4)
+    - [5.2.4.4 Development Evidence for Sprint Review](#5244-development-evidence-for-sprint-review)
+    - [5.2.4.5 Execution Evidence for Sprint Review](#5245-execution-evidence-for-sprint-review)
+    - [5.2.4.6 Services Documentation Evidence for Sprint Review](#5246-services-documentation-evidence-for-sprint-review)
+    - [5.2.4.7 Software Deployment Evidence for Sprint Review](#5247-software-deployment-evidence-for-sprint-review)
+    - [5.2.4.8 Team Collaboration Insights during Sprint](#5248-team-collaboration-insights-during-sprint)
 - [5.3 Validation Interviews](#53-validation-interviews)
   - [5.3.1 Diseño de Entrevistas](#531-diseño-de-entrevistas)
   - [5.3.2 Registro de Entrevistas](#532-registro-de-entrevistas)
@@ -3069,7 +3086,7 @@ Los aspectos del Sprint 3 son los Web Services (producción y calidad; mantenimi
 | Jimenez Saavedra, Antony Alexander | saavedraantony-max | C | C| L | C | C |
 | Rivera Rupay, Fabricio Jose | Fabricio1924 | C | C | C | C | L |
 #### 5.2.3.3 Sprint Backlog 3
-Los estados Done se conservan como declaración del equipo. El cierre técnico del backend `v1.0.0` se respalda con las evidencias de 5.2.3.4 a 5.2.3.7; las pruebas H2/MockMvc, las capturas del frontend y la disponibilidad HTTP tienen alcances diferentes. La integración Angular y Landing Page que no estaba acreditada al cierre del 13-11-2026 se documenta con sus commits reales del 29-11-2026 en 5.2.4.4 y 5.2.4.5, sin retrotraer su fecha. Véase la [matriz por flujo](assets/evidence/sprint-reconciliation.md).
+Los estados Done se conservan como declaración del equipo. El cierre técnico del backend `v1.0.0` se respalda con las evidencias de 5.2.3.4 a 5.2.3.7; las pruebas H2/MockMvc, las capturas del frontend y la disponibilidad HTTP tienen alcances diferentes. La integración Angular y Landing Page que no estaba acreditada al cierre del 13-11-2026 se documenta con sus commits reales del 29-11-2026 en las evidencias de [desarrollo](#5244-development-evidence-for-sprint-review) y [ejecución](#5245-execution-evidence-for-sprint-review), sin retrotraer su fecha. Véase la [matriz por flujo](assets/evidence/sprint-reconciliation.md).
 
 | Story Id | Story Title | Task Id | Task Title | Task Description | Estimation (Hours) | Assigned To | Status |
 |:--|:--|:--|:--|:--|--:|:--|:--|
@@ -3153,7 +3170,7 @@ La rama indica la rama de origen cuando el merge permite identificarla. Para los
 | `molinex-platform-backend` | `feature/azure-production-deployment` | [`a25ac66`](https://github.com/Vanguard-open-source/molinex-platform-backend/commit/a25ac66a35260c471bf235842a83a2095e3be2aa) | `build(docker): add Azure production compose stack` | Documenta la ejecución del contenedor contra Azure Database for MySQL mediante variables de entorno. | 2026-11-13T21:35:33-05:00 |
 | `molinex-platform-backend` | `release/1.0.0` | [`66e702c`](https://github.com/Vanguard-open-source/molinex-platform-backend/commit/66e702c2e3f17a04a1405744783b05f930838c59) | `chore(release): prepare version 1.0.0` | Establece la versión Maven final utilizada por la imagen desplegada y prepara el cierre GitFlow. | 2026-11-13T22:43:48-05:00 |
 
-Al cierre documentado del Sprint 3, el 13-11-2026, los cambios de Angular y del formulario de la Landing Page con la API propia aún requerían respaldo en sus repositorios. La consulta del 29-11-2026 sí identifica implementación posterior: Angular `develop` en `011e1ff` y Landing Page `develop` en `1aa0bb2`, además del backend `2.0.0` en `4161c8a`. Esa continuidad se registra en Sprint 4 (5.2.4.4 y 5.2.4.5). La Landing Page publicada en GitHub Pages sigue sirviendo la versión de octubre (5.2.4.7); no debe confundirse con su candidato integrado en `develop`.
+Al cierre documentado del Sprint 3, el 13-11-2026, los cambios de Angular y del formulario de la Landing Page con la API propia aún requerían respaldo en sus repositorios. La consulta del 29-11-2026 sí identifica implementación posterior: Angular `develop` en `011e1ff` y Landing Page `develop` en `1aa0bb2`, además del backend `2.0.0` en `4161c8a`. Esa continuidad se registra en las evidencias de [desarrollo](#5244-development-evidence-for-sprint-review) y [ejecución](#5245-execution-evidence-for-sprint-review). La revisión de [despliegue](#5247-software-deployment-evidence-for-sprint-review) del 29-11-2026 identifica la versión de octubre en GitHub Pages y el candidato `1aa0bb2` en `develop`.
 
 ##### Continuidad de US-36: formulario, servicio e integración
 
@@ -3164,9 +3181,9 @@ La revisión del 29-11-2026 conserva los estados Done comunicados por el equipo 
 | AV1 / Sprint 1 | Formulario y capturas de 5.2.1; declaración expresa de ausencia de API en 5.2.1.6 | Interfaz y prototipo; no acredita persistencia ni un POST a la API definitiva. |
 | 13-11-2026 / Sprint 3 | Backend: [`f698c08`](https://github.com/Vanguard-open-source/molinex-platform-backend/commit/f698c08) y [`ceba070`](https://github.com/Vanguard-open-source/molinex-platform-backend/commit/ceba070), de Brayan; suite histórica de 5.2.3.5 | Modelo, servicio, persistencia y respuesta del backend. Los escenarios con Mockito simulan el repositorio; los de MockMvc/H2 ejecutan el servidor dentro del proceso de pruebas. Ninguno acredita por sí solo un navegador conectado a Azure. |
 | 29-11-2026 / continuidad técnica hacia Sprint 4 | Landing: [`03aaf80`](https://github.com/Vanguard-open-source/molinex-website/commit/03aaf80), [`0e24d27`](https://github.com/Vanguard-open-source/molinex-website/commit/0e24d27) y [`9737c39`](https://github.com/Vanguard-open-source/molinex-website/commit/9737c39), de Antony; [`787b433`](https://github.com/Vanguard-open-source/molinex-website/commit/787b433), [`81a9620`](https://github.com/Vanguard-open-source/molinex-website/commit/81a9620) y [`200c956`](https://github.com/Vanguard-open-source/molinex-website/commit/200c956), de Brayan | UI validada y transporte HTTP hacia `/api/v1/commercial-inquiries`; el adapter exige `201` y un identificador positivo, no reintenta automáticamente y conserva los datos ante rechazo. Las pruebas con `fetch` sustituido verifican contratos y errores, no una persistencia remota. |
-| 29-11-2026 / comprobación pública | Swagger/OpenAPI, GET de planes y preflight OPTIONS comercial: HTTP 200 (E-S4-07/E-S4-08) | Disponibilidad y negociación CORS; un OPTIONS exitoso no significa que se haya registrado una solicitud. La evidencia de envío y persistencia se registra por separado en 5.2.4.5. |
+| 29-11-2026 / comprobación pública | Swagger/OpenAPI, GET de planes y preflight OPTIONS comercial: HTTP 200 (E-S4-07/E-S4-08) | Disponibilidad y negociación CORS; un OPTIONS exitoso no significa que se haya registrado una solicitud. La evidencia E-S4-12 de envío y persistencia local se registra en [ejecución](#5245-execution-evidence-for-sprint-review). |
 
-T-36-02/03 y T-S3-COM-01 deben leerse con esa continuidad: implementación del servicio, pruebas del contrato, integración local y publicación son hitos distintos. No se ha reescrito la fecha histórica del Sprint 3 ni se ha creado una solicitud en producción para obtener evidencia. La matriz completa permanece en [reconciliación de estados](assets/evidence/sprint-reconciliation.md).
+T-36-02/03 y T-S3-COM-01 deben leerse con esa continuidad: implementación del servicio, pruebas del contrato, integración local y publicación son hitos distintos. No se ha reescrito la fecha histórica del Sprint 3 ni se ha creado una solicitud en producción para obtener evidencia. La matriz completa permanece en [reconciliación de estados](assets/evidence/sprint-reconciliation.md). Las tareas T-S4-COM-01, T-S4-COM-02 y T-S4-COM-03 del [Sprint Backlog 4](#5243-sprint-backlog-4) trazan el registro local, el rechazo y la aceptación de la versión publicada, respectivamente.
 
 #### 5.2.3.5 Execution Evidence for Sprint Review
 
@@ -3321,7 +3338,7 @@ El Sprint 4 da continuidad a la integración iniciada en el Sprint 3. La revisi�
 | **Time** | 07:00 PM . |
 | **Location** | Reunión virtual del equipo por Discord . |
 | **Prepared By** | Gallegos De La Cruz, Giovanni Marcelo |
-| **Attendees (to planning meeting)** | El material revisado no incluye un acta de reunión. Los integrantes con contribuciones verificadas figuran en la matriz 5.2.4.2. |
+| **Attendees (to planning meeting)** | El material revisado no incluye un acta de reunión. Los integrantes con contribuciones verificadas figuran en la [matriz de liderazgo y colaboración](#5242-aspect-leaders-and-collaborators). |
 | **Sprint 3 Review Summary** | Se documentó el backend 1.0.0 con OpenAPI y 44 pruebas. El cierre del 13-11-2026 dejó por acreditar la integración de Angular y de la Landing Page con la API. La revisión posterior retomó esos flujos junto con producción, calidad, maquinaria y mantenimiento. Véase la [matriz de reconciliación](assets/evidence/sprint-reconciliation.md). |
 | **Sprint 3 Retrospective Summary** | La reconciliación de evidencias mostró la necesidad de vincular cada tarea con su entorno, versión y resultado. En el Sprint 4 se incorporó esa trazabilidad al backlog y se documentaron por separado las pruebas locales, la integración y el estado de publicación. |
 | **Sprint 4 Goal** | **Propuesta para validación del equipo.** Consolidar los flujos de acceso, producción, calidad y mantenimiento para que el personal consulte información de su propio molino, y permitir que los visitantes envíen consultas comerciales con confirmación de registro. Se verificará cuando todos los casos comprometidos de éxito y rechazo tengan evidencia en las versiones aceptadas, incluida la persistencia de una solicitud comercial válida. |
@@ -3330,7 +3347,7 @@ El Sprint 4 da continuidad a la integración iniciada en el Sprint 3. La revisi�
 
 #### 5.2.4.2 Aspect Leaders and Collaborators
 
-La matriz se basa en los aportes de backend, Angular y Landing detallados en 5.2.4.8. **C** indica contribución documentada y **L** indica que es el lider . Para coordinar la aceptación se proponen como referentes Giovanni (acceso y producción), Luisa (calidad), Antony (activos e integración web), Brayan (Landing Page) y Fabricio (entorno y despliegue).
+La matriz se basa en los aportes de backend, Angular y Landing detallados en las evidencias de [colaboración](#5248-team-collaboration-insights-during-sprint). **C** indica contribución documentada y **L** indica que es el lider . Para coordinar la aceptación se proponen como referentes Giovanni (acceso y producción), Luisa (calidad), Antony (activos e integración web), Brayan (Landing Page) y Fabricio (entorno y despliegue).
 
 | Team Member (Last Name, First Name) | GitHub Username | Acceso y producción | Calidad y reportes | Activos e integración web | Landing y comercial | Entorno y verificación |
 |:--|:--|:--:|:--:|:--:|:--:|:--:|
@@ -3365,7 +3382,7 @@ Como en el Sprint 3, **Done** registra el estado declarado en el backlog. Las de
 | US-36 | Solicitar información comercial | T-S4-COM-03 | Aceptar el formulario publicado | Identificar el SHA servido de la Landing Page y registrar un envío desde el navegador contra la API del entorno autorizado, con confirmación y persistencia. E-S4-10 aún identifica la versión de octubre. | 3 | Fabricio y Giovanni | Done |
 | — | Publicación y trazabilidad | T-S4-DEP-01 | Identificar artefactos en Azure | Vincular el backend y la aplicación web servidos a un SHA o digest de despliegue verificable. E-S4-07/09 acreditan disponibilidad pública. Falta relacionarla con los artefactos exactos. | 2 | Fabricio | Done |
 
-Compra, alta de propietario y molino, suscripciones, lecturas y alertas quedan fuera de este desglose de continuidad. Las secciones 5.2.4.4 a 5.2.4.8 describen la cobertura observada y los límites de aceptación. Las fechas de las verificaciones corresponden al 29-11-2026.
+Compra, alta de propietario y molino, suscripciones, lecturas y alertas quedan fuera de este desglose de continuidad. Las evidencias de [desarrollo](#5244-development-evidence-for-sprint-review), [ejecución](#5245-execution-evidence-for-sprint-review), [servicios](#5246-services-documentation-evidence-for-sprint-review), [despliegue](#5247-software-deployment-evidence-for-sprint-review) y [colaboración](#5248-team-collaboration-insights-during-sprint) describen la cobertura observada y los límites de aceptación. Las fechas de las verificaciones corresponden al 29-11-2026.
 
 #### 5.2.4.4 Development Evidence for Sprint Review
 
@@ -3394,11 +3411,11 @@ Las comprobaciones se ejecutaron sobre copias locales de las revisiones anterior
 
 ![Formulario de contacto en español a 360 px, candidato local de landing](assets/evidence/sprint4/contact-360-es.png)
 
-**Figura E-S4-06a.** Contacto móvil del candidato `1aa0bb2`, 29-11-2026. Fuente: suite Playwright local del repositorio de landing; tráfico interceptado, sin envío a producción. Campos, mensaje de confirmación y botón visibles.
+**Figura E-S4-06a.** Formulario de contacto en español a 360 px, con campos, botón y mensaje de confirmación visibles. Fuente: suite Playwright local de `molinex-website`, revisión `1aa0bb2` de `develop`, 29-11-2026. El escenario interceptó el tráfico de red (E-S4-05). Los criterios de respuesta y persistencia se detallan en T-S4-COM-01 y T-S4-COM-02 del [Sprint Backlog 4](#5243-sprint-backlog-4).
 
 ![Navegación a producto, equipo y planes en español a 1440 px](assets/evidence/sprint4/homepage-links-1440-es.png)
 
-**Figura E-S4-06b.** Navegación de la portada del candidato `1aa0bb2`, 29-11-2026. Fuente: la misma suite local, servicios interceptados. Esta figura no prueba el estado de GitHub Pages.
+**Figura E-S4-06b.** Navegación desde la portada en español a Producto, Equipo y Planes a 1440 px. Fuente: suite Playwright local de `molinex-website`, revisión `1aa0bb2` de `develop`, 29-11-2026, con servicios simulados. La comprobación de GitHub Pages se registra en [despliegue](#5247-software-deployment-evidence-for-sprint-review) (E-S4-10).
 
 La comprobación E-S4-12 utiliza exclusivamente datos sintéticos y una base nueva dentro del área de trabajo; Stripe permanece deshabilitado. La combinación de E-S4-05 y E-S4-12 acredita por separado el comportamiento del formulario ante errores y la persistencia real del transporte local. La comprobación del formulario publicado contra su API queda condicionada a la publicación de la landing candidata y a la aceptación del equipo.
 
@@ -3467,7 +3484,7 @@ El [inventario para Luisa](assets/evidence/sprint4/evidence-index.md) relaciona 
 | Videos definitivos de producto y equipo | Brayan y responsables de contenido, con el equipo | URLs aprobadas, contenido/duración y comprobación real de ambos reproductores; las fuentes actuales permanecen null. |
 | Aceptación de criterios no cubiertos por los registros conservados | Responsable original de cada tarea; Luisa consolida | Adjuntar resultado específico del escenario y su entorno; no convertir un test simulado en aceptación productiva. |
 
-Las secciones 5.2.4.1 a 5.2.4.3 relacionan la planificación reconstruida con las evidencias técnicas de este sprint. El backlog distingue los criterios acreditados localmente de los que requieren validación en la versión publicada. La conversión completa se reserva para la consolidación final del informe.
+Las secciones 5.2.4.1 a 5.2.4.3 relacionan la planificación reconstruida con las evidencias técnicas de este sprint. El [Sprint Backlog 4](#5243-sprint-backlog-4) distingue los criterios acreditados localmente de los que requieren validación en la versión publicada.
 
 ## 5.3 Validation Interviews
 ### 5.3.1 Diseño de Entrevistas
