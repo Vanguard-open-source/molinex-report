@@ -2690,7 +2690,7 @@ A continuación se presenta el cuadro resumen del Sprint Planning Meeting, con e
 
 #### 5.2.1.3 Sprint Backlog 1
 
-La tabla conserva el alcance comprometido durante la planificación y actualiza sus identificadores para mantener la correspondencia con el Product Backlog vigente. El estado de cada Work-Item utiliza exclusivamente los valores definidos en el enunciado: `To-do`, `In-Process`, `To-Review` y `Done`.
+La tabla conserva el alcance comprometido y los estados declarados por el equipo; utiliza `To-do`, `In-Process`, `To-Review` y `Done`. La revisión documental del 29-11-2026 distingue ese registro de la evidencia disponible en cada entrega. AV1 presentó una Landing Page y un prototipo local: las tareas que describen persistencia, JWT o servicios propios no deben interpretarse como servicios desplegados en Sprint 1. Su implementación posterior se contrasta con Sprint 3 y con la continuidad documentada en Sprint 4. La [matriz de reconciliación](assets/evidence/sprint-reconciliation.md) identifica evidencia, alcance y datos pendientes por flujo.
 
 | Story Id | Story Title | Task Id | Task Title | Task Description | Estimation (Hours) | Assigned To | Status |
 |:--|:--|:--|:--|:--|--:|:--|:--|
@@ -2740,7 +2740,7 @@ La tabla conserva el alcance comprometido durante la planificación y actualiza 
 
 ![Tablero de Trello del Sprint 1 con el Product Backlog y las tareas hechas](assets/Images%20Chapter%205/Sprint%20Backlog%201.png)
 
-**Figura:** Captura histórica del Board al cierre del AV1. La tabla anterior presenta la corrección consolidada para TB1, con los identificadores vigentes y los estados verificados frente a la implementación disponible.
+**Figura:** Captura histórica del Board al cierre del AV1. Los identificadores y estados de la tabla son el registro consolidado del equipo; la captura no acredita por sí sola cada criterio técnico ni permite fechar servicios backend en AV1. Véase la matriz de reconciliación para su correspondencia con evidencias posteriores.
 
 
 #### 5.2.1.4 Development Evidence for Sprint Review
@@ -2836,7 +2836,7 @@ L = Líder del aspecto, C = Colaborador.
 #### 5.2.2.3 Sprint Backlog 2
 El Sprint Product Backlog del Sprint 2 está conformado por las User Stories seleccionadas del Product Backlog para implementar las funcionalidades operativas iniciales de Molinex. Las historias fueron priorizadas considerando su relación con el registro y gestión de información necesaria para las operaciones de un molino de arroz.
 
-Los estados utilizan el vocabulario `To-do`, `In-Process`, `To-Review` y `Done` definido para el Sprint Backlog. Los Work-Items de este sprint se mantienen en `Done` porque las vistas, formularios, recursos de la API simulada, compilación y despliegue cuentan con evidencia en las secciones 5.2.2.4 a 5.2.2.7. En este contexto, `Done` se limita al alcance de integración con JSON Server y no implica que la RESTful API definitiva esté implementada.
+Los estados utilizan `To-do`, `In-Process`, `To-Review` y `Done`. Se conserva el Done declarado para el alcance de JSON Server, con vistas, recursos simulados, compilación y despliegue documentados en 5.2.2.4 a 5.2.2.7. Esta evidencia no certifica reglas de un servidor Java ni todas las variantes de aceptación descritas posteriormente. La [matriz de reconciliación](assets/evidence/sprint-reconciliation.md) separa ese alcance histórico de las pruebas e integración propias de Sprints 3 y 4.
 
 | Story Id | Story Title | Task Id | Task Title | Task Description | Estimation (Hours) | Assigned To | Status |
 |:--|:--|:--|:--|:--|--:|:--|:--|
@@ -3069,6 +3069,8 @@ Los aspectos del Sprint 3 son los Web Services (producción y calidad; mantenimi
 | Jimenez Saavedra, Antony Alexander | saavedraantony-max | C | C| L | C | C |
 | Rivera Rupay, Fabricio Jose | Fabricio1924 | C | C | C | C | L |
 #### 5.2.3.3 Sprint Backlog 3
+Los estados Done se conservan como declaración del equipo. El cierre técnico del backend `v1.0.0` se respalda con las evidencias de 5.2.3.4 a 5.2.3.7; las pruebas H2/MockMvc, las capturas del frontend y la disponibilidad HTTP tienen alcances diferentes. La integración Angular y Landing Page que no estaba acreditada al cierre del 13-11-2026 se documenta con sus commits reales del 29-11-2026 en 5.2.4.4 y 5.2.4.5, sin retrotraer su fecha. Véase la [matriz por flujo](assets/evidence/sprint-reconciliation.md).
+
 | Story Id | Story Title | Task Id | Task Title | Task Description | Estimation (Hours) | Assigned To | Status |
 |:--|:--|:--|:--|:--|--:|:--|:--|
 | TS-01 | Gestionar recursos de producción mediante API | T-S3-PROD-01 | Persistir Aggregates productivos separados | Contexto: Production Management. Implementar adapters de RawMaterialReceptionRepository, ProductionBatchRepository y ProductionRecordRepository con entidades JPA y mappers separados del dominio; usar IDs Long/BIGINT y restricción de código único. | 8 | Gallegos De La Cruz, Giovanni Marcelo | Done |
