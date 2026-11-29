@@ -2386,7 +2386,7 @@ Las bases de Aggregate, los contratos de eventos, `Result`, `ApplicationError`, 
 
 **Figura: Backend Shared Components Class Diagram. Fuente: elaboración propia en PlantUML.**
 
-#### Frontend Shared Modules Class Diagram
+#### Frontend Shared Kernel Class Diagram
 
 El módulo `shared` reúne el layout, la coordinación de acceso y sesión y las clases base HTTP y de ensamblado. Los tipos `Weight` y `MeasurementUnit` pertenecen al paquete `production-quality-shared-kernel`, usado por Production y Quality.
 
