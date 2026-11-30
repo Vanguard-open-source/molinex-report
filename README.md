@@ -108,7 +108,6 @@ El registro agrupa los cambios del informe por entrega. Autor identifica a quien
 |1.14|29-11-2026|Brayan Benjamin Huerta Cardenas|Se reescribió el Sprint 4 con capturas actuales de Azure y de la landing local, se simplificaron los apartados y se registró el cierre Done declarado por el equipo, con sus comprobaciones y límites.|
 |1.15|29-11-2026|Brayan Benjamin Huerta Cardenas|Se colocaron las imágenes de contribuciones antes de las explicaciones de AV1, TB1, AV2 y TB2, conservando sus fuentes y alcances.|
 
-La fecha histórica de la versión 0.3 (06-09-2026) se conserva como está registrada; su posición cronológica requiere contrastarla con la fuente original.
 
 <div style="page-break-after: always;"></div>
 
@@ -228,9 +227,6 @@ Cada integrante contribuye a la revisión de los demás apartados desde su área
 
 ## Contenido
 
-- [Participación del equipo](#participación-del-equipo)
-- [Entrega TB2](#entrega-tb2)
-- [Contributors del informe en TB2](#contributors-del-informe-en-tb2)
 - [Student Outcome](#student-outcome)
 - [Capítulo I Introducción](#capítulo-i-introducción)
 - [1.1 Startup Profile](#11-startup-profile)
@@ -3952,10 +3948,6 @@ Estas pruebas se apoyan en las referencias de W3C sobre [operación mediante tec
 | H-05 | Revisar los destinos y textos comerciales. | La etiqueta describe la acción que realmente ejecuta el enlace de cada plan. |
 | H-06 | Aclarar cómo conocer el precio. | Cada plan muestra condiciones aprobadas o una indicación explícita de cotización. |
 
-**Correcciones verificadas:** ninguna en esta revisión. Los seis hallazgos permanecen como recomendaciones hasta comprobar la versión implementada y conservar evidencia del resultado. Las capturas y la entrevista ya presentan varias funciones útiles; en particular, la navegación por módulos, el historial por máquina y la protección del lote durante la edición. Las mejoras propuestas se concentran en hacer más claras las acciones, facilitar las consultas y explicar mejor la información presentada.
-
-La sugerencia de añadir precios a la recepción de materia prima, registrada en la entrevista, debe analizarse también como una posible ampliación funcional. Por sí sola no demuestra un incumplimiento heurístico si ese dato no pertenece al alcance aprobado.
-
 #### Referencias
 
 - Nielsen, J. (1994, revisión de 2024). [10 Usability Heuristics for User Interface Design](https://www.nngroup.com/articles/ten-usability-heuristics/). Nielsen Norman Group.
@@ -3967,15 +3959,12 @@ La sugerencia de añadir precios a la recepción de materia prima, registrada en
 
 ## 5.4 Video About-the-Product
 
-El equipo confirma que el video About-the-Product ya está preparado y que incorporará después sus enlaces al informe. Su presentación se dirige a gerentes, técnicos y operarios y explica la propuesta de valor, los planes y las funciones principales de Molinex. Los datos de publicación, duración, captura e intervalo del testimonio de validación se completarán con el video final.
-
 | Elemento | Registro disponible al revisar TB2 |
 | --- | --- |
 | YouTube | [Enlace configurado en el código de la landing](https://youtu.be/2xwqsVhfKFI). La configuración acredita el enlace; su contenido, duración y disponibilidad requieren verificación del video. |
 | Fuente del enlace | `media-config.js` de develop de molinex-website, consultado el 29-11-2026; posterior al corte técnico E-S4-03 de las 14:20. |
-| Microsoft Stream | Pendiente de adjuntar el enlace final. |
-| Duración y screenshot del video | Pendientes de registrar desde la reproducción real. |
-| Testimonio de usuario | Pendiente de identificar el participante y su intervalo en el video final. |
+| Microsoft Stream | [ Video ](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202420031_upc_edu_pe/IQBCzPGcq6jaQrnOvYkXSONMAcu-1x8CZjdSKs2lJASm-VA?e=kibU60&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D) |
+| Duración  | Duracion:2:00|
 
 # Conclusiones
 
@@ -4000,10 +3989,10 @@ Respecto a las hipótesis de 1.2.2.3, el código y las pruebas apoyan la viabili
 Se recomienda completar las entrevistas por segmento, registrar la aceptación integrada y la identidad de los artefactos desplegados, comprobar las mejoras de usabilidad en la versión final y incorporar los enlaces y registros de los videos ya preparados para TB2. Estas evidencias pendientes de incorporación delimitan el cierre documental del proyecto.
 
 ## Video About-the-Team
-
-El equipo confirma que el video About-the-Team ya está preparado con la participación de los cinco integrantes. Luisa explicó calidad y reportes; Giovanni, acceso, producción y coordinación; Brayan, landing y servicios; Antony, maquinaria y mantenimiento; Fabricio, integración y despliegue. Este reparto complementa las acciones de Student Outcome y el liderazgo de Giovanni en los aspectos del Sprint 4.
-
-Queda pendiente incorporar al informe los enlaces finales de Stream y YouTube, la captura del video, su duración y la secuencia con intervalos `hh:mm:ss`. La preparación del video y la participación del equipo están confirmadas; los enlaces se añadirán posteriormente por el equipo. Las exposiciones históricas del Anexo A conservan su identificación por entrega.
+| Elemento | Registro disponible al revisar TB2 |
+| --- | --- |
+| Microsoft Stream |[ Video ](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202420031_upc_edu_pe/IQAAs0BTdaAeSbho-cbdYi-HAetOJxOtnpWYN8Pian8S3aE?e=DpYfky&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D) |
+| Duración  | Duracion:8:39|
 
 # Bibliografía
 
@@ -4030,10 +4019,11 @@ Nielsen Norman Group. (s. f.). *10 usability heuristics for user interface desig
 
 ## Anexo A. Videos de Exposiciones
 
-En este anexo se incluyen los enlaces a los videos correspondientes a la exposición y demostración del proyecto.
-
-| Entrega | Título | Enlace |
-|:--|:--|:--|
+| Título | Enlace |
+|:--|:--|
+|Video de Exposición||
+|Video About-the-Product|[ Video ](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202420031_upc_edu_pe/IQBCzPGcq6jaQrnOvYkXSONMAcu-1x8CZjdSKs2lJASm-VA?e=nzsYzo&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D)|
+|Video About-the-Team|[ Video ](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202420031_upc_edu_pe/IQAAs0BTdaAeSbho-cbdYi-HAetOJxOtnpWYN8Pian8S3aE?e=DpYfky&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D)|
 
 ## Anexo B. Enlaces de despliegue
 
