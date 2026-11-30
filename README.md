@@ -594,6 +594,8 @@ En el caso de Molinex, este análisis permite conocer qué soluciones ofrecen ac
 | Segmento 1 | Gerentes o administradores de molinos de arroz | Personas responsables de la gestión general del molino, la supervisión de la producción, el control de costos y la toma de decisiones. | Identificar problemas administrativos, costos, pérdidas, control del rendimiento, necesidades de información y dificultades relacionadas con el estado de la maquinaria. |
 | Segmento 2 | Técnicos de mantenimiento | Personal encargado de realizar mantenimientos preventivos y correctivos, diagnosticar fallas y reparar las máquinas del molino. | Conocer las fallas más frecuentes, la forma en que registran los mantenimientos, los tiempos de reparación y las funciones necesarias para mejorar la gestión del mantenimiento. |
 | Segmento 3 | Operarios de maquinaria y producción | Trabajadores que utilizan diariamente las máquinas y participan directamente en los procesos de producción del molino. | Comprender las dificultades que enfrentan durante sus actividades, la forma en que reportan anomalías, el impacto de las paradas y las características que debería tener un sistema fácil y seguro de utilizar. |
+
+
 **Guion:**
 
 1. **Guion de entrevista: Gerentes o administradores**
@@ -3225,8 +3227,6 @@ Link:https://trello.com/invite/b/6aa9c4fdfc659047df591de0/ATTI907effe44c9315a415
 
 La revisión del Sprint 3 toma como punto de partida la planificación del 1 de noviembre de 2026. Al cierre del 13 de noviembre, los 24 commits no-merge registrados en esta tabla pertenecen al backend Java de Molinex e integran la base Spring Boot, el registro de recepciones, lotes y producción (TS-01), las consultas de rendimiento y composición del arroz (TS-02), los servicios de maquinaria y mantenimiento (TS-03), la autenticación (US-02), la persistencia de solicitudes comerciales (US-36), la configuración por entornos y el despliegue con Docker y Azure. El historial final corresponde a la [release `v1.0.0`](https://github.com/Vanguard-open-source/molinex-platform-backend/releases/tag/v1.0.0).
 
-La rama indica la rama de origen cuando el merge permite identificarla. Para los cambios visibles directamente en el historial de `develop` se consigna esa rama; el commit inicial está presente en `main` y `develop`. Se omiten los commits de merge. El guion indica que el commit carece de cuerpo y las fechas conservan el desplazamiento horario registrado por Git.
-
 | Repository | Branch | Commit ID | Commit Message | Commit Message Body | Committed on |
 | --- | --- | --- | --- | --- | --- |
 | `molinex-platform-backend` | `main / develop` | [`c178ad6`](https://github.com/Vanguard-open-source/molinex-platform-backend/commit/c178ad6ceb3e02567996169c1a5b0439cc609b9d) | `chore: initialize Molinex Spring Boot backend` | — | 2026-11-13T06:48:43-05:00 |
@@ -3596,13 +3596,6 @@ Las capturas de Swagger de 5.2.4.6 muestran el backend publicado y sus respuesta
 ![Contribuciones públicas de la Web Application de Molinex](assets/evidence/sprint4/final-webapp-contributors.jpg)
 
 **Figura 5.2.4.8-02.** GitHub Contributors de `molinex-webapp`, capturado el 29-11-2026. El gráfico acumulado muestra la evolución de los autores en la rama principal, no porcentajes de esfuerzo del sprint.
-
-![Contribuciones públicas de la landing de Molinex](assets/evidence/sprint4/final-landing-contributors.jpg)
-
-**Figura 5.2.4.8-03.** GitHub Contributors de `molinex-website`, capturado el 29-11-2026. La vista de `main` conserva ocho commits de Giovanni; los aportes posteriores de la landing integrada en `develop` no están representados en esa rama.
-
-Giovanni coordinó los aspectos y aportó acceso y producción; Luisa, calidad, reportes y planes; Antony, maquinaria, mantenimiento e integración; Brayan, transporte comercial, configuración y medios de la landing; Fabricio, entorno, pagos e integración. Los commits y revisiones de los productos se conservan en el [historial por revisión](assets/evidence/sprint4/source-revisions.json); la participación académica se complementa con las responsabilidades declaradas por el equipo.
-
 
 ## 5.3 Validation Interviews
 
@@ -3993,6 +3986,7 @@ Se recomienda completar las entrevistas por segmento, registrar la aceptación i
 | --- | --- |
 | Microsoft Stream |[ Video ](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202420031_upc_edu_pe/IQAAs0BTdaAeSbho-cbdYi-HAetOJxOtnpWYN8Pian8S3aE?e=DpYfky&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D) |
 | Duración  | Duracion:8:39|
+![grupo.vanguar.jpeg](assets/team/grupo.vanguar.jpeg)
 
 # Bibliografía
 
@@ -4021,7 +4015,7 @@ Nielsen Norman Group. (s. f.). *10 usability heuristics for user interface desig
 
 | Título | Enlace |
 |:--|:--|
-|Video de Exposición||
+|Video de Exposición|[ Video ](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202420031_upc_edu_pe/IQDzHaDtEkobRIzH3WZG2Q9cAc4BTq0YGfms9XZy_jp8dMs?e=mAMqWk&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D)|
 |Video About-the-Product|[ Video ](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202420031_upc_edu_pe/IQBCzPGcq6jaQrnOvYkXSONMAcu-1x8CZjdSKs2lJASm-VA?e=nzsYzo&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D)|
 |Video About-the-Team|[ Video ](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202420031_upc_edu_pe/IQAAs0BTdaAeSbho-cbdYi-HAetOJxOtnpWYN8Pian8S3aE?e=DpYfky&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D)|
 
@@ -4035,6 +4029,6 @@ Los siguientes enlaces centralizan los productos y servicios públicos de Moline
 | Frontend Web Application | Azure Static Web Apps | [Abrir Web Application](https://lemon-meadow-06ea8a41e.1.azurestaticapps.net/) | HTTP 200 |
 | Backend RESTful API · Swagger UI | Azure App Service | [Abrir Swagger UI](https://molinex-platform-backend-vanguard.azurewebsites.net/swagger-ui/index.html) | HTTP 200 |
 | Backend RESTful API · OpenAPI 3.1 | Azure App Service | [Abrir documento OpenAPI](https://molinex-platform-backend-vanguard.azurewebsites.net/v3/api-docs) | HTTP 200 |
-| Backend RESTful API · Release | GitHub Releases | [Abrir release v1.0.0](https://github.com/Vanguard-open-source/molinex-platform-backend/releases/tag/v1.0.0) | Publicada y asociada al tag `v1.0.0` |
+| Backend RESTful API · Release | GitHub Releases | [Abrir release v2.0.0](https://github.com/Vanguard-open-source/molinex-platform/releases/tag/v2.0.0) | Publicada y asociada al tag `v2.0.0` |
 
 La raíz del dominio del backend no implementa una página de inicio; para comprobar visualmente el servicio debe utilizarse Swagger UI o una ruta `/api/v1/*` documentada.
