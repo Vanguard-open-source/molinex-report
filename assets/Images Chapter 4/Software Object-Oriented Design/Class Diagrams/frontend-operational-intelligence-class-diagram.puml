@@ -6,267 +6,305 @@ hide empty members
 skinparam classAttributeIconSize 0
 skinparam shadowing false
 skinparam packageStyle rectangle
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam nodesep 28
+' Selected declarations from the current source; method bodies and framework wiring are omitted.
 
-package "Application" #EAF3F8 {
-  class OperationalIntelligenceStore <<Angular Signals Store>> {
-    -#intelligenceApi : IntelligenceApi
-    -#readingsSignal : WritableSignal<OperationalReading[]>
-    -#anomaliesSignal : WritableSignal<OperationalAnomaly[]>
-    -#alertsSignal : WritableSignal<Alert[]>
-    -#recommendationsSignal : WritableSignal<MaintenanceRecommendation[]>
-    +readings : Signal<OperationalReading[]>
-    +anomalies : Signal<OperationalAnomaly[]>
-    +alerts : Signal<Alert[]>
-    +recommendations : Signal<MaintenanceRecommendation[]>
-    +loading : Signal<boolean>
-    +error : Signal<OperationalIntelligenceOperationError?>
-    --
-    +reloadReadings() : void
-    +reloadAnomalies() : void
-    +reloadAlerts() : void
-    +acknowledgeAlert(id : AlertId) : void
-    +reloadRecommendations() : void
+package "operational-intelligence/presentation" as P0 #DCEEF8 {
+  ' operational-intelligence/presentation/components/machine-filter/machine-filter.ts
+  class "MachineFilter" as T002 <<Angular Component>> {
+    #store : OperationalIntelligenceStore
+    +selected : InputSignal<number | null>
+    +selectedChange : OutputEmitterRef<number | null>
+  }
+  ' operational-intelligence/presentation/views/alerts/alerts.ts
+  class "AlertList" as T003 <<Angular Component>> {
+    #store : OperationalIntelligenceStore
+    #statuses : readonly ["OPEN", "ACKNOWLEDGED", "CLOSED"]
+    #priorityBadge : (priority: AlertPriority) => string
+    #machineId : WritableSignal<number | null>
+    #status : WritableSignal<"OPEN" | "ACKNOWLEDGED" | "CLOSED" | null>
+    #load() : void
+    #filterByMachine(machineId : number | null) : void
+    #filterByStatus(status : AlertStatus | null) : void
+    #acknowledge(id : number) : void
+    #close(id : number) : void
+  }
+  ' operational-intelligence/presentation/views/anomalies/anomalies.ts
+  class "OperationalAnomalies" as T004 <<Angular Component>> {
+    #store : OperationalIntelligenceStore
+    #statuses : readonly ["DETECTED", "ACKNOWLEDGED", "RESOLVED"]
+    #priorityBadge : (priority: AlertPriority) => string
+    #machineId : WritableSignal<number | null>
+    #status : WritableSignal<"ACKNOWLEDGED" | "DETECTED" | "RESOLVED" | null>
+    #load() : void
+    #filterByMachine(machineId : number | null) : void
+    #filterByStatus(status : AnomalyStatus | null) : void
+    #acknowledge(id : number) : void
+    #resolve(id : number) : void
+  }
+  ' operational-intelligence/presentation/views/readings/readings.ts
+  class "OperationalReadings" as T005 <<Angular Component>> {
+    #store : OperationalIntelligenceStore
+    -formBuilder : FormBuilder
+    #machineId : WritableSignal<number | null>
+    #saved : WritableSignal<boolean>
+    -formDirective : Signal<FormGroupDirective | undefined>
+    #load() : void
+    #filterByMachine(machineId : number | null) : void
+    #submit() : void
+  }
+  ' operational-intelligence/presentation/views/recommendations/recommendations.ts
+  class "MaintenanceRecommendations" as T006 <<Angular Component>> {
+    #store : OperationalIntelligenceStore
+    -access : AccessCoordinator
+    #priorityBadge : (priority: AlertPriority) => string
+    #machineId : WritableSignal<number | null>
+    #offersMaintenance : Signal<boolean>
+    #load() : void
+    #filterByMachine(machineId : number | null) : void
   }
 }
 
-package "Domain Model" #E8F4D4 {
-  class OperationalReading <<Aggregate Root>> {
-    -#id : OperationalReadingId
-    -#machineId : MachineId
-    -#measurement : OperationalMeasurement
-    -#recordedAt : ReadingDateTime
-    --
-    +id : OperationalReadingId
-    +machineId : MachineId
-    +measurement : OperationalMeasurement
-    +recordedAt : ReadingDateTime
-    +{static} record(machineId, measurement, recordedAt) : OperationalReading
+package "operational-intelligence/application" as P1 #EAF3F8 {
+  ' operational-intelligence/application/operational-intelligence.store.ts
+  class "IntelligenceOperation" as T024 <<Type alias>> {
+    | 'load-readings' | 'ingest-reading' | 'load-anomalies' | 'acknowledge-anomaly' | 'resolve-anomaly' | 'load-alerts' | 'load-alert-context' | 'acknowledge-alert' | 'close-alert' | 'load-recommendations'
   }
-
-  class OperationalAnomaly <<Aggregate Root>> {
-    -#id : OperationalAnomalyId
-    -#readingId : OperationalReadingId
-    -#measurement : OperationalMeasurement
-    -#criterion : EvaluationCriterion
-    -#detectedAt : DetectionDateTime
-    -#status : AnomalyStatus
-    --
-    +id : OperationalAnomalyId
-    +readingId : OperationalReadingId
-    +measurement : OperationalMeasurement
-    +criterion : EvaluationCriterion
-    +detectedAt : DetectionDateTime
-    +status : AnomalyStatus
-    +acknowledge() : void
-    +resolve() : void
+  ' operational-intelligence/application/operational-intelligence.store.ts
+  class "OperationalIntelligenceStore" as T000 <<Angular Signals Store>> {
+    -api : OperationalIntelligenceApi
+    -requests : RequestState<IntelligenceOperation>
+    +loading : Signal<boolean>
+    -readings : WritableSignal<OperationalReading[]>
+    +readings : Signal<OperationalReading[]>
+    -anomalies : WritableSignal<OperationalAnomaly[]>
+    +anomalies : Signal<OperationalAnomaly[]>
+    -alerts : WritableSignal<Alert[]>
+    +alerts : Signal<Alert[]>
+    -alertContext : WritableSignal<OperationalAnomaly[]>
+    +alertContext : Signal<Map<number, OperationalAnomaly>>
+    -recommendations : WritableSignal<MaintenanceRecommendation[]>
+    +recommendations : Signal<MaintenanceRecommendation[]>
+    -machines : WritableSignal<MachineReference[] | null>
+    +machines : Signal<MachineReference[]>
+    +machineMap : Signal<Map<number, MachineReference>>
+    +machinesUnavailable : WritableSignal<boolean>
+    +failed(...operations : IntelligenceOperation[]) : ApiError | null
+    +machineLabel(id : number) : string
+    +loadMachines() : void
+    +loadReadings(machineId : number | null) : void
+    +ingestReading(reading : OperationalReading) : Observable<OperationalReading>
+    +loadAnomalies(filter : AnomalyFilter) : void
+    +acknowledgeAnomaly(id : number) : Observable<OperationalAnomaly>
+    +resolveAnomaly(id : number) : Observable<OperationalAnomaly>
+    +loadAlerts(filter : AlertFilter) : void
+    +acknowledgeAlert(id : number) : Observable<Alert>
+    +closeAlert(id : number) : Observable<Alert>
+    +loadRecommendations(machineId : number | null) : void
   }
+}
 
-  class Alert <<Aggregate Root>> {
-    -#id : AlertId
-    -#anomalyId : OperationalAnomalyId
-    -#priority : AlertPriority
-    -#status : AlertStatus
-    -#generatedAt : AlertGenerationDateTime
-    --
-    +id : AlertId
-    +anomalyId : OperationalAnomalyId
+package "operational-intelligence/domain" as P2 #E8F4D4 {
+  ' operational-intelligence/domain/model/alert.entity.ts
+  class "Alert" as T007 <<Domain Model>> {
+    +id : number
+    +anomalyId : number
     +priority : AlertPriority
     +status : AlertStatus
-    +generatedAt : AlertGenerationDateTime
-    +acknowledge() : void
-    +close() : void
+    +generatedAt : Date
+    +constructor(props : { id: number; anomalyId: number; priority: AlertPriority; status: AlertStatus; generatedAt: Date; })
+    +canAcknowledge : boolean
+    +canClose : boolean
   }
-
-  class OperationalReadingId <<Value Object>> {
-    -#value : number
-    +value : number
+  ' operational-intelligence/domain/model/alert-priority.ts
+  class "AlertPriority" as T008 <<Type alias>> {
+    (typeof ALERT_PRIORITIES)[number]
   }
-  class OperationalAnomalyId <<Value Object>> {
-    -#value : number
-    +value : number
+  ' operational-intelligence/domain/model/alert-status.ts
+  class "AlertStatus" as T009 <<Type alias>> {
+    (typeof ALERT_STATUSES)[number]
   }
-  class AlertId <<Value Object>> {
-    -#value : number
-    +value : number
+  ' operational-intelligence/domain/model/anomaly-status.ts
+  class "AnomalyStatus" as T010 <<Type alias>> {
+    (typeof ANOMALY_STATUSES)[number]
   }
-  class MachineId <<Value Object>> {
-    -#value : number
-    +value : number
+  ' operational-intelligence/domain/model/machine-reference.ts
+  interface "MachineReference" as T011 <<Domain Model>> {
+    +id : number
+    +code : string
+    +name : string
   }
-  class VariableName <<Value Object>> {
-    -#value : string
-    +value : string
-  }
-  class MeasurementValue <<Value Object>> {
-    -#value : number
-    +value : number
-  }
-  class UnitSymbol <<Value Object>> {
-    -#value : string
-    +value : string
-  }
-  class ReadingDateTime <<Value Object>> {
-    -#value : Date
-    +value : Date
-  }
-  class DetectionDateTime <<Value Object>> {
-    -#value : Date
-    +value : Date
-  }
-  class AlertGenerationDateTime <<Value Object>> {
-    -#value : Date
-    +value : Date
-  }
-  class OperationalMeasurement <<Value Object>> {
-    -#variable : VariableName
-    -#value : MeasurementValue
-    -#unit : UnitSymbol
-    +variable : VariableName
-    +value : MeasurementValue
-    +unit : UnitSymbol
-  }
-  class EvaluationCriterion <<Value Object>> {
-    -#minimum : MeasurementValue
-    -#maximum : MeasurementValue
-    +minimum : MeasurementValue
-    +maximum : MeasurementValue
-    +isViolatedBy(value : MeasurementValue) : boolean
-  }
-  class SuggestedAction <<Value Object>> {
-    -#value : string
-    +value : string
-  }
-
-  class MaintenanceRecommendation <<Read Model>> {
-    +machineId : MachineId
-    +anomalyId : OperationalAnomalyId
-    +suggestedAction : SuggestedAction
+  ' operational-intelligence/domain/model/maintenance-recommendation.ts
+  interface "MaintenanceRecommendation" as T012 <<Domain Model>> {
+    +machineId : number
+    +anomalyId : number
+    +variableName : string
+    +suggestedAction : string
     +priority : AlertPriority
   }
-
-  enum AnomalyStatus <<Enumeration>> {
-    DETECTED
-    ACKNOWLEDGED
-    RESOLVED
+  ' operational-intelligence/domain/model/operational-anomaly.entity.ts
+  class "OperationalAnomaly" as T013 <<Domain Model>> {
+    +id : number
+    +readingId : number
+    +variableName : string
+    +measuredValue : number
+    +unitSymbol : string
+    +minimumValue : number | null
+    +maximumValue : number | null
+    +detectedAt : Date
+    +status : AnomalyStatus
+    +priority : AlertPriority
+    +recommendation : string | null
+    +canAcknowledge : boolean
+    +canResolve : boolean
   }
-  enum AlertPriority <<Enumeration>> {
-    LOW
-    MEDIUM
-    HIGH
-    CRITICAL
-  }
-  enum AlertStatus <<Enumeration>> {
-    OPEN
-    ACKNOWLEDGED
-    CLOSED
+  ' operational-intelligence/domain/model/operational-reading.entity.ts
+  class "OperationalReading" as T014 <<Domain Model>> {
+    +id : number
+    +machineId : number
+    +variableName : string
+    +value : number
+    +unitSymbol : string
+    +recordedAt : Date
+    +constructor(props : { id: number; machineId: number; variableName: string; value: number; unitSymbol: string; recordedAt: Date; })
   }
 }
 
-package "Infrastructure" #F0E6FA {
-  class IntelligenceApi <<Angular HTTP Service>> {
-    -#readingsEndpoint : OperationalReadingsApiEndpoint
-    -#anomaliesEndpoint : OperationalAnomaliesApiEndpoint
-    -#alertsEndpoint : AlertsApiEndpoint
-    -#recommendationsEndpoint : MaintenanceRecommendationsApiEndpoint
-    --
-    +getReadings() : Observable<OperationalReading[]>
-    +getAnomalies() : Observable<OperationalAnomaly[]>
-    +getAlerts() : Observable<Alert[]>
-    +updateAlert(alert : Alert) : Observable<Alert>
-    +getRecommendations() : Observable<MaintenanceRecommendation[]>
-  }
-
-  class OperationalReadingAssembler <<Assembler>> {
-    +toEntityFromResource(resource : OperationalReadingResource) : OperationalReading
-  }
-  class OperationalAnomalyAssembler <<Assembler>> {
-    +toEntityFromResource(resource : OperationalAnomalyResource) : OperationalAnomaly
-  }
-  class AlertAssembler <<Assembler>> {
+package "operational-intelligence/infrastructure" as P3 #F0E6FA {
+  ' operational-intelligence/infrastructure/alert-assembler.ts
+  class "AlertAssembler" as T015 <<Assembler>> {
+    +toEntitiesFromResponse(response : AlertsResponse) : Alert[]
     +toEntityFromResource(resource : AlertResource) : Alert
     +toResourceFromEntity(entity : Alert) : AlertResource
   }
-  class MaintenanceRecommendationAssembler <<Assembler>> {
-    +toModelFromResource(resource : MaintenanceRecommendationResource) : MaintenanceRecommendation
+  ' operational-intelligence/infrastructure/operational-intelligence-api.ts
+  interface "AlertFilter" as T025 {
+    +machineId : number | null
+    +status : AlertStatus | null
   }
-
-  interface OperationalReadingResource <<Resource>> {
-    +id : number
+  ' operational-intelligence/infrastructure/alerts.response.ts
+  interface "AlertResource" as T021 <<HTTP Contract>> {
+    +anomalyId : number
+    +priority : AlertPriority
+    +status : AlertStatus
+    +generatedAt : string
+  }
+  ' operational-intelligence/infrastructure/alerts-api-endpoint.ts
+  class "AlertsApiEndpoint" as T016 {
+    +constructor(http : HttpClient)
+    +acknowledge(id : number) : Observable<Alert>
+    +close(id : number) : Observable<Alert>
+  }
+  ' operational-intelligence/infrastructure/alerts.response.ts
+  interface "AlertsResponse" as T026 <<HTTP Contract>> {
+    +alerts : AlertResource[]
+  }
+  ' operational-intelligence/infrastructure/operational-intelligence-api.ts
+  interface "AnomalyFilter" as T027 {
+    +machineId : number | null
+    +status : AnomalyStatus | null
+  }
+  ' operational-intelligence/infrastructure/operational-anomalies-api-endpoint.ts
+  class "OperationalAnomaliesApiEndpoint" as T017 {
+    +constructor(http : HttpClient)
+    +acknowledge(id : number) : Observable<OperationalAnomaly>
+    +resolve(id : number) : Observable<OperationalAnomaly>
+  }
+  ' operational-intelligence/infrastructure/operational-anomalies.response.ts
+  interface "OperationalAnomaliesResponse" as T028 <<HTTP Contract>> {
+    +operationalAnomalies : OperationalAnomalyResource[]
+  }
+  ' operational-intelligence/infrastructure/operational-anomaly-assembler.ts
+  class "OperationalAnomalyAssembler" as T018 <<Assembler>> {
+    +toEntitiesFromResponse(response : OperationalAnomaliesResponse) : OperationalAnomaly[]
+    +toEntityFromResource(resource : OperationalAnomalyResource) : OperationalAnomaly
+    +toResourceFromEntity(entity : OperationalAnomaly) : OperationalAnomalyResource
+  }
+  ' operational-intelligence/infrastructure/operational-anomalies.response.ts
+  interface "OperationalAnomalyResource" as T022 <<HTTP Contract>> {
+    +readingId : number
+    +variableName : string
+    +measuredValue : number
+    +unitSymbol : string
+    +minimumValue : number | null
+    +maximumValue : number | null
+    +detectedAt : string
+    +status : AnomalyStatus
+    +priority : AlertPriority
+    +recommendation : string | null
+  }
+  ' operational-intelligence/infrastructure/operational-intelligence-api.ts
+  class "OperationalIntelligenceApi" as T001 <<Angular Service>> {
+    -readings : OperationalReadingsApiEndpoint
+    -anomalies : OperationalAnomaliesApiEndpoint
+    -alerts : AlertsApiEndpoint
+    +getReadings(machineId : number | null) : Observable<OperationalReading[]>
+    +ingestReading(reading : OperationalReading) : Observable<OperationalReading>
+    +getAnomalies(filter : AnomalyFilter) : Observable<OperationalAnomaly[]>
+    +acknowledgeAnomaly(id : number) : Observable<OperationalAnomaly>
+    +resolveAnomaly(id : number) : Observable<OperationalAnomaly>
+    +getAlerts(filter : AlertFilter) : Observable<Alert[]>
+    +acknowledgeAlert(id : number) : Observable<Alert>
+    +closeAlert(id : number) : Observable<Alert>
+    +getRecommendations(machineId : number | null) : Observable<MaintenanceRecommendation[]>
+    +getMachineReferences() : Observable<MachineReference[]>
+  }
+  ' operational-intelligence/infrastructure/operational-reading-assembler.ts
+  class "OperationalReadingAssembler" as T019 <<Assembler>> {
+    +toEntitiesFromResponse(response : OperationalReadingsResponse) : OperationalReading[]
+    +toEntityFromResource(resource : OperationalReadingResource) : OperationalReading
+    +toResourceFromEntity(entity : OperationalReading) : OperationalReadingResource
+  }
+  ' operational-intelligence/infrastructure/operational-readings.response.ts
+  interface "OperationalReadingResource" as T023 <<HTTP Contract>> {
     +machineId : number
     +variableName : string
     +value : number
     +unitSymbol : string
     +recordedAt : string
   }
-  interface OperationalAnomalyResource <<Resource>> {
-    +id : number
-    +readingId : number
-    +variableName : string
-    +observedValue : number
-    +unitSymbol : string
-    +minimum : number
-    +maximum : number
-    +detectedAt : string
-    +status : string
+  ' operational-intelligence/infrastructure/operational-readings-api-endpoint.ts
+  class "OperationalReadingsApiEndpoint" as T020 {
+    +constructor(http : HttpClient)
   }
-  interface AlertResource <<Resource>> {
-    +id : number
-    +anomalyId : number
-    +priority : string
-    +status : string
-    +generatedAt : string
-  }
-  interface MaintenanceRecommendationResource <<Resource>> {
-    +machineId : number
-    +anomalyId : number
-    +suggestedAction : string
-    +priority : string
+  ' operational-intelligence/infrastructure/operational-readings.response.ts
+  interface "OperationalReadingsResponse" as T029 <<HTTP Contract>> {
+    +operationalReadings : OperationalReadingResource[]
   }
 }
 
-package "Shared References" #FFF2CC {
-  abstract class BaseApi <<Shared Infrastructure>>
-  abstract class BaseApiEndpoint <<Shared Infrastructure>>
-}
-
-OperationalIntelligenceStore o-- "0..*" OperationalReading : holds
-OperationalIntelligenceStore o-- "0..*" OperationalAnomaly : holds
-OperationalIntelligenceStore o-- "0..*" Alert : holds
-OperationalIntelligenceStore o-- "0..*" MaintenanceRecommendation : holds
-OperationalIntelligenceStore ..> IntelligenceApi : uses
-
-OperationalReading *-- OperationalReadingId
-OperationalReading *-- MachineId : references by identity
-OperationalReading *-- OperationalMeasurement
-OperationalReading *-- ReadingDateTime
-OperationalMeasurement *-- VariableName
-OperationalMeasurement *-- MeasurementValue
-OperationalMeasurement *-- UnitSymbol
-OperationalAnomaly *-- OperationalAnomalyId
-OperationalAnomaly *-- OperationalReadingId : references by identity
-OperationalAnomaly *-- OperationalMeasurement
-OperationalAnomaly *-- EvaluationCriterion
-OperationalAnomaly *-- DetectionDateTime
-OperationalAnomaly --> AnomalyStatus
-EvaluationCriterion *-- "2" MeasurementValue
-Alert *-- AlertId
-Alert *-- OperationalAnomalyId : references by identity
-Alert --> AlertPriority
-Alert --> AlertStatus
-Alert *-- AlertGenerationDateTime
-MaintenanceRecommendation *-- MachineId
-MaintenanceRecommendation *-- OperationalAnomalyId
-MaintenanceRecommendation *-- SuggestedAction
-MaintenanceRecommendation --> AlertPriority
-
-IntelligenceApi --|> BaseApi
-IntelligenceApi *-- BaseApiEndpoint : composes one per resource
-OperationalReadingAssembler ..> OperationalReadingResource : maps
-OperationalReadingAssembler ..> OperationalReading : builds
-OperationalAnomalyAssembler ..> OperationalAnomalyResource : maps
-OperationalAnomalyAssembler ..> OperationalAnomaly : builds
-AlertAssembler ..> AlertResource : maps
-AlertAssembler ..> Alert : builds
-MaintenanceRecommendationAssembler ..> MaintenanceRecommendationResource : maps
-MaintenanceRecommendationAssembler ..> MaintenanceRecommendation : builds
+T000 --> T001
+T000 --> T024
+T000 --> T014
+T000 --> T013
+T000 --> T007
+T000 --> T012
+T000 --> T011
+T001 --> T020
+T001 --> T017
+T001 --> T016
+T002 --> T000
+T003 --> T000
+T003 --> T008
+T004 --> T000
+T004 --> T008
+T005 --> T000
+T006 --> T000
+T006 --> T008
+T007 --> T008
+T007 --> T009
+T012 --> T008
+T013 --> T010
+T013 --> T008
+T021 --> T008
+T021 --> T009
+T022 --> T010
+T022 --> T008
+T025 --> T009
+T026 --> T021
+T027 --> T010
+T028 --> T022
+T029 --> T023
 @enduml

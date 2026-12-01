@@ -1,0 +1,48 @@
+@startuml
+left to right direction
+hide circle
+hide methods
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #486581
+skinparam nodesep 40
+skinparam ranksep 65
+skinparam classBorderColor #486581
+skinparam packageBorderColor #8296A8
+title Molinex - Reporting and Analytics\nDatabase Diagram
+package "Reporting and Analytics - MySQL" #F7FAFC {
+  ' com/molinex/platform/reporting/infrastructure/persistence/jpa/entities/MetricProjectionPersistenceEntity.java
+  entity "metric_projections" as metric_projections <<JPA table>> #DCEEF8 {
+    * metric_value : decimal(24,4)
+    * created_at : datetime(6)
+    * id : bigint <<PK, AI>>
+    * last_event_at : datetime(6)
+    * measured_at : datetime(6)
+    * mill_id : bigint
+    * source_aggregate_id : bigint
+    * updated_at : datetime(6)
+    * version : bigint
+    * unit : varchar(30)
+    * metric_name : varchar(100)
+    * source_context : varchar(100)
+    * category : ENUM('MAINTENANCE','OPERATIONAL','PRODUCTION','QUALITY')
+    * dimensions_json : json
+    --
+    IDX (category, measured_at)
+    IDX (measured_at)
+    UQ (mill_id, source_context, source_aggregate_id, metric_name)
+  }
+}
+legend bottom
+|= Notation |= Meaning |
+| * | NOT NULL |
+| PK / FK | Primary key / foreign key |
+| AI / UQ / IDX | Auto increment / unique index / index |
+| Relationship lines | Physical foreign keys |
+| IDs | mill_id and source_aggregate_id identify ownership and source records by value. |
+endlegend
+@enduml

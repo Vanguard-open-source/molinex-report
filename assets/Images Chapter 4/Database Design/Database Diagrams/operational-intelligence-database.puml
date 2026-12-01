@@ -1,0 +1,75 @@
+@startuml
+left to right direction
+hide circle
+hide methods
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #486581
+skinparam nodesep 40
+skinparam ranksep 65
+skinparam classBorderColor #486581
+skinparam packageBorderColor #8296A8
+title Molinex - Operational Intelligence\nDatabase Diagram
+package "Operational Intelligence - MySQL" #F7FAFC {
+  ' com/molinex/platform/intelligence/infrastructure/persistence/jpa/entities/AlertPersistenceEntity.java
+  entity "alerts" as alerts <<JPA table>> #DCEEF8 {
+    * anomaly_id : bigint <<FK>>
+    * created_at : datetime(6)
+    * generated_at : datetime(6)
+    * id : bigint <<PK, AI>>
+    * mill_id : bigint
+    * updated_at : datetime(6)
+    * version : bigint
+    * priority : ENUM('CRITICAL','HIGH','LOW','MEDIUM')
+    * status : ENUM('ACKNOWLEDGED','CLOSED','OPEN')
+    --
+    UQ (anomaly_id)
+  }
+  ' com/molinex/platform/intelligence/infrastructure/persistence/jpa/entities/OperationalAnomalyPersistenceEntity.java
+  entity "operational_anomalies" as operational_anomalies <<JPA table>> #DCEEF8 {
+    * attention_required : bit(1)
+    * maximum_value : decimal(18,4)
+    * minimum_value : decimal(18,4)
+    * created_at : datetime(6)
+    * detected_at : datetime(6)
+    * id : bigint <<PK, AI>>
+    * mill_id : bigint
+    * reading_id : bigint <<FK>>
+    * updated_at : datetime(6)
+    * version : bigint
+    * recommendation : varchar(1000)
+    * priority : ENUM('CRITICAL','HIGH','LOW','MEDIUM')
+    * status : ENUM('ACKNOWLEDGED','DETECTED','RESOLVED')
+    --
+    UQ (reading_id)
+  }
+  ' com/molinex/platform/intelligence/infrastructure/persistence/jpa/entities/OperationalReadingPersistenceEntity.java
+  entity "operational_readings" as operational_readings <<JPA table>> #DCEEF8 {
+    * measurement_value : decimal(18,4)
+    * created_at : datetime(6)
+    * id : bigint <<PK, AI>>
+    * machine_id : bigint
+    * mill_id : bigint
+    * recorded_at : datetime(6)
+    * updated_at : datetime(6)
+    * unit_symbol : varchar(30)
+    * variable_name : varchar(100)
+    --
+    IDX (machine_id, recorded_at)
+  }
+}
+operational_anomalies ||--o| alerts : anomaly_id
+operational_readings ||--o| operational_anomalies : reading_id
+legend bottom
+|= Notation |= Meaning |
+| * | NOT NULL |
+| PK / FK | Primary key / foreign key |
+| AI / UQ / IDX | Auto increment / unique index / index |
+| Relationship lines | Physical foreign keys |
+| IDs | machine_id and mill_id are scalar IDs checked by application logic. |
+endlegend
+@enduml

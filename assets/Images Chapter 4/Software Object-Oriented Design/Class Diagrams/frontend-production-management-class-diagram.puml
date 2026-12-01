@@ -6,233 +6,374 @@ hide empty members
 skinparam classAttributeIconSize 0
 skinparam shadowing false
 skinparam packageStyle rectangle
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam nodesep 28
+' Selected declarations from the current source; method bodies and framework wiring are omitted.
 
-package "Application" #EAF3F8 {
-  class ProductionManagementStore <<Angular Signals Store>> {
-    -#productionManagementApi : ProductionManagementApi
-    -#rawMaterialReceptionsSignal : WritableSignal<RawMaterialReception[]>
-    -#productionBatchesSignal : WritableSignal<ProductionBatch[]>
-    -#productionRecordsSignal : WritableSignal<ProductionRecord[]>
-    +rawMaterialReceptions : Signal<RawMaterialReception[]>
-    +productionBatches : Signal<ProductionBatch[]>
-    +productionRecords : Signal<ProductionRecord[]>
-    +loading : Signal<boolean>
-    +error : Signal<ProductionManagementOperationError?>
-    --
-    +addRawMaterialReception(reception : RawMaterialReception) : void
-    +addProductionBatch(batch : ProductionBatch) : void
-    +addProductionRecord(record : ProductionRecord) : void
-    +updateProductionRecord(record : ProductionRecord) : void
-    +reloadProductionData() : void
+package "production-management/presentation" as P0 #DCEEF8 {
+  ' production-management/presentation/components/production-process-flow/production-process-flow.ts
+  class "ProductionProcessFlow" as T002 <<Angular Component>> {
+    +batch : InputSignal<ProductionBatch>
+    +records : InputSignal<ProductionRecord[]>
+    #measurementUnitSymbol(unit : string) : string
+  }
+  ' production-management/presentation/components/production-traceability/production-traceability.ts
+  class "ProductionTraceability" as T003 <<Angular Component>> {
+    +receptions : InputSignal<RawMaterialReception[]>
+    +batches : InputSignal<ProductionBatch[]>
+    +records : InputSignal<ProductionRecord[]>
+    #batchesByReception : Signal<Map<number, ProductionBatch[]>>
+    #unlinkedBatches : Signal<ProductionBatch[]>
+    #recordsByBatch : Signal<Map<number, ProductionRecord[]>>
+    #measurementUnitSymbol(unit : string) : string
+  }
+  ' production-management/presentation/views/production-batch-form/production-batch-form.ts
+  class "ProductionBatchForm" as T004 <<Angular Component>> {
+    #store : ProductionManagementStore
+    -formBuilder : FormBuilder
+    -route : ActivatedRoute
+    -router : Router
+    #submit() : void
+    #navigateToList() : void
+    #measurementUnitSymbol(unit : string) : string
+  }
+  ' production-management/presentation/views/production-batch-list/production-batch-list.ts
+  class "ProductionBatchList" as T005 <<Angular Component>> {
+    #store : ProductionManagementStore
+    -router : Router
+    #displayedColumns : string[]
+    #sort : Signal<MatSort | undefined>
+    #paginator : Signal<MatPaginator | undefined>
+    #searchTerm : WritableSignal<string>
+    #linkedReceptionCount : Signal<number>
+    #registeredTodayCount : Signal<number>
+    #filteredProductionBatches : Signal<ProductionBatch[]>
+    #dataSource : Signal<MatTableDataSource<ProductionBatch, MatPaginator>>
+    #navigateToNew() : void
+    #navigateToReceptions() : void
+    #updateSearchTerm(event : Event) : void
+    #measurementUnitSymbol(unit : string) : string
+  }
+  ' production-management/presentation/views/production-history/production-history.ts
+  class "ProductionHistory" as T006 <<Angular Component>> {
+    #store : ProductionManagementStore
+    #statuses : readonly StatusFilter[]
+    #dateFrom : WritableSignal<string>
+    #dateTo : WritableSignal<string>
+    #batchId : WritableSignal<number>
+    #status : WritableSignal<StatusFilter>
+    #invalidPeriod : Signal<boolean>
+    #batchMap : Signal<Map<number, ProductionBatch>>
+    #filteredRecords : Signal<ProductionRecord[]>
+    #historyGroups : Signal<ProductionHistoryGroup[]>
+    #processedWeightKilograms : Signal<number>
+    #completedCount : Signal<number>
+    #involvedBatchCount : Signal<number>
+    #reload() : void
+    #updateDateFrom(event : Event) : void
+    #updateDateTo(event : Event) : void
+    #clearFilters() : void
+    #measurementUnitSymbol(unit : string) : string
+  }
+  ' production-management/presentation/views/production-history/production-history.ts
+  interface "ProductionHistoryGroup" as T030 {
+    +date : string
+    +records : ProductionRecord[]
+  }
+  ' production-management/presentation/views/production-history/production-history.ts
+  class "StatusFilter" as T031 <<Type alias>> {
+    ProductionStatus | 'ALL'
+  }
+  ' production-management/presentation/views/production-overview/production-overview.ts
+  class "ProductionActivity" as T032 <<Type alias>> {
+  }
+  ' production-management/presentation/views/production-overview/production-overview.ts
+  class "ProductionOverview" as T007 <<Angular Component>> {
+    #store : ProductionManagementStore
+    -access : AccessCoordinator
+    -session : SessionCoordinator
+    #showsHistory : Signal<boolean>
+    #receivedTodayCount : Signal<number>
+    #registeredTodayCount : Signal<number>
+    #linkedBatchCount : Signal<number>
+    #traceabilityPercentage : Signal<number>
+    #recentActivity : Signal<ProductionActivity[]>
+    #measurementUnitSymbol(unit : string) : string
+  }
+  ' production-management/presentation/views/production-record-form/production-record-form.ts
+  class "ProductionRecordForm" as T008 <<Angular Component>> {
+    #store : ProductionManagementStore
+    -formBuilder : FormBuilder
+    -route : ActivatedRoute
+    -router : Router
+    #recordId : number | null
+    #editing : boolean
+    #existingRecord : Signal<ProductionRecord | null>
+    #recordNotFound : Signal<boolean>
+    #measurementUnits : readonly MeasurementUnit[]
+    #statuses : readonly ProductionStatus[]
+    -formPopulated : boolean
+    #submit() : void
+    #navigateToOverview() : void
+    #selectedBatchCode() : string | null
+  }
+  ' production-management/presentation/views/raw-material-reception-form/raw-material-reception-form.ts
+  class "RawMaterialReceptionForm" as T009 <<Angular Component>> {
+    #store : ProductionManagementStore
+    -formBuilder : FormBuilder
+    -router : Router
+    #measurementUnits : readonly MeasurementUnit[]
+    #submit() : void
+    #navigateToList() : void
+  }
+  ' production-management/presentation/views/raw-material-reception-list/raw-material-reception-list.ts
+  class "RawMaterialReceptionList" as T010 <<Angular Component>> {
+    #store : ProductionManagementStore
+    -router : Router
+    #displayedColumns : string[]
+    #sort : Signal<MatSort | undefined>
+    #paginator : Signal<MatPaginator | undefined>
+    #searchTerm : WritableSignal<string>
+    #receivedTodayCount : Signal<number>
+    #supplierCount : Signal<number>
+    #filteredReceptions : Signal<RawMaterialReception[]>
+    #dataSource : Signal<MatTableDataSource<RawMaterialReception, MatPaginator>>
+    #navigateToNew() : void
+    #navigateToBatches() : void
+    #updateSearchTerm(event : Event) : void
+    #measurementUnitSymbol(unit : string) : string
   }
 }
 
-package "Domain Model" #E8F4D4 {
-  class RawMaterialReception <<Aggregate Root>> {
-    -#id : RawMaterialReceptionId
-    -#receivedAt : ReceptionDateTime
-    -#supplier : Supplier
-    -#origin : MaterialOrigin
-    -#quantity : Weight
-    --
-    +id : RawMaterialReceptionId
-    +receivedAt : ReceptionDateTime
-    +supplier : Supplier
-    +origin : MaterialOrigin
-    +quantity : Weight
-    +{static} record(receivedAt, supplier, origin, quantity) : RawMaterialReception
+package "production-management/application" as P1 #EAF3F8 {
+  ' production-management/application/production-management.store.ts
+  class "ProductionManagementOperation" as T025 <<Type alias>> {
+    | 'load-batches' | 'load-receptions' | 'load-records' | 'load-history' | 'create-batch' | 'create-reception' | 'create-record' | 'update-record'
   }
+  ' production-management/application/production-management.store.ts
+  class "ProductionManagementStore" as T000 <<Angular Signals Store>> {
+    -api : ProductionManagementApi
+    -requests : RequestState<ProductionManagementOperation>
+    -productionBatches : WritableSignal<ProductionBatch[]>
+    +productionBatches : Signal<ProductionBatch[]>
+    +productionBatchCount : Signal<number>
+    -rawMaterialReceptions : WritableSignal<RawMaterialReception[]>
+    +rawMaterialReceptions : Signal<RawMaterialReception[]>
+    +rawMaterialReceptionMap : Signal<Map<number, RawMaterialReception>>
+    -productionRecords : WritableSignal<ProductionRecord[]>
+    +productionRecords : Signal<ProductionRecord[]>
+    +productionRecordCount : Signal<number>
+    -history : WritableSignal<ProductionRecord[]>
+    +history : Signal<ProductionRecord[]>
+    +loading : Signal<boolean>
+    +loadError : Signal<ApiError | null>
+    +historyError : Signal<ApiError | null>
+    +failed(...operations : ProductionManagementOperation[]) : ApiError | null
+    +load() : void
+    +loadBatches() : void
+    +loadHistory(period : HistoryPeriod) : void
+    +addProductionBatch(productionBatch : ProductionBatch) : Observable<ProductionBatch>
+    +addRawMaterialReception(reception : RawMaterialReception) : Observable<RawMaterialReception>
+    +addProductionRecord(productionRecord : ProductionRecord) : Observable<ProductionRecord>
+    +updateProductionRecord(productionRecord : ProductionRecord) : Observable<ProductionRecord>
+  }
+}
 
-  class ProductionBatch <<Aggregate Root>> {
-    -#id : ProductionBatchId
-    -#code : BatchCode
-    -#receptionId : RawMaterialReceptionId
-    -#registeredAt : BatchRegistrationDateTime
-    --
-    +id : ProductionBatchId
-    +code : BatchCode
-    +receptionId : RawMaterialReceptionId
-    +registeredAt : BatchRegistrationDateTime
-    +{static} register(code, receptionId, registeredAt) : ProductionBatch
+package "production-management/domain" as P2 #E8F4D4 {
+  ' production-management/domain/model/production-batch.entity.ts
+  class "ProductionBatch" as T011 <<Domain Model>> {
+    -id : number
+    -code : string
+    -receptionId : number
+    -registeredAt : Date
+    +constructor(props : { id: number; code: string; receptionId: number; registeredAt: Date })
+    +id : number
+    +id(value : number) : void
+    +code : string
+    +code(value : string) : void
+    +receptionId : number
+    +receptionId(value : number) : void
+    +registeredAt : Date
+    +registeredAt(value : Date) : void
   }
-
-  class ProductionRecord <<Aggregate Root>> {
-    -#id : ProductionRecordId
-    -#batchId : ProductionBatchId
-    -#details : ProductionDetails
-    -#recordedAt : ProductionRecordDateTime
-    --
-    +id : ProductionRecordId
-    +batchId : ProductionBatchId
-    +details : ProductionDetails
-    +recordedAt : ProductionRecordDateTime
-    +{static} record(batchId, details, recordedAt) : ProductionRecord
-    +updateDetails(details : ProductionDetails) : void
-  }
-
-  class RawMaterialReceptionId <<Value Object>> {
-    -#value : number
-    +value : number
-  }
-  class ProductionBatchId <<Value Object>> {
-    -#value : number
-    +value : number
-  }
-  class ProductionRecordId <<Value Object>> {
-    -#value : number
-    +value : number
-  }
-  class ReceptionDateTime <<Value Object>> {
-    -#value : Date
-    +value : Date
-    +isNotInFuture() : boolean
-  }
-  class BatchRegistrationDateTime <<Value Object>> {
-    -#value : Date
-    +value : Date
-  }
-  class ProductionRecordDateTime <<Value Object>> {
-    -#value : Date
-    +value : Date
-  }
-  class BatchCode <<Value Object>> {
-    -#value : string
-    +value : string
-  }
-  class Supplier <<Value Object>> {
-    -#name : string
-    +name : string
-  }
-  class MaterialOrigin <<Value Object>> {
-    -#description : string
-    +description : string
-  }
-  class ProductionProcessName <<Value Object>> {
-    -#value : string
-    +value : string
-  }
-  class ProductionPeriod <<Value Object>> {
-    -#startedAt : Date
-    -#finishedAt : Date?
-    +startedAt : Date
-    +finishedAt : Date?
-    +isChronologicallyValid() : boolean
-  }
-  class ProductionDetails <<Value Object>> {
-    -#processName : ProductionProcessName
-    -#processedWeight : Weight
-    -#period : ProductionPeriod
-    -#status : ProductionStatus
-    +processName : ProductionProcessName
+  ' production-management/domain/model/production-details.ts
+  class "ProductionDetails" as T012 <<Domain Model>> {
+    -processName : string
+    -processedWeight : Weight
+    -startedAt : Date
+    -finishedAt : Date | null
+    -status : ProductionStatus
+    +constructor(props : { processName: string; processedWeight: Weight; startedAt: Date; finishedAt: Date | null; status: ProductionStatus; })
+    +processName : string
     +processedWeight : Weight
-    +period : ProductionPeriod
+    +startedAt : Date
+    +finishedAt : Date | null
     +status : ProductionStatus
   }
-  enum ProductionStatus <<Enumeration>> {
-    REGISTERED
-    IN_PROGRESS
-    COMPLETED
+  ' production-management/domain/model/production-record.entity.ts
+  class "ProductionRecord" as T013 <<Domain Model>> {
+    -id : number
+    -batchId : number
+    -details : ProductionDetails
+    -recordedAt : Date
+    +constructor(props : { id: number; batchId: number; details: ProductionDetails; recordedAt: Date; })
+    +id : number
+    +id(value : number) : void
+    +batchId : number
+    +details : ProductionDetails
+    +recordedAt : Date
+  }
+  ' production-management/domain/model/production-status.ts
+  class "ProductionStatus" as T014 <<Type alias>> {
+    'REGISTERED' | 'IN_PROGRESS' | 'COMPLETED'
+  }
+  ' production-management/domain/model/raw-material-reception.entity.ts
+  class "RawMaterialReception" as T015 <<Domain Model>> {
+    -id : number
+    -receivedAt : Date
+    -supplierName : string
+    -originDescription : string
+    -quantity : Weight
+    +constructor(props : { id: number; receivedAt: Date; supplierName: string; originDescription: string; quantity: Weight; })
+    +id : number
+    +id(value : number) : void
+    +receivedAt : Date
+    +receivedAt(value : Date) : void
+    +supplierName : string
+    +supplierName(value : string) : void
+    +originDescription : string
+    +originDescription(value : string) : void
+    +quantity : Weight
+    +quantity(value : Weight) : void
   }
 }
 
-package "Infrastructure" #F0E6FA {
-  class ProductionManagementApi <<Angular HTTP Service>> {
-    -#rawMaterialReceptionsEndpoint : RawMaterialReceptionsApiEndpoint
-    -#productionBatchesEndpoint : ProductionBatchesApiEndpoint
-    -#productionRecordsEndpoint : ProductionRecordsApiEndpoint
-    --
-    +getRawMaterialReceptions() : Observable<RawMaterialReception[]>
-    +createRawMaterialReception(reception : RawMaterialReception) : Observable<RawMaterialReception>
-    +getProductionBatches() : Observable<ProductionBatch[]>
-    +createProductionBatch(batch : ProductionBatch) : Observable<ProductionBatch>
-    +getProductionRecords() : Observable<ProductionRecord[]>
-    +createProductionRecord(record : ProductionRecord) : Observable<ProductionRecord>
-    +updateProductionRecord(record : ProductionRecord) : Observable<ProductionRecord>
+package "production-management/infrastructure" as P3 #F0E6FA {
+  ' production-management/infrastructure/production-records-api-endpoint.ts
+  interface "HistoryPeriod" as T026 {
+    +from : string | null
+    +to : string | null
   }
-
-  class RawMaterialReceptionAssembler <<Assembler>> {
-    +toEntityFromResource(resource : RawMaterialReceptionResource) : RawMaterialReception
-    +toResourceFromEntity(entity : RawMaterialReception) : RawMaterialReceptionResource
-  }
-  class ProductionBatchAssembler <<Assembler>> {
+  ' production-management/infrastructure/production-batch-assembler.ts
+  class "ProductionBatchAssembler" as T016 <<Assembler>> {
+    +toEntitiesFromResponse(response : ProductionBatchesResponse) : ProductionBatch[]
     +toEntityFromResource(resource : ProductionBatchResource) : ProductionBatch
     +toResourceFromEntity(entity : ProductionBatch) : ProductionBatchResource
   }
-  class ProductionRecordAssembler <<Assembler>> {
-    +toEntityFromResource(resource : ProductionRecordResource) : ProductionRecord
-    +toResourceFromEntity(entity : ProductionRecord) : ProductionRecordResource
-  }
-
-  interface RawMaterialReceptionResource <<Resource>> {
-    +id : number
-    +receivedAt : string
-    +supplierName : string
-    +originDescription : string
-    +quantityValue : number
-    +quantityUnit : string
-  }
-  interface ProductionBatchResource <<Resource>> {
-    +id : number
+  ' production-management/infrastructure/production-batches.response.ts
+  interface "ProductionBatchResource" as T022 <<HTTP Contract>> {
     +code : string
     +receptionId : number
     +registeredAt : string
   }
-  interface ProductionRecordResource <<Resource>> {
-    +id : number
+  ' production-management/infrastructure/production-batches-api-endpoint.ts
+  class "ProductionBatchesApiEndpoint" as T017 {
+    +constructor(http : HttpClient)
+  }
+  ' production-management/infrastructure/production-batches.response.ts
+  interface "ProductionBatchesResponse" as T027 <<HTTP Contract>> {
+    +productionBatches : ProductionBatchResource[]
+  }
+  ' production-management/infrastructure/production-management-api.ts
+  class "ProductionManagementApi" as T001 <<Angular Service>> {
+    -productionBatchesEndpoint : ProductionBatchesApiEndpoint
+    -productionRecordsEndpoint : ProductionRecordsApiEndpoint
+    -rawMaterialReceptionsEndpoint : RawMaterialReceptionsApiEndpoint
+    +getRawMaterialReceptions() : Observable<RawMaterialReception[]>
+    +createRawMaterialReception(rawMaterialReception : RawMaterialReception) : Observable<RawMaterialReception>
+    +getProductionBatches() : Observable<ProductionBatch[]>
+    +createProductionBatch(productionBatch : ProductionBatch) : Observable<ProductionBatch>
+    +getProductionRecords() : Observable<ProductionRecord[]>
+    +getProductionHistory(period : HistoryPeriod) : Observable<ProductionRecord[]>
+    +createProductionRecord(productionRecord : ProductionRecord) : Observable<ProductionRecord>
+    +updateProductionRecord(productionRecord : ProductionRecord) : Observable<ProductionRecord>
+  }
+  ' production-management/infrastructure/production-record-assembler.ts
+  class "ProductionRecordAssembler" as T018 <<Assembler>> {
+    +toEntitiesFromResponse(response : ProductionRecordsResponse) : ProductionRecord[]
+    +toEntityFromResource(resource : ProductionRecordResource) : ProductionRecord
+    +toResourceFromEntity(entity : ProductionRecord) : ProductionRecordResource
+  }
+  ' production-management/infrastructure/production-records.response.ts
+  interface "ProductionRecordResource" as T023 <<HTTP Contract>> {
     +batchId : number
     +processName : string
     +processedWeightValue : number
-    +processedWeightUnit : string
+    +processedWeightUnit : MeasurementUnit
     +startedAt : string
-    +finishedAt : string?
-    +status : string
+    +finishedAt : string | null
+    +status : ProductionStatus
     +recordedAt : string
   }
+  ' production-management/infrastructure/production-records-api-endpoint.ts
+  class "ProductionRecordsApiEndpoint" as T019 {
+    +constructor(http : HttpClient)
+    +getHistory(period : HistoryPeriod) : Observable<ProductionRecord[]>
+    +update(entity : ProductionRecord, id : number) : Observable<ProductionRecord>
+  }
+  ' production-management/infrastructure/production-records.response.ts
+  interface "ProductionRecordsResponse" as T028 <<HTTP Contract>> {
+    +productionRecords : ProductionRecordResource[]
+  }
+  ' production-management/infrastructure/raw-material-reception-assembler.ts
+  class "RawMaterialReceptionAssembler" as T020 <<Assembler>> {
+    +toEntitiesFromResponse(response : RawMaterialReceptionsResponse) : RawMaterialReception[]
+    +toEntityFromResource(resource : RawMaterialReceptionResource) : RawMaterialReception
+    +toResourceFromEntity(entity : RawMaterialReception) : RawMaterialReceptionResource
+  }
+  ' production-management/infrastructure/raw-material-receptions.response.ts
+  interface "RawMaterialReceptionResource" as T024 <<HTTP Contract>> {
+    +receivedAt : string
+    +supplierName : string
+    +originDescription : string
+    +quantityValue : number
+    +quantityUnit : MeasurementUnit
+  }
+  ' production-management/infrastructure/raw-material-receptions-api-endpoint.ts
+  class "RawMaterialReceptionsApiEndpoint" as T021 {
+    +constructor(http : HttpClient)
+  }
+  ' production-management/infrastructure/raw-material-receptions.response.ts
+  interface "RawMaterialReceptionsResponse" as T029 <<HTTP Contract>> {
+    +rawMaterialReceptions : RawMaterialReceptionResource[]
+  }
 }
 
-package "Shared References" #FFF2CC {
-  class Weight <<Shared Value Object>> {
-    -#value : number
-    -#unit : MeasurementUnit
-  }
-  enum MeasurementUnit <<Enumeration>> {
-    KILOGRAM
-    METRIC_TON
-  }
-  abstract class BaseApi <<Shared Infrastructure>>
-  abstract class BaseApiEndpoint <<Shared Infrastructure>>
-}
-
-ProductionManagementStore o-- "0..*" RawMaterialReception : holds
-ProductionManagementStore o-- "0..*" ProductionBatch : holds
-ProductionManagementStore o-- "0..*" ProductionRecord : holds
-ProductionManagementStore ..> ProductionManagementApi : uses
-
-RawMaterialReception *-- RawMaterialReceptionId
-RawMaterialReception *-- ReceptionDateTime
-RawMaterialReception *-- Supplier
-RawMaterialReception *-- MaterialOrigin
-RawMaterialReception *-- Weight
-ProductionBatch *-- ProductionBatchId
-ProductionBatch *-- BatchCode
-ProductionBatch *-- RawMaterialReceptionId : references by identity
-ProductionBatch *-- BatchRegistrationDateTime
-ProductionRecord *-- ProductionRecordId
-ProductionRecord *-- ProductionBatchId : references by identity
-ProductionRecord *-- ProductionDetails
-ProductionRecord *-- ProductionRecordDateTime
-ProductionDetails *-- ProductionProcessName
-ProductionDetails *-- Weight
-ProductionDetails *-- ProductionPeriod
-ProductionDetails --> ProductionStatus
-Weight --> MeasurementUnit
-
-ProductionManagementApi --|> BaseApi
-ProductionManagementApi *-- BaseApiEndpoint : composes one per resource
-RawMaterialReceptionAssembler ..> RawMaterialReceptionResource : maps
-RawMaterialReceptionAssembler ..> RawMaterialReception : builds
-ProductionBatchAssembler ..> ProductionBatchResource : maps
-ProductionBatchAssembler ..> ProductionBatch : builds
-ProductionRecordAssembler ..> ProductionRecordResource : maps
-ProductionRecordAssembler ..> ProductionRecord : builds
+T000 --> T001
+T000 --> T025
+T000 --> T011
+T000 --> T015
+T000 --> T013
+T001 --> T017
+T001 --> T019
+T001 --> T021
+T002 --> T011
+T002 --> T013
+T003 --> T015
+T003 --> T011
+T003 --> T013
+T004 --> T000
+T005 --> T000
+T005 --> T011
+T006 --> T000
+T006 --> T031
+T006 --> T011
+T006 --> T013
+T006 --> T030
+T007 --> T000
+T007 --> T032
+T008 --> T000
+T008 --> T013
+T008 --> T014
+T009 --> T000
+T010 --> T000
+T010 --> T015
+T012 --> T014
+T013 --> T012
+T023 --> T014
+T027 --> T022
+T028 --> T023
+T029 --> T024
+T030 --> T013
 @enduml

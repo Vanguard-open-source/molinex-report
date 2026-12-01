@@ -1,52 +1,72 @@
-commercialModule = component "Commercial Engagement" "Supporting module for plan information and commercial inquiries." "Spring Boot Module" {
+// Spring Boot modules and component responsibilities.
+beCommercialOverview = component "Commercial Engagement" "Publishes the offer, owns purchase and subscription lifecycles, and confirms Stripe payments." "Java module" {
     tags "Backend Context"
 }
-identityModule = component "Identity and Access Management" "Generic module for authentication, users, roles, permissions and profiles." "Spring Boot Module" {
+
+beIdentityOverview = component "Identity and Access Management" "Issues JWTs and manages users, mills, membership roles and paid owner onboarding." "Java module" {
     tags "Backend Context"
 }
-productionModule = component "Production Management" "Core module for raw material receptions, production batches and production records." "Spring Boot Module" {
+
+beProductionOverview = component "Production Management" "Records raw material intake, batches and production, and publishes production metrics." "Java module" {
     tags "Backend Context"
 }
-qualityModule = component "Quality and Yield Control" "Core module for quality assessments, waste, indicators and deviations." "Spring Boot Module" {
+
+beQualityOverview = component "Quality and Yield Control" "Validates production references and records quality assessments and waste." "Java module" {
     tags "Backend Context"
 }
-maintenanceModule = component "Asset and Maintenance Management" "Core module for machines and preventive and corrective maintenance." "Spring Boot Module" {
+
+beMaintenanceOverview = component "Asset and Maintenance Management" "Maintains the mill machinery catalog and records preventive and corrective work." "Java module" {
     tags "Backend Context"
 }
-intelligenceModule = component "Operational Intelligence" "Core module for readings, anomaly detection and operational alerts." "Spring Boot Module" {
+
+beIntelligenceOverview = component "Operational Intelligence" "Receives operational readings, detects anomalies, generates alerts and can deliver them over HTTP." "Java module" {
     tags "Backend Context"
 }
-reportingModule = component "Reporting and Analytics" "Read-side module for summaries, reports and operational trends." "Spring Boot Module" {
-    tags "Backend Context" "Read Side"
+
+beReportingOverview = component "Reporting and Analytics" "Builds per-mill metric projections and serves summary, detail and trend queries." "Java module" {
+    tags "Backend Context"
 }
-sharedKernel = component "Shared Kernel" "Contains Weight and MeasurementUnit, shared by Production Management and Quality and Yield Control." "Java Value Objects" {
-    tags "Shared Kernel"
+
+beSharedKernelOverview = component "Production-Quality Shared Kernel" "Weight and MeasurementUnit used by Production and Quality." "Java module" {
+    tags "Backend Context"
 }
 
 group "Commercial Engagement" {
     group "Interfaces" {
-        planCatalogInterfaces = component "Plan Catalog REST Interface" "PlanController, plan resources and assemblers expose the available plan catalog and value proposition." "Spring Web MVC" {
+        beCommercialCatalogAndContact = component "Commercial Engagement: Catalog and Contact" "CommercialInquiriesController, SubscriptionPlansController." "Spring Web MVC" {
             tags "Backend Interfaces"
         }
-        commercialInquiryInterfaces = component "Commercial Inquiry REST Interface" "CommercialInquiryController, request resources and assemblers receive visitor contact requests." "Spring Web MVC" {
+        beCommercialPlanPurchases = component "Commercial Engagement: Plan Purchases" "PlanPurchasesController." "Spring Web MVC" {
             tags "Backend Interfaces"
         }
-    }
-    group "Application" {
-        commercialCommandServices = component "Commercial Command Services" "SubmitCommercialInquiryService validates and coordinates commercial inquiry submission." "Java Command Services" {
-            tags "Backend Application Layer"
+        beCommercialSubscriptionsAndAccess = component "Commercial Engagement: Subscriptions and Access" "SubscriptionAccessController, SubscriptionCheckoutsController, SubscriptionsController." "Spring Web MVC" {
+            tags "Backend Interfaces"
         }
-        commercialQueryServices = component "Commercial Query Services" "GetPlanCatalogService and GetValuePropositionService answer public offer queries." "Java Query Services" {
-            tags "Backend Application Layer"
+        beCommercialStripeWebhook = component "Commercial Engagement: Stripe Webhook" "StripeWebhooksController." "Spring Web MVC" {
+            tags "Backend Interfaces"
         }
     }
     group "Domain" {
-        commercialDomain = component "Commercial Model" "CommercialInquiry, Plan and ValueProposition: represent the public offer and the commercial contact workflow." "Java Model" {
+        beCommercialDomain = component "Commercial Engagement: Commercial Engagement Domain" "CommercialInquiry, PlanPurchase, Subscription." "Java model and repository ports" {
             tags "Backend Domain"
         }
     }
+    group "Application" {
+        beCommercialCommands = component "Commercial Engagement: Command Services" "CommercialInquiryCommandServiceImpl, PlanPurchaseCommandServiceImpl, PlanPurchasePaymentNotificationCommandServiceImpl, SubscriptionCancellationCommandServiceImpl, SubscriptionCheckoutCommandServiceImpl, SubscriptionCommandServiceImpl and related declarations." "Spring application services" {
+            tags "Backend Application Layer"
+        }
+        beCommercialQueries = component "Commercial Engagement: Query Services" "PlanPurchaseQueryServiceImpl, SubscriptionAccessQueryServiceImpl, SubscriptionPlanQueryServiceImpl, SubscriptionQueryServiceImpl, PlanPurchaseQueryService, SubscriptionAccessQueryService and related declarations." "Spring application services" {
+            tags "Backend Application Layer"
+        }
+        beCommercialAcl = component "Commercial Engagement: Context Facades and ACL" "CommercialContextFacade, CommercialContextFacadeImpl, PaidPurchaseFacade, PaidPurchaseFacadeImpl, PurchaseCustomerAccess." "Java interfaces and adapters" {
+            tags "Backend Application Layer"
+        }
+    }
     group "Infrastructure" {
-        commercialInfrastructure = component "commercial-engagement/infrastructure" "Spring Data JPA configuration, inquiry and plan repositories, relational mappings and domain-event publication." "Spring Data JPA" {
+        beCommercialPersistence = component "Commercial Engagement: Commercial Engagement Persistence" "CommercialInquiryPersistenceEntity, PaymentCheckoutPersistenceEntity, PaymentEventReceiptPersistenceEntity, PlanPurchasePersistenceEntity, SubscriptionPersistenceEntity. Persists subscriptions and pre-registration purchases." "Spring Data JPA / Hibernate" {
+            tags "Backend Infrastructure"
+        }
+        beCommercialStripe = component "Commercial Engagement: Stripe API Adapter" "VisitorCheckoutGatewayAdapter and StripeSubscriptionPaymentGateway create or retrieve Checkout sessions and payment state." "Java HTTP Client" {
             tags "Backend Infrastructure"
         }
     }
@@ -54,31 +74,34 @@ group "Commercial Engagement" {
 
 group "Identity and Access Management" {
     group "Interfaces" {
-        authenticationInterfaces = component "Authentication REST Interface" "AuthenticationController, credential resources and assemblers expose sign-in and account-registration operations." "Spring Web MVC and Spring Security" {
+        beIdentityAuthenticationAndRegistration = component "Identity and Access Management: Authentication and Registration" "RegistrationsController, TokensController." "Spring Web MVC" {
             tags "Backend Interfaces"
         }
-        userAdministrationInterfaces = component "User Administration REST Interface" "UsersController, role and permission resources and assemblers expose administrative operations." "Spring Web MVC" {
+        beIdentityMillAndMembershipAdministration = component "Identity and Access Management: Mill and Membership Administration" "MembershipsController, MillsController, RolesController, UsersController." "Spring Web MVC" {
             tags "Backend Interfaces"
-        }
-        profileInterfaces = component "Profile REST Interface" "ProfileController, profile resources and assemblers expose the current user's profile operations." "Spring Web MVC" {
-            tags "Backend Interfaces"
-        }
-    }
-    group "Application" {
-        identityCommandServices = component "Identity Command Services" "Coordinates account registration, authentication, role assignment and profile updates." "Java Command Services" {
-            tags "Backend Application Layer"
-        }
-        identityQueryServices = component "Identity Query Services" "Answers user, role, permission and profile queries." "Java Query Services" {
-            tags "Backend Application Layer"
         }
     }
     group "Domain" {
-        identityDomain = component "Identity Model" "User, Profile, Role, Permission and AuthenticatedPrincipal: represent accounts, authorization and published identity." "Java Model" {
+        beIdentityDomain = component "Identity and Access Management: Identity and Access Management Domain" "Mill, User." "Java model and repository ports" {
             tags "Backend Domain"
         }
     }
+    group "Application" {
+        beIdentityCommands = component "Identity and Access Management: Command Services" "AuthenticationCommandServiceImpl, MillCommandServiceImpl, PaidOwnerRegistrationCommandServiceImpl, UserCommandServiceImpl, AuthenticationCommandService, MillCommandService and related declarations." "Spring application services" {
+            tags "Backend Application Layer"
+        }
+        beIdentityQueries = component "Identity and Access Management: Query Services" "MillQueryServiceImpl, RoleQueryServiceImpl, UserQueryServiceImpl, MillQueryService, RoleQueryService, UserQueryService." "Spring application services" {
+            tags "Backend Application Layer"
+        }
+        beIdentityAcl = component "Identity and Access Management: Context Facades and ACL" "CustomerIdentityFacade, CustomerIdentityFacadeImpl, MillDirectoryFacade, RegistrationPurchaseAccess." "Java interfaces and adapters" {
+            tags "Backend Application Layer"
+        }
+    }
     group "Infrastructure" {
-        identityInfrastructure = component "identity-access-management/infrastructure" "Spring Data JPA configuration, repositories, password hashing, token issuing and notification delivery integration." "Spring Data JPA and Spring Security" {
+        beIdentityPersistence = component "Identity and Access Management: Identity and Access Management Persistence" "MillPersistenceEntity, UserPersistenceEntity. Persists users and mills." "Spring Data JPA / Hibernate" {
+            tags "Backend Infrastructure"
+        }
+        beIdentitySecurity = component "Identity and Access Management: JWT and Mill Access" "WebSecurityConfiguration, JWT filtering, memberships, and selected-mill request scope." "Spring Security" {
             tags "Backend Infrastructure"
         }
     }
@@ -86,31 +109,31 @@ group "Identity and Access Management" {
 
 group "Production Management" {
     group "Interfaces" {
-        rawMaterialReceptionInterfaces = component "Raw Material Reception REST Interface" "RawMaterialReceptionsController, resources and assemblers expose reception operations." "Spring Web MVC" {
+        beProductionRESTInterface = component "Production Management: REST Interface" "ProductionBatchesController, ProductionRecordsController, RawMaterialReceptionsController." "Spring Web MVC" {
             tags "Backend Interfaces"
-        }
-        productionBatchInterfaces = component "Production Batch REST Interface" "ProductionBatchesController, resources and assemblers expose batch operations." "Spring Web MVC" {
-            tags "Backend Interfaces"
-        }
-        productionRecordInterfaces = component "Production Record REST Interface" "ProductionRecordsController, resources and assemblers expose production-record operations and history." "Spring Web MVC" {
-            tags "Backend Interfaces"
-        }
-    }
-    group "Application" {
-        productionCommandServices = component "Production Command Services" "Coordinates commands for raw material receptions, production batches and production records." "Java Command Services" {
-            tags "Backend Application Layer"
-        }
-        productionQueryServices = component "Production Query Services" "Answers process, available reception, available batch and production-history queries." "Java Query Services" {
-            tags "Backend Application Layer"
         }
     }
     group "Domain" {
-        productionDomain = component "Production Model" "RawMaterialReception, ProductionBatch and ProductionRecord: model reception, batching and the production process." "Java Model" {
+        beProductionDomain = component "Production Management: Production Management Domain" "ProductionBatch, ProductionRecord, RawMaterialReception." "Java model and repository ports" {
             tags "Backend Domain"
         }
     }
+    group "Application" {
+        beProductionCommands = component "Production Management: Command Services" "ProductionCommandServiceImpl, ProductionRecordCommandServiceImpl, RawMaterialReceptionCommandServiceImpl, ProductionCommandService, ProductionRecordCommandService, RawMaterialReceptionCommandService." "Spring application services" {
+            tags "Backend Application Layer"
+        }
+        beProductionQueries = component "Production Management: Query Services" "ProductionBatchQueryServiceImpl, ProductionRecordQueryServiceImpl, RawMaterialReceptionQueryServiceImpl, ProductionBatchQueryService, ProductionRecordQueryService, RawMaterialReceptionQueryService." "Spring application services" {
+            tags "Backend Application Layer"
+        }
+        beProductionEvents = component "Production Management: Event Processing" "ProductionInformationEventHandler, ProductionMetricsEventHandler." "Spring application services" {
+            tags "Backend Application Layer"
+        }
+        beProductionAcl = component "Production Management: Context Facades and ACL" "ProductionContextFacade, ProductionContextFacadeImpl, ProductionSubscriptionAccess." "Java interfaces and adapters" {
+            tags "Backend Application Layer"
+        }
+    }
     group "Infrastructure" {
-        productionInfrastructure = component "production-management/infrastructure" "Spring Data JPA configuration, reception, batch and record repositories, relational mappings and domain-event publication." "Spring Data JPA" {
+        beProductionPersistence = component "Production Management: Production Management Persistence" "ProductionBatchPersistenceEntity, ProductionRecordPersistenceEntity, RawMaterialReceptionPersistenceEntity. Persists production data." "Spring Data JPA / Hibernate" {
             tags "Backend Infrastructure"
         }
     }
@@ -118,31 +141,31 @@ group "Production Management" {
 
 group "Quality and Yield Control" {
     group "Interfaces" {
-        qualityAssessmentInterfaces = component "Quality Assessment REST Interface" "QualityAssessmentsController, resources and assemblers expose quality-result operations." "Spring Web MVC" {
+        beQualityRESTInterface = component "Quality and Yield Control: REST Interface" "QualityAssessmentsController, RiceCompositionController, WasteRecordsController, YieldIndicatorsController." "Spring Web MVC" {
             tags "Backend Interfaces"
-        }
-        wasteRecordInterfaces = component "Waste Record REST Interface" "WasteRecordsController, resources and assemblers expose waste-recording operations." "Spring Web MVC" {
-            tags "Backend Interfaces"
-        }
-        yieldAnalysisInterfaces = component "Yield Analysis REST Interface" "YieldIndicatorsController and comparison resources expose indicators, comparisons and deviations." "Spring Web MVC" {
-            tags "Backend Interfaces"
-        }
-    }
-    group "Application" {
-        qualityCommandServices = component "Quality Command Services" "Coordinates quality assessment, waste recording and deviation-identification commands." "Java Command Services" {
-            tags "Backend Application Layer"
-        }
-        qualityQueryServices = component "Quality Query Services" "Answers quality-result, yield-indicator and comparison queries." "Java Query Services" {
-            tags "Backend Application Layer"
         }
     }
     group "Domain" {
-        qualityDomain = component "Quality Model" "QualityAssessment, WasteRecord, QualityDeviation, YieldIndicator and RiceComposition: model quality and yield results." "Java Model" {
+        beQualityDomain = component "Quality and Yield Control: Quality and Yield Control Domain" "QualityAssessment, WasteRecord." "Java model and repository ports" {
             tags "Backend Domain"
         }
     }
+    group "Application" {
+        beQualityCommands = component "Quality and Yield Control: Command Services" "QualityAssessmentCommandServiceImpl, WasteRecordCommandServiceImpl, QualityAssessmentCommandService, WasteRecordCommandService." "Spring application services" {
+            tags "Backend Application Layer"
+        }
+        beQualityQueries = component "Quality and Yield Control: Query Services" "QualityAssessmentQueryServiceImpl, RiceCompositionQueryServiceImpl, WasteRecordQueryServiceImpl, YieldIndicatorQueryServiceImpl, QualityAssessmentQueryService, RiceCompositionQueryService and related declarations." "Spring application services" {
+            tags "Backend Application Layer"
+        }
+        beQualityEvents = component "Quality and Yield Control: Event Processing" "QualityMetricsEventHandler." "Spring application services" {
+            tags "Backend Application Layer"
+        }
+        beQualityAcl = component "Quality and Yield Control: Context Facades and ACL" "ExternalProductionService, QualitySubscriptionAccess." "Java interfaces and adapters" {
+            tags "Backend Application Layer"
+        }
+    }
     group "Infrastructure" {
-        qualityInfrastructure = component "quality-yield-control/infrastructure" "Spring Data JPA configuration, quality and waste repositories, relational mappings and domain-event publication." "Spring Data JPA" {
+        beQualityPersistence = component "Quality and Yield Control: Quality and Yield Control Persistence" "QualityAssessmentPersistenceEntity, QualityMeasurementPersistenceEntity, WasteRecordPersistenceEntity. Persists assessments and waste." "Spring Data JPA / Hibernate" {
             tags "Backend Infrastructure"
         }
     }
@@ -150,28 +173,31 @@ group "Quality and Yield Control" {
 
 group "Asset and Maintenance Management" {
     group "Interfaces" {
-        machineInterfaces = component "Machine REST Interface" "MachinesController, machine resources and assemblers expose inventory and status operations." "Spring Web MVC" {
+        beMaintenanceRESTInterface = component "Asset and Maintenance Management: REST Interface" "MachinesController, MaintenanceRecordsController." "Spring Web MVC" {
             tags "Backend Interfaces"
-        }
-        maintenanceRecordInterfaces = component "Maintenance Record REST Interface" "MaintenanceRecordsController, resources and assemblers expose preventive, corrective and history operations." "Spring Web MVC" {
-            tags "Backend Interfaces"
-        }
-    }
-    group "Application" {
-        maintenanceCommandServices = component "Maintenance Command Services" "Coordinates machine registration and preventive or corrective maintenance recording." "Java Command Services" {
-            tags "Backend Application Layer"
-        }
-        maintenanceQueryServices = component "Maintenance Query Services" "Answers machine status, inventory and maintenance-history queries." "Java Query Services" {
-            tags "Backend Application Layer"
         }
     }
     group "Domain" {
-        maintenanceDomain = component "Maintenance Model" "Machine, MaintenanceRecord, TechnicianReference and AnomalyReference: model assets and maintenance work." "Java Model" {
+        beMaintenanceDomain = component "Asset and Maintenance Management: Asset and Maintenance Management Domain" "Machine, MaintenanceRecord." "Java model and repository ports" {
             tags "Backend Domain"
         }
     }
+    group "Application" {
+        beMaintenanceCommands = component "Asset and Maintenance Management: Command Services" "MachineCommandServiceImpl, MaintenanceRecordCommandServiceImpl, MachineCommandService, MaintenanceRecordCommandService." "Spring application services" {
+            tags "Backend Application Layer"
+        }
+        beMaintenanceQueries = component "Asset and Maintenance Management: Query Services" "MachineQueryServiceImpl, MaintenanceRecordQueryServiceImpl, MachineQueryService, MaintenanceRecordQueryService." "Spring application services" {
+            tags "Backend Application Layer"
+        }
+        beMaintenanceEvents = component "Asset and Maintenance Management: Event Processing" "MaintenanceMetricsEventHandler." "Spring application services" {
+            tags "Backend Application Layer"
+        }
+        beMaintenanceAcl = component "Asset and Maintenance Management: Context Facades and ACL" "AssetContextFacade, AssetContextFacadeImpl, AssetSubscriptionAccess." "Java interfaces and adapters" {
+            tags "Backend Application Layer"
+        }
+    }
     group "Infrastructure" {
-        maintenanceInfrastructure = component "asset-maintenance-management/infrastructure" "Spring Data JPA configuration, machine and maintenance repositories, relational mappings and domain-event publication." "Spring Data JPA" {
+        beMaintenancePersistence = component "Asset and Maintenance Management: Asset and Maintenance Management Persistence" "MachinePersistenceEntity, MaintenanceRecordPersistenceEntity. Persists machines and maintenance." "Spring Data JPA / Hibernate" {
             tags "Backend Infrastructure"
         }
     }
@@ -179,28 +205,34 @@ group "Asset and Maintenance Management" {
 
 group "Operational Intelligence" {
     group "Interfaces" {
-        telemetryIngestionInterfaces = component "Telemetry Ingestion Interface" "OperationalReadingsController and ingestion resources receive sensor measurements." "Spring Web MVC Integration Endpoint" {
+        beIntelligenceRESTInterface = component "Operational Intelligence: REST Interface" "AlertsController, AnomaliesController, MaintenanceRecommendationsController, OperationalReadingsController." "Spring Web MVC" {
             tags "Backend Interfaces"
-        }
-        monitoringInterfaces = component "Monitoring REST Interface" "AnomaliesController, AlertsController, resources and assemblers expose monitoring and alert-attention operations." "Spring Web MVC" {
-            tags "Backend Interfaces"
-        }
-    }
-    group "Application" {
-        intelligenceCommandServices = component "Operational Intelligence Command Services" "Coordinates reading registration, anomaly detection, alert generation and alert-attention commands." "Java Command Services" {
-            tags "Backend Application Layer"
-        }
-        intelligenceQueryServices = component "Operational Intelligence Query Services" "Answers reading-history, anomaly, alert and recommendation queries." "Java Query Services" {
-            tags "Backend Application Layer"
         }
     }
     group "Domain" {
-        intelligenceDomain = component "Operational Intelligence Model" "OperationalReading, OperationalAnomaly, Alert, DetectionCriterion and AnomalyDetectionService: model monitoring and alerting." "Java Model" {
+        beIntelligenceDomain = component "Operational Intelligence: Operational Intelligence Domain" "Alert, OperationalAnomaly, OperationalReading." "Java model and repository ports" {
             tags "Backend Domain"
         }
     }
+    group "Application" {
+        beIntelligenceCommands = component "Operational Intelligence: Command Services" "IntelligenceCommandServiceImpl, IntelligenceCommandService." "Spring application services" {
+            tags "Backend Application Layer"
+        }
+        beIntelligenceQueries = component "Operational Intelligence: Query Services" "IntelligenceQueryServiceImpl, IntelligenceQueryService." "Spring application services" {
+            tags "Backend Application Layer"
+        }
+        beIntelligenceEvents = component "Operational Intelligence: Event Processing" "IntelligenceMetricsEventHandler, OperationalAlertNotificationHandler, OperationalIntelligencePolicies." "Spring application services" {
+            tags "Backend Application Layer"
+        }
+        beIntelligenceAcl = component "Operational Intelligence: Context Facades and ACL" "ExternalAssetService, IntelligenceSubscriptionAccess." "Java interfaces and adapters" {
+            tags "Backend Application Layer"
+        }
+    }
     group "Infrastructure" {
-        intelligenceInfrastructure = component "operational-intelligence/infrastructure" "Spring Data JPA configuration, telemetry integration, repositories, notification delivery, relational mappings and event publication." "Spring Data JPA and External Integrations" {
+        beIntelligencePersistence = component "Operational Intelligence: Operational Intelligence Persistence" "AlertPersistenceEntity, OperationalAnomalyPersistenceEntity, OperationalReadingPersistenceEntity. Persists readings, anomalies and alerts." "Spring Data JPA / Hibernate" {
+            tags "Backend Infrastructure"
+        }
+        beIntelligenceNotifications = component "Operational Intelligence: HTTP Notification Adapter" "NotificationDeliveryAdapter sends configured alert notifications." "Spring HTTP Client" {
             tags "Backend Infrastructure"
         }
     }
@@ -208,34 +240,37 @@ group "Operational Intelligence" {
 
 group "Reporting and Analytics" {
     group "Interfaces" {
-        reportingInterfaces = component "Reporting REST Interface" "ReportsController, summary, report and trend resources and assemblers expose read-only queries." "Spring Web MVC" {
+        beReportingRESTInterface = component "Reporting and Analytics: REST Interface" "ReportingController." "Spring Web MVC" {
             tags "Backend Interfaces"
         }
     }
-    group "Application" {
-        reportingQueryServices = component "Reporting Query Services" "Answers operational summary, production report, maintenance report and trend queries." "Java Query Services" {
-            tags "Backend Application Layer" "Read Side"
-        }
-        reportingProjectionHandlers = component "Reporting Projection Handlers" "Consumes published operational events and updates reporting projections." "Java Event Handlers" {
-            tags "Backend Application Layer" "Read Side"
+    group "Domain" {
+        beReportingDomain = component "Reporting and Analytics: Reporting and Analytics Domain" "MetricProjection." "Java model and repository ports" {
+            tags "Backend Domain"
         }
     }
-    group "Domain" {
-        reportingDomain = component "Reporting Model" "OperationalSummary, ReportRow, ReportDimension, MetricValue, DateRange and TrendPoint: define read-only projections." "Java Read Models" {
-            tags "Backend Domain" "Read Side"
+    group "Application" {
+        beReportingQueries = component "Reporting and Analytics: Query Services" "ReportingQueryServiceImpl, ReportingQueryService." "Spring application services" {
+            tags "Backend Application Layer"
+        }
+        beReportingEvents = component "Reporting and Analytics: Event Processing" "ReportingDomainEventSubscriber." "Spring application services" {
+            tags "Backend Application Layer"
+        }
+        beReportingAcl = component "Reporting and Analytics: Context Facades and ACL" "ReportingSubscriptionAccess." "Java interfaces and adapters" {
+            tags "Backend Application Layer"
         }
     }
     group "Infrastructure" {
-        reportingInfrastructure = component "reporting-analytics/infrastructure" "Spring Data JPA configuration, projection repositories and denormalized relational mappings." "Spring Data JPA" {
-            tags "Backend Infrastructure" "Read Side"
+        beReportingPersistence = component "Reporting and Analytics: Reporting and Analytics Persistence" "MetricProjectionPersistenceEntity. Persists metric projections." "Spring Data JPA / Hibernate" {
+            tags "Backend Infrastructure"
         }
     }
 }
 
-group "Shared Kernel" {
+group "Production-Quality Shared Kernel" {
     group "Domain" {
-        sharedKernelDomain = component "Shared Kernel Model" "Weight and MeasurementUnit: value objects shared by Production Management and Quality and Yield Control." "Java Value Objects" {
-            tags "Backend Domain" "Shared Kernel"
+        beSharedKernelValues = component "Production-Quality Value Types" "MeasurementUnit, Weight." "Java value objects" {
+            tags "Backend Domain"
         }
     }
 }

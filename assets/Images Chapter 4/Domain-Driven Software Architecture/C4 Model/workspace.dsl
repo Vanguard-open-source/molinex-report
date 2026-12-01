@@ -1,4 +1,4 @@
-workspace "Molinex Platform" "C4 model for the Molinex rice mill operational management platform." {
+workspace "Molinex Platform" "C4 model of the current local Molinex implementation." {
 
     !identifiers hierarchical
     !impliedRelationships false
@@ -8,38 +8,34 @@ workspace "Molinex Platform" "C4 model for the Molinex rice mill operational man
             "structurizr.groupSeparator" "/"
         }
 
-        visitor = person "Visitor" "Explores the value proposition, capabilities and plans offered by Molinex."
-        administrator = person "Administrator" "Manages users and supervises production, quality, maintenance and operational indicators."
-        maintenanceTechnician = person "Maintenance Technician" "Registers machines and maintenance work, and reviews anomalies and alerts."
-        productionOperator = person "Production Operator" "Records raw material, batches, production, quality and waste information."
+        visitor = person "Visitor / Buyer" "Compares plans, requests contact or pays before registering an owner account."
+        administrator = person "Mill Administrator" "Manages the selected mill, memberships, subscriptions and operations."
+        maintenanceTechnician = person "Maintenance Technician" "Maintains machinery and follows operational readings, anomalies and alerts."
+        productionOperator = person "Production Operator" "Records production, quality and waste for the selected mill."
 
-        sensorGateway = softwareSystem "Rice Mill Sensor Gateway" "Collects rice mill telemetry and sends operational readings to Molinex." {
+        sensorClient = softwareSystem "Sensor Client" "Sends operational measurements through the authenticated API; the local tools provide a demonstration client." {
             tags "External System"
         }
-        notificationService = softwareSystem "Notification Delivery Service" "Delivers account and critical operational alert notifications." {
+        notificationService = softwareSystem "HTTP Alert Receiver" "Receives operational alerts when the adapter is configured; the local demo includes a test receiver." {
+            tags "External System"
+        }
+        stripe = softwareSystem "Stripe" "External payment service; the local walkthrough uses sandbox Checkout and signed webhooks." {
             tags "External System"
         }
 
-        molinex = softwareSystem "Molinex Platform" "Centralizes rice mill production, quality, maintenance and operational intelligence information." {
-            landingPage = container "Landing Page" "Presents the Molinex value proposition, capabilities, benefits, plans and contact options." "HTML, CSS and JavaScript" {
+        molinex = softwareSystem "Molinex Platform" "Manages rice-mill operations, plans, paid onboarding and operational reporting." {
+            landingPage = container "Public Landing" "Serves product information, renders live plans and submits commercial inquiries." "HTML, CSS, JavaScript; local Python HTTP server" {
                 tags "Landing Page"
             }
-
-            webHost = container "Web Application" "Hosts and delivers the Molinex Single-Page Application to its users." "Azure Static Web Apps" {
-                tags "Web Application"
-            }
-
-            webApplication = container "Single-Page Application" "Provides role-based operational management and analytics through a responsive browser experience." "Angular 22, TypeScript, Angular Signals and Angular Material" {
+            webApplication = container "Web Application" "Browser-based user interface for purchase, identity, mill operations and reports; served locally by Angular CLI." "Angular 22, TypeScript, Angular Signals and Angular Material" {
                 tags "SPA"
                 !include frontend-components.dsl
             }
-
-            apiApplication = container "RESTful API" "Implements the Molinex business capabilities as a modular monolith with isolated domain models." "Java, Spring Boot and Spring Data JPA" {
+            apiApplication = container "REST API" "Modular monolith with mill-scoped operations, Spring events and payment integration." "Java 27, Spring Boot and Spring Data JPA" {
                 tags "Backend Application"
                 !include backend-components.dsl
             }
-
-            database = container "Relational Database" "Stores operational information while preserving logical ownership by backend module." "MySQL" {
+            database = container "Relational Database" "Stores users, mills, membership, billing, operations and projections in context-owned tables." "MySQL" {
                 tags "Database"
             }
         }
@@ -133,6 +129,10 @@ workspace "Molinex Platform" "C4 model for the Molinex rice mill operational man
             }
             element "Backend Infrastructure" {
                 background #E4D5F7
+            }
+            element "ACL" {
+                background #FFE4B5
+                stroke #A66D29
             }
             element "External System" {
                 background #8C96A0

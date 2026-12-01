@@ -1,0 +1,41 @@
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.971 s -- in com.molinex.platform.assets.CorrectiveMaintenanceScenarioTests
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.017 s -- in com.molinex.platform.assets.MachineRegistrationScenarioTests
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.070 s -- in com.molinex.platform.assets.MachineStatusScenarioTests
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.021 s -- in com.molinex.platform.assets.MaintenanceHistoryScenarioTests
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.626 s -- in com.molinex.platform.assets.MaintenanceHttpScenarioTests
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.015 s -- in com.molinex.platform.assets.PreventiveMaintenanceScenarioTests
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 18.30 s -- in com.molinex.platform.commercial.CommercialInquiryIntegrationTests
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.918 s -- in com.molinex.platform.commercial.infrastructure.integration.stripe.StripePaymentGatewayTests
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.020 s -- in com.molinex.platform.commercial.infrastructure.integration.stripe.StripeWebhookVerifierTests
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.087 s -- in com.molinex.platform.commercial.InquiryScenarioTests
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 7.116 s -- in com.molinex.platform.commercial.PlanCatalogIntegrationTests
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.131 s -- in com.molinex.platform.commercial.PurchaseBeforeRegistrationIntegrationTests
+[INFO] Tests run: 17, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.025 s -- in com.molinex.platform.commercial.StripeCheckoutIntegrationTests
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.250 s -- in com.molinex.platform.commercial.SubscriptionAccessIntegrationTests
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.014 s -- in com.molinex.platform.commercial.SubscriptionDomainTests
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.112 s -- in com.molinex.platform.commercial.SubscriptionIntegrationTests
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.177 s -- in com.molinex.platform.iam.AuthenticationIntegrationTests
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.778 s -- in com.molinex.platform.iam.HttpSecurityIntegrationTests
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.712 s -- in com.molinex.platform.iam.MillOnboardingIsolationIntegrationTests
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.767 s -- in com.molinex.platform.iam.OperationalAuthorizationIntegrationTests
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.003 s -- in com.molinex.platform.iam.UserManagementIntegrationTests
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in com.molinex.platform.intelligence.IntelligenceDomainTests
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.770 s -- in com.molinex.platform.production.application.internal.commandservices.BatchScenarioTests
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.247 s -- in com.molinex.platform.production.interfaces.rest.ProductionRailwayControllerTests
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.732 s -- in com.molinex.platform.production.ProductionBatchIntegrationTests
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.527 s -- in com.molinex.platform.production.ProductionDomainEventsIntegrationTests
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.229 s -- in com.molinex.platform.production.ProductionPersistenceAuditingIntegrationTests
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.037 s -- in com.molinex.platform.production.ProductionRecordsIntegrationTests
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.710 s -- in com.molinex.platform.production.RawMaterialReceptionIntegrationTests
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.822 s -- in com.molinex.platform.quality.QualityIntegrationTests
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.533 s -- in com.molinex.platform.shared.ApiContractIntegrationTests
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.193 s -- in com.molinex.platform.shared.CompletedContextsIntegrationTests
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.552 s -- in com.molinex.platform.shared.DomainValidationI18nIntegrationTests
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.413 s -- in com.molinex.platform.shared.GuideStyleI18nTests
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.175 s -- in com.molinex.platform.shared.MillPersistenceIsolationIntegrationTests
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.083 s -- in com.molinex.platform.shared.ModularArchitectureTests
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.006 s -- in com.molinex.platform.shared.ResultRailwayTests
+[INFO] Tests run: 224, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+[INFO] Total time:  03:30 min
+[INFO] Finished at: 2026-11-29T14:22:46-05:00

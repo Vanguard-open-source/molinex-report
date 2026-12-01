@@ -6,230 +6,465 @@ hide empty members
 skinparam classAttributeIconSize 0
 skinparam shadowing false
 skinparam packageStyle rectangle
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam nodesep 28
+' Selected declarations from the current source; method bodies and framework wiring are omitted.
 
-package "interfaces.rest" #DCEEF8 {
-  class CommercialInquiriesController <<REST Controller>> {
-    -#commandService : CommercialCommandService
-    -#queryService : CommercialQueryService
-    +submit(resource : SubmitCommercialInquiryResource) : ResponseEntity
-    +getById(id : Long) : ResponseEntity
-    +getAll(status : String) : ResponseEntity
+package "commercial.interfaces" as P0 #DCEEF8 {
+  ' com/molinex/platform/commercial/interfaces/acl/CommercialContextFacade.java
+  interface "CommercialContextFacade" as T032 <<ACL>> {
+    +hasActiveFeature(featureCode : String) : boolean
   }
-  class CommercialContentController <<REST Controller>> {
-    -#queryService : CommercialQueryService
-    +getPlans() : ResponseEntity
-    +getValueProposition() : ResponseEntity
+  ' com/molinex/platform/commercial/interfaces/acl/PaidPurchaseFacade.java
+  interface "PaidPurchaseFacade" as T033 <<ACL>> {
+    +lockPaidPurchase(id : UUID, token : String, email : String) : Result<PurchaseRegistrationReservation,ApplicationError>
+    +reserveRegistration(id : UUID, userId : long, millId : long) : void
+    +attachPaidPurchase(id : UUID, userId : long, millId : long) : void
   }
-  record SubmitCommercialInquiryResource <<Request Resource>> {
-    +fullName : String
-    +email : String
-    +phone : String
-    +companyName : String
-    +message : String
+  ' com/molinex/platform/commercial/interfaces/rest/CommercialInquiriesController.java
+  class "CommercialInquiriesController" as T034 <<REST Controller>> {
+    -commands : CommercialInquiryCommandService
+    +create(resource : SubmitCommercialInquiryResource, acceptLanguage : String) : ResponseEntity<?>
   }
-  record CommercialInquiryResource <<Response Resource>> {
-    +id : Long
-    +fullName : String
-    +email : String
-    +status : String
-    +submittedAt : Instant
+  ' com/molinex/platform/commercial/interfaces/rest/PlanPurchasesController.java
+  class "PlanPurchasesController" as T035 <<REST Controller>> {
+    -commands : PlanPurchaseCommandService
+    -queries : PlanPurchaseQueryService
+    +start(resource : StartPlanPurchaseResource, token : String, language : String) : ResponseEntity<?>
+    +get(id : UUID, token : String, language : String) : ResponseEntity<?>
+    +cancel(id : UUID, token : String, language : String) : ResponseEntity<?>
+    +checkout(id : UUID, token : String, language : String) : ResponseEntity<?>
   }
-  record PlanSummaryResource <<Response Resource>> {
-    +code : String
-    +name : String
-    +priceLabel : String
-    +features : List<String>
+  ' com/molinex/platform/commercial/interfaces/rest/StripeWebhooksController.java
+  class "StripeWebhooksController" as T036 <<REST Controller>> {
+    -verifier : PaymentNotificationVerifier
+    -payments : PaymentNotificationCommandService
+    +receive(body : byte[], signature : String, language : String) : ResponseEntity<?>
   }
-  class CommercialResourceAssembler <<Assembler>> {
-    +toCommand(resource : SubmitCommercialInquiryResource) : SubmitCommercialInquiryCommand
-    +toResource(inquiry : CommercialInquiry) : CommercialInquiryResource
-    +toResource(plan : PlanSummary) : PlanSummaryResource
+  ' com/molinex/platform/commercial/interfaces/rest/SubscriptionAccessController.java
+  class "SubscriptionAccessController" as T037 <<REST Controller>> {
+    -queries : SubscriptionAccessQueryService
+    +get(acceptLanguage : String) : SubscriptionAccessResource
+  }
+  ' com/molinex/platform/commercial/interfaces/rest/SubscriptionCheckoutsController.java
+  class "SubscriptionCheckoutsController" as T038 <<REST Controller>> {
+    -commands : SubscriptionCheckoutCommandService
+    +create(id : Long, body : RequestCheckoutResource, language : String) : ResponseEntity<?>
+  }
+  ' com/molinex/platform/commercial/interfaces/rest/SubscriptionPlansController.java
+  class "SubscriptionPlansController" as T039 <<REST Controller>> {
+    -queries : SubscriptionPlanQueryService
+    +getAll(acceptLanguage : String) : ResponseEntity<?>
+    +getByCode(code : String, acceptLanguage : String) : ResponseEntity<?>
+  }
+  ' com/molinex/platform/commercial/interfaces/rest/SubscriptionsController.java
+  class "SubscriptionsController" as T040 <<REST Controller>> {
+    -commands : SubscriptionCommandService
+    -queries : SubscriptionQueryService
+    -cancellations : SubscriptionCancellationCommandService
+    +create(resource : RequestSubscriptionResource, acceptLanguage : String) : ResponseEntity<?>
+    +getAll(acceptLanguage : String) : ResponseEntity<?>
+    +current(acceptLanguage : String) : ResponseEntity<?>
+    +getById(id : Long, acceptLanguage : String) : ResponseEntity<?>
+    +cancel(id : Long, acceptLanguage : String) : ResponseEntity<?>
+    +scheduleCancellation(id : Long, resource : ScheduleSubscriptionCancellationResource, acceptLanguage : String) : ResponseEntity<?>
   }
 }
 
-package "application" #EAF3F8 {
-  interface CommercialCommandService <<Application Port>> {
-    +handle(command : SubmitCommercialInquiryCommand) : Result<CommercialInquiryId, ApplicationError>
-    +handle(command : ChangeInquiryStatusCommand) : Result<CommercialInquiryId, ApplicationError>
+package "commercial.application" as P1 #EAF3F8 {
+  ' com/molinex/platform/commercial/application/acl/CommercialContextFacadeImpl.java
+  class "CommercialContextFacadeImpl" as T000 <<ACL>> {
+    -queries : SubscriptionAccessQueryService
+    +hasActiveFeature(featureCode : String) : boolean
   }
-  interface CommercialQueryService <<Application Port>> {
-    +handle(query : GetCommercialInquiryByIdQuery) : Optional<CommercialInquiry>
-    +handle(query : GetCommercialInquiriesQuery) : List<CommercialInquiry>
-    +handle(query : GetPlanCatalogQuery) : List<PlanSummary>
-    +handle(query : GetValuePropositionQuery) : ValueProposition
+  ' com/molinex/platform/commercial/application/acl/PaidPurchaseFacadeImpl.java
+  class "PaidPurchaseFacadeImpl" as T001 <<ACL>> {
+    -purchases : PlanPurchaseRepository
+    -gateway : VisitorCheckoutGateway
+    -subscriptions : SubscriptionRepository
+    -checkouts : PaymentCheckoutStore
+    -scope : MillScope
+    -confirmed : ConfirmedSubscriptionPaymentService
+    -transactions : org.springframework.transaction.support.TransactionTemplate
+    +lockPaidPurchase(id : UUID, token : String, email : String) : Result<PurchaseRegistrationReservation,ApplicationError>
+    +reserveRegistration(id : UUID, userId : long, millId : long) : void
+    +attachPaidPurchase(id : UUID, userId : long, millId : long) : void
   }
-  class CommercialCommandServiceImpl <<Application Service>> {
-    -#repository : CommercialInquiryRepository
-    -#eventPublisher : DomainEventPublisher
+  ' com/molinex/platform/commercial/application/commandservices/CommercialInquiryCommandService.java
+  interface "CommercialInquiryCommandService" as T046 <<Application Service>> {
+    +handle(command : SubmitCommercialInquiryCommand) : Result<CommercialInquiry,ApplicationError>
   }
-  class CommercialQueryServiceImpl <<Application Service>> {
-    -#repository : CommercialInquiryRepository
-    -#contentPort : CommercialContentPort
+  ' com/molinex/platform/commercial/application/commandservices/PaymentNotificationCommandService.java
+  interface "PaymentNotificationCommandService" as T002 <<Application Service>> {
+    +handle(notification : VerifiedPaymentNotification) : void
   }
-  record SubmitCommercialInquiryCommand <<Command>> {
-    +fullName : String
-    +email : String
-    +phone : String
-    +companyName : String
-    +message : String
+  ' com/molinex/platform/commercial/application/commandservices/PlanPurchaseCommandService.java
+  interface "PlanPurchaseCommandService" as T003 <<Application Service>> {
+    +handle(command : StartPlanPurchaseCommand) : Result<PlanPurchase,ApplicationError>
+    +handle(command : CreatePlanPurchaseCheckoutCommand) : Result<HostedCheckout,ApplicationError>
+    +handle(command : CancelPlanPurchaseCommand) : Result<PlanPurchase,ApplicationError>
   }
-  record ChangeInquiryStatusCommand <<Command>> {
-    +inquiryId : Long
-    +status : String
+  ' com/molinex/platform/commercial/application/commandservices/PlanPurchasePaymentNotificationCommandService.java
+  interface "PlanPurchasePaymentNotificationCommandService" as T004 <<Application Service>> {
+    +handle(notification : VerifiedPaymentNotification) : boolean
   }
-  record GetCommercialInquiryByIdQuery <<Query>> {
-    +inquiryId : Long
+  ' com/molinex/platform/commercial/application/commandservices/SubscriptionCancellationCommandService.java
+  interface "SubscriptionCancellationCommandService" as T047 <<Application Service>> {
+    +handle(command : ScheduleSubscriptionCancellationCommand) : Result<SubscriptionId,ApplicationError>
   }
-  record GetCommercialInquiriesQuery <<Query>> {
-    +status : String
+  ' com/molinex/platform/commercial/application/commandservices/SubscriptionCheckoutCommandService.java
+  interface "SubscriptionCheckoutCommandService" as T048 <<Application Service>> {
+    +handle(command : CreateSubscriptionCheckoutCommand) : Result<HostedCheckout,ApplicationError>
   }
-  record GetPlanCatalogQuery <<Query>>
-  record GetValuePropositionQuery <<Query>>
+  ' com/molinex/platform/commercial/application/commandservices/SubscriptionCommandService.java
+  interface "SubscriptionCommandService" as T049 <<Application Service>> {
+    +handle(command : RequestSubscriptionCommand) : Result<SubscriptionId,ApplicationError>
+    +handle(command : CancelPendingSubscriptionCommand) : Result<SubscriptionId,ApplicationError>
+  }
+  ' com/molinex/platform/commercial/application/internal/commandservices/ConfirmedSubscriptionPaymentService.java
+  class "ConfirmedSubscriptionPaymentService" as T005 {
+    +apply(subscription : Subscription, payment : PaymentSnapshot, at : Instant) : void
+  }
+  ' com/molinex/platform/commercial/application/internal/commandservices/PaymentWebhookApplicationService.java
+  class "PaymentWebhookApplicationService" as T006 {
+    -visitorPurchases : com.molinex.platform.commercial.application.commandservices.PlanPurchasePaymentNotificationCommandService
+    -checkouts : PaymentCheckoutStore
+    -subscriptions : SubscriptionRepository
+    -gateway : SubscriptionPaymentGateway
+    -scope : MillScope
+    -transactions : TransactionTemplate
+    -confirmedPayments : ConfirmedSubscriptionPaymentService
+    +handle(notification : VerifiedPaymentNotification) : void
+  }
+  ' com/molinex/platform/commercial/application/internal/commandservices/PlanPurchaseCommandServiceImpl.java
+  class "PlanPurchaseCommandServiceImpl" as T007 <<Application Service>> {
+    -purchases : PlanPurchaseRepository
+    -plans : SubscriptionPlanRepository
+    -gateway : VisitorCheckoutGateway
+    -customers : PurchaseCustomerAccess
+    -transactions : TransactionTemplate
+    +handle(c : StartPlanPurchaseCommand) : Result<PlanPurchase,ApplicationError>
+    +handle(q : CreatePlanPurchaseCheckoutCommand) : Result<HostedCheckout,ApplicationError>
+    +handle(q : CancelPlanPurchaseCommand) : Result<PlanPurchase,ApplicationError>
+  }
+  ' com/molinex/platform/commercial/application/internal/commandservices/PlanPurchasePaymentNotificationCommandServiceImpl.java
+  class "PlanPurchasePaymentNotificationCommandServiceImpl" as T008 <<Application Service>> {
+    -purchases : PlanPurchaseRepository
+    -gateway : VisitorCheckoutGateway
+    -transactions : TransactionTemplate
+    +handle(n : VerifiedPaymentNotification) : boolean
+  }
+  ' com/molinex/platform/commercial/application/internal/outboundservices/payments/PaymentCheckout.java
+  class "PaymentCheckout" as T009 <<record>> {
+    +key : UUID
+    +millId : long
+    +subscriptionId : long
+    +createdAt : Instant
+    +sessionId : String
+    +url : String
+    +expiresAt : Instant
+    +{static} forPurchase(p : com.molinex.platform.commercial.domain.model.aggregates.PlanPurchase) : PaymentCheckout
+    +{static} intent(millId : long, subscriptionId : long) : PaymentCheckout
+    +linked(session : HostedCheckout) : PaymentCheckout
+  }
+  ' com/molinex/platform/commercial/application/internal/queryservices/PlanPurchaseQueryServiceImpl.java
+  class "PlanPurchaseQueryServiceImpl" as T010 <<Application Service>> {
+    -purchases : PlanPurchaseRepository
+    +handle(q : GetPlanPurchaseQuery) : Optional<PlanPurchase>
+  }
+  ' com/molinex/platform/commercial/application/internal/queryservices/SubscriptionAccessQueryServiceImpl.java
+  class "SubscriptionAccessQueryServiceImpl" as T011 <<Application Service>> {
+    -subscriptions : SubscriptionRepository
+    +handle(query : CheckSubscriptionFeatureQuery) : boolean
+    +handle(query : GetSubscriptionAccessQuery) : Set<PlanFeature>
+  }
+  ' com/molinex/platform/commercial/application/queryservices/PlanPurchaseQueryService.java
+  interface "PlanPurchaseQueryService" as T012 <<Application Service>> {
+    +handle(query : GetPlanPurchaseQuery) : Optional<PlanPurchase>
+  }
+  ' com/molinex/platform/commercial/application/queryservices/SubscriptionAccessQueryService.java
+  interface "SubscriptionAccessQueryService" as T013 <<Application Service>> {
+    +handle(query : CheckSubscriptionFeatureQuery) : boolean
+    +handle(query : GetSubscriptionAccessQuery) : Set<PlanFeature>
+  }
+  ' com/molinex/platform/commercial/application/queryservices/SubscriptionPlanQueryService.java
+  interface "SubscriptionPlanQueryService" as T050 <<Application Service>> {
+    +handle(query : GetPlanCatalogQuery) : List<SubscriptionPlan>
+    +handle(query : GetSubscriptionPlanByCodeQuery) : Optional<SubscriptionPlan>
+  }
+  ' com/molinex/platform/commercial/application/queryservices/SubscriptionQueryService.java
+  interface "SubscriptionQueryService" as T051 <<Application Service>> {
+    +handle(query : GetSubscriptionsQuery) : List<Subscription>
+    +handle(query : GetCurrentSubscriptionQuery) : Optional<Subscription>
+    +handle(query : GetSubscriptionByIdQuery) : Optional<Subscription>
+  }
 }
 
-package "domain" #E8F4D4 {
-  class CommercialInquiry <<Aggregate Root>> {
-    -#id : CommercialInquiryId
-    -#contact : ContactInformation
-    -#message : InquiryMessage
-    -#status : InquiryStatus
-    -#submittedAt : SubmissionDateTime
-    +{static} submit(contact, message, submittedAt) : CommercialInquiry
-    +markAsContacted() : void
-    +close() : void
+package "commercial.domain" as P2 #E8F4D4 {
+  ' com/molinex/platform/commercial/domain/model/aggregates/CommercialInquiry.java
+  class "CommercialInquiry" as T041 <<Aggregate Root>> {
+    -id : CommercialInquiryId
+    -contact : ContactInformation
+    -message : InquiryMessage
+    -submittedAt : Instant
+    +assignId(id : CommercialInquiryId) : void
+    +onCreated() : void
+    +CommercialInquiry(id : CommercialInquiryId, contact : ContactInformation, message : InquiryMessage, submittedAt : Instant)
   }
-  record CommercialInquiryId <<Value Object>> {
-    +value : Long
+  ' com/molinex/platform/commercial/domain/model/aggregates/PlanPurchase.java
+  class "PlanPurchase" as T014 <<Aggregate Root>> {
+    -id : UUID
+    -email : String
+    -tokenHash : String
+    -contract : PlanContract
+    -createdAt : Instant
+    -state : PurchaseState
+    -sessionId : String
+    -checkoutUrl : String
+    -expiresAt : Instant
+    -millId : Long
+    -userId : Long
+    +link(id : String, url : String, expires : Instant) : void
+    +confirmPaid() : void
+    +expire() : void
+    +reserveRegistration(user : long, mill : long) : void
+    +claim(user : long, mill : long) : void
   }
-  record ContactInformation <<Value Object>> {
-    +fullName : FullName
-    +email : EmailAddress
-    +phone : PhoneNumber
-    +companyName : CompanyName
+  ' com/molinex/platform/commercial/domain/model/aggregates/Subscription.java
+  class "Subscription" as T015 <<Aggregate Root>> {
+    -id : SubscriptionId
+    -millId : SubscribedMillId
+    -contract : PlanContract
+    -requestedAt : Instant
+    -status : SubscriptionStatus
+    -externalReference : ExternalSubscriptionReference
+    -currentPeriod : SubscriptionPeriod
+    -activatedAt : Instant
+    -endedAt : Instant
+    -cancellationEffectiveAt : Instant
+    +{static} request(millId : SubscribedMillId, contract : PlanContract, requestedAt : Instant) : Subscription
+    +assignId(id : SubscriptionId) : void
+    +onCreated() : void
+    +activate(reference : ExternalSubscriptionReference, period : SubscriptionPeriod, confirmedAt : Instant) : void
+    +markPastDue(occurredAt : Instant) : void
+    +cancelPending(occurredAt : Instant) : void
+    +endConfirmed(terminalStatus : SubscriptionStatus, occurredAt : Instant) : void
+    +grantsAccessAt(at : Instant) : boolean
+    +grantsFeatureAt(feature : PlanFeature, at : Instant) : boolean
+    +isCancellationScheduled() : boolean
+    +confirmCancellationSchedule(effectiveAt : Instant, confirmedAt : Instant) : void
   }
-  record FullName <<Value Object>> {
+  ' com/molinex/platform/commercial/domain/model/commands/CancelPlanPurchaseCommand.java
+  class "CancelPlanPurchaseCommand" as T016 <<record / Command>> {
+    +id : UUID
+    +token : String
+  }
+  ' com/molinex/platform/commercial/domain/model/commands/CreatePlanPurchaseCheckoutCommand.java
+  class "CreatePlanPurchaseCheckoutCommand" as T017 <<record / Command>> {
+    +id : UUID
+    +token : String
+  }
+  ' com/molinex/platform/commercial/domain/model/commands/StartPlanPurchaseCommand.java
+  class "StartPlanPurchaseCommand" as T018 <<record / Command>> {
+    +id : UUID
+    +email : String
+    +planCode : PlanCode
+    +token : String
+  }
+  ' com/molinex/platform/commercial/domain/model/entities/SubscriptionPlan.java
+  class "SubscriptionPlan" as T019 {
+    -code : PlanCode
+    -price : PlanPrice
+    -features : Set<PlanFeature>
+    +code() : PlanCode
+    +price() : Optional<PlanPrice>
+    +features() : Set<PlanFeature>
+    +SubscriptionPlan(code : PlanCode, price : PlanPrice, features : Set<PlanFeature>)
+  }
+  ' com/molinex/platform/commercial/domain/model/events/PlanPurchasePaid.java
+  class "PlanPurchasePaid" as T020 <<record / Domain Event>> {
+    +purchaseId : java.util.UUID
+    +confirmedAt : java.time.Instant
+  }
+  ' com/molinex/platform/commercial/domain/model/events/PlanPurchaseRegistered.java
+  class "PlanPurchaseRegistered" as T021 <<record / Domain Event>> {
+    +purchaseId : java.util.UUID
+    +userId : long
+    +millId : long
+  }
+  ' com/molinex/platform/commercial/domain/model/events/SubscriptionCancellationChanged.java
+  class "SubscriptionCancellationChanged" as T022 <<record / Domain Event>> {
+    +subscriptionId : Long
+    +millId : Long
+    +effectiveAt : Instant
+    +occurredAt : Instant
+  }
+  ' com/molinex/platform/commercial/domain/model/events/SubscriptionRequested.java
+  class "SubscriptionRequested" as T023 <<record / Domain Event>> {
+    +subscriptionId : Long
+    +millId : Long
+    +planCode : PlanCode
+    +requestedAt : Instant
+  }
+  ' com/molinex/platform/commercial/domain/model/events/SubscriptionStatusChanged.java
+  class "SubscriptionStatusChanged" as T024 <<record / Domain Event>> {
+    +subscriptionId : Long
+    +millId : Long
+    +status : SubscriptionStatus
+    +occurredAt : Instant
+  }
+  ' com/molinex/platform/commercial/domain/model/valueobjects/PurchaseRecoveryToken.java
+  class "PurchaseRecoveryToken" as T025 <<record / Value Object>> {
     +value : String
+    +{static} isValid(value : String) : boolean
+    +fingerprint() : String
+    +matchesHash(hash : String) : boolean
   }
-  record EmailAddress <<Value Object>> {
-    +value : String
-    +isValid() : boolean
+  ' com/molinex/platform/commercial/domain/model/valueobjects/PurchaseState.java
+  enum "PurchaseState" as T026 <<Value Object>> {
+    PENDING_PAYMENT
+    PAID
+    REGISTERED
+    EXPIRED
   }
-  record PhoneNumber <<Value Object>> {
-    +value : String
-    +isValid() : boolean
+  ' com/molinex/platform/commercial/domain/model/valueobjects/SubscriptionStatus.java
+  enum "SubscriptionStatus" as T027 <<Value Object>> {
+    PENDING_PAYMENT
+    ACTIVE
+    PAST_DUE
+    CANCELED
+    EXPIRED
+    +reservesCurrentSlot() : boolean
   }
-  record CompanyName <<Value Object>> {
-    +value : String
-  }
-  record InquiryMessage <<Value Object>> {
-    +value : String
-    +isBlank() : boolean
-  }
-  record SubmissionDateTime <<Value Object>> {
-    +value : Instant
-  }
-  enum InquiryStatus <<Enumeration>> {
-    SUBMITTED
-    CONTACTED
-    CLOSED
-  }
-  interface CommercialInquiryRepository <<Repository Port>> {
-    +save(inquiry : CommercialInquiry) : CommercialInquiry
+  ' com/molinex/platform/commercial/domain/repositories/CommercialInquiryRepository.java
+  interface "CommercialInquiryRepository" as T052 <<Repository>> {
+    +save(aggregate : CommercialInquiry) : CommercialInquiry
     +findById(id : CommercialInquiryId) : Optional<CommercialInquiry>
-    +findByStatus(status : InquiryStatus) : List<CommercialInquiry>
     +findAll() : List<CommercialInquiry>
   }
-  interface CommercialContentPort <<Query Port>> {
-    +findPlanCatalog() : List<PlanSummary>
-    +findValueProposition() : ValueProposition
-  }
-  record PlanSummary <<Read Model>> {
-    +code : String
-    +name : String
-    +priceLabel : String
-    +features : List<String>
-    +conditions : List<String>
-  }
-  record ValueProposition <<Read Model>> {
-    +headline : String
-    +description : String
-    +benefits : List<String>
-  }
-  record CommercialInquirySubmitted <<Domain Event>> {
-    +inquiryId : CommercialInquiryId
-    +occurredAt : Instant
-  }
-  record CommercialInquiryStatusChanged <<Domain Event>> {
-    +inquiryId : CommercialInquiryId
-    +status : InquiryStatus
-    +occurredAt : Instant
-  }
 }
 
-package "infrastructure.persistence.jpa" #F0E6FA {
-  class CommercialInquiryPersistenceEntity <<JPA Entity>> {
-    -id : Long <<BIGINT>>
-    -fullName : String
-    -email : String
-    -phone : String
-    -companyName : String
-    -message : String
-    -status : String
+package "commercial.infrastructure" as P3 #F0E6FA {
+  ' com/molinex/platform/commercial/infrastructure/catalog/ConfiguredSubscriptionPlanRepository.java
+  class "ConfiguredSubscriptionPlanRepository" as T028 {
+    -catalog : Map<PlanCode,SubscriptionPlan>
+    +findAll() : List<SubscriptionPlan>
+    +findByCode(code : PlanCode) : Optional<SubscriptionPlan>
+    +ConfiguredSubscriptionPlanRepository(properties : PlanCatalogProperties)
+  }
+  ' com/molinex/platform/commercial/infrastructure/integration/stripe/StripeSubscriptionPaymentGateway.java
+  class "StripeSubscriptionPaymentGateway" as T029 {
+    -properties : StripePaymentProperties
+    -json : JsonMapper
+    -http : HttpClient
+    -base : URI
+    +requireAvailable() : void
+    +create(intent : PaymentCheckout, contract : PlanContract) : HostedCheckout
+    +createVisitor(intent : PaymentCheckout, contract : PlanContract, email : String) : HostedCheckout
+    +retrieve(intent : PaymentCheckout, id : String) : HostedCheckout
+    +expire(intent : PaymentCheckout) : HostedCheckout
+    +snapshot(intent : PaymentCheckout, contract : PlanContract, id : String) : PaymentSnapshot
+    +scheduleCancellation(intent : PaymentCheckout, contract : PlanContract, id : String) : PaymentSnapshot
+    +StripeSubscriptionPaymentGateway(properties : StripePaymentProperties, json : JsonMapper)
+    ~StripeSubscriptionPaymentGateway(properties : StripePaymentProperties, json : JsonMapper, http : HttpClient, base : URI)
+  }
+  ' com/molinex/platform/commercial/infrastructure/integration/stripe/StripeWebhookVerifier.java
+  class "StripeWebhookVerifier" as T030 {
+    -properties : StripePaymentProperties
+    -json : JsonMapper
+    -clock : Clock
+    +verify(payload : byte[], signature : String) : VerifiedPaymentNotification
+    +StripeWebhookVerifier(properties : StripePaymentProperties, json : JsonMapper)
+    ~StripeWebhookVerifier(properties : StripePaymentProperties, json : JsonMapper, clock : Clock)
+  }
+  ' com/molinex/platform/commercial/infrastructure/persistence/jpa/entities/CommercialInquiryPersistenceEntity.java
+  class "CommercialInquiryPersistenceEntity" as T042 <<JPA Entity>> {
+    -id : Long
+    -contact : ContactInformationPersistenceEmbeddable
+    -message : InquiryMessage
     -submittedAt : Instant
   }
-  class CommercialInquiryPersistenceAssembler <<Data Mapper>> {
-    +toPersistence(domain : CommercialInquiry) : CommercialInquiryPersistenceEntity
-    +toDomain(entity : CommercialInquiryPersistenceEntity) : CommercialInquiry
+  ' com/molinex/platform/commercial/infrastructure/persistence/jpa/entities/PaymentCheckoutPersistenceEntity.java
+  class "PaymentCheckoutPersistenceEntity" as T043 <<JPA Entity>> {
+    -correlationKey : String
+    -millId : Long
+    -subscriptionId : Long
+    -createdAt : Instant
+    -sessionId : String
+    -url : String
+    -expiresAt : Instant
   }
-  interface CommercialInquiryPersistenceRepository <<Spring Data Repository>>
-  class CommercialInquiryRepositoryImpl <<Repository Adapter>>
-}
-
-package "infrastructure.content" #FCE4D6 {
-  class ConfigurationCommercialContentAdapter <<Query Adapter>> {
-    +findPlanCatalog() : List<PlanSummary>
-    +findValueProposition() : ValueProposition
+  ' com/molinex/platform/commercial/infrastructure/persistence/jpa/entities/PaymentEventReceiptPersistenceEntity.java
+  class "PaymentEventReceiptPersistenceEntity" as T031 <<JPA Entity>> {
+    -eventId : String
+    -correlationKey : String
+    -processedAt : Instant
+  }
+  ' com/molinex/platform/commercial/infrastructure/persistence/jpa/entities/PlanPurchasePersistenceEntity.java
+  class "PlanPurchasePersistenceEntity" as T044 <<JPA Entity>> {
+    -id : Long
+    -publicId : String
+    -version : Long
+    -reservedEmail : String
+    -email : String
+    -tokenHash : String
+    -contract : PlanContractPersistenceEmbeddable
+    -createdAt : Instant
+    -state : PurchaseState
+    -sessionId : String
+    -checkoutUrl : String
+    -expiresAt : Instant
+    -millId : Long
+    -userId : Long
+  }
+  ' com/molinex/platform/commercial/infrastructure/persistence/jpa/entities/SubscriptionPersistenceEntity.java
+  class "SubscriptionPersistenceEntity" as T045 <<JPA Entity>> {
+    -id : Long
+    -version : Long
+    -contract : PlanContractPersistenceEmbeddable
+    -requestedAt : Instant
+    -status : SubscriptionStatus
+    -currentSlot : Integer
+    -externalReference : String
+    -periodStart : Instant
+    -periodEnd : Instant
+    -activatedAt : Instant
+    -endedAt : Instant
+    -cancellationEffectiveAt : Instant
   }
 }
 
-package "shared (reference)" #FFF2CC {
-  abstract class AbstractDomainAggregateRoot <<Shared Base Aggregate>>
-  class DomainEventPublisher <<Shared Component>>
-  class Result <<Shared Result>>
-  class ApplicationError <<Shared Value Object>>
-}
-
-CommercialInquiriesController ..> CommercialCommandService
-CommercialInquiriesController ..> CommercialQueryService
-CommercialContentController ..> CommercialQueryService
-CommercialInquiriesController ..> CommercialResourceAssembler
-CommercialContentController ..> CommercialResourceAssembler
-CommercialCommandServiceImpl ..|> CommercialCommandService
-CommercialQueryServiceImpl ..|> CommercialQueryService
-CommercialCommandServiceImpl ..> CommercialInquiryRepository
-CommercialCommandServiceImpl ..> DomainEventPublisher
-CommercialQueryServiceImpl ..> CommercialInquiryRepository
-CommercialQueryServiceImpl ..> CommercialContentPort
-CommercialInquiry --|> AbstractDomainAggregateRoot
-CommercialInquiry *-- CommercialInquiryId
-CommercialInquiry *-- ContactInformation
-CommercialInquiry *-- InquiryMessage
-CommercialInquiry *-- SubmissionDateTime
-CommercialInquiry --> InquiryStatus
-ContactInformation *-- FullName
-ContactInformation *-- EmailAddress
-ContactInformation o-- PhoneNumber
-ContactInformation *-- CompanyName
-CommercialInquiry ..> CommercialInquirySubmitted : raises
-CommercialInquiry ..> CommercialInquiryStatusChanged : raises
-CommercialInquiryRepositoryImpl ..|> CommercialInquiryRepository
-CommercialInquiryRepositoryImpl --> CommercialInquiryPersistenceRepository
-CommercialInquiryRepositoryImpl ..> CommercialInquiryPersistenceAssembler
-CommercialInquiryPersistenceRepository --|> JpaRepository
-ConfigurationCommercialContentAdapter ..|> CommercialContentPort
-
-note right of CommercialInquiryPersistenceEntity
-  @Id @GeneratedValue
-  Java Long -> MySQL BIGINT
-end note
+T000 ..|> T032
+T001 ..|> T033
+T006 ..|> T002
+T007 ..|> T003
+T008 ..|> T004
+T010 ..|> T012
+T011 ..|> T013
+T000 --> T013
+T001 --> T005
+T006 --> T005
+T014 --> T026
+T015 --> T027
+T024 --> T027
+T028 --> T019
+T034 --> T046
+T035 --> T003
+T035 --> T012
+T036 --> T002
+T037 --> T013
+T038 --> T048
+T039 --> T050
+T040 --> T049
+T040 --> T051
+T040 --> T047
+T044 --> T026
+T045 --> T027
+T003 ..> T018
+T003 ..> T017
+T003 ..> T016
+T007 ..> T018
+T007 ..> T017
+T007 ..> T016
 @enduml

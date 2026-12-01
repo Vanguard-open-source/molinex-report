@@ -38,10 +38,6 @@ Proyecto<br>
     <td style="border: none; text-align: left;">Gallegos De La Cruz, Giovanni Marcelo</td>
   </tr>
   <tr style="border: none;">
-    <td style="border: none; text-align: left; padding-right: 30px;">u20241e550</td>
-    <td style="border: none; text-align: left;">Huerta Cardenas, Brayan Benjamin</td>
-  </tr>
-  <tr style="border: none;">
     <td style="border: none; text-align: left; padding-right: 30px;">u202420031</td>
     <td style="border: none; text-align: left;">Jimenez Saavedra, Antony Alexander</td>
   </tr>
@@ -54,42 +50,84 @@ Proyecto<br>
 
 **Periodo 202620**
 
-**Octubre 2026**
+**Noviembre 2026**
 
 </div>
 <div style="page-break-after: always;"></div>
 
 ## Registro de Versiones del Informe
 
-| Versión | Fecha | Autor | Descripción de la modificación |
+El registro agrupa los cambios del informe por entrega. Autor identifica a quienes elaboraron o integraron las modificaciones; los aportes compartidos se detallan en la descripción y en Student Outcome. Se conservan los identificadores de las versiones y las fechas históricas.
+
+### AV1
+
+| Versión | Fecha | Autor | Descripción de modificación |
 |:--:|:--:|:--|:--|
-| AV1 |  |  ||
-|0.1|12-09-2026|Luisa Casalino|Se desarrollaron los segmentos objetivo y el análisis competitivo de Molinex.|
-|0.2|13-09-2026|Antony Jimenez|Se redactó la descripción inicial de la startup y se configuró la estructura inicial del proyecto.|
-|0.3|06-09-2026|Brayan Huerta|Se realizaron correcciones y actualizaciones relacionadas con la descripción de la startup, perfiles del equipo y análisis de entrevistas.|
-|0.4|15-09-2026|Antony Jimenez Saavedra|Se incorporó el registro de entrevistas, análisis de entrevistas y User Task Matrix.|
-|0.5|15-09-2026|Luisa Nhiriel Casalino|Se agregaron User Persona, User Journey Map, Empathy Mapping y Ubiquitous Language.|
-|0.6|16-09-2026|Antony Jimenez Saavedra|Se actualizaron los perfiles de los integrantes y se incorporaron evidencias adicionales del proyecto.|
-|0.7|17-09-2026|Brayan Huerta|Se realizaron correcciones en hipótesis, perfiles del equipo y análisis de entrevistas.|
-|0.8|17-09-2026|Fabricio Rivera|Se incorporaron Style Guidelines, Information Architecture, Big Picture Event Storming, Design-Level Event Storming, arquitectura de software y diagramas de clases.|
-|0.9|17-09-2026|Fabricio Rivera|Se agregó el diagrama de base de datos y se completaron elementos del diseño técnico.|
-|1.0|17-09-2026|Giovanni Gallegos|Se agregaron los wireflows, wireframes, prototipo de aplicación web y evidencias de la Landing Page.|
-|1.1|18-09-2026|Giovanni Gallegos|Se completaron las secciones del informe correspondientes a AV1 y se agregaron evidencias.|
+|0.1|12-09-2026|Casalino Berrocal, Luisa Nhiriel|Se desarrollaron los segmentos objetivo y el análisis competitivo de Molinex.|
+|0.2|13-09-2026|Jimenez Saavedra, Antony Alexander|Se redactó la descripción inicial de la startup y se configuró la estructura inicial del proyecto.|
+|0.3|06-09-2026|Huerta Cardenas, Brayan Benjamin|Se realizaron correcciones y actualizaciones relacionadas con la descripción de la startup, perfiles del equipo y análisis de entrevistas.|
+|0.4|15-09-2026|Jimenez Saavedra, Antony Alexander|Se incorporó el registro de entrevistas, análisis de entrevistas y User Task Matrix.|
+|0.5|15-09-2026|Casalino Berrocal, Luisa Nhiriel|Se agregaron User Persona, User Journey Map, Empathy Mapping y Ubiquitous Language.|
+|0.6|16-09-2026|Jimenez Saavedra, Antony Alexander|Se actualizaron los perfiles de los integrantes y se incorporaron evidencias adicionales del proyecto.|
+|0.7|17-09-2026|Huerta Cardenas, Brayan Benjamin|Se realizaron correcciones en hipótesis, perfiles del equipo y análisis de entrevistas.|
+|0.8|17-09-2026|Rivera Rupay, Fabricio Jose|Se incorporaron Style Guidelines, Information Architecture, Big Picture Event Storming, Design-Level Event Storming, arquitectura de software y diagramas de clases.|
+|0.9|17-09-2026|Rivera Rupay, Fabricio Jose|Se agregó el diagrama de base de datos y se completaron elementos del diseño técnico.|
+|1.0|17-09-2026|Gallegos De La Cruz, Giovanni Marcelo|Se agregaron los wireflows, wireframes, prototipo de aplicación web y evidencias de la Landing Page.|
+|1.1|18-09-2026|Gallegos De La Cruz, Giovanni Marcelo|Se completaron las secciones del informe correspondientes a AV1 y se agregaron evidencias.|
 |1.2|18-09-2026|Equipo Vanguard|Consolidación y revisión de las secciones del informe correspondientes a la evaluación AV1.|
-|1.3|04-10-2026|Fabricio Rivera|Se corrigió el Big Picture Event Storming y se incorporó la Single Page Application como contenedor independiente en el modelo C4.|
-|1.4|05-10-2026|Equipo Vanguard|Se incorporaron las evidencias de implementación, ejecución, servicios, despliegue y colaboración correspondientes al Sprint 2 y se actualizaron las conclusiones y anexos de TB1.|
-|1.5|05-10-2026|Fabricio Rivera|Se alinearon los identificadores y estados del Sprint Backlog, se documentó el i18n de la Landing Page y se corrigieron las referencias de repositorios para TB1.|
-| AV2 |  |  |  |
-|1.6|14-11-2026|Equipo Vanguard|Se consolidaron las evidencias del Sprint 3, el despliegue del backend v1.0.0, la documentación de servicios, los Insights de colaboración y los enlaces verificables de los productos desplegados.|
+
+### TB1
+
+| Versión | Fecha | Autor | Descripción de modificación |
+|:--:|:--:|:--|:--|
+|1.3|04-10-2026|Rivera Rupay, Fabricio Jose|Se corrigió el Big Picture Event Storming y se incorporó la Single Page Application como contenedor independiente en el modelo C4.|
+|1.4|05-10-2026|Equipo Vanguard|Se documentaron los ocho puntos del Sprint 2 y las evidencias de la primera integración con la API simulada. Antony: tareas y evidencias de activos y mantenimiento; Luisa: criterios, formularios de calidad y merma; Giovanni: planificación y producción; Brayan: historias y tareas técnicas; Fabricio: base compartida, i18n, API y despliegue. Se revisaron conclusiones y anexos de TB1.|
+|1.5|05-10-2026|Rivera Rupay, Fabricio Jose|Se alinearon los identificadores y estados del Sprint Backlog, se documentó el i18n de la Landing Page y se corrigieron las referencias de repositorios para TB1.|
+
+### AV2
+
+| Versión | Fecha | Autor | Descripción de modificación |
+|:--:|:--:|:--|:--|
+|1.6|14-11-2026|Equipo Vanguard|Se consolidaron los ocho puntos del Sprint 3, el backend 1.0.0, servicios y despliegue. Luisa: diseño de validación; Giovanni: referencia del backend y alcance productivo; Brayan: fechas, nombres y consistencia de historias; Antony: Sprint Backlog 3 y entrevista de validación; Fabricio: Event Storming, Context Map y explicación técnica del entorno. Se incorporaron evidencias y enlaces de AV2.|
+
+### TB2
+
+| Versión | Fecha | Autor | Descripción de modificación |
+|:--:|:--:|:--|:--|
+|1.7|29-11-2026|Antony Alexander Jimenez Saavedra|Se reconciliaron los estados de los Sprints 1–3 y la cronología comercial. Se añadieron las evidencias de desarrollo, ejecución, servicios, despliegue y colaboración del Sprint 4. Commits: `78cb12d`, `1e3180b`, `a2a954f`, `09e87e5` y `35d391d`.|
+|1.8|29-11-2026|Luisa Nhiriel Casalino Berrocal|Se incorporaron Sprint Planning 4, Aspect Leaders and Collaborators y Sprint Backlog 4. Commits: `a30cbe3`, `678153f` y `e234a27`.|
+|1.9|29-11-2026|Luisa Nhiriel Casalino Berrocal|Se actualizaron el índice, las referencias cruzadas y los pies de figura del Sprint 4. Commit: `69a3402`.|
+|1.10|29-11-2026|Equipo Vanguard; integración: Antony Alexander Jimenez Saavedra|Se documentaron las contribuciones declaradas de los cinco integrantes y el liderazgo de Giovanni en los aspectos del Sprint 4. Commit: `2cc52bc`.|
+|1.11|29-11-2026|Equipo Vanguard; integración: Antony Alexander Jimenez Saavedra|Se añadió Entrega TB2 con las contribuciones de los cinco integrantes y capturas reales de commits del informe y de los productos. Commit: `2cc52bc`.|
+|1.12|29-11-2026|Antony Alexander Jimenez Saavedra, con las contribuciones del equipo|Se contrastó el informe con el enunciado TB2, se corrigió el registro de versiones y Student Outcome, se retiraron atribuciones repetitivas y referencias ajenas al curso, se dejó únicamente la imagen Contributors en Entrega TB2 y se incorporaron el tablero real del Sprint 4, sus capturas y estados respaldados por evidencia.|
+|1.13|29-11-2026|Antony Alexander Jimenez Saavedra, con la revisión y confirmación del equipo|Se concretaron las acciones orales y escritas de TB2 de los cinco integrantes en Student Outcome, se confirmó que los videos están preparados con enlaces por incorporar, se organizó este registro por AV1, TB1, AV2 y TB2 y se repusieron las capturas de Contributors de TB1 y AV2 al inicio.|
+|1.14|29-11-2026|Brayan Benjamin Huerta Cardenas|Se reescribió el Sprint 4 con capturas actuales de Azure y de la landing local, se simplificaron los apartados y se registró el cierre Done declarado por el equipo, con sus comprobaciones y límites.|
+|1.15|29-11-2026|Brayan Benjamin Huerta Cardenas|Se colocaron las imágenes de contribuciones antes de las explicaciones de AV1, TB1, AV2 y TB2, conservando sus fuentes y alcances.|
+
+
 <div style="page-break-after: always;"></div>
-
-
 
 ## Project Report Collaboration Insights
 
-## AV1
+Repositorio del informe: [Vanguard-open-source/molinex-report](https://github.com/Vanguard-open-source/molinex-report). Las evidencias de esta sección corresponden a su elaboración; las de los productos se presentan en 5.2.n.8.
 
-Para el desarrollo del informe correspondiente a la entrega AV1, se distribuyeron las diferentes secciones y actividades del proyecto Molinex entre los integrantes del equipo. La distribución presentada a continuación se basa en las actividades registradas mediante ramas y commits en el repositorio del proyecto.
+### Participación del equipo
+
+Los cinco integrantes de Vanguard contribuyen al informe mediante elaboración de contenido, análisis y revisión conjunta. Esta participación se declara por el equipo en la revisión del 29-11-2026 y se relaciona con las responsabilidades ya descritas en el documento. Una cuenta puede integrar cambios preparados por varias personas; por ello, el número o el autor de los commits no determina la autoría exclusiva de un apartado ni un porcentaje de esfuerzo personal.
+
+| Integrante | Aporte específico al contenido y revisión del informe |
+| --- | --- |
+| **Casalino Berrocal, Luisa Nhiriel** | Segmentos, análisis competitivo, personas, recorridos, empatía y lenguaje; planificación y criterios; calidad, indicadores, reportes, traducciones y catálogo. Colabora en la revisión de los demás apartados. |
+| **Gallegos De La Cruz, Giovanni Marcelo** | Diseño de la Web Application, flujos de acceso y producción, contratos comerciales y consolidación del informe. Lidera los aspectos del Sprint 4 y coordina las contribuciones de los cinco integrantes. |
+| **Huerta Cardenas, Brayan Benjamin** | Requisitos, historias de usuario, contenido y diseño de la landing, claridad del lenguaje, servicios y transporte del formulario comercial. Colabora en el análisis y la revisión del informe. |
+| **Jimenez Saavedra, Antony Alexander** | Entrevistas, análisis de tareas, Lean UX Canvas, Product Backlog e Impact Mapping; activos, mantenimiento e integración web; organización y trazabilidad de las evidencias. Colabora en la revisión conjunta. |
+| **Rivera Rupay, Fabricio Jose** | Arquitectura, Event Storming, estructura de código, diagramas y datos; configuración, integración y documentación de despliegue; coherencia técnica de versiones, entornos y referencias. Colabora en la revisión conjunta. |
+
+Las contribuciones de las entregas se detallan a continuación. Los datos de GitHub se presentan como evidencia complementaria de integración.
+
+### Organización de la elaboración
+
+Para el informe de AV1, el equipo distribuyó responsabilidades de contenido y trabajó conjuntamente en su elaboración y revisión. Las contribuciones siguientes recogen el reparto descrito en el propio informe y la participación colectiva declarada por el equipo. Las ramas, commits y Pull Requests aportan trazabilidad de integración, pero no representan por sí solos todo el trabajo de cada integrante.
 
 | Integrante | Tareas Designadas |
 | --- | --- |
@@ -111,6 +149,10 @@ El backend propio corresponde al Sprint 3 (AV2). El Mock Web Service con JSON Se
 
 ### Entrega AV1
 
+![GitHub Contributors de molinex-report al cierre de AV1](assets/evidence/collaboration/av1-report-github-contributors.png)
+
+**Figura AV1-01.** GitHub Contributors de molinex-report correspondiente al registro conservado de AV1. Fuente: captura histórica de GitHub.
+
 Durante la entrega AV1 se avanzó en la elaboración y consolidación de los principales artefactos del proyecto Molinex. Se desarrollaron los perfiles de los integrantes, el análisis de entrevistas, User Persona, User Journey Map, Empathy Mapping, User Task Matrix, Lean UX Canvas, User Stories, Product Backlog e Impact Mapping. Asimismo, se trabajó en el diseño de la solución mediante Style Guidelines, Information Architecture, Big Picture Event Storming, Design-Level Event Storming, wireframes, wireflows y el prototipo de la aplicación web.
 
 También se desarrollaron elementos relacionados con la arquitectura y el diseño técnico, como el modelo C4, diagramas de clases y diagrama de base de datos. Finalmente, se incorporaron evidencias de la Landing Page, Sprint Planning 1, Sprint Backlog, Aspect Leaders and Collaborators, Student Outcome y demás secciones requeridas para la consolidación del informe de la AV1.
@@ -125,53 +167,57 @@ El trabajo se realizó de manera colaborativa mediante ramas y commits en el rep
 - Jimenez Saavedra, Antony Alexander
 - Rivera Rupay, Fabricio Jose
 
-![GitHub Contributors de molinex-report al cierre de AV1](assets/evidence/collaboration/av1-report-github-contributors.png)
-
 ### Entrega TB1
-
-Para TB1, el equipo implementó la primera versión funcional de la Web Application de Open Source, la integró con la API simulada y publicó ambos productos en Azure. El Sprint 2 se trabajó mediante ramas `feature/*`, Pull Requests hacia `develop`, ramas `release/*` y Conventional Commits.
-
-| Integrante | Contribución principal en TB1 |
-| --- | --- |
-| **Antony Alexander Jimenez Saavedra** | Implementación de Asset and Maintenance Management para maquinaria y mantenimientos preventivos y correctivos (PR #5 y #6). |
-| **Luisa Nhiriel Casalino Berrocal** | Implementación de Quality and Yield Control para resultados de calidad y registros de merma (PR #7). |
-| **Giovanni Marcelo Gallegos De La Cruz** | Implementación de Production Management para recepciones, lotes, procesos e historial (PR #3). |
-| **Brayan Benjamin Huerta Cardenas** | Documentación de historias de usuario y tareas técnicas del Sprint 2, según el Student Outcome. |
-| **Fabricio Jose Rivera Rupay** | Configuración, base compartida, navegación e internacionalización, integración con la API simulada y despliegue en Azure (PR #1, #2, #4, #8 y #9). |
-
-Las secciones 5.2.2.4 y 5.2.2.8 detallan los Pull Requests, commits y módulos de la entrega.
 
 ![Contribuciones a la Web Application de Open Source durante TB1](assets/Images%20Chapter%205/Sprint%202/5.2.2.8-02-github-contributors.jpg)
 
 **Figura.** GitHub Insights del repositorio `Vanguard-open-source/molinex-webapp` durante TB1. Fuente: GitHub, 05-10-2026.
 
-#### Referencia del curso de Aplicaciones Web
+#### Contributors de TB1
 
-Las siguientes capturas corresponden al repositorio `Vanguard-app-web/molinex-webapp` y muestran el formato de colaboración del informe de Aplicaciones Web.
+Para TB1, el equipo implementó la primera versión funcional de la Web Application de Open Source, la integró con la API simulada y publicó ambos productos en Azure. El Sprint 2 se trabajó mediante ramas `feature/*`, Pull Requests hacia `develop`, ramas `release/*` y Conventional Commits.
 
-![GitHub Insights de Aplicaciones Web durante TB1, parte 1](assets/evidence/collaboration/tb1-app-web-insights-part-1.png)
+| Integrante | Contribución principal en TB1 |
+| --- | --- |
+| **Antony Alexander Jimenez Saavedra** | Documentación de tareas, contratos y evidencias de maquinaria y mantenimiento; revisión de la integración de los módulos. |
+| **Luisa Nhiriel Casalino Berrocal** | Documentación de planificación, criterios de calidad y merma y evidencias de sus formularios. |
+| **Giovanni Marcelo Gallegos De La Cruz** | Documentación del objetivo y planificación del Sprint 2, producción y relación entre recepciones, lotes e historial. |
+| **Brayan Benjamin Huerta Cardenas** | Documentación de historias de usuario y tareas técnicas del Sprint 2, según el Student Outcome. |
+| **Fabricio Jose Rivera Rupay** | Documentación de la base compartida, internacionalización, API simulada, configuración y despliegue en Azure. |
 
-![GitHub Insights de Aplicaciones Web durante TB1, parte 2](assets/evidence/collaboration/tb1-app-web-insights-part-2.png)
-
-**Figuras.** Capturas del informe de Aplicaciones Web. Fuente: GitHub Insights de `Vanguard-app-web/molinex-webapp`.
+Las secciones 5.2.2.4 y 5.2.2.8 detallan los Pull Requests, commits y módulos de la entrega. Falta adjuntar aquí las capturas del repositorio del informe correspondientes a TB1.
 
 ### Entrega AV2
-
-Para AV2, el equipo implementó y publicó la primera versión del backend RESTful de Molinex. La colaboración se realizó en el repositorio `molinex-platform-backend` mediante ramas `feature/*`, integraciones en `develop`, una rama `release/1.0.0`, merges `--no-ff` hacia `main` y `develop`, y el tag anotado `v1.0.0`.
-
-| Integrante | Usuario de GitHub | Commits registrados | Participación |
-| --- | --- | ---: | ---: |
-| Gallegos De La Cruz, Giovanni Marcelo | `Giova2725` | 8 | 33.3 % |
-| Huerta Cardenas, Brayan Benjamin | `brayanjk22` | 5 | 20.8 % |
-| Rivera Rupay, Fabricio Jose | `Fabricio1924` | 5 | 20.8 % |
-| Jimenez Saavedra, Antony Alexander | `saavedraantony-max` | 3 | 12.5 % |
-| Casalino Berrocal, Luisa Nhiriel | `lulu22nhiri` | 3 | 12.5 % |
-
-El conteo refleja los commits que GitHub atribuye a cada colaborador en el backend y no sustituye la evaluación de responsabilidades, revisiones, pruebas y coordinación descritas en Aspect Leaders and Collaborators.
 
 ![GitHub Insights de colaboradores del backend durante AV2](assets/evidence/collaboration/av2-backend-github-insights.png)
 
 **Figura.** GitHub Insights del repositorio `Vanguard-open-source/molinex-platform-backend` durante AV2. Fuente: GitHub, 14-11-2026.
+
+#### Contributors de AV2
+
+El equipo documentó la evolución hacia la primera API propia, sus contratos, arquitectura, pruebas y despliegue. Luisa redactó el diseño de las entrevistas de validación; Giovanni documentó el repositorio y su relación con producción; Brayan revisó fechas, nombres y consistencia de las historias; Antony preparó el backlog y el registro de validación; Fabricio completó Event Storming y Context Map. Las acciones específicas y sus referencias figuran en Student Outcome. Los analíticos del backend se presentan en 5.2.3.8.
+
+La captura de analíticos y el historial del repositorio del informe correspondientes al corte AV2 quedan pendientes de adjuntar; los analíticos del backend no los sustituyen.
+
+### Entrega TB2
+
+![GitHub Contributors del repositorio molinex-report, captura para TB2](assets/evidence/collaboration/tb2-report-contributors.jpg)
+
+**Figura TB2-01.** Vista real de [GitHub Insights → Contributors de molinex-report](https://github.com/Vanguard-open-source/molinex-report/graphs/contributors), capturada el 29-11-2026. GitHub muestra el periodo «Last 3 months» (29-08 a 28-11-2026), contribuciones a `main` y excluye merges. Es un analítico acumulado disponible al preparar TB2; los cambios recientes que solo están en `develop` quedan fuera de ese gráfico. Los aportes académicos de los cinco integrantes se explican en la tabla de esta entrega y no se deducen de esos conteos. La [fuente y alcance de la captura](assets/evidence/collaboration/tb2-contributors-capture.json) quedan registrados.
+
+#### Contributors del informe en TB2
+
+La elaboración del informe de TB2 y la revisión de sus apartados corresponden a los cinco integrantes. El reparto operativo de redacción e integración entre Antony y Luisa permite consolidar el contenido del grupo; no limita la autoría académica a las cuentas que registraron esos cambios. Giovanni conserva el liderazgo de los aspectos del Sprint 4.
+
+| Integrante | Contribución de contenido en TB2 y revisión conjunta |
+| --- | --- |
+| Casalino Berrocal, Luisa Nhiriel | Calidad, indicadores, reportes, traducciones y planes; elaboración de la planificación y el backlog, y revisión de criterios, navegación y referencias. |
+| Gallegos De La Cruz, Giovanni Marcelo | Liderazgo de los aspectos, acceso, producción y flujos de compra; coordinación de responsabilidades y consolidación del contenido técnico con el equipo. |
+| Huerta Cardenas, Brayan Benjamin | Servicios, landing y formulario comercial; claridad de requisitos, contrato de transporte y contenido de medios; revisión de correspondencia entre historias y funcionalidades. |
+| Jimenez Saavedra, Antony Alexander | Activos, mantenimiento, inteligencia e integración web; reconciliación de estados y preparación de evidencias, versiones, resultados y trazabilidad. |
+| Rivera Rupay, Fabricio Jose | Arquitectura, entorno, pagos, configuración e integración; documentación de compilación, versiones y despliegue, y revisión de consistencia técnica. |
+
+Cada integrante contribuye a la revisión de los demás apartados desde su área. Las limitaciones de pruebas, publicación y aceptación siguen indicadas en las evidencias; el reconocimiento de contribuciones no acredita por sí mismo un criterio pendiente.
 
 <div style="page-break-after: always;"></div>
 
@@ -190,7 +236,7 @@ El conteo refleja los commits que GitHub atribuye a cada colaborador en el backe
     - [1.2.2.3 Lean UX Hypothesis Statements](#1223-lean-ux-hypothesis-statements)
     - [1.2.2.4 Lean UX Canvas](#1224-lean-ux-canvas)
 - [1.3 Segmentos objetivo](#13-segmentos-objetivo)
-- [Capítulo II Requirements Elicitation & Analysis](#capítulo-ii-requirements-elicitation-analysis)
+- [Capítulo II Requirements Elicitation & Analysis](#capítulo-ii-requirements-elicitation--analysis)
 - [2.1 Competidores](#21-competidores)
   - [2.1.1 Análisis competitivo](#211-análisis-competitivo)
   - [2.1.2 Estrategias y tácticas frente a competidores](#212-estrategias-y-tácticas-frente-a-competidores)
@@ -237,13 +283,13 @@ El conteo refleja los commits que GitHub atribuye a cada colaborador en el backe
   - [4.7.1 Class Diagrams](#471-class-diagrams)
 - [4.8 Database Design](#48-database-design)
   - [4.8.1 Database Diagrams](#481-database-diagrams)
-- [Capítulo V Product Implementation, Validation & Deployment](#capítulo-v-product-implementation-validation-deployment)
+- [Capítulo V Product Implementation, Validation & Deployment](#capítulo-v-product-implementation-validation--deployment)
 - [5.1 Software Configuration Management](#51-software-configuration-management)
   - [5.1.1 Software Development Environment Configuration](#511-software-development-environment-configuration)
   - [5.1.2 Source Code Management](#512-source-code-management)
-  - [5.1.3 Source Code Style Guide & Coding Conventions](#513-source-code-style-guide-coding-conventions)
+  - [5.1.3 Source Code Style Guide & Coding Conventions](#513-source-code-style-guide--coding-conventions)
   - [5.1.4 Software Deployment Configuration](#514-software-deployment-configuration)
-- [5.2 Landing Page, Services & Applications Implementation](#52-landing-page-services-applications-implementation)
+- [5.2 Landing Page, Services & Applications Implementation](#52-landing-page-services--applications-implementation)
   - [5.2.1 Sprint 1](#521-sprint-1)
     - [5.2.1.1 Sprint Planning 1](#5211-sprint-planning-1)
     - [5.2.1.2 Aspect Leaders and Collaborators](#5212-aspect-leaders-and-collaborators)
@@ -271,6 +317,15 @@ El conteo refleja los commits que GitHub atribuye a cada colaborador en el backe
     - [5.2.3.6 Services Documentation Evidence for Sprint Review](#5236-services-documentation-evidence-for-sprint-review)
     - [5.2.3.7 Software Deployment Evidence for Sprint Review](#5237-software-deployment-evidence-for-sprint-review)
     - [5.2.3.8 Team Collaboration Insights during Sprint](#5238-team-collaboration-insights-during-sprint)
+  - [5.2.4 Sprint 4](#524-sprint-4)
+    - [5.2.4.1 Sprint Planning 4](#5241-sprint-planning-4)
+    - [5.2.4.2 Aspect Leaders and Collaborators](#5242-aspect-leaders-and-collaborators)
+    - [5.2.4.3 Sprint Backlog 4](#5243-sprint-backlog-4)
+    - [5.2.4.4 Development Evidence for Sprint Review](#5244-development-evidence-for-sprint-review)
+    - [5.2.4.5 Execution Evidence for Sprint Review](#5245-execution-evidence-for-sprint-review)
+    - [5.2.4.6 Services Documentation Evidence for Sprint Review](#5246-services-documentation-evidence-for-sprint-review)
+    - [5.2.4.7 Software Deployment Evidence for Sprint Review](#5247-software-deployment-evidence-for-sprint-review)
+    - [5.2.4.8 Team Collaboration Insights during Sprint](#5248-team-collaboration-insights-during-sprint)
 - [5.3 Validation Interviews](#53-validation-interviews)
   - [5.3.1 Diseño de Entrevistas](#531-diseño-de-entrevistas)
   - [5.3.2 Registro de Entrevistas](#532-registro-de-entrevistas)
@@ -278,10 +333,15 @@ El conteo refleja los commits que GitHub atribuye a cada colaborador en el backe
 - [5.4 Video About-the-Product](#54-video-about-the-product)
 - [Conclusiones](#conclusiones)
 - [Conclusiones y recomendaciones](#conclusiones-y-recomendaciones)
+  - [Video About-the-Team](#video-about-the-team)
+
 - [Bibliografía](#bibliografía)
 - [Anexos](#anexos)
 - [Anexo A. Videos de Exposiciones](#anexo-a-videos-de-exposiciones)
 - [Anexo B. Enlaces de despliegue](#anexo-b-enlaces-de-despliegue)
+- [Anexo C. Cuentas de demostración y tarjeta de prueba](#anexo-c-cuentas-de-demostración-y-tarjeta-de-prueba)
+
+<div style="page-break-after: always;"></div>
 
 <div style="page-break-after: always;"></div>
 
@@ -289,15 +349,18 @@ El conteo refleja los commits que GitHub atribuye a cada colaborador en el backe
 
 El curso contribuye al cumplimiento del Student Outcome ABET:
 
-**ABET - EAC - Student Outcome 3**  
+**ABET – EAC - Student Outcome 3**<br>
 **Criterio:** Capacidad de comunicarse efectivamente con un rango de audiencias.
 
-En el siguiente cuadro se describe las acciones realizadas y enunciados de conclusiones por parte del grupo, que permiten sustentar el haber alcanzado el logro del ABET - EAC - Student Outcome 3.
+En el siguiente cuadro se describe las acciones realizadas y enunciados de conclusiones por parte del grupo, que permiten sustentar el haber alcanzado el logro del ABET – EAC - Student Outcome 3.
+
+El equipo confirma la participación de los cinco integrantes en la elaboración y revisión conjunta de TB2 y en sus videos finales. Las acciones orales siguientes recogen el reparto de exposición confirmado por el equipo; las acciones escritas se relacionan con archivos y cambios de los repositorios. Los videos ya están preparados y solo falta incorporar sus enlaces y registros al informe.
 
 | Criterio específico | Acciones realizadas | Conclusiones |
 | :--- | :--- | :--- |
-| **Comunica oralmente con efectividad a diferentes rangos de audiencia.** | **Casalino Berrocal, Luisa Nhiriel**<br>**AV1:** Presenté y expliqué la distribución de roles del equipo en la llamada grupal y participé activamente en la grabación del video "About The Team", exponiendo la visión general del proyecto Molinex a una audiencia académica.<br>**TB1:** Participé en el Sprint Planning 2 realizado por videollamada en Discord, donde expuse mi propuesta para el módulo de Quality & Waste Control (US-11 y US-14) y asumí el liderazgo de ese aspecto. Durante la implementación coordiné verbalmente con mis compañeros la integración de los formularios de recepción, lotes y calidad con los módulos de producción.<br>**AV2:** Participé en la videollamada de planificación del Sprint 3, donde el equipo revisó el alcance de los servicios de mantenimiento y el inicio de sesión.<br><br>**Gallegos De La Cruz, Giovanni Marcelo**<br>**AV1:** Me mantuve activo en la comunicación oral durante las reuniones virtuales, exponiendo los aspectos técnicos de la arquitectura del software y proponiendo ideas de mejora para la Landing Page.<br>**TB1:** Conduje el Sprint Planning 2 en Discord, presentando al equipo el Sprint Goal, la velocity de 23 Story Points y las historias de usuario comprometidas, y expliqué el diseño del módulo de Production Management (US-05, US-06 y US-07) que lideré para que los demás integrantes pudieran conectar sus módulos.<br>**AV2:** Preparé el Sprint Planning 3 y participé en la videollamada en la que el equipo revisó el objetivo del sprint y el alcance de los servicios de producción y calidad.<br><br>**Huerta Cardenas, Brayan Benjamin**<br>**AV1:** Participé en las llamadas de planificación comunicando mis propuestas sobre el alcance del dominio y la gestión de materia prima, además de intervenir oralmente en la presentación del video del grupo.<br>**TB1:** Participé en el Sprint Planning 2 y en la retrospectiva del Sprint 1, comunicando mis observaciones sobre la coordinación del equipo y explicando mi alcance en la merma (US-14), la maquinaria (US-17) y el mantenimiento preventivo (US-19), así como los puntos que debía coordinar con los módulos de mis compañeros.<br>**AV2:** Participé en la videollamada de planificación del Sprint 3, donde el equipo revisó el alcance del formulario comercial de la Landing Page y los videos de la entrega.<br><br>**Jimenez Saavedra, Antony Alexander**<br>**AV1:** Comuniqué mis ideas y dudas durante las sesiones grupales para la definición del Product Backlog, coordinando verbalmente con mis compañeros el desglose de historias de usuario del Sprint 1.<br>**TB1:** En el Sprint Planning 2 expuse el alcance del módulo de Asset & Maintenance (US-17, US-19 y US-20), que lideré, y expliqué verbalmente los endpoints de mantenimiento al equipo cuando fue necesario ajustarlos para la integración con la API.<br>**AV2:** Conduje una entrevista de validación con un administrador de molino. Guié la conversación para conocer su experiencia y sus necesidades de gestión. El registro, la captura y el enlace de la sesión están en la sección 5.3.2.<br><br>**Rivera Rupay, Fabricio Jose**<br>**AV1:** Apoyé la conducción de las reuniones de planificación, explicando oralmente los objetivos de negocio y la propuesta de valor del sistema frente al grupo y en la presentación en video.<br>**TB1:** Expliqué al equipo la estructura base del repositorio, la arquitectura por bounded contexts, el sistema de internacionalización ES/EN y el proceso de despliegue en Azure, de modo que todos pudieran integrar sus módulos siguiendo GitFlow, y lideré el aspecto de base compartida, API e integración.<br>**AV2:** Participé en la videollamada de planificación del Sprint 3, donde el equipo revisó el alcance de la base de datos y del despliegue. | Como conclusión para este primer avance del proyecto, hemos confirmado que la comunicación oral grupal desde el inicio del proyecto es fundamental para un buen inicio de trabajo. No solo nos ha permitido conocernos entre nosotros, sino que también ha servido como plataforma para expresar nuestras ideas, dudas y consultas de manera efectiva, lo cual ha contribuido significativamente a la organización y la claridad en el desarrollo del proyecto. Al participar activamente en las llamadas grupales, hemos establecido una base sólida de comprensión mutua y confianza, lo que facilita la asignación de tareas y la colaboración en equipo. Además, estas interacciones nos han permitido identificar áreas clave que requieren atención y enfoque, asegurando que abordemos los desafíos de manera proactiva y eficiente. En resumen, la comunicación oral grupal no solo es esencial para compartir información, sino que también es fundamental para construir relaciones sólidas y establecer una estructura organizativa efectiva que guiará nuestro progreso en las siguientes etapas del proyecto.<br><br>**TB1:** Durante el Sprint 2 la comunicación oral pasó de la presentación de ideas a la coordinación técnica. En el Sprint Planning 2 cada integrante expuso el alcance de su aspecto (Production Management, Quality & Waste Control, Asset & Maintenance y base compartida, API e integración) y la retrospectiva del Sprint 1 permitió acordar mejoras concretas: fortalecer la coordinación entre los integrantes y precisar los criterios de aceptación antes de desarrollar cada historia de usuario. Explicar oralmente las decisiones de diseño y las dependencias entre módulos redujo los conflictos de integración y permitió que los nueve Pull Requests del repositorio molinex-webapp se integraran en `develop` sin quedar ninguno abierto.<br><br>**AV2:** La entrevista muestra cómo adaptamos la conversación a un usuario del producto. La exposición del equipo ante el docente podrá documentarse con el video de AV2 cuando esté disponible. |
-| **Comunica por escrito con efectividad a diferentes rangos de audiencia.** | **Casalino Berrocal, Luisa Nhiriel**<br>**AV1:** Realicé la redacción y estructuración formal del Sprint Planning 1 y del Sprint Backlog en formato Markdown, asegurando el uso correcto de estándares técnicos y la precisión del lenguaje escrito.<br>**TB1:** Integré el módulo de Quality & Waste Control mediante el Pull Request #7 (`feature/sprint2-quality-waste-control`), con commits redactados según Conventional Commits, y documenté las tareas T-05-02, T-06-02 y T-11-02 del Sprint Backlog 2 con descripciones claras de cada formulario y sus validaciones.<br>**AV2:** Documenté el diseño de las entrevistas de validación y dejé en el historial del backend los cambios de las consultas de rendimiento y composición del arroz (informe: `147a1f4`; backend: `6ded52b`).<br><br>**Gallegos De La Cruz, Giovanni Marcelo**<br>**AV1:** Me encargué de la redacción de las tareas técnicas (Work-Items) del primer Sprint y de la documentación de los requisitos del sistema, manteniendo informados a mis compañeros por WhatsApp.<br>**TB1:** Preparé la documentación del Sprint Planning 2 (Sprint Goal, velocity y resumen de las revisiones del Sprint 1) y redacté las tareas de modelo y API de recepción, lote y merma (T-05-01, T-06-01 y T-14-01). Integré el módulo de Production Management mediante el Pull Request #3 (`feature/sprint2-production-management`), con 47 archivos y el commit `feat(production): integrate production management module structure`.<br>**AV2:** Registré en el informe el repositorio del backend y documenté con commits separados el modelo, el servicio y las pruebas del registro de lotes (informe: `e8ee89d`; backend: `2ba3639`, `da43525`, `46a2b20`).<br><br>**Huerta Cardenas, Brayan Benjamin**<br>**AV1:** Elaboré las descripciones formales de las Historias de Usuario (US-01 a US-04 y US-31 a US-36) y redacté los objetivos del Sprint en inglés y español con rigor técnico.<br>**TB1:** Redacté la descripción de las tareas T-14-02, T-17-01 y T-19-01 del Sprint Backlog 2, detallando las entidades de maquinaria y mantenimiento preventivo, sus campos y los endpoints de registro y consulta, y mantuve la consistencia de los términos con el Ubiquitous Language del proyecto.<br>**AV2:** Unifiqué el formato de fechas, nombres y encabezados, y documenté las decisiones de diseño y su relación con las historias de usuario (informe: `86fa71e`, `41118c6`).<br><br>**Jimenez Saavedra, Antony Alexander**<br>**AV1:** Redacté las secciones del informe vinculadas a la propuesta de valor y planes de suscripción de la Landing Page, e incluí referencias bibliográficas relevantes que respaldan la investigación.<br>**TB1:** Integré el módulo de Asset & Maintenance mediante el Pull Request #5 (`feature/sprint2-asset-maintenance`, 34 archivos) y el ajuste de endpoints del Pull Request #6, y documenté las tareas T-07-01, T-11-01 y T-20-01 con las entidades de producción, calidad y mantenimiento correctivo.<br>**AV2:** Documenté el Sprint Backlog 3 y registré la entrevista de validación con su resumen y evidencia (informe: `20c904b`, `5d23a80`).<br><br>**Rivera Rupay, Fabricio Jose**<br>**AV1:** Me encargué de consolidar la documentación textual en el repositorio Git, revisando la ortografía, coherencia y formato general del informe para el envío del avance 1.<br>**TB1:** Documenté la base del repositorio (Pull Requests #1, #2, #4, #8 y #9): dependencias, entornos, API simulada con JSON Server, estructura de bounded contexts, i18n ES/EN y configuración de despliegue en Azure. Además registré las versiones `v0.1.0` y `v0.1.1` en el `CHANGELOG.md` y redacté las tareas T-07-02, T-17-02 y T-19-02 del Sprint Backlog 2.<br>**AV2:** Completé los diagramas detallados de Event Storming y simplifiqué el Context Map para explicar las relaciones entre módulos (informe: `abb041f`, `6fd6ac9`). | La comunicación escrita desempeña un papel insustituible en nuestro equipo, actuando como un medio vital para mantenernos informados de manera constante sobre los progresos y las inquietudes que surgen en el transcurso del proyecto. A través de la documentación escrita, no solo consolidamos y compartimos nuestras investigaciones y aprendizajes, sino que también creamos un registro detallado y accesible de nuestro trabajo. Esta transcripción minuciosa no solo refleja nuestro compromiso con la transparencia y la organización interna, sino que también se erige como un recurso invaluable para cualquier individuo interesado en comprender los detalles y las razones detrás de nuestras decisiones y acciones. En última instancia, esta práctica no solo fortalece la cohesión y la eficacia de nuestro equipo, sino que también garantiza que nuestro proyecto sea accesible y comprensible para una audiencia más amplia, lo que amplifica su impacto y su alcance potencial.<br><br>**TB1:** En el Sprint 2 la comunicación escrita se aplicó a públicos distintos: el docente, que evalúa el informe; los compañeros, que integran módulos ajenos; y los futuros mantenedores del código. Para el docente se documentaron el Sprint Planning 2, el Sprint Backlog 2, las evidencias de ejecución, los servicios y el despliegue, aclarando que JSON Server es una solución temporal y no el backend definitivo. Para el equipo se usaron GitFlow, Conventional Commits y Pull Requests con alcance definido, y para quienes mantendrán el producto se registraron las versiones `v0.1.0` y `v0.1.1` en el `CHANGELOG.md` y las convenciones de código. Esta documentación permitió trazar quién implementó cada historia de usuario y fortaleció la claridad y la trazabilidad del trabajo.<br><br>**AV2:** El informe permite al docente relacionar los cambios con las historias de usuario y consultar la evidencia de validación. Los diagramas y los mensajes de commit ayudan al equipo a revisar las decisiones de arquitectura y a ubicar los cambios del backend. |
+| **Comunica oralmente con efectividad a diferentes rangos de audiencia.** | **Casalino Berrocal, Luisa Nhiriel**<br>**AV1:** Presenté y expliqué la distribución de roles del equipo en la llamada grupal y participé activamente en la grabación del video "About The Team", exponiendo la visión general del proyecto Molinex a una audiencia académica.<br>**TB1:** Participé en el Sprint Planning 2 realizado por videollamada en Discord, donde expuse mi propuesta para el módulo de Quality & Waste Control (US-11 y US-14) y asumí el liderazgo de ese aspecto. Durante la implementación coordiné verbalmente con mis compañeros la integración de los formularios de recepción, lotes y calidad con los módulos de producción.<br>**AV2:** Participé en la videollamada de planificación del Sprint 3, donde el equipo revisó el alcance de los servicios de mantenimiento y el inicio de sesión.<br>**TB2:** Expliqué al equipo los resultados de calidad y los reportes de Molinex: rendimiento, proporción de arroz entero y quebrado, filtros por periodo y comportamiento cuando no hay datos. En la preparación de los videos About-the-Product y About-the-Team participé en la explicación de estas funciones y de su utilidad para consultar los resultados del molino.<br><br>**Gallegos De La Cruz, Giovanni Marcelo**<br>**AV1:** Me mantuve activo en la comunicación oral durante las reuniones virtuales, exponiendo los aspectos técnicos de la arquitectura del software y proponiendo ideas de mejora para la Landing Page.<br>**TB1:** Conduje el Sprint Planning 2 en Discord, presentando al equipo el Sprint Goal, la velocity de 23 Story Points y las historias de usuario comprometidas, y expliqué el diseño del módulo de Production Management (US-05, US-06 y US-07) que lideré para que los demás integrantes pudieran conectar sus módulos.<br>**AV2:** Preparé el Sprint Planning 3 y participé en la videollamada en la que el equipo revisó el objetivo del sprint y el alcance de los servicios de producción y calidad.<br>**TB2:** Como líder de los cinco aspectos del Sprint 4, coordiné la explicación de los avances y sus dependencias. Presenté los flujos de acceso y producción, desde la recepción hasta el lote y su historial, y expliqué cómo se relacionan con la compra del plan y el registro del propietario. Participé en los videos finales comunicando ese recorrido del producto y la coordinación del equipo.<br><br>**Huerta Cardenas, Brayan Benjamin**<br>**AV1:** Participé en las llamadas de planificación comunicando mis propuestas sobre el alcance del dominio y la gestión de materia prima, además de intervenir oralmente en la presentación del video del grupo.<br>**TB1:** Participé en el Sprint Planning 2 y en la retrospectiva del Sprint 1, comunicando mis observaciones sobre la coordinación del equipo y explicando mi alcance en la merma (US-14), la maquinaria (US-17) y el mantenimiento preventivo (US-19), así como los puntos que debía coordinar con los módulos de mis compañeros.<br>**AV2:** Participé en la videollamada de planificación del Sprint 3, donde el equipo revisó el alcance del formulario comercial de la Landing Page y los videos de la entrega.<br>**TB2:** Expliqué al equipo el recorrido del visitante en la Landing Page y su conexión con los servicios: consulta de planes, envío de información comercial y acceso a la aplicación. Precisamos la diferencia entre una solicitud confirmada y una respuesta de error. En los videos finales participé en la explicación de la landing y de los servicios que apoyan ese recorrido.<br><br>**Jimenez Saavedra, Antony Alexander**<br>**AV1:** Comuniqué mis ideas y dudas durante las sesiones grupales para la definición del Product Backlog, coordinando verbalmente con mis compañeros el desglose de historias de usuario del Sprint 1.<br>**TB1:** En el Sprint Planning 2 expuse el alcance del módulo de Asset & Maintenance (US-17, US-19 y US-20), que lideré, y expliqué verbalmente los endpoints de mantenimiento al equipo cuando fue necesario ajustarlos para la integración con la API.<br>**AV2:** Conduje una entrevista de validación con un administrador de molino. Guié la conversación para conocer su experiencia y sus necesidades de gestión. El registro, la captura y el enlace de la sesión están en la sección 5.3.2.<br>**TB2:** Expliqué al equipo la consulta de maquinaria, sus estados y el historial de mantenimiento preventivo y correctivo, relacionándolos con las alertas y recomendaciones. Durante la preparación de los videos finales participé en la explicación de cómo un técnico consulta el equipo y sus intervenciones. Coordiné con mis compañeros la presentación de estos módulos y su relación con producción y calidad.<br><br>**Rivera Rupay, Fabricio Jose**<br>**AV1:** Apoyé la conducción de las reuniones de planificación, explicando oralmente los objetivos de negocio y la propuesta de valor del sistema frente al grupo y en la presentación en video.<br>**TB1:** Expliqué al equipo la estructura base del repositorio, la arquitectura por bounded contexts, el sistema de internacionalización ES/EN y el proceso de despliegue en Azure, de modo que todos pudieran integrar sus módulos siguiendo GitFlow, y lideré el aspecto de base compartida, API e integración.<br>**AV2:** Participé en la videollamada de planificación del Sprint 3, donde el equipo revisó el alcance de la base de datos y del despliegue.<br>**TB2:** Expliqué al equipo cómo ejecutar e integrar el backend, Angular y la Landing Page, qué configuración necesita cada entorno y cómo comprobar los servicios publicados. En los videos finales participé en la explicación de la integración y el despliegue de los productos, relacionando sus direcciones, versiones y pasos de ejecución para que el recorrido pudiera ser comprendido por el docente y por el equipo. | Como conclusión para este primer avance del proyecto, hemos confirmado que la comunicación oral grupal desde el inicio del proyecto es fundamental para un buen inicio de trabajo. No solo nos ha permitido conocernos entre nosotros, sino que también ha servido como plataforma para expresar nuestras ideas, dudas y consultas de manera efectiva, lo cual ha contribuido significativamente a la organización y la claridad en el desarrollo del proyecto. Al participar activamente en las llamadas grupales, hemos establecido una base sólida de comprensión mutua y confianza, lo que facilita la asignación de tareas y la colaboración en equipo. Además, estas interacciones nos han permitido identificar áreas clave que requieren atención y enfoque, asegurando que abordemos los desafíos de manera proactiva y eficiente. En resumen, la comunicación oral grupal no solo es esencial para compartir información, sino que también es fundamental para construir relaciones sólidas y establecer una estructura organizativa efectiva que guiará nuestro progreso en las siguientes etapas del proyecto.<br><br>**TB1:** Durante el Sprint 2 la comunicación oral pasó de la presentación de ideas a la coordinación técnica. En el Sprint Planning 2 cada integrante expuso el alcance de su aspecto (Production Management, Quality & Waste Control, Asset & Maintenance y base compartida, API e integración) y la retrospectiva del Sprint 1 permitió acordar mejoras concretas: fortalecer la coordinación entre los integrantes y precisar los criterios de aceptación antes de desarrollar cada historia de usuario. Explicar oralmente las decisiones de diseño y las dependencias entre módulos redujo los conflictos de integración y permitió que los nueve Pull Requests del repositorio molinex-webapp se integraran en `develop` sin quedar ninguno abierto.<br><br>**AV2:** La entrevista muestra cómo adaptamos la conversación a un usuario del producto. La exposición del equipo ante el docente podrá documentarse con el video de AV2 cuando esté disponible.<br><br>**TB2:** La explicación de áreas concretas permitió relacionar calidad, producción, mantenimiento, servicios e integración en un mismo recorrido de Molinex. Los cinco integrantes participamos en la preparación de los videos finales con el reparto descrito; los videos ya están preparados y sus enlaces se incorporarán al informe. |
+| **Comunica por escrito con efectividad a diferentes rangos de audiencia.** | **Casalino Berrocal, Luisa Nhiriel**<br>**AV1:** Realicé la redacción y estructuración formal del Sprint Planning 1 y del Sprint Backlog en formato Markdown, asegurando el uso correcto de estándares técnicos y la precisión del lenguaje escrito.<br>**TB1:** Integré el módulo de Quality & Waste Control mediante el Pull Request #7 (`feature/sprint2-quality-waste-control`), con commits redactados según Conventional Commits, y documenté las tareas T-05-02, T-06-02 y T-11-02 del Sprint Backlog 2 con descripciones claras de cada formulario y sus validaciones.<br>**AV2:** Documenté el diseño de las entrevistas de validación y dejé en el historial del backend los cambios de las consultas de rendimiento y composición del arroz (informe: `147a1f4`; backend: `6ded52b`).<br>**TB2:** Redacté y ajusté etiquetas ES/EN y estados de ausencia de datos para calidad y reportes. Implementé la vista `yield-indicators` y documenté los campos de respuesta del backend en `MetricResource`, `OperationalSummaryResource` y `ReportResource`, de modo que el equipo pueda interpretar indicadores y consumirlos desde Angular ([`85f119e`](https://github.com/Vanguard-open-source/molinex-webapp/commit/85f119ec8f5ff05c4da8d9fbef3537ca0d9fcbcc); [`27fb9ec`](https://github.com/Vanguard-open-source/molinex-platform/commit/27fb9ec38ed53c89137f30dae0ed61076c6861b7)). En el informe incorporé la planificación, el backlog y las referencias del Sprint 4; la revisión final del índice quedó en [`69a3402`](https://github.com/Vanguard-open-source/molinex-report/commit/69a3402).<br><br>**Gallegos De La Cruz, Giovanni Marcelo**<br>**AV1:** Me encargué de la redacción de las tareas técnicas (Work-Items) del primer Sprint y de la documentación de los requisitos del sistema, manteniendo informados a mis compañeros por WhatsApp.<br>**TB1:** Preparé la documentación del Sprint Planning 2 (Sprint Goal, velocity y resumen de las revisiones del Sprint 1) y redacté las tareas de modelo y API de recepción, lote y merma (T-05-01, T-06-01 y T-14-01). Integré el módulo de Production Management mediante el Pull Request #3 (`feature/sprint2-production-management`), con 47 archivos y el commit `feat(production): integrate production management module structure`.<br>**AV2:** Registré en el informe el repositorio del backend y documenté con commits separados el modelo, el servicio y las pruebas del registro de lotes (informe: `e8ee89d`; backend: `2ba3639`, `da43525`, `46a2b20`).<br>**TB2:** Definí los contratos de compra y sus respuestas en `PlanPurchasesController`, `StartPlanPurchaseResource` y `PlanPurchaseResource`, facilitando su integración con la web ([`b1cd8b0`](https://github.com/Vanguard-open-source/molinex-platform/commit/b1cd8b016f2b75a52467bc83e570ce708677c3fc)). Ajusté las vistas y el estado de trazabilidad para actualizar recepción, lote e historial después de guardar ([`f3589a7`](https://github.com/Vanguard-open-source/molinex-webapp/commit/f3589a746e13dc073286424ce0695a8073dc01f1)). Documenté la integración de portada y configuré el enlace del video de producto en `media-config.js` ([`45466e7`](https://github.com/Vanguard-open-source/molinex-website/commit/45466e74d2ba89de8cc1fad03ac9060d423cdc90)); coordiné con el grupo la coherencia de estos flujos y del informe.<br><br>**Huerta Cardenas, Brayan Benjamin**<br>**AV1:** Elaboré las descripciones formales de las Historias de Usuario (US-01 a US-04 y US-31 a US-36) y redacté los objetivos del Sprint en inglés y español con rigor técnico.<br>**TB1:** Redacté la descripción de las tareas T-14-02, T-17-01 y T-19-01 del Sprint Backlog 2, detallando las entidades de maquinaria y mantenimiento preventivo, sus campos y los endpoints de registro y consulta, y mantuve la consistencia de los términos con el Ubiquitous Language del proyecto.<br>**AV2:** Unifiqué el formato de fechas, nombres y encabezados, y documenté las decisiones de diseño y su relación con las historias de usuario (informe: `86fa71e`, `41118c6`).<br>**TB2:** Especifiqué los contratos de registro del propietario y de acceso a molinos en los servicios de IAM ([`1244433`](https://github.com/Vanguard-open-source/molinex-platform/commit/12444338dbedf0ad236c94b92af4778d3690b0a7)). Implementé `landing-api.js` para enviar las consultas al endpoint comercial y precisé la confirmación de éxito, el tratamiento de errores y la conservación de campos para que la interfaz no anuncie envíos no confirmados ([`787b433`](https://github.com/Vanguard-open-source/molinex-website/commit/787b433d92fed23bb73e9fb377a99a1e8da3b373); [`81a9620`](https://github.com/Vanguard-open-source/molinex-website/commit/81a9620e8aa3ebb416884c0fc2bf0c2a61f97718)). También preparé la configuración compartida de los reproductores en `media-config.js` y `media.js` ([`37336ae`](https://github.com/Vanguard-open-source/molinex-website/commit/37336aed3a443d98a247c0d656ea468aa7701a29)).<br><br>**Jimenez Saavedra, Antony Alexander**<br>**AV1:** Redacté las secciones del informe vinculadas a la propuesta de valor y planes de suscripción de la Landing Page, e incluí referencias bibliográficas relevantes que respaldan la investigación.<br>**TB1:** Integré el módulo de Asset & Maintenance mediante el Pull Request #5 (`feature/sprint2-asset-maintenance`, 34 archivos) y el ajuste de endpoints del Pull Request #6, y documenté las tareas T-07-01, T-11-01 y T-20-01 con las entidades de producción, calidad y mantenimiento correctivo.<br>**AV2:** Documenté el Sprint Backlog 3 y registré la entrevista de validación con su resumen y evidencia (informe: `20c904b`, `5d23a80`).<br>**TB2:** Implementé y precisé los estados de carga y mensajes del historial en `maintenance-overview` y de los formularios preventivo y correctivo para distinguir datos, espera y fallos ([`da29550`](https://github.com/Vanguard-open-source/molinex-webapp/commit/da2955016a351db5d15486305dd0a7d8d78c680b)). Modelé el ciclo de alertas y las recomendaciones en `Alert`, `MaintenanceRecommendation` y `AlertLifecycleTests` ([`6175da5`](https://github.com/Vanguard-open-source/molinex-platform/commit/6175da5a5b3828f473d0a93d345e8a5131112515)). Añadí textos ES/EN y navegación por rol para equipo, molino y perfil ([`d88bdc5`](https://github.com/Vanguard-open-source/molinex-webapp/commit/d88bdc5727a9c30aab24b655c6c41bee0c2028f8)); en el informe relacioné tareas, revisiones, resultados y evidencias de la integración.<br><br>**Rivera Rupay, Fabricio Jose**<br>**AV1:** Me encargué de consolidar la documentación textual en el repositorio Git, revisando la ortografía, coherencia y formato general del informe para el envío del avance 1.<br>**TB1:** Documenté la base del repositorio (Pull Requests #1, #2, #4, #8 y #9): dependencias, entornos, API simulada con JSON Server, estructura de bounded contexts, i18n ES/EN y configuración de despliegue en Azure. Además registré las versiones `v0.1.0` y `v0.1.1` en el `CHANGELOG.md` y redacté las tareas T-07-02, T-17-02 y T-19-02 del Sprint Backlog 2.<br>**AV2:** Completé los diagramas detallados de Event Storming y simplifiqué el Context Map para explicar las relaciones entre módulos (informe: `abb041f`, `6fd6ac9`).<br>**TB2:** Documenté en el `README.md` del backend los perfiles, las variables de entorno y los comandos Docker para ejecutar API y MySQL ([`f20eb6f`](https://github.com/Vanguard-open-source/molinex-platform/commit/f20eb6f7a97baea18041c64fd984695fc06c2342)). Actualicé el README de Angular y `environment.ts` con la configuración de conexión al backend ([`1e71dc6`](https://github.com/Vanguard-open-source/molinex-webapp/commit/1e71dc60f13b5cb2148418b66d5598b2d166cab4)). Redacté las instrucciones de vista local y API real de la landing ([`b3e5c3a`](https://github.com/Vanguard-open-source/molinex-website/commit/b3e5c3aafcd6522754f53d7e9dbbac32d76f3ffc)) y los registros de revisión de versiones para que el equipo pueda reproducir la integración y preparar la entrega. | La comunicación escrita desempeña un papel insustituible en nuestro equipo, actuando como un medio vital para mantenernos informados de manera constante sobre los progresos y las inquietudes que surgen en el transcurso del proyecto. A través de la documentación escrita, no solo consolidamos y compartimos nuestras investigaciones y aprendizajes, sino que también creamos un registro detallado y accesible de nuestro trabajo. Esta transcripción minuciosa no solo refleja nuestro compromiso con la transparencia y la organización interna, sino que también se erige como un recurso invaluable para cualquier individuo interesado en comprender los detalles y las razones detrás de nuestras decisiones y acciones. En última instancia, esta práctica no solo fortalece la cohesión y la eficacia de nuestro equipo, sino que también garantiza que nuestro proyecto sea accesible y comprensible para una audiencia más amplia, lo que amplifica su impacto y su alcance potencial.<br><br>**TB1:** En el Sprint 2 la comunicación escrita se aplicó a públicos distintos: el docente, que evalúa el informe; los compañeros, que integran módulos ajenos; y los futuros mantenedores del código. Para el docente se documentaron el Sprint Planning 2, el Sprint Backlog 2, las evidencias de ejecución, los servicios y el despliegue, aclarando que JSON Server es una solución temporal y no el backend definitivo. Para el equipo se usaron GitFlow, Conventional Commits y Pull Requests con alcance definido, y para quienes mantendrán el producto se registraron las versiones `v0.1.0` y `v0.1.1` en el `CHANGELOG.md` y las convenciones de código. Esta documentación permitió trazar quién implementó cada historia de usuario y fortaleció la claridad y la trazabilidad del trabajo.<br><br>**AV2:** El informe permite al docente relacionar los cambios con las historias de usuario y consultar la evidencia de validación. Los diagramas y los mensajes de commit ayudan al equipo a revisar las decisiones de arquitectura y a ubicar los cambios del backend.<br><br>**TB2:** Los contratos de API, las etiquetas y mensajes de interfaz, los esquemas de reportes y las instrucciones de ejecución comunican decisiones a compañeros, usuarios y mantenedores. La elaboración y revisión conjunta del informe relaciona esos aportes con las tareas y evidencias; cada integrante contribuyó también a revisar el trabajo del grupo. |
+
 # Capítulo I Introducción 
 
 ## 1.1 Startup Profile
@@ -385,21 +448,18 @@ Para analizar preliminarmente la problemática, se aplicó la técnica de las 5W
 
 #### 1.2.2.1 Lean UX Problem Statements
 
+El estado actual de la industria molinera de arroz se ha centrado principalmente en gestionar la producción, la materia prima, el control de calidad, el mantenimiento y el rendimiento operativo mediante registros o sistemas separados que no siempre integran la información generada a lo largo del proceso.
 
+Lo que los productos y servicios existentes no logran abordar completamente es la necesidad de relacionar los datos operativos para identificar las posibles causas de las pérdidas, detectar anomalías, anticipar fallas en los equipos y mejorar el rendimiento de la producción.
 
-The current state of the rice milling industry has focused mainly on managing production, raw materials, quality control, maintenance, and operational performance through separate records or systems that do not always integrate the information generated throughout the process.
+Nuestro producto, Molinex, abordará esta brecha mediante una plataforma SaaS basada en la web que centraliza y analiza los datos relacionados con la materia prima, la producción, la calidad, el mantenimiento y los indicadores operativos. La plataforma generará alertas y recomendaciones inteligentes para apoyar la toma de decisiones y optimizar el proceso de pilado de arroz.
 
-What existing products and services fail to fully address is the need to relate operational data in order to identify the possible causes of losses, detect anomalies, anticipate equipment failures, and improve production performance.
+Nuestro enfoque inicial serán los pequeños y medianos molinos de arroz que necesitan mejorar el control operativo, reducir las pérdidas y tomar decisiones basadas en información integrada.
 
-Our product, Molinex, will address this gap through a web-based SaaS platform that centralizes and analyzes data related to raw materials, production, quality, maintenance, and operational indicators. The platform will generate alerts and intelligent recommendations to support decision-making and optimize the milling process.
-
-Our initial focus will be small and medium-sized rice mills that need to improve operational control, reduce losses, and make decisions based on integrated information.
-
-We’ll know we are successful when, within the first three months of adoption, at least 70% of active users consult their operational indicators at least once per week, at least 60% review the alerts and recommendations generated by the platform, and users record actions or decisions in response to at least 50% of relevant alerts.
+Sabremos que hemos tenido éxito cuando, dentro de los primeros tres meses de adopción, al menos el 70% de los usuarios activos consulte sus indicadores operativos al menos una vez por semana, al menos el 60% revise las alertas y recomendaciones generadas por la plataforma, y los usuarios registren acciones o decisiones en respuesta a por lo menos el 50% de las alertas relevantes.
 
 
 #### 1.2.2.2 Lean UX Assumptions
-
 
 
 **Business Assumptions**
@@ -433,54 +493,30 @@ We’ll know we are successful when, within the first three months of adoption, 
 
 #### 1.2.2.3 Lean UX Hypothesis Statements
 
-**Hypothesis 1: Operational Dashboard**
+**Hipótesis 1: Dashboard Operacional**
 
-We believe we will achieve improved operational decision-making and process visibility
-If administrators and production supervisors
-Attain a better understanding of the mill’s performance indicators
-With a dashboard that displays production performance, waste, and rice quality data.
+Creemos que lograremos mejorar la toma de decisiones operativas y la visibilidad de los procesos si los administradores y supervisores de producción alcanzan una mejor comprensión de los indicadores de rendimiento del molino mediante un dashboard que visualice información sobre el rendimiento de la producción, la merma y la calidad del arroz.
 
-**Hypothesis 2: Lot Management**
+**Hipótesis 2: Gestión de Lotes**
 
-We believe we will achieve better traceability and control of raw materials
-If administrators and production supervisors
-Attain faster access to information about received raw materials and production lots
-With a lot management module that allows users to register, track, and consult lot information.
+Creemos que lograremos mejorar la trazabilidad y el control de la materia prima si los administradores y supervisores de producción obtienen un acceso más rápido a la información sobre la materia prima recibida y los lotes de producción mediante un módulo de gestión de lotes que permita registrar, realizar el seguimiento y consultar la información de los lotes.
 
-**Hypothesis 3: Maintenance Management**
+**Hipótesis 3: Gestión de Mantenimiento**
 
-We believe we will achieve reduced unexpected equipment failures and downtime
-If maintenance technicians and production supervisors
-Attain better visibility of equipment conditions and scheduled maintenance activities
-With a maintenance module that allows users to register maintenance activities and identify possible anomalies.
+Creemos que lograremos reducir las fallas inesperadas de los equipos y los tiempos de inactividad si los técnicos de mantenimiento y supervisores de producción alcanzan una mejor visibilidad del estado de los equipos y de las actividades de mantenimiento programadas mediante un módulo de mantenimiento que permita registrar actividades de mantenimiento e identificar posibles anomalías.
 
-**Hypothesis 4: Intelligent Analysis and Recommendations**
+**Hipótesis 4: Análisis Inteligente y Recomendaciones**
 
-We believe we will achieve reduced operational losses and improved production performance
-If administrators, production supervisors, and maintenance technicians
-Attain timely information about possible causes of losses and operational problems
-With an intelligent analysis engine that relates operational data and generates alerts and recommendations.
+Creemos que lograremos reducir las pérdidas operativas y mejorar el rendimiento de la producción si los administradores, supervisores de producción y técnicos de mantenimiento obtienen información oportuna sobre las posibles causas de las pérdidas y los problemas operativos mediante un motor de análisis inteligente que relacione los datos operativos y genere alertas y recomendaciones.
 
-**Hypothesis 5: Subscription Plans**
+**Hipótesis 5: Planes de Suscripción**
 
-We believe we will achieve customer acquisition and recurring revenue
-If owners and administrators of small, medium-sized, and large rice mills
-Attain access to functionalities that match their operational needs and available resources
-With differentiated Basic, Professional, and Enterprise subscription plans.
+Creemos que lograremos captar clientes y generar ingresos recurrentes si los propietarios y administradores de pequeños, medianos y grandes molinos de arroz acceden a funcionalidades que se adapten a sus necesidades operativas y recursos disponibles mediante planes de suscripción diferenciados: Básico, Profesional y Empresarial.
 
 
 #### 1.2.2.4 Lean UX Canvas
+![Lean UX Canvas · Molinex.png](assets/Images%20Chapter%201/Lean%20UX%20Canvas%20%C2%B7%20Molinex.png)
 
-| Campo | Síntesis |
-|:--|:--|
-| Business problem | En la industria molinera, la información de producción, materia prima, calidad y mantenimiento se gestiona mediante registros o sistemas separados que no siempre se integran, dificultando identificar las causas del arroz quebrado, la merma, las fallas de maquinaria y la disminución del rendimiento. |
-| Business outcomes | Generar ingresos recurrentes mediante los planes de suscripción Básico, Profesional y Empresarial; captar y retener clientes en el sector arrocero peruano; posicionar a Molinex como referente de inteligencia operativa en molinos de arroz. |
-| Users |Gerentes o administradores, técnicos de mantenimiento y operarios de maquinaria y producción de molinos de arroz pequeños, medianos y grandes en el Perú. |
-| User outcomes and benefits | Identificar con mayor rapidez las posibles causas de pérdidas y fallas; mejorar la toma de decisiones y el control de sus procesos; reducir mermas y mejorar el rendimiento operativo del molino.|
-| Solutions |Plataforma web SaaS con dashboard de indicadores (rendimiento, merma, calidad), módulo de registro y trazabilidad de lotes, módulo de gestión de mantenimiento, motor de análisis inteligente con alertas y recomendaciones, y planes de suscripción diferenciados según el tamaño del molino.|
-| Hypotheses |H1 Dashboard: mejora la visibilidad y la toma de decisiones de administradores y supervisores. H2 Lot Management: mejora la trazabilidad de la materia prima. H3 Maintenance Management: reduce fallas inesperadas y tiempos de parada. H4 Intelligent Analysis: reduce pérdidas operativas mediante alertas tempranas. H5 Subscription Plans: genera adquisición de clientes e ingresos recurrentes.|
-| Most important thing to learn |Si los administradores, técnicos y operarios confiarán en las alertas del motor de análisis inteligente y las usarán como base real para tomar decisiones y anticipar fallas, dado que hoy el mantenimiento es mayormente reactivo o basado en calendarios fijos, y la calidad de la solución depende directamente de que el molino registre datos suficientes y confiables (riesgo identificado en el análisis SWOT).|
-| Least work for learning | Presentar un prototipo de baja fidelidad del dashboard y del módulo de alertas (mockup en Figma) a los tres segmentos ya entrevistados (Jackeline, Ismael y Diego), y observar si logran interpretar una alerta simulada y describir qué acción tomarían, antes de construir el motor de análisis completo. |
 
 ## 1.3 Segmentos objetivo
 
@@ -501,7 +537,6 @@ Los operarios de maquinaria y producción participan directamente en actividades
 En conjunto, estos segmentos permitirán que Molinex atienda las necesidades de gestión, mantenimiento y operación, facilitando el intercambio de información entre las diferentes áreas del molino.
 
 
-
 <div style="page-break-after: always;"></div>
 
 # Capítulo II Requirements Elicitation & Analysis
@@ -513,8 +548,6 @@ En conjunto, estos segmentos permitirán que Molinex atienda las necesidades de 
 El análisis competitivo permite identificar las empresas, plataformas y alternativas que atienden necesidades relacionadas con la gestión de operaciones, producción, mantenimiento, trazabilidad y digitalización de empresas agroindustriales en el mercado peruano.
 
 En el caso de Molinex, este análisis permite conocer qué soluciones ofrecen actualmente funcionalidades similares, reconocer sus fortalezas y limitaciones, y determinar oportunidades de diferenciación.
-
-
 
 
 | Perfil | Molinex (Vanguard) | Nisira | TGI Perú | IBAO |
@@ -558,6 +591,8 @@ En el caso de Molinex, este análisis permite conocer qué soluciones ofrecen ac
 | Segmento 1 | Gerentes o administradores de molinos de arroz | Personas responsables de la gestión general del molino, la supervisión de la producción, el control de costos y la toma de decisiones. | Identificar problemas administrativos, costos, pérdidas, control del rendimiento, necesidades de información y dificultades relacionadas con el estado de la maquinaria. |
 | Segmento 2 | Técnicos de mantenimiento | Personal encargado de realizar mantenimientos preventivos y correctivos, diagnosticar fallas y reparar las máquinas del molino. | Conocer las fallas más frecuentes, la forma en que registran los mantenimientos, los tiempos de reparación y las funciones necesarias para mejorar la gestión del mantenimiento. |
 | Segmento 3 | Operarios de maquinaria y producción | Trabajadores que utilizan diariamente las máquinas y participan directamente en los procesos de producción del molino. | Comprender las dificultades que enfrentan durante sus actividades, la forma en que reportan anomalías, el impacto de las paradas y las características que debería tener un sistema fácil y seguro de utilizar. |
+
+
 **Guion:**
 
 1. **Guion de entrevista: Gerentes o administradores**
@@ -651,6 +686,9 @@ La entrevista tendrá una duración aproximada de 10 a 15 minutos. No existen re
 
 Muchas gracias por su tiempo y por compartir su experiencia. La información brindada será utilizada únicamente con fines académicos para comprender mejor las necesidades de los operarios y diseñar una propuesta tecnológica adecuada.
 ### 2.2.2 Registro de entrevistas
+
+El registro reúne seis entrevistas iniciales, dos por segmento.
+
 |Nombre y apellido	 | Contexto | Distrito | Segmento | Duración |Resumen descriptivo| Screenshot                                                                                                    | Link                                                                                                                                                                                                                                                                                |
 |:---|:--|:--|:--|:----|:----|:--------------------------------------------------------------------------------------------------------------|:------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 |Jackeline Estrella León Berrocal |26 años |Piura|Segmento1: Gerentes o administradores| 0:00 - 6:20|Jackeline Estrella León Berrocal, de 26 años, señaló que los molinos enfrentan problemas por la falta de monitoreo en tiempo real, pérdidas de arroz y fallas de maquinaria. Considera necesario implementar una solución como Molinex para monitorear procesos, prevenir fallas y reducir pérdidas.| ![Entrevista1-Jacky.jpeg](assets/Screenshot%20of%20the%20interview/Entrevista1-Jacky.jpeg)                    | https://upcedupe-my.sharepoint.com/:v:/g/personal/u202420031_upc_edu_pe/IQC0KNSr8pYrQ7bDyXmh9IRCAfutJgxPHGtcYY1l51bef4s?e=oa7HYB                                                                                                                                                    |
@@ -658,7 +696,40 @@ Muchas gracias por su tiempo y por compartir su experiencia. La información bri
 |Ismael Sandoval Sandoval| 32 años|Piura|Segmento 2: Técnicos de mantenimiento|6:20 - 10:54 |Técnico con 10 años de experiencia que identifica como principales fallas el desgaste mecánico, problemas eléctricos y mala lubricación. Actualmente, los reportes son manuales y algunos equipos cuentan con sensores. Propone un sistema que permita monitorear las máquinas, detectar paradas y reducir costos de mantenimiento.| ![Entrevista2-Ismael.png](assets/Screenshot%20of%20the%20interview/Entrevista2-Ismael.png)                    | https://upcedupe-my.sharepoint.com/:v:/g/personal/u202420031_upc_edu_pe/IQC0KNSr8pYrQ7bDyXmh9IRCAfutJgxPHGtcYY1l51bef4s?e=oa7HYB                                                                                                                                                    |
 |Paula Chavez |30 años| Piura|Segmento 2: Tecnicos de mantenimiento |00 - 03:21 |La entrevista realizada a Paula, técnica de mantenimiento de un molino de arroz, permitió conocer que las fallas se reportan directamente por los operarios y que el mantenimiento preventivo se realiza semanalmente, según el estado de la maquinaria. Además, se identificó la necesidad de implementar un sistema tecnológico que permita programar mantenimientos, registrar reparaciones y consultar el historial de averías para mejorar la gestión del mantenimiento.| ![Entrevista 4 Paula Chavez.PNG](assets/Screenshot%20of%20the%20interview/Entrevista%204%20Paula%20Chavez.PNG)| https://upcedupe-my.sharepoint.com/:v:/g/personal/u202420031_upc_edu_pe/IQC0KNSr8pYrQ7bDyXmh9IRCAfutJgxPHGtcYY1l51bef4s?e=oa7HYB                                                                                                                                                    |
 |Diego Rantería Saavedra|34 años| Piura|Segmento 3:Operarios de maquinaria y producción|10:54 - 30:21 | Ingeniero agroindustrial (Universidad Nacional de Piura), 5 años en la industria arrocera. Describe el proceso completo (elevadores, descascaradoras, padi, conos pulidores, Rotex, selectora, envasado). Señala cortes eléctricos, desgaste de fajas/rodamientos y fallas en la cámara óptica de la selectora como problemas frecuentes. El reporte de fallas es informal (olor, sonido, atascos visibles). El mantenimiento preventivo se basa en calendarios fijos por horas de uso, no en monitoreo en tiempo real.| ![Entrevista3-Diego.png](assets/Screenshot%20of%20the%20interview/Entrevista3-Diego.png)                      | https://upcedupe-my.sharepoint.com/:v:/g/personal/u202424008_upc_edu_pe/IQA1Y0bOVQqMS58ji1Bp3xT4AQ4MQdly8z0rIGqPegnDtNs?e=irXdUI&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D |
+| Jose Luis Ramírez Torres | 28 años. Operario en el área de pilado de arroz, con ocho años de experiencia en molinos. | Lambayeque | Segmento 3: Operarios de maquinaria y producción | 0:00 - 5:26 | Operario de un molino de arroz que describe la supervisión de las máquinas y el aviso al encargado ante ruidos o interrupciones. Señala que las observaciones del turno anterior y las fallas deben quedar registradas y ser fáciles de consultar. Pide capacitación con ejemplos y acompañamiento, información del lote y del avance del proceso, y una interfaz sencilla con confirmación de guardado y búsqueda por código. Aclara que registrar una observación debe acompañar el aviso de seguridad. | ![Jose Luis Ramírez Torres — entrevista inicial 6](assets/Screenshot%20of%20the%20interview/Entrevista6-Segmento3.png) | [Video de la entrevista](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202420031_upc_edu_pe/IQDjYrcP3vEzTINEhZ7YM1QmATXqYAzwX3v1B8gMWI9iLxc?e=6ewLXy) |
 
+#### Entrevista inicial 5 — Diego Rantería Saavedra
+
+- **Perfil.** 34 años, ubicado en Piura. Ingeniero agroindustrial de la Universidad Nacional de Piura, con cinco años de experiencia en la industria arrocera. Pertenece al segmento 3, operarios de maquinaria y producción.
+- **Intervalo de la evidencia.** La fuente sitúa la entrevista entre 10:54 y 30:21 del video compartido. El intervalo comprende 19 minutos y 27 segundos.
+- **Video y captura.** [Video completo de la entrevista](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202424008_upc_edu_pe/IQA1Y0bOVQqMS58ji1Bp3xT4AQ4MQdly8z0rIGqPegnDtNs?e=irXdUI&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D) y [captura del entrevistado](assets/Screenshot%20of%20the%20interview/Entrevista3-Diego.png).
+- **Procedencia documental.** Registro y análisis de las secciones 2.2.2 y 2.2.3 del reporte de Aplicaciones Web. Se reutiliza la misma entrevista en ambos cursos.
+
+Las respuestas siguientes conservan el contenido del resumen y del análisis documentados en la fuente.
+
+| Tema | Respuesta documentada |
+|:--|:--|
+| Proceso productivo | Describe elevadores, descascaradoras, máquina padi, conos pulidores, Rotex, selectora y envasado. |
+| Fallas de maquinaria | Señala cortes eléctricos, desgaste de chumaceras, rodamientos y rodajes, rotura de fajas y fallas en la cámara de la selectora. Identifica los cortes eléctricos como el problema más frecuente y los demás como esporádicos, aproximadamente una vez al mes o menos. |
+| Detección y reporte | Los operarios reconocen indicios como olor a caucho quemado, silbidos y atascos en los elevadores. El reporte de fallas es informal. |
+| Mantenimiento preventivo | Se organiza por tiempo de uso. Las fajas se cambian cada tres meses, los rodillos descascaradores cada 72 horas de trabajo, algunos rodajes cada tres a cinco años y el aceite de los motorreductores cada seis meses. |
+| Atención especializada | Las fallas eléctricas o electrónicas especializadas requieren técnicos externos de Chiclayo o Trujillo. La capacitación interna no cubre esa especialización. |
+
+#### Entrevista inicial 6 — Jose Luis Ramírez Torres
+
+- **Identificación y perfil.** Jose Luis Ramírez Torres, de 28 años, reside en el distrito de Lambayeque y trabaja como operario en el área de pilado de arroz. Tiene ocho años de experiencia en molinos. Empezó apoyando en la recepción y el traslado del arroz y después aprendió las etapas de descascarado y pulido. Estos datos proceden de la presentación del entrevistado facilitada para completar el registro.
+- **Fecha y duración.** Entrevista realizada el viernes 27 de noviembre de 2026. Incorporación al reporte el 29 de noviembre de 2026. Duración del video de 5 minutos y 26 segundos.
+- **Evidencia.** [Video de la entrevista](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202420031_upc_edu_pe/IQDjYrcP3vEzTINEhZ7YM1QmATXqYAzwX3v1B8gMWI9iLxc?e=6ewLXy). La presentación y las respuestas complementarias fueron facilitadas al incorporar sus datos al reporte. Los intervalos de la tabla permiten localizar los temas en el video. El archivo original se denomina `Entrevista_segemnto3-Validacion.mp4`. Se incorpora a la investigación inicial por confirmación del equipo. La captura del registro corresponde a 0:25.
+- **Resumen.** Operario de un molino de arroz que describe la supervisión de las máquinas y el aviso al encargado ante ruidos o interrupciones. Señala que las observaciones del turno anterior y las fallas deben quedar registradas y ser fáciles de consultar. Pide capacitación con ejemplos y acompañamiento, información del lote y del avance del proceso, y una interfaz sencilla con confirmación de guardado y búsqueda por código. Aclara que registrar una observación debe acompañar el aviso de seguridad.
+
+| Intervalo | Contenido de la entrevista |
+|:--|:--|
+| 0:40–1:22 | Describe su trabajo con descascaradora, pulidora, pre-limpiadora y mesa de paddy, la vigilancia del proceso y la coordinación con el encargado. |
+| 1:27–2:19 | Explica las demoras por información pendiente del turno anterior y el aviso directo o telefónico de fallas. Pide observaciones registradas y fáciles de recuperar. |
+| 2:27–2:54 | Describe el aprendizaje con compañeros y solicita ejemplos y acompañamiento al introducir máquinas o procedimientos nuevos. |
+| 3:27–3:55 | Pide conocer el lote, la cantidad recibida y procesada y las observaciones o problemas pendientes al iniciar el turno. |
+| 4:04–4:34 | Solicita un sistema sencillo, términos conocidos, confirmación de guardado y búsqueda o filtrado de lotes. |
+| 4:42–5:14 | Explica el uso de protección y de los canales de aviso. Distingue el registro de una observación de la revisión efectiva de una máquina. |
 
 ### 2.2.3 Análisis de entrevistas
 Segmento 1: Gerentes o administradores
@@ -672,6 +743,13 @@ Ismael Sandoval, técnico con 10 años de experiencia en mantenimiento de molino
 Segmento 3: Operarios de maquinaria y producción
 
 Diego Rantería, egresado de Ingeniería Agroindustrial con 5 años en la industria arrocera, describe el proceso completo del molino: elevadores, descascaradoras, máquina padi, conos pulidores, Rotex, selectora y envasado. Sobre fallas, menciona cuatro tipos: cortes eléctricos, desgaste de elementos móviles (chumaceras, rodamientos, rodajes), ruptura de fajas de transmisión y fallas en la cámara de la máquina selectora. De estos, marca los cortes eléctricos como el más frecuente; el 75% restante (desgaste de piezas móviles, ruptura de fajas y fallas de la selectora) lo describe como esporádico, con una ocurrencia aproximada de una vez al mes o menos. El mantenimiento sigue un calendario preventivo por tiempo de uso: las fajas se cambian cada 3 meses, los rodillos descascaradores cada 72 horas de trabajo, algunos rodajes cada 3 a 5 años, y el aceite de los motorreductores cada 6 meses. La resolución de fallas imprevistas, en cambio, sigue siendo reactiva: los operarios las detectan por indicios informales (olor a caucho quemado, silbidos, atascos en los elevadores), y cuando la falla requiere conocimientos eléctricos o electrónicos especializados, el molino depende de técnicos externos de Chiclayo o Trujillo, porque ese tipo de capacitación no está cubierta internamente.
+
+
+La entrevista inicial 6, de Jose Luis Ramírez Torres, amplía el análisis del segmento con el relevo entre turnos. El operario necesita recuperar las observaciones y los problemas pendientes sin depender de explicaciones verbales repetidas (1:27–2:19 y 3:27–3:55). Este testimonio respalda que el historial de incidencias y la información de avance puedan consultarse por lote al iniciar el turno.
+
+La capacitación requiere ejemplos y acompañamiento práctico (2:27–2:54). En la interfaz, el entrevistado prioriza nombres conocidos, formularios rápidos, confirmación del guardado y búsqueda de lotes (4:04–4:34). Para interpretar el estado de una máquina, distingue entre registrar una observación y comprobar que se realizó una revisión (4:42–5:14). Estos hallazgos complementan la entrevista de Diego y se atribuyen a este testimonio individual.
+
+En las respuestas complementarias, Jose Luis precisa que el registro de una falla debería incluir la hora, la máquina y una descripción sencilla. También propone anotar la duración y el motivo de una parada para informar al siguiente turno y facilitar la revisión del encargado. Estos detalles refuerzan el valor de un historial de incidencias y paradas vinculado al trabajo operativo.
 
 ## 2.3 Needfinding
 
@@ -688,7 +766,6 @@ Las necesidades también se contrastan con la competencia de 2.1. Ninguno de los
 <p align="center">
   <img src="assets/Images%20Chapter%202/User%20Persona%20Segmento%201.jpeg" alt="User Persona del Segmento 1: Gerentes o administradores" width="70%">
 </p>
-
 
 
 **Segmento 2: Técnicos de mantenimiento** 
@@ -756,7 +833,6 @@ Cada mapa cierra con los Pains, que repiten los problemas del journey (visibilid
 
 **Segmento 3: Operarios de maquinaria y producción**
 ![Empathy Mapping Segmento 3.jpeg](assets/Images%20Chapter%202/Empathy%20Mapping%20Segmento%203.jpeg)
-
 
 
 ## 2.4 Big Picture Event Storming
@@ -1048,7 +1124,6 @@ El presente glosario reúne los términos y conceptos utilizados en el dominio d
 | **US-02** | Iniciar sesión | Como administrador, técnico u operador, quiero iniciar sesión, para poder acceder a las funciones permitidas según mi rol. | **Escenario 1: Inicio de sesión válido.** **Dado** que el usuario tiene cuenta activa y credenciales válidas. **Cuando** solicita iniciar sesión. **Entonces** el sistema establece su sesión y permite únicamente las funcionalidades correspondientes a su rol y molino. <br><br> **Escenario 2: Credenciales incorrectas.** **Dado** que el correo o la contraseña proporcionados son incorrectos. **Cuando** se solicita iniciar sesión. **Entonces** el sistema rechaza el acceso con un mensaje general de credenciales inválidas y no crea una sesión. <br><br> **Escenario 3: Credenciales incompletas.** **Dado** que falta el correo o la contraseña. **Cuando** el usuario intenta iniciar sesión. **Entonces** el sistema solicita los campos obligatorios y no inicia una sesión. <br><br> **Escenario 4: Cuenta inactiva o bloqueada.** **Dado** que la cuenta está inactiva o bloqueada. **Cuando** se presentan sus credenciales para iniciar sesión. **Entonces** el sistema deniega el acceso y no establece una sesión operativa. | EP-01 |
 | **US-03** | Gestionar roles y permisos | Como administrador, quiero asignar roles y permisos a los usuarios, para poder controlar el acceso a las funcionalidades de la plataforma. | **Escenario 1: Asignación de rol válida.** **Dado** que el administrador tiene permiso y existen el usuario y un rol permitido. **Cuando** asigna ese rol en el molino correspondiente. **Entonces** el sistema guarda la asignación y la relaciona con ese usuario y molino. <br><br> **Escenario 2: Aplicación de permisos modificados.** **Dado** que se cambia el rol de un usuario a otro con permisos diferentes. **Cuando** el usuario vuelve a solicitar una funcionalidad protegida después de hacerse efectivo el cambio. **Entonces** el sistema evalúa los permisos vigentes y no conserva accesos revocados por la modificación. <br><br> **Escenario 3: Operación sin autorización.** **Dado** que el usuario no tiene el permiso necesario para una funcionalidad o para administrar roles. **Cuando** intenta ejecutar la operación por la interfaz o directamente por el servicio. **Entonces** el sistema la deniega y no modifica los datos protegidos. <br><br> **Escenario 4: Usuario o rol inexistente.** **Dado** que el usuario o rol indicado en la asignación no existe. **Cuando** el administrador intenta guardar el cambio. **Entonces** el sistema identifica la referencia inexistente y conserva las asignaciones anteriores. | EP-01 |
 | **US-04** | Gestionar perfil | Como administrador, técnico u operador, quiero actualizar la información de mi perfil, para poder mantener mis datos personales y laborales actualizados. | **Escenario 1: Actualización válida del perfil propio.** **Dado** que el usuario ha iniciado sesión y consulta su propio perfil. **Cuando** modifica campos personales o laborales permitidos con datos válidos y guarda. **Entonces** el sistema conserva los cambios y los muestra al volver a consultar ese perfil. <br><br> **Escenario 2: Datos de perfil inválidos.** **Dado** que se elimina un campo obligatorio o se ingresa un valor con formato no válido. **Cuando** el usuario intenta actualizar su perfil. **Entonces** el sistema informa el error y conserva los datos anteriores sin cambios parciales. <br><br> **Escenario 3: Modificación fuera del perfil permitido.** **Dado** que el usuario intenta cambiar su rol, sus permisos o el perfil de otra persona mediante esta función. **Cuando** envía la actualización. **Entonces** el sistema deniega esos cambios y conserva los datos protegidos. | EP-01 |
-
 
 
 ## 3.2 Impact Mapping
@@ -1763,7 +1838,7 @@ _Enlace al video demostrativo (Microsoft Stream):_ `https://upcedupe-my.sharepoi
 
 ### 4.6.1 Design-Level Event Storming
 
-El Design-Level Event Storming de Molinex refina los resultados del Big Picture Event Storming y las User Stories para definir límites de consistencia, responsabilidades y contratos de integración. El análisis no presupone una arquitectura de microservicios: los Bounded Contexts se implementarán como módulos de un único backend desplegable, siguiendo un enfoque de monolito modular. Cada módulo conserva su propio modelo y evita acceder directamente a los Aggregates de otro contexto.
+El Design-Level Event Storming refina el Big Picture Event Storming y las User Stories y documenta los flujos del monolito modular. Cada Bounded Context conserva su modelo y se comunica con los demás mediante contratos explícitos.
 
 Los modelos fueron elaborados con PlantUML bajo el enfoque Diagram-as-Code. Las fuentes `.puml` se conservan junto con sus representaciones SVG para que las decisiones puedan revisarse y evolucionar mediante control de versiones.
 
@@ -1775,59 +1850,61 @@ Los modelos fueron elaborados con PlantUML bajo el enfoque Diagram-as-Code. Las 
 | `Quality and Yield Control` | Core Subdomain | Registrar resultados de calidad y merma, consultar indicadores e identificar desviaciones. |
 | `Asset and Maintenance Management` | Core Subdomain | Gestionar el inventario de máquinas y registrar mantenimiento preventivo y correctivo. |
 | `Operational Intelligence` | Core Subdomain | Registrar variables operativas, detectar anomalías y generar alertas e información de atención. |
-| `Commercial Engagement` | Supporting Subdomain | Presentar la oferta comercial y registrar solicitudes de visitantes interesados. No incluye todavía contratación, pago ni activación de suscripciones. |
+| `Commercial Engagement` | Supporting Subdomain | Publicar planes, recibir consultas comerciales y gestionar compras, pagos y suscripciones por molino. |
 | `Reporting and Analytics` | Supporting Subdomain / Read Side | Construir proyecciones para resúmenes, reportes y tendencias sin apropiarse de los Aggregates operativos. |
-| `Identity and Access Management` | Generic Subdomain | Gestionar usuarios, autenticación, roles, permisos y datos de perfil. |
+| `Identity and Access Management` | Generic Subdomain | Autenticar usuarios, registrar propietarios y molinos y gestionar perfiles, membresías y roles. |
 
-`Profiles` no se separa como Bounded Context porque la información de perfil forma parte del ciclo de vida del `User`. `Subscriptions` tampoco se incorpora: los requisitos actuales permiten consultar planes, pero no definen contratación, pago, tenancy ni activación. Finalmente, `Shared` no se considera un Bounded Context; el subconjunto compartido se modela explícitamente como Shared Kernel.
+`Profiles` forma parte de `Identity and Access Management`. Las compras y las suscripciones pertenecen a `Commercial Engagement`. El Shared Kernel de Production y Quality y los contratos técnicos reutilizados se organizan como módulos compartidos.
 
 #### Commands, Aggregate Roots, Domain Events and Queries
 
 | Bounded Context | Commands | Aggregate Roots | Domain Events | Queries / Read Models |
 |:--|:--|:--|:--|:--|
 | `Production Management` | `RecordRawMaterialReception`, `RegisterProductionBatch`, `RecordProductionInformation`, `UpdateProductionInformation` | `RawMaterialReception`, `ProductionBatch`, `ProductionRecord` | `RawMaterialReceptionRecorded`, `ProductionBatchRegistered`, `ProductionInformationRecorded`, `ProductionInformationUpdated` | `GetProductionProcesses`, `GetProductionHistory` |
-| `Quality and Yield Control` | `RecordQualityResults`, `RecordProductionWaste`, `IdentifyQualityDeviation` | `QualityAssessment`, `WasteRecord`, `QualityDeviation` | `QualityResultsRecorded`, `ProductionWasteRecorded`, `QualityDeviationIdentified` | `GetYieldIndicators`, `GetRiceComposition`, `GetProductionWaste`, `CompareQualityIndicators` |
+| `Quality and Yield Control` | `RecordQualityResults`, `RecordProductionWaste` | `QualityAssessment`, `WasteRecord` | `QualityResultsRecorded`, `ProductionWasteRecorded` | Indicadores, composición y merma |
 | `Asset and Maintenance Management` | `RegisterMachine`, `RecordPreventiveMaintenance`, `RecordCorrectiveMaintenance` | `Machine`, `MaintenanceRecord` | `MachineRegistered`, `PreventiveMaintenanceRecorded`, `CorrectiveMaintenanceRecorded` | `GetMachineStatus`, `GetMaintenanceHistory` |
-| `Operational Intelligence` | `RecordOperationalVariable`, `DetectOperationalAnomaly`, `GenerateOperationalAlert` | `OperationalReading`, `OperationalAnomaly`, `Alert` | `OperationalVariableRecorded`, `OperationalAnomalyDetected`, `OperationalAlertGenerated` | `GetOperationalVariables`, `GetAnomalyHistory`, `GetAlerts`, `GetMaintenanceRecommendations` |
-| `Commercial Engagement` | `SubmitCommercialInquiry` | `CommercialInquiry` | `CommercialInquirySubmitted` | `GetPlanCatalog`, `GetValueProposition` |
-| `Reporting and Analytics` | — | — | — | `GetOperationalSummary`, `GetProductionReport`, `GetMaintenanceReport`, `GetOperationalTrends` |
-| `Identity and Access Management` | `RegisterUser`, `AssignRole`, `AuthenticateUser`, `UpdateUserProfile` | `User` | `UserRegistered`, `RoleAssigned`, `UserAuthenticated`, `UserProfileUpdated` | `GetAuthorizedFunctions`, `GetUserProfile` |
+| `Operational Intelligence` | `RegisterOperationalReading`, `DetectOperationalAnomaly`, `GenerateOperationalAlert`, `AttendAlert` | `OperationalReading`, `OperationalAnomaly`, `Alert` | `OperationalReadingRecorded`, `OperationalAnomalyDetected`, `OperationalAlertGenerated` y eventos de estado | Lecturas, anomalías, alertas y recomendaciones |
+| `Commercial Engagement` | `SubmitCommercialInquiry`, `StartPlanPurchase`, `CreatePlanPurchaseCheckout`, `RequestSubscription` | `CommercialInquiry`, `PlanPurchase`, `Subscription` | `CommercialInquirySubmitted`, `PlanPurchasePaid`, `PlanPurchaseRegistered` y eventos de suscripción | Catálogo y acceso por suscripción |
+| `Reporting and Analytics` | — | — | Consume `PublishedMetricEvent` | Resumen, detalle y tendencias |
+| `Identity and Access Management` | `RegisterPaidMillOwner`, `RegisterUser`, `AuthenticateUser`, `CreateMill` y comandos de membresía y perfil | `User`, `Mill` | Eventos de registro, autenticación, membresía y perfil | Molinos accesibles y roles por molino |
 
-`Reporting and Analytics` no define Aggregate Roots por ahora. Las historias describen consultas y generación de vistas, pero no confirman que un reporte posea identidad, ciclo de vida o persistencia propia. Si posteriormente se exige almacenar, versionar o aprobar reportes, esa decisión podrá introducir un Aggregate específico.
+`Reporting and Analytics` construye `MetricProjection`, el modelo de lectura que consultan el resumen operativo, los reportes y las tendencias.
 
 <p align="center">
   <img src="assets/Images%20Chapter%204/Domain-Driven%20Software%20Architecture/design-level-event-storming.svg" alt="Design-Level Event Storming de Molinex" width="100%">
 </p>
 
+**Figura: Design-Level Event Storming general de Molinex. Fuente: elaboración propia en PlantUML.**
+
+[Fuente PlantUML](assets/Images%20Chapter%204/Domain-Driven%20Software%20Architecture/design-level-event-storming.puml)
+
 #### Diagrama detallado de Production Management
 
-El diagrama presenta el diseño de las historias US-05 a US-10. Cada flujo iniciado por el Operador de Producción sigue la secuencia `Actor → Command → Aggregate Root → Domain Event`. El registro y la actualización de información productiva utilizan el mismo Aggregate Root, pero producen eventos distintos. No se introduce una Policy porque ninguna de estas operaciones se activa automáticamente como reacción a otro evento.
-
-`Production Processes` y `Production History` se muestran como Read Models independientes del flujo transaccional. El operador y el administrador los consultan sin enviar Commands ni producir Domain Events. En US-06, `RegisterProductionBatch` requiere un código único y una recepción existente; `ProductionBatch` conserva la referencia mediante `RawMaterialReceptionId` y emite `ProductionBatchRegistered` solamente después de aceptar el cambio.
+El operador registra recepciones, lotes e información productiva. `ProductionRecord` publica eventos distintos al crear o corregir un registro. Los handlers publican métricas y eventos de integración. El historial y la trazabilidad se consultan por separado.
 
 <p align="center">
-  <img src="assets/Images%20Chapter%204/Domain-Driven%20Software%20Architecture/design-level-event-storming-production-management.svg" alt="Design-Level Event Storming de Production Management, historias US-05 a US-10" width="100%">
+  <img src="assets/Images%20Chapter%204/Domain-Driven%20Software%20Architecture/design-level-event-storming-production-management.svg" alt="Design-Level Event Storming de Production Management del flujo de producción implementado" width="100%">
 </p>
 
 **Figura: Design-Level Event Storming de Production Management. Fuente: elaboración propia en PlantUML.**
 
+[Fuente PlantUML](assets/Images%20Chapter%204/Domain-Driven%20Software%20Architecture/design-level-event-storming-production-management.puml)
+
 #### Diagrama detallado de Quality and Yield Control
 
-El diagrama documenta el diseño de US-11 a US-16. El Operador de Producción registra evaluaciones de calidad y merma mediante flujos transaccionales independientes. `QualityAssessmentRecorded` y `WasteRecorded` pueden activar la Policy que evalúa los indicadores contra su rango válido. Solo cuando se incumple el rango, la Policy emite automáticamente `IdentifyQualityDeviation`, que actúa sobre `QualityDeviation` y produce `QualityDeviationIdentified`.
-
-Los Read Models de rendimiento, composición, merma, comparación y desviaciones permanecen separados de la Policy y pueden consultarse sin modificar Aggregates. `QualityAssessment` y `WasteRecord` referencian el proceso mediante el `ProductionRecordId` local de Quality. Según el Context Map, Production comunica los cambios de información productiva como Published Language y Quality traduce el identificador a su propio tipo.
+`QualityAssessment` emite `QualityResultsRecorded` y `WasteRecord` emite `ProductionWasteRecorded`. El handler de métricas consume ambos eventos. La ACL `ExternalProductionService` valida referencias mediante `ProductionContextFacade`. El rendimiento y la composición del arroz se consultan por separado.
 
 <p align="center">
-  <img src="assets/Images%20Chapter%204/Domain-Driven%20Software%20Architecture/design-level-event-storming-quality-yield-control.svg" alt="Design-Level Event Storming de Quality and Yield Control, historias US-11 a US-16" width="100%">
+  <img src="assets/Images%20Chapter%204/Domain-Driven%20Software%20Architecture/design-level-event-storming-quality-yield-control.svg" alt="Design-Level Event Storming de Quality and Yield Control con validación del registro productivo" width="100%">
 </p>
 
 **Figura: Design-Level Event Storming de Quality and Yield Control. Fuente: elaboración propia en PlantUML.**
 
+[Fuente PlantUML](assets/Images%20Chapter%204/Domain-Driven%20Software%20Architecture/design-level-event-storming-quality-yield-control.puml)
+
 #### Diagrama detallado de Asset and Maintenance Management
 
-El diagrama documenta las operaciones de maquinaria y mantenimiento de US-17 a US-21. El Técnico de Mantenimiento registra una máquina, cambia su estado y registra mantenimientos preventivos o correctivos. Cada Command actúa sobre `Machine` o `MaintenanceRecord` y produce el Domain Event correspondiente después de validar el cambio.
-
-Los mantenimientos preventivos y correctivos son decisiones iniciadas por el técnico; por ello, no se representan como Policies automáticas. `Machine Inventory and Status` y `Maintenance History` son Read Models consultados de manera independiente y no modifican los Aggregates.
+El técnico registra máquinas y mantenimientos preventivos o correctivos. Los comandos actúan sobre `Machine` o `MaintenanceRecord`. Los eventos de mantenimiento alimentan las proyecciones de métricas y el técnico puede consultar el historial.
 
 <p align="center">
   <img src="assets/Images%20Chapter%204/Domain-Driven%20Software%20Architecture/design-level-event-storming-asset-maintenance-management.svg" alt="Design-Level Event Storming de Asset and Maintenance Management" width="100%">
@@ -1835,11 +1912,11 @@ Los mantenimientos preventivos y correctivos son decisiones iniciadas por el té
 
 **Figura: Design-Level Event Storming de Asset and Maintenance Management. Fuente: elaboración propia en PlantUML.**
 
+[Fuente PlantUML](assets/Images%20Chapter%204/Domain-Driven%20Software%20Architecture/design-level-event-storming-asset-maintenance-management.puml)
+
 #### Diagrama detallado de Operational Intelligence
 
-El flujo comienza cuando una fuente de datos registra una lectura operacional. `OperationalReadingRecorded` activa una Policy que evalúa el criterio aplicable y emite automáticamente `DetectOperationalAnomaly`. Si se detecta una anomalía que requiere atención, `OperationalAnomalyDetected` activa una segunda Policy que emite `GenerateOperationalAlert` y puede producir `OperationalAlertGenerated`.
-
-Las Policies se muestran únicamente porque reaccionan a Domain Events y originan Commands automáticos. Las lecturas, el historial de anomalías, las alertas y las recomendaciones de mantenimiento son Read Models consultados por el Técnico de Mantenimiento y permanecen fuera del flujo de escritura.
+Un cliente autenticado registra una lectura mediante la API. Después del commit, `OperationalIntelligencePolicies` inicia la evaluación y, si se detecta una anomalía, la generación de la alerta. El adaptador entrega alertas por HTTP cuando está configurado. Los comandos de atención actualizan los estados de anomalías y alertas.
 
 <p align="center">
   <img src="assets/Images%20Chapter%204/Domain-Driven%20Software%20Architecture/design-level-event-storming-operational-intelligence.svg" alt="Design-Level Event Storming de Operational Intelligence" width="100%">
@@ -1847,9 +1924,11 @@ Las Policies se muestran únicamente porque reaccionan a Domain Events y origina
 
 **Figura: Design-Level Event Storming de Operational Intelligence. Fuente: elaboración propia en PlantUML.**
 
+[Fuente PlantUML](assets/Images%20Chapter%204/Domain-Driven%20Software%20Architecture/design-level-event-storming-operational-intelligence.puml)
+
 #### Diagrama detallado de Commercial Engagement
 
-El Visitante consulta el catálogo de planes y la propuesta de valor como Read Models. Cuando decide contactar a Vanguard, inicia `SubmitCommercialInquiry`; el Command actúa sobre `CommercialInquiry` y produce `CommercialInquirySubmitted`. No existe una Policy que cree automáticamente una cuenta, una suscripción o un tenant, porque ese flujo no forma parte del alcance confirmado.
+El visitante consulta los planes y puede dejar una solicitud comercial o reservar una compra y abrir Stripe Checkout. El backend confirma el pago mediante el webhook firmado y los datos recuperados de Stripe. El comprador completa el alta en IAM, que actualiza la compra mediante `PaidPurchaseFacade`. El administrador también puede gestionar la suscripción de su molino.
 
 <p align="center">
   <img src="assets/Images%20Chapter%204/Domain-Driven%20Software%20Architecture/design-level-event-storming-commercial-engagement.svg" alt="Design-Level Event Storming de Commercial Engagement" width="100%">
@@ -1857,9 +1936,11 @@ El Visitante consulta el catálogo de planes y la propuesta de valor como Read M
 
 **Figura: Design-Level Event Storming de Commercial Engagement. Fuente: elaboración propia en PlantUML.**
 
+[Fuente PlantUML](assets/Images%20Chapter%204/Domain-Driven%20Software%20Architecture/design-level-event-storming-commercial-engagement.puml)
+
 #### Diagrama detallado de Reporting and Analytics
 
-Reporting and Analytics funciona como un read side. Los Domain Events publicados por los bounded contexts operativos actualizan `Operational Summary`, `Production Report`, `Maintenance Report` y `Operational Trend`; posteriormente, el Administrador consulta esas proyecciones. La actualización de una proyección no se etiqueta como Policy porque no emite un Command de negocio ni modifica un Aggregate Root.
+Reporting consume `PublishedMetricEvent` de los contextos operativos. `ReportingDomainEventSubscriber` recupera el alcance del molino para actualizar `MetricProjection`. Los usuarios autorizados consultan el resumen, el detalle y las tendencias.
 
 <p align="center">
   <img src="assets/Images%20Chapter%204/Domain-Driven%20Software%20Architecture/design-level-event-storming-reporting-analytics.svg" alt="Design-Level Event Storming de Reporting and Analytics" width="100%">
@@ -1867,9 +1948,11 @@ Reporting and Analytics funciona como un read side. Los Domain Events publicados
 
 **Figura: Design-Level Event Storming de Reporting and Analytics. Fuente: elaboración propia en PlantUML.**
 
+[Fuente PlantUML](assets/Images%20Chapter%204/Domain-Driven%20Software%20Architecture/design-level-event-storming-reporting-analytics.puml)
+
 #### Diagrama detallado de Identity and Access Management
 
-El Administrador inicia el registro de usuarios y la asignación de roles, mientras que el Usuario de la Plataforma inicia la autenticación y la actualización de su perfil. Cada operación actúa sobre `User` y produce un Domain Event distinto. `Authorized Functions` y `User Profile` se representan como Read Models consultables; no son Policies porque no reaccionan a un evento para emitir un Command automático.
+El alta tras el pago crea al propietario y su primer molino. El inicio de sesión es un comando separado que devuelve un JWT. IAM gestiona el perfil y las membresías, y resuelve el rol para el molino seleccionado.
 
 <p align="center">
   <img src="assets/Images%20Chapter%204/Domain-Driven%20Software%20Architecture/design-level-event-storming-identity-access-management.svg" alt="Design-Level Event Storming de Identity and Access Management" width="100%">
@@ -1877,25 +1960,29 @@ El Administrador inicia el registro de usuarios y la asignación de roles, mient
 
 **Figura: Design-Level Event Storming de Identity and Access Management. Fuente: elaboración propia en PlantUML.**
 
+[Fuente PlantUML](assets/Images%20Chapter%204/Domain-Driven%20Software%20Architecture/design-level-event-storming-identity-access-management.puml)
+
 #### Aggregate boundaries and invariants
 
-Los límites se definieron aplicando cuatro criterios: cada Aggregate protege invariantes dentro de una transacción; debe mantenerse pequeño; las referencias hacia otros Aggregates se expresan mediante identificadores; y los cambios entre Aggregates o Bounded Contexts se propagan mediante Domain Events y consistencia eventual. Por ello, compartir el mismo dato físico no implica compartir la misma clase o el mismo Aggregate.
+Cada Aggregate protege sus invariantes dentro de una transacción. Los módulos intercambian identificadores y snapshots mediante fachadas o publican eventos internos, según el flujo.
 
 | Bounded Context | Aggregate Root | Invariantes y responsabilidad protegida | Referencias externas o entre Aggregates |
 |:--|:--|:--|:--|
-| Identity and Access Management | `User` | Correo único, cuenta válida, rol permitido y datos de perfil válidos. | No expone su objeto interno; los demás módulos reciben un principal autenticado y claims. |
+| Identity and Access Management | `User` | Validez de la cuenta, el perfil y las membresías. | La membresía vincula al usuario con el molino y su rol. |
+| Identity and Access Management | `Mill` | Creación y estado del molino. | Conserva el identificador del propietario. |
 | Production Management | `RawMaterialReception` | Fecha, proveedor, procedencia y cantidad obligatorios; la cantidad recibida debe ser válida. | Sin referencia directa a otro Aggregate. |
 | Production Management | `ProductionBatch` | Código de lote único y relación obligatoria con una recepción existente. | `RawMaterialReceptionId` local del contexto. |
 | Production Management | `ProductionRecord` | Datos productivos válidos, vínculo estable con el lote y actualización controlada. | `ProductionBatchId` local del contexto. |
 | Quality and Yield Control | `QualityAssessment` | Valores de calidad dentro de rangos permitidos y vínculo con producción. | `ProductionRecordId` propio de Quality, no el tipo interno de Production. |
 | Quality and Yield Control | `WasteRecord` | Cantidad no negativa y porcentaje calculable solo cuando existe una base válida. | `ProductionRecordId` propio de Quality. |
-| Quality and Yield Control | `QualityDeviation` | Solo existe cuando un indicador evaluado está fuera de su rango; conserva indicador, valor y fecha. | Referencias locales a la evaluación o registro que originó la desviación. |
 | Asset and Maintenance Management | `Machine` | Identificador único, datos obligatorios y estado operativo permitido. | No importa Aggregates de Operational Intelligence. |
 | Asset and Maintenance Management | `MaintenanceRecord` | Máquina obligatoria, tipo preventivo o correctivo, fecha, descripción y responsable válidos. | `MachineId` local; puede conservar un `AnomalyId` local como referencia informativa. |
 | Operational Intelligence | `OperationalReading` | Máquina, variable, valor y momento de medición obligatorios. | `MachineId` propio de Operational Intelligence. |
 | Operational Intelligence | `OperationalAnomaly` | Se crea únicamente cuando una lectura incumple un criterio definido; conserva variable, valor, fecha y estado. | `OperationalReadingId` local. |
 | Operational Intelligence | `Alert` | Toda alerta corresponde a una anomalía y mantiene una prioridad y estado de atención válidos. | `OperationalAnomalyId` local. |
-| Commercial Engagement | `CommercialInquiry` | Datos de contacto y consulta obligatorios y válidos. | Permanece independiente de IAM mientras no exista un flujo de onboarding confirmado. |
+| Commercial Engagement | `CommercialInquiry` | Datos de contacto y consulta válidos. | Solicitud comercial independiente del flujo de compra. |
+| Commercial Engagement | `PlanPurchase` | Estado de pago y registro de la compra. | IAM completa el alta mediante `PaidPurchaseFacade`. |
+| Commercial Engagement | `Subscription` | Estado, vigencia y beneficios del plan. | Vinculada al molino por su identificador. |
 
 #### Shared Kernel
 
@@ -1905,27 +1992,29 @@ El Shared Kernel no contiene identificadores, Aggregates, repositorios, servicio
 
 #### DDD Context Map
 
-El Context Map hace explícitas las relaciones estratégicas y las dependencias entre modelos dentro del monolito modular. Para facilitar su lectura, presenta primero los Core Subdomains, luego los Supporting Subdomains y finalmente el Generic Subdomain, sin repetir en cada línea los eventos que ya se detallan en la tabla.
+El Context Map muestra las dependencias del monolito modular. Las flechas de llamada apuntan del consumidor a la fachada. Las flechas de publicación apuntan al consumidor de las métricas.
 
-La leyenda utiliza líneas azules para `Customer/Supplier + Published Language`, líneas oscuras desde IAM para `Open Host Service / Published Language`, una línea morada bidireccional para `Partnership + Published Language`, líneas doradas para el `Shared Kernel` y una línea gris punteada para `Separate Ways`. Así se evitan etiquetas repetidas y se mantiene el detalle contractual en la tabla siguiente.
+La leyenda distingue fachadas con ACL, consultas de beneficios del plan, publicación de métricas, tipos del Shared Kernel y contratos técnicos compartidos.
 
 <p align="center">
   <img src="assets/Images%20Chapter%204/Domain-Driven%20Software%20Architecture/context-map.svg" alt="DDD Context Map de Molinex" width="100%">
 </p>
 
+[Fuente PlantUML](assets/Images%20Chapter%204/Domain-Driven%20Software%20Architecture/context-map.puml)
+
 | Relación | Patrón | Contrato y decisión |
 |:--|:--|:--|
-| Commercial Engagement — IAM | Separate Ways | No existe todavía un contrato confirmado para convertir una solicitud comercial en suscripción, tenant o cuenta. |
-| IAM → módulos operativos | Open Host Service / Published Language | Los módulos reciben `AuthenticatedPrincipal` y claims de autorización; no importan el Aggregate `User`. |
-| Production Management → Quality and Yield Control | Customer/Supplier + Published Language | Production publica `ProductionInformationRecorded` y `ProductionInformationUpdated`; Quality traduce los identificadores a sus propios tipos. |
+| Commercial Engagement e IAM | Fachadas y ACL | `CustomerIdentityFacade` y `PaidPurchaseFacade` conectan los módulos durante el alta tras el pago. |
+| IAM y Reporting | Alcance del molino | IAM aporta el contexto del molino en la solicitud y Reporting lo recupera al procesar métricas. |
+| Quality and Yield Control → Production Management | Fachada y ACL | `ExternalProductionService` consulta `ProductionContextFacade` y adapta `ProductionRecordSnapshot`. |
 | Production Management — Quality and Yield Control | Shared Kernel | Comparten únicamente `Weight` y `MeasurementUnit`. |
-| Quality and Yield Control → Operational Intelligence | Customer/Supplier + Published Language | `QualityDeviationIdentified` puede alimentar recomendaciones sin compartir el Aggregate `QualityDeviation`. |
-| Asset and Maintenance Management ↔ Operational Intelligence | Partnership + Published Language | Coordinan máquinas, anomalías y mantenimiento mediante eventos e identificadores locales. |
-| Módulos operativos → Reporting and Analytics | Customer/Supplier + Published Language | Reporting consume eventos publicados y construye sus propias proyecciones; no consulta directamente los repositorios de los módulos productores. |
+| Módulos operativos y Reporting → Commercial Engagement | Fachada y adaptadores de acceso | Consultan los beneficios activos del plan mediante `CommercialContextFacade`. |
+| Operational Intelligence → Asset and Maintenance Management | Fachada y ACL | Consulta el contexto de la máquina mediante `AssetContextFacade`. |
+| Módulos operativos → Reporting and Analytics | Publicación de eventos | Los handlers de métricas publican `PublishedMetricEvent` y Reporting actualiza las proyecciones por molino. |
 
-La combinación de referencias locales, Published Language y proyecciones permite que cada Bounded Context evolucione sin compartir sus Aggregate Roots. La comunicación puede ejecutarse mediante eventos internos en memoria porque el sistema será un monolito modular; no requiere broker de mensajería ni comunicación HTTP entre módulos.
+Las fachadas se invocan de forma síncrona dentro del backend. Los eventos de métricas circulan en el mismo proceso y Reporting actualiza sus proyecciones después del commit.
 
-Los sistemas externos planificados no constituyen Bounded Contexts. `Operational Intelligence` traducirá las mediciones provenientes de `Rice Mill Sensor Gateway` mediante un adaptador que proteja su modelo de dominio, mientras que `Identity and Access Management` y `Operational Intelligence` utilizarán un puerto de notificaciones para desacoplarse de `Notification Delivery Service`.
+Un cliente de sensores registra mediciones por REST. El adaptador HTTP entrega alertas cuando se configura un receptor. Stripe participa en el flujo comercial mediante Checkout y webhooks.
 
 #### Decisiones de diseño de la sesión
 
@@ -1933,25 +2022,25 @@ La sesión partió de los hotspots del Big Picture Event Storming (2.4) y de las
 
 | Hotspot (2.4) | Decisión del equipo | Estado |
 |:--|:--|:--|
-| Origen de las variables operativas | `RecordOperationalVariable` registra las variables y un adaptador traduce las mediciones del `Rice Mill Sensor Gateway`, de modo que el dominio no dependa del sensor. | Parcial: falta definir quién registra los valores y con qué frecuencia. |
-| Criterios y umbrales de evaluación | `OperationalAnomaly` solo se crea cuando una lectura incumple un criterio definido. | Abierto: faltan responsables, alcance por máquina y posibilidad de configuración. |
-| Ciclo de vida de alertas | `Alert` es un Aggregate propio, siempre ligado a una anomalía y con prioridad y estado de atención válidos. | Parcial: faltan los estados concretos, los responsables y las condiciones de cierre. |
-| Contratación y tenancy del SaaS | No se crea el contexto `Subscriptions`. `Commercial Engagement` queda separado de `Identity and Access Management` (Separate Ways) hasta que exista un flujo de alta confirmado. | Resuelto para este alcance. |
-| Corrección de información productiva | `UpdateProductionInformation` publica `ProductionInformationUpdated` para que `Quality and Yield Control` y `Reporting and Analytics` reaccionen sin compartir el Aggregate. | Parcial: faltan la auditoría, los permisos y las reglas de recálculo. |
-| Persistencia y exportación de reportes | `Reporting and Analytics` es un read side con proyecciones propias y no define Aggregate Roots. | Resuelto por ahora. Se revisará si se exige almacenar, versionar o aprobar reportes. |
+| Origen de las variables operativas | Los clientes autenticados ingresan lecturas mediante `RegisterOperationalReading`. | REST implementado. La frecuencia depende del cliente. |
+| Criterios y umbrales de evaluación | Los criterios configurados determinan cuándo se crea una `OperationalAnomaly`. | Implementado. |
+| Ciclo de vida de alertas | La alerta se vincula con una anomalía y el técnico puede confirmar su recepción o cerrarla. | Implementado. |
+| Contratación y tenancy del SaaS | Commercial administra el pago y las suscripciones. IAM da de alta al propietario y al molino y controla las membresías. | Implementado en el flujo local con Stripe sandbox. |
+| Corrección de información productiva | El comando genera un evento de actualización. Quality consulta registros mediante la fachada y Reporting recibe métricas. | Implementado. |
+| Persistencia y exportación de reportes | Reporting guarda proyecciones de métricas por molino para responder consultas. | Proyecciones implementadas. |
 
 | Decisión estructural | Motivo |
 |:--|:--|
 | Los Bounded Contexts se implementan como módulos de un monolito modular con un único backend desplegable. | El análisis no presupone microservicios, y cada módulo conserva su modelo sin acceder a los Aggregates de otro contexto. |
 | `Profiles` se incluye dentro de `Identity and Access Management`. | La información de perfil forma parte del ciclo de vida del `User`. |
 | `Shared` no es un Bounded Context; solo se comparte un Shared Kernel con `Weight` y `MeasurementUnit`. | Production y Quality usan la misma magnitud, pero el Shared Kernel no incluye identificadores, Aggregates, repositorios, servicios de infraestructura ni clases base. |
-| Los Aggregates son pequeños, se referencian por identificador local y se sincronizan con consistencia eventual. | Cada Aggregate protege sus invariantes dentro de una transacción. Compartir el mismo dato físico no implica compartir la misma clase. |
-| Los módulos se comunican con eventos internos en memoria, sin broker de mensajería. | El sistema es un monolito modular y no necesita HTTP ni mensajería entre módulos. |
-| Los sistemas externos quedan fuera del dominio, detrás de adaptadores y puertos. | `Rice Mill Sensor Gateway` y `Notification Delivery Service` no son Bounded Contexts; un adaptador y un puerto protegen el modelo de dominio. |
+| Los Aggregates se referencian por identificador. | Las fachadas y los eventos internos comunican los contextos. |
+| Los módulos se comunican mediante fachadas Java y eventos internos de Spring. | Las consultas síncronas y las proyecciones funcionan dentro del monolito. |
+| Los sistemas externos se conectan en los límites del backend. | Lecturas REST, adaptador de pagos y receptor HTTP de alertas. |
 
 #### Trazabilidad con las User Stories
 
-Las tablas vinculan cada comando, consulta y flujo entre contextos con las User Stories (US) y Technical Stories (TS) del Product Backlog. Las historias TS-01 a TS-04 exponen mediante la RESTful API los mismos casos de uso.
+Las tablas conservan la trazabilidad con el backlog original. Las entradas identificadas como diseño inicial corresponden a ese backlog y las demás describen los contratos de los diagramas actuales cuando existe una correspondencia.
 
 La primera tabla relaciona cada comando con el Domain Event que produce y con las historias que lo sustentan.
 
@@ -1960,7 +2049,7 @@ La primera tabla relaciona cada comando con el Domain Event que produce y con la
 | `Commercial Engagement` | `SubmitCommercialInquiry` | `CommercialInquirySubmitted` | US-36 |
 | `Identity and Access Management` | `RegisterUser` | `UserRegistered` | US-01 |
 | `Identity and Access Management` | `AuthenticateUser` | `UserAuthenticated` | US-02 |
-| `Identity and Access Management` | `AssignRole` | `RoleAssigned` | US-03 |
+| `Identity and Access Management` | `ChangeUserRole` | `UserRoleChanged` | US-03 |
 | `Identity and Access Management` | `UpdateUserProfile` | `UserProfileUpdated` | US-04 |
 | `Production Management` | `RecordRawMaterialReception` | `RawMaterialReceptionRecorded` | US-05, TS-01 |
 | `Production Management` | `RegisterProductionBatch` | `ProductionBatchRegistered` | US-06, TS-01 |
@@ -1968,11 +2057,11 @@ La primera tabla relaciona cada comando con el Domain Event que produce y con la
 | `Production Management` | `UpdateProductionInformation` | `ProductionInformationUpdated` | US-10, TS-01 |
 | `Quality and Yield Control` | `RecordQualityResults` | `QualityResultsRecorded` | US-11 |
 | `Quality and Yield Control` | `RecordProductionWaste` | `ProductionWasteRecorded` | US-14 |
-| `Quality and Yield Control` | `IdentifyQualityDeviation` | `QualityDeviationIdentified` | US-16 |
+| `Quality and Yield Control` | `IdentifyQualityDeviation` (diseño inicial) | `QualityDeviationIdentified` (diseño inicial) | US-16 |
 | `Asset and Maintenance Management` | `RegisterMachine` | `MachineRegistered` | US-17 |
 | `Asset and Maintenance Management` | `RecordPreventiveMaintenance` | `PreventiveMaintenanceRecorded` | US-19, TS-03 |
 | `Asset and Maintenance Management` | `RecordCorrectiveMaintenance` | `CorrectiveMaintenanceRecorded` | US-20, TS-03 |
-| `Operational Intelligence` | `RecordOperationalVariable` | `OperationalVariableRecorded` | Sin historia explícita (ver brecha 1) |
+| `Operational Intelligence` | `RegisterOperationalReading` | `OperationalReadingRecorded` | US-22 y US-23 cubren la consulta y evaluación en el backlog. |
 | `Operational Intelligence` | `DetectOperationalAnomaly` | `OperationalAnomalyDetected` | US-23 |
 | `Operational Intelligence` | `GenerateOperationalAlert` | `OperationalAlertGenerated` | US-24 (la historia presupone que el sistema genera las alertas) |
 
@@ -1993,23 +2082,21 @@ Los flujos entre Bounded Contexts del Context Map también se apoyan en historia
 | Flujo entre contextos | Contrato o evento | User Stories involucradas |
 |:--|:--|:--|
 | `Identity and Access Management` hacia los módulos operativos | `AuthenticatedPrincipal` y claims de autorización | US-02 y US-03; condición de acceso de TS-01 a TS-04 |
-| `Production Management` hacia `Quality and Yield Control` | `ProductionInformationRecorded` y `ProductionInformationUpdated` | US-07 y US-10 originan el flujo; US-11 y US-14 lo usan al vincular calidad y merma con el proceso |
-| `Quality and Yield Control` hacia `Operational Intelligence` | `QualityDeviationIdentified` | US-16 origina el flujo y puede alimentar las recomendaciones de US-26 |
-| `Asset and Maintenance Management` y `Operational Intelligence` | Eventos e identificadores locales de máquina y anomalía | US-20 y US-21 se coordinan con US-23 y US-25 |
-| Módulos operativos hacia `Reporting and Analytics` | Eventos publicados | US-05 a US-26 aportan los datos; US-27 a US-30 los consumen |
-| `Commercial Engagement` y `Identity and Access Management` | Separate Ways, sin contrato | US-36 no crea cuenta, tenant ni suscripción |
+| `Quality and Yield Control` hacia `Production Management` | `ProductionContextFacade` | US-07 y US-10 documentan los registros. US-11 y US-14 los validan al registrar calidad y merma. |
+| `Quality and Yield Control` hacia `Operational Intelligence` (diseño inicial) | `QualityDeviationIdentified` (diseño inicial) | US-16 y US-26 |
+| `Operational Intelligence` hacia `Asset and Maintenance Management` | `AssetContextFacade` | US-20, US-21, US-23 y US-25 |
+| Módulos operativos hacia `Reporting and Analytics` | `PublishedMetricEvent` | US-05 a US-26 aportan datos y US-27 a US-30 los consultan. |
+| `Commercial Engagement` y `Identity and Access Management` | `CustomerIdentityFacade` y `PaidPurchaseFacade` | US-36 conserva el flujo de contacto. Las fachadas cubren el alta posterior a la compra. |
 
-Con estas tablas, las 36 User Stories y las 4 Technical Stories quedan cubiertas al menos una vez. La trazabilidad también dejó tres brechas:
+La implementación actual amplía tres flujos del backlog original.
 
-1. `RecordOperationalVariable` no tiene historia explícita. US-22 solo consulta variables y US-23 las evalúa, pero ninguna historia define quién registra la variable ni cómo llegan las mediciones.
-2. TS-04 exige actualizar el estado de una anomalía o alerta, pero el modelo no incluye un comando para ese cambio.
-3. US-24 da por hecho que las alertas ya fueron generadas, y `GenerateOperationalAlert` no tiene un criterio de aceptación propio.
-
-Las dos primeras dependen de los hotspots "Origen de las variables operativas" y "Ciclo de vida de alertas", que siguen abiertos en la sección 2.4. Conviene cerrarlas con nuevas historias o criterios de aceptación antes de implementar esos flujos.
+1. `RegisterOperationalReading` cubre el ingreso de lecturas. US-22 y US-23 describen su consulta y evaluación.
+2. `AcknowledgeAnomaly`, `ResolveAnomaly` y `AttendAlert` cubren las transiciones de estado mencionadas en TS-04.
+3. `GenerateOperationalAlert` responde a una anomalía detectada. US-24 se centra en consultar las alertas.
 
 ### 4.6.2 Software Architecture Context Diagram
 
-El diagrama de contexto presenta a Molinex como un único sistema de software, muestra los objetivos principales de sus actores e incorpora `Rice Mill Sensor Gateway` y `Notification Delivery Service` como integraciones externas. No expone decisiones internas de implementación.
+El diagrama de contexto muestra a los visitantes y compradores, a los usuarios del molino y a tres sistemas externos: Stripe para pagos, el cliente de sensores que envía lecturas y el receptor HTTP de alertas configurables.
 
 <p align="center">
   <img src="assets/Images%20Chapter%204/Domain-Driven%20Software%20Architecture/C4%20Model/software-system-context.svg" alt="Software Architecture Context Diagram de Molinex" width="100%">
@@ -2017,15 +2104,17 @@ El diagrama de contexto presenta a Molinex como un único sistema de software, m
 
 **Figura: Software Architecture Context Diagram de Molinex. Fuente: elaboración propia en Structurizr.**
 
+[Modelo Structurizr DSL](assets/Images%20Chapter%204/Domain-Driven%20Software%20Architecture/C4%20Model/workspace.dsl)
+
 ### 4.6.3 Software Architecture Container Diagrams
 
-El administrador, el técnico de mantenimiento y el operario de producción acceden a Molinex por HTTPS mediante el contenedor Web Application, desplegado en Azure Static Web Apps. Este contenedor entrega la Single-Page Application desarrollada con Angular 22, TypeScript, Angular Signals y Angular Material; la SPA se ejecuta en el navegador y consume la RESTful API de Spring Boot mediante JSON sobre HTTPS. La Landing Page se mantiene como un contenedor independiente que presenta la oferta pública, redirige a la aplicación y envía solicitudes comerciales a la API.
+En la ejecución local, la landing consulta el catálogo, envía solicitudes comerciales a la API y enlaza a la aplicación web. La SPA usa Angular 22, TypeScript, Angular Signals y Angular Material. La API de Spring Boot aplica JWT y el alcance del molino en las operaciones que lo requieren, persiste datos en MySQL y recibe lecturas por REST. Stripe gestiona Checkout y envía webhooks firmados. El envío de alertas por HTTP depende de la configuración.
 
 <p align="center">
   <img src="assets/Images%20Chapter%204/Domain-Driven%20Software%20Architecture/C4%20Model/container-diagram.svg" alt="Software Architecture Container Diagram de Molinex" width="100%">
 </p>
 
-**Figura: Software Architecture Container Diagram de Molinex. Fuente: elaboración propia en Structurizr.**
+**Figura: Software Architecture Container Diagram de Molinex. Fuente: elaboración propia a partir del modelo Structurizr.**
 
 ### 4.6.4 Software Architecture Components Diagrams
 
@@ -2035,7 +2124,7 @@ Dentro de cada producto, los Bounded Contexts se presentan según su tipo de sub
 
 #### Frontend Component Diagrams
 
-La vista general muestra los siete Bounded Contexts internos de la Single-Page Application, el Shared Kernel y su acceso a la RESTful API. En las vistas detalladas, cada contexto se organiza mediante los límites Presentation, Application, Domain e Infrastructure. Presentation contiene componentes Angular; Application coordina el estado mediante stores basados en Signals; Domain expresa entidades, objetos de valor y modelos de lectura; e Infrastructure concentra la comunicación HTTP y el ensamblaje de recursos. El Shared Kernel reúne las capacidades transversales del frontend y los objetos de valor `Weight` y `MeasurementUnit` compartidos por Production Management y Quality and Yield Control.
+La vista general presenta los siete contextos de la SPA, sus usuarios y la API REST. Las vistas detalladas agrupan componentes Angular en Presentation, stores en Application, tipos en Domain y clientes HTTP, guards y assemblers en Infrastructure. Los módulos compartidos reúnen la interfaz y la infraestructura reutilizables y, en un paquete separado, los tipos compartidos por Production y Quality.
 
 ##### Frontend Component Overview
 
@@ -2043,7 +2132,7 @@ La vista general muestra los siete Bounded Contexts internos de la Single-Page A
   <img src="assets/Images%20Chapter%204/Domain-Driven%20Software%20Architecture/C4%20Model/frontend-component-diagram.svg" alt="Molinex Frontend Component Overview" width="100%">
 </p>
 
-**Figura: Molinex Frontend Component Overview. Fuente: elaboración propia en Structurizr.**
+**Figura: Molinex Frontend Component Overview. Fuente: elaboración propia a partir del modelo Structurizr.**
 
 ##### Production Management Frontend Components
 
@@ -2053,7 +2142,7 @@ La vista general muestra los siete Bounded Contexts internos de la Single-Page A
 
 **Figura: Production Management Frontend Component Diagram. Fuente: elaboración propia en Structurizr.**
 
-En el Bounded Context **Production Management**, los componentes de Presentation permiten consultar y registrar recepciones de materia prima, lotes y registros de producción. Estos componentes coordinan las operaciones mediante `ProductionManagementStore`, trabajan con el modelo de dominio del contexto y delegan la comunicación remota a `production-management/infrastructure`. Esta última agrupa `ProductionApi` y los assemblers que transforman los recursos de la RESTful API de Spring Boot en entidades del frontend y viceversa.
+Los componentes de **Production Management** permiten registrar recepciones, lotes e información productiva y consultar el historial y la trazabilidad. `ProductionManagementStore` coordina el estado. `ProductionManagementApi` y los assemblers adaptan los recursos REST.
 
 ##### Quality and Yield Control Frontend Components
 
@@ -2103,17 +2192,17 @@ En el Bounded Context **Production Management**, los componentes de Presentation
 
 **Figura: Identity and Access Management Frontend Component Diagram. Fuente: elaboración propia en Structurizr.**
 
-##### Frontend Shared Kernel Components
+##### Frontend Shared Modules Components
 
 <p align="center">
-  <img src="assets/Images%20Chapter%204/Domain-Driven%20Software%20Architecture/C4%20Model/frontend-shared-module-component-diagram.svg" alt="Frontend Shared Kernel Component Diagram" width="100%">
+  <img src="assets/Images%20Chapter%204/Domain-Driven%20Software%20Architecture/C4%20Model/frontend-shared-module-component-diagram.svg" alt="Frontend Shared Modules Component Diagram" width="100%">
 </p>
 
-**Figura: Frontend Shared Kernel Component Diagram. Fuente: elaboración propia en Structurizr.**
+**Figura: Frontend Shared Modules Component Diagram. Fuente: elaboración propia en Structurizr.**
 
 #### Backend Component Diagrams
 
-La vista general representa los módulos de los Bounded Contexts que conviven dentro de la RESTful API, sus eventos en proceso y los sistemas externos. Cada vista detallada separa Interfaces, Application, Domain e Infrastructure: las interfaces REST se implementan con Spring Web MVC, los servicios de aplicación coordinan comandos y consultas, el modelo de dominio conserva las reglas del negocio y la infraestructura utiliza Spring Data JPA para persistencia. El Production-Quality Shared Kernel constituye una excepción intencional: contiene solo objetos de valor de Domain, por lo que no se inventan capas de Interfaces, Application o Infrastructure.
+La vista general muestra los módulos del monolito Spring Boot. Quality consulta Production mediante una fachada y una ACL. Operational Intelligence consulta el contexto de las máquinas en Assets. IAM y Commercial colaboran en el alta tras el pago. Los módulos operativos consultan los beneficios del plan y publican métricas que Reporting proyecta por molino. Las vistas detalladas agrupan responsabilidades en Interfaces, Application, Domain e Infrastructure. El Production-Quality Shared Kernel contiene `Weight` y `MeasurementUnit`.
 
 ##### Backend Component Overview
 
@@ -2121,23 +2210,27 @@ La vista general representa los módulos de los Bounded Contexts que conviven de
   <img src="assets/Images%20Chapter%204/Domain-Driven%20Software%20Architecture/C4%20Model/backend-component-diagram.svg" alt="Molinex Backend Component Overview" width="100%">
 </p>
 
-**Figura: Molinex Backend Component Overview. Fuente: elaboración propia en Structurizr.**
+**Figura: Molinex Backend Component Overview. Fuente: elaboración propia a partir del modelo Structurizr.**
 
 ##### Production Management Backend Components
+
+`ProductionContextFacade` y `ProductionRecordSnapshot` forman el contrato publicado en `production.interfaces.acl`. `ProductionContextFacadeImpl`, en `production.application.acl`, delega en `ProductionRecordQueryService` y `ProductionBatchQueryService` y transforma los registros en snapshots. Quality recibe únicamente ese contrato, sin acceder a los Aggregates ni repositorios de Production.
 
 <p align="center">
   <img src="assets/Images%20Chapter%204/Domain-Driven%20Software%20Architecture/C4%20Model/backend-production-management-component-diagram.svg" alt="Production Management Backend Component Diagram" width="100%">
 </p>
 
-**Figura: Production Management Backend Component Diagram. Fuente: elaboración propia en Structurizr.**
+**Figura: Production Management Backend Component Diagram. Fuente: elaboración propia a partir del modelo Structurizr.**
 
 ##### Quality and Yield Control Backend Components
+
+La ACL implementada es `ExternalProductionService`, ubicada en `quality.application.internal.outboundservices.acl`. Los servicios `QualityAssessmentCommandServiceImpl` y `WasteRecordCommandServiceImpl` la utilizan para validar referencias; `RiceCompositionQueryServiceImpl` comprueba el lote y obtiene sus identificadores de registro. Las llamadas son síncronas y en proceso. El adaptador convierte los IDs recibidos en `ProductionRecordSnapshot` al `ProductionRecordId` propio de Quality.
 
 <p align="center">
   <img src="assets/Images%20Chapter%204/Domain-Driven%20Software%20Architecture/C4%20Model/backend-quality-yield-control-component-diagram.svg" alt="Quality and Yield Control Backend Component Diagram" width="100%">
 </p>
 
-**Figura: Quality and Yield Control Backend Component Diagram. Fuente: elaboración propia en Structurizr.**
+**Figura: Quality and Yield Control Backend Component Diagram. Fuente: elaboración propia a partir del modelo Structurizr.**
 
 ##### Asset and Maintenance Management Backend Components
 
@@ -2191,30 +2284,22 @@ La vista general representa los módulos de los Bounded Contexts que conviven de
 
 ### 4.7.1 Class Diagrams
 
-El modelado se presenta por Bounded Context; por ello, no existe un único modelo de clases global que permita acceder directamente a los objetos internos de todos los módulos.
+Cada Bounded Context reúne los diagramas de clases de backend y frontend en el mismo orden que las vistas de componentes de la sección 4.6.4. Los diagramas destacan las declaraciones y dependencias que explican cómo se organiza cada contexto. Cada fuente PlantUML conserva los nombres y las firmas de las declaraciones representadas. La sección 4.8 documenta las claves físicas del esquema.
 
-Los modelos de clases siguen el mismo orden que 4.6.4: Core, Supporting y Generic Subdomain, según la clasificación de 4.6.1.
-
-Los diagramas representan el diseño orientado a objetos del dominio y no un esquema de base de datos. Los atributos se mantienen privados, las operaciones públicas expresan comportamientos que protegen invariantes y cada Aggregate Root dispone de su propio contrato de repositorio. Las referencias hacia otros Aggregates se expresan mediante identificadores tipados. Cuando dos contextos representan la misma identidad, cada uno define su propio tipo local en lugar de importar el modelo interno del otro.
-
-| Notación | Significado en el diseño |
+| Notación | Significado |
 |:--|:--|
-| `<<Aggregate Root>>` | Único punto de entrada autorizado para modificar un Aggregate y proteger sus invariantes. |
-| `<<Entity>>` | Objeto con identidad subordinado al ciclo de vida de un Aggregate Root. |
-| `<<Value Object>>` | Objeto inmutable definido por sus valores y validaciones. |
-| `<<Repository>>` | Contrato de persistencia definido por el dominio para recuperar o guardar Aggregate Roots. |
-| `<<Domain Service>>` | Comportamiento de dominio que no pertenece naturalmente a una sola Entity o Value Object. |
-| `<<Read Model>>` | Proyección optimizada para consulta que no modifica el modelo transaccional. |
-| `<<Published Language>>` | Contrato estable utilizado para intercambiar información sin compartir modelos internos. |
-| `<<Port>>` | Frontera que desacopla el dominio de una integración externa. |
+| `Aggregate Root` y `Value Object` | Raíz que protege las invariantes del Aggregate y tipo definido por su valor. |
+| `Command`, `Query` y `Domain Event` | Solicitud de cambio, solicitud de datos y hecho del dominio. |
+| `REST Controller`, `Application Service` y `Repository` | Entrada REST, coordinación del caso de uso y contrato de persistencia. |
+| `JPA Entity` y `JPA Embeddable` | Entidad persistida y tipo embebido por JPA. |
+| `Angular Component`, `Angular Signals Store` y `Angular Service` | Componentes de interfaz, estado reactivo y servicios del frontend. |
+| Línea continua, discontinua o con triángulo | Referencia entre tipos, dependencia, extensión o implementación según la punta de la relación. |
 
 #### Production Management Bounded Context
 
 ##### Production Management Backend Class Diagram
 
-El diagrama representa el diseño objetivo del bounded context **Production Management** para el backend Java con Spring Boot. La capa `interfaces.rest` expone recursos y assemblers REST; `application` separa comandos y consultas mediante CQRS; `domain` mantiene Aggregates, Value Objects, eventos y contratos de repositorio sin dependencias de JPA; e `infrastructure.persistence.jpa` implementa entidades de persistencia, mappers, repositorios Spring Data y adapters.
-
-`RawMaterialReception`, `ProductionBatch` y `ProductionRecord` son Aggregates independientes. Un lote conserva un `RawMaterialReceptionId` y un registro productivo conserva un `ProductionBatchId`; ninguno contiene otro Aggregate Root. Sus identificadores de dominio encapsulan `Long`, mientras que las entidades de persistencia los mapean a columnas MySQL `BIGINT`. `Weight` y `MeasurementUnit` pertenecen al Shared Kernel acordado con Quality and Yield Control.
+Los controllers delegan los comandos y consultas a los servicios de aplicación. El diagrama muestra las recepciones, los lotes y los registros como Aggregates separados, sus entidades JPA y la fachada que publica snapshots para Quality. `ProductionMetricsEventHandler` transforma eventos productivos en métricas.
 
 <p align="center">
   <img src="assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/backend-production-management-class-diagram.svg" alt="Production Management Backend Class Diagram" width="100%">
@@ -2222,11 +2307,11 @@ El diagrama representa el diseño objetivo del bounded context **Production Mana
 
 **Figura: Production Management Backend Class Diagram. Fuente: elaboración propia en PlantUML.**
 
+[Fuente PlantUML](assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/backend-production-management-class-diagram.puml)
+
 ##### Production Management Frontend Class Diagram
 
-El diagrama representa el diseño objetivo del bounded context **Production Management** para el frontend Angular. `ProductionManagementStore` conserva el estado reactivo mediante Signals y coordina las operaciones expuestas por `ProductionManagementApi`. Los endpoints y assemblers traducen entre los recursos REST —que utilizan tipos serializables— y el modelo de dominio del frontend.
-
-`RawMaterialReception`, `ProductionBatch` y `ProductionRecord` se modelan como Aggregate Roots independientes. Sus identidades se expresan mediante `RawMaterialReceptionId`, `ProductionBatchId` y `ProductionRecordId`, objetos de valor que encapsulan un `number` para mantener correspondencia con identificadores `Long` y columnas `BIGINT` en backend y base de datos. De igual manera, fechas, códigos, proveedor, origen, nombre del proceso y periodo productivo se representan mediante Value Objects. `ProductionDetails` reutiliza `Weight` y `MeasurementUnit` del Shared Kernel acordado entre Production Management y Quality and Yield Control.
+`ProductionManagementStore` mantiene el estado de recepciones, lotes y registros productivos. `ProductionManagementApi` y los assemblers traducen los recursos HTTP. Los componentes de presentación realizan el registro y consultan el historial y la trazabilidad.
 
 <p align="center">
   <img src="assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/frontend-production-management-class-diagram.svg" alt="Production Management Frontend Class Diagram" width="100%">
@@ -2234,13 +2319,13 @@ El diagrama representa el diseño objetivo del bounded context **Production Mana
 
 **Figura: Production Management Frontend Class Diagram. Fuente: elaboración propia en PlantUML.**
 
+[Fuente PlantUML](assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/frontend-production-management-class-diagram.puml)
+
 #### Quality and Yield Control Bounded Context
 
 ##### Quality and Yield Control Backend Class Diagram
 
-El diagrama representa el diseño objetivo del bounded context **Quality and Yield Control** para el backend Java con Spring Boot. Las operaciones REST se traducen a comandos y consultas en `application`; el modelo de dominio permanece libre de anotaciones JPA; y la infraestructura utiliza entidades de persistencia paralelas, mappers, repositorios Spring Data y adapters para implementar los contratos del dominio.
-
-`QualityAssessment`, `WasteRecord` y `QualityDeviation` protegen invariantes distintas y permanecen como Aggregates separados. El `ProductionRecordId` mostrado pertenece al lenguaje local de Quality; no importa la clase homónima de Production Management. Los identificadores se expresan con `Long` en Java y se persisten como `BIGINT` en MySQL.
+`QualityAssessment` y `WasteRecord` contienen las reglas para las evaluaciones y la merma. Las interfaces REST exponen las operaciones de registro y las consultas de rendimiento y composición. `QualityMetricsEventHandler` publica métricas a partir de los eventos del módulo.
 
 <p align="center">
   <img src="assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/backend-quality-yield-control-class-diagram.svg" alt="Quality and Yield Control Backend Class Diagram" width="100%">
@@ -2248,11 +2333,11 @@ El diagrama representa el diseño objetivo del bounded context **Quality and Yie
 
 **Figura: Quality and Yield Control Backend Class Diagram. Fuente: elaboración propia en PlantUML.**
 
+[Fuente PlantUML](assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/backend-quality-yield-control-class-diagram.puml)
+
 ##### Quality and Yield Control Frontend Class Diagram
 
-El diagrama representa el diseño objetivo del bounded context **Quality and Yield Control** para el frontend Angular. `QualityControlStore` mantiene mediante Signals las evaluaciones, los registros de merma, los indicadores, la composición del arroz, las comparaciones y las desviaciones; `QualityApi` coordina las solicitudes HTTP y los assemblers traducen entre recursos REST serializables y el modelo del dominio frontend.
-
-`QualityAssessment`, `WasteRecord` y `QualityDeviation` conservan ciclos de vida independientes como Aggregate Roots. Sus identificadores y la referencia local a `ProductionRecord` se expresan mediante Value Objects que encapsulan un `number`, en correspondencia con identificadores `Long` y columnas `BIGINT` del backend y la base de datos. Porcentajes, rangos, mediciones, fechas y fuentes de desviación también se modelan como Value Objects. `Weight` y `MeasurementUnit` se reutilizan desde el Shared Kernel acordado con Production Management, mientras que los indicadores, la composición y las comparaciones se representan como modelos de lectura.
+`QualityControlStore` y `QualityControlApi` coordinan las evaluaciones y la merma. Los componentes de presentación consultan el rendimiento y la composición del arroz.
 
 <p align="center">
   <img src="assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/frontend-quality-yield-control-class-diagram.svg" alt="Quality and Yield Control Frontend Class Diagram" width="100%">
@@ -2260,13 +2345,13 @@ El diagrama representa el diseño objetivo del bounded context **Quality and Yie
 
 **Figura: Quality and Yield Control Frontend Class Diagram. Fuente: elaboración propia en PlantUML.**
 
+[Fuente PlantUML](assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/frontend-quality-yield-control-class-diagram.puml)
+
 #### Asset and Maintenance Management Bounded Context
 
 ##### Asset and Maintenance Management Backend Class Diagram
 
-El diagrama representa el diseño objetivo del bounded context **Asset and Maintenance Management** para el backend Java con Spring Boot. Los controllers y assemblers REST dependen de servicios CQRS de aplicación; el dominio conserva sus reglas sin dependencias de frameworks; y la infraestructura implementa la persistencia mediante entidades JPA separadas, mappers, repositorios Spring Data y repository adapters.
-
-`Machine` y `MaintenanceRecord` evolucionan como Aggregates independientes y se relacionan mediante `MachineId`. Un mantenimiento correctivo puede conservar una `AnomalyReference` informativa, pero no importa el Aggregate `OperationalAnomaly` de Operational Intelligence. Los identificadores `Long` se corresponden con columnas MySQL `BIGINT`, incluidas las referencias foráneas.
+`Machine` y `MaintenanceRecord` son Aggregates separados. Los servicios gestionan el inventario y los mantenimientos preventivos y correctivos. `AssetContextFacade` publica el contexto de la máquina y `MaintenanceMetricsEventHandler` produce las métricas de mantenimiento.
 
 <p align="center">
   <img src="assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/backend-asset-maintenance-management-class-diagram.svg" alt="Asset and Maintenance Management Backend Class Diagram" width="100%">
@@ -2274,11 +2359,11 @@ El diagrama representa el diseño objetivo del bounded context **Asset and Maint
 
 **Figura: Asset and Maintenance Management Backend Class Diagram. Fuente: elaboración propia en PlantUML.**
 
+[Fuente PlantUML](assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/backend-asset-maintenance-management-class-diagram.puml)
+
 ##### Asset and Maintenance Management Frontend Class Diagram
 
-El diagrama representa el diseño objetivo del bounded context **Asset and Maintenance Management** para el frontend Angular. `AssetMaintenanceStore` mantiene mediante Signals las máquinas y los registros de mantenimiento, mientras `AssetMaintenanceApi` coordina las operaciones HTTP. Los assemblers aíslan al dominio frontend de los recursos serializables intercambiados con la RESTful API.
-
-`Machine` y `MaintenanceRecord` se modelan como Aggregate Roots independientes y se relacionan únicamente mediante el Value Object `MachineId`. Sus identificadores encapsulan un `number`, en correspondencia con identificadores `Long` y columnas `BIGINT` del backend y la base de datos. El código, nombre, modelo, fechas, descripción, responsable y referencia de anomalía también se expresan mediante Value Objects. `CorrectiveMaintenanceDetails` agrupa la falla, la causa, la acción ejecutada y el tiempo de inactividad, y solo acompaña a los mantenimientos correctivos.
+`AssetMaintenanceStore` y `AssetMaintenanceApi` coordinan los formularios de registro de máquinas y de mantenimiento preventivo y correctivo, y las vistas de inventario e historial.
 
 <p align="center">
   <img src="assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/frontend-asset-maintenance-management-class-diagram.svg" alt="Asset and Maintenance Management Frontend Class Diagram" width="100%">
@@ -2286,13 +2371,13 @@ El diagrama representa el diseño objetivo del bounded context **Asset and Maint
 
 **Figura: Asset and Maintenance Management Frontend Class Diagram. Fuente: elaboración propia en PlantUML.**
 
+[Fuente PlantUML](assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/frontend-asset-maintenance-management-class-diagram.puml)
+
 #### Operational Intelligence Bounded Context
 
 ##### Operational Intelligence Backend Class Diagram
 
-El diagrama representa el diseño objetivo del bounded context **Operational Intelligence** para el backend Java con Spring Boot. La capa REST delega en servicios CQRS; el dominio contiene Aggregates, Value Objects, servicios y puertos sin dependencias de infraestructura; y los adapters de persistencia e integración conectan Spring Data JPA, el proveedor de sensores y el servicio de notificaciones sin contaminar el modelo del dominio.
-
-`OperationalReading`, `OperationalAnomaly` y `Alert` mantienen ciclos de vida separados. `AnomalyDetectionService` concentra la evaluación que involucra una lectura y un criterio. `SensorGatewayPort` actúa como Anti-Corruption Layer frente al proveedor de sensores, mientras que `NotificationPort` evita acoplar el dominio al servicio de entrega de notificaciones. Los identificadores y referencias usan `Long` en Java y columnas `BIGINT` en MySQL.
+`OperationalReading`, `OperationalAnomaly` y `Alert` representan etapas distintas del flujo. Las políticas de aplicación inician la detección y la generación de alertas. El modelo incluye las interfaces REST para registrar las lecturas y atender las anomalías y alertas, junto con el puerto y adaptador de notificaciones.
 
 <p align="center">
   <img src="assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/backend-operational-intelligence-class-diagram.svg" alt="Operational Intelligence Backend Class Diagram" width="100%">
@@ -2300,11 +2385,11 @@ El diagrama representa el diseño objetivo del bounded context **Operational Int
 
 **Figura: Operational Intelligence Backend Class Diagram. Fuente: elaboración propia en PlantUML.**
 
+[Fuente PlantUML](assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/backend-operational-intelligence-class-diagram.puml)
+
 ##### Operational Intelligence Frontend Class Diagram
 
-El diagrama representa el diseño objetivo del bounded context **Operational Intelligence** para el frontend Angular. `OperationalIntelligenceStore` mantiene mediante Signals las lecturas, anomalías, alertas y recomendaciones, mientras `IntelligenceApi` coordina las solicitudes HTTP. Los assemblers reconstruyen el modelo frontend a partir de recursos REST serializables y preparan las actualizaciones de alertas.
-
-`OperationalReading`, `OperationalAnomaly` y `Alert` mantienen ciclos de vida independientes como Aggregate Roots y se relacionan únicamente mediante identificadores locales. Estos identificadores encapsulan un `number`, en correspondencia con identificadores `Long` y columnas `BIGINT` del backend y la base de datos. Las mediciones, los criterios, las fechas y la acción sugerida se expresan mediante Value Objects. `MaintenanceRecommendation` permanece como modelo de lectura y referencia una máquina y una anomalía sin importar Aggregates de otros bounded contexts.
+`OperationalIntelligenceStore` y `OperationalIntelligenceApi` coordinan las lecturas, anomalías, alertas y recomendaciones. Las vistas filtran la información por máquina y permiten atender anomalías y alertas.
 
 <p align="center">
   <img src="assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/frontend-operational-intelligence-class-diagram.svg" alt="Operational Intelligence Frontend Class Diagram" width="100%">
@@ -2312,13 +2397,13 @@ El diagrama representa el diseño objetivo del bounded context **Operational Int
 
 **Figura: Operational Intelligence Frontend Class Diagram. Fuente: elaboración propia en PlantUML.**
 
+[Fuente PlantUML](assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/frontend-operational-intelligence-class-diagram.puml)
+
 #### Commercial Engagement Bounded Context
 
 ##### Commercial Engagement Backend Class Diagram
 
-El diagrama representa el diseño objetivo del bounded context **Commercial Engagement** para el backend Java con Spring Boot. Los controllers REST delegan comandos y consultas en servicios de aplicación; el dominio conserva el Aggregate y sus Value Objects sin dependencias JPA; el repository adapter traduce hacia una entidad de persistencia separada; y el catálogo comercial se obtiene mediante un puerto de consulta para no acoplar el dominio a su fuente de configuración.
-
-`CommercialInquiry` es el único Aggregate Root transaccional. Su identificador encapsula un `Long` y se almacena como `BIGINT` en MySQL. Los planes y la propuesta de valor se mantienen como modelos de lectura porque el alcance no confirma contratación, pago ni activación de suscripciones.
+Commercial reúne `CommercialInquiry`, `PlanPurchase` y `Subscription`. Los controllers y servicios coordinan el catálogo, la compra previa al registro, los beneficios del plan y los webhooks de Stripe. `PaidPurchaseFacade` enlaza la compra pagada con el alta del propietario en IAM.
 
 <p align="center">
   <img src="assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/backend-commercial-engagement-class-diagram.svg" alt="Commercial Engagement Backend Class Diagram" width="100%">
@@ -2326,11 +2411,11 @@ El diagrama representa el diseño objetivo del bounded context **Commercial Enga
 
 **Figura: Commercial Engagement Backend Class Diagram. Fuente: elaboración propia en PlantUML.**
 
+[Fuente PlantUML](assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/backend-commercial-engagement-class-diagram.puml)
+
 ##### Commercial Engagement Frontend Class Diagram
 
-El diagrama representa el diseño objetivo del bounded context **Commercial Engagement** para el frontend Angular. `CommercialStore` mantiene mediante Signals el catálogo de planes, la propuesta de valor y el estado de la consulta comercial. `CommercialApi` coordina las solicitudes HTTP y los assemblers traducen los recursos REST al modelo frontend.
-
-`CommercialInquiry` es el único Aggregate Root transaccional y encapsula la información de contacto, el mensaje y la fecha de envío mediante Value Objects. Su identificador y el de los planes encapsulan un `number`, en correspondencia con identificadores `Long` y columnas `BIGINT`. `Plan` y `ValueProposition` permanecen como modelos de lectura, ya que el alcance actual no incorpora contratación ni activación de suscripciones.
+`CommercialStore` mantiene el catálogo y las consultas comerciales. `PlanPurchaseStore` y `PlanPurchaseApi` coordinan la reserva y el checkout. `SubscriptionStore` y `SubscriptionAccessStore` mantienen la información de suscripción y sus beneficios para el molino.
 
 <p align="center">
   <img src="assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/frontend-commercial-engagement-class-diagram.svg" alt="Commercial Engagement Frontend Class Diagram" width="100%">
@@ -2338,13 +2423,13 @@ El diagrama representa el diseño objetivo del bounded context **Commercial Enga
 
 **Figura: Commercial Engagement Frontend Class Diagram. Fuente: elaboración propia en PlantUML.**
 
+[Fuente PlantUML](assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/frontend-commercial-engagement-class-diagram.puml)
+
 #### Reporting and Analytics Bounded Context
 
 ##### Reporting and Analytics Backend Class Diagram
 
-El diagrama representa el diseño objetivo del bounded context **Reporting and Analytics** para el backend Java con Spring Boot. El controller REST expone exclusivamente consultas; los servicios de aplicación construyen los modelos de lectura; un subscriber consume eventos mediante Published Language; y un Anti-Corruption Layer traduce los mensajes externos antes de actualizar proyecciones JPA propias.
-
-Reporting and Analytics se modela como un *read side*: no se introduce un Aggregate Root para los reportes porque el alcance actual no establece identidad, versionado, aprobación ni ciclo de vida transaccional para ellos. Cada proyección usa un identificador `Long`, persistido como `BIGINT`, y conserva las referencias de los Aggregates de origen también como `BIGINT`, sin importar sus modelos internos.
+`ReportingController` expone consultas de resumen, detalle y tendencias. `ReportingDomainEventSubscriber` recibe métricas de los otros módulos y `ReportingProjectionService` actualiza las proyecciones. `MetricProjectionPersistenceEntity` conserva el origen de cada métrica y el molino al que pertenece.
 
 <p align="center">
   <img src="assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/backend-reporting-analytics-class-diagram.svg" alt="Reporting and Analytics Backend Class Diagram" width="100%">
@@ -2352,11 +2437,11 @@ Reporting and Analytics se modela como un *read side*: no se introduce un Aggreg
 
 **Figura: Reporting and Analytics Backend Class Diagram. Fuente: elaboración propia en PlantUML.**
 
+[Fuente PlantUML](assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/backend-reporting-analytics-class-diagram.puml)
+
 ##### Reporting and Analytics Frontend Class Diagram
 
-El diagrama representa el diseño objetivo del bounded context **Reporting and Analytics** para el frontend Angular. `ReportingStore` conserva mediante Signals el resumen operativo, los reportes de producción y mantenimiento, las tendencias y el periodo seleccionado. `ReportingApi` ejecuta consultas de solo lectura y los assemblers reconstruyen las proyecciones desde recursos REST serializables.
-
-Este bounded context se modela como un *read side*: `OperationalSummary`, `ProductionReport`, `MaintenanceReport` y `OperationalTrend` son modelos de lectura, no Aggregate Roots. Los periodos, métricas, dimensiones, filas y puntos de tendencia se expresan mediante Value Objects. De esta manera el frontend consume proyecciones propias sin importar los Aggregates de los bounded contexts que originan la información.
+`ReportingStore` coordina el periodo y los datos del resumen, los reportes de detalle y las tendencias. `ReportingApi` consulta las proyecciones a través de la API. Los componentes de presentación muestran los resultados.
 
 <p align="center">
   <img src="assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/frontend-reporting-analytics-class-diagram.svg" alt="Reporting and Analytics Frontend Class Diagram" width="100%">
@@ -2364,13 +2449,13 @@ Este bounded context se modela como un *read side*: `OperationalSummary`, `Produ
 
 **Figura: Reporting and Analytics Frontend Class Diagram. Fuente: elaboración propia en PlantUML.**
 
+[Fuente PlantUML](assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/frontend-reporting-analytics-class-diagram.puml)
+
 #### Identity and Access Management Bounded Context
 
 ##### Identity and Access Management Backend Class Diagram
 
-El diagrama representa el diseño objetivo del bounded context **Identity and Access Management** para el backend Java con Spring Boot. Los controllers REST delegan autenticación, comandos y consultas en servicios de aplicación; el dominio conserva el usuario, sus políticas y su lenguaje publicado sin dependencias de Spring; la persistencia utiliza una entidad JPA separada; y los adapters de seguridad encapsulan BCrypt, JWT y Spring Security.
-
-`User` protege la validez de la cuenta, el perfil y el rol asignado. La unicidad global del correo se evalúa mediante `UniqueEmailPolicy`, que consulta el contrato `UserRepository`, porque una instancia aislada de `User` no puede conocer las demás cuentas. `UserId` encapsula un `Long` y `UserPersistenceEntity` lo almacena como `BIGINT`. Los otros contextos no reciben el Aggregate: consumen únicamente `AuthenticatedPrincipal`, cuyo `subject` también utiliza `Long`, definido como Published Language.
+`User` y `Mill` representan la cuenta y el molino. Los controllers y servicios coordinan el alta tras el pago, la autenticación y la administración de molinos y membresías. La infraestructura de Spring Security aplica JWT y verifica los permisos del molino seleccionado.
 
 <p align="center">
   <img src="assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/backend-identity-access-management-class-diagram.svg" alt="Identity and Access Management Backend Class Diagram" width="100%">
@@ -2378,11 +2463,11 @@ El diagrama representa el diseño objetivo del bounded context **Identity and Ac
 
 **Figura: Identity and Access Management Backend Class Diagram. Fuente: elaboración propia en PlantUML.**
 
+[Fuente PlantUML](assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/backend-identity-access-management-class-diagram.puml)
+
 ##### Identity and Access Management Frontend Class Diagram
 
-El diagrama representa el diseño objetivo del bounded context **Identity and Access Management** para el frontend Angular. `IdentityAccessStore` conserva mediante Signals la sesión autenticada y los usuarios, coordina los comandos de acceso y registro, y utiliza `TokenStorage` para persistir el token. `IamApi`, los assemblers, el guard y el interceptor aíslan las responsabilidades de comunicación, transformación y protección de rutas.
-
-`User` es el Aggregate Root y encapsula su identidad, correo, perfil, rol y estado mediante tipos del dominio. `UserId` contiene un `number`, en correspondencia con identificadores `Long` y columnas `BIGINT`. `AuthenticatedSession` permanece como Value Object del contexto y referencia al usuario por identidad; las credenciales aparecen como datos primitivos únicamente en Commands y Resources de las fronteras de aplicación e infraestructura.
+`IamStore`, `MillsStore` y `TeamStore` coordinan la cuenta, los molinos y el equipo del molino. `IamApi` comunica estas operaciones al backend. Los guards y el interceptor aplican los requisitos de sesión y acceso a las rutas privadas.
 
 <p align="center">
   <img src="assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/frontend-identity-access-management-class-diagram.svg" alt="Identity and Access Management Frontend Class Diagram" width="100%">
@@ -2390,11 +2475,11 @@ El diagrama representa el diseño objetivo del bounded context **Identity and Ac
 
 **Figura: Identity and Access Management Frontend Class Diagram. Fuente: elaboración propia en PlantUML.**
 
+[Fuente PlantUML](assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/frontend-identity-access-management-class-diagram.puml)
+
 #### Backend Shared Components Class Diagram
 
-El diagrama separa explícitamente el **Production-Quality Shared Kernel** de los componentes técnicos reutilizables del backend. El Shared Kernel de DDD contiene únicamente `Weight` y `MeasurementUnit`, acordados entre Production Management y Quality and Yield Control. No contiene identificadores, Aggregates ni repositorios de otros bounded contexts.
-
-Las bases de Aggregate, los contratos de eventos, `Result`, `ApplicationError`, la respuesta REST común, la auditoría JPA y el publicador de eventos se muestran en paquetes técnicos independientes. Se reutilizan para evitar duplicación, pero no forman parte del Shared Kernel del dominio. La base de persistencia utiliza `Long` y lo mapea a `BIGINT` en MySQL.
+El Production-Quality Shared Kernel agrupa `Weight` y `MeasurementUnit`. Los paquetes técnicos compartidos incluyen resultados de aplicación, contexto de molino, contratos de eventos y clases base de persistencia. El diagrama presenta ambos conjuntos en paquetes separados.
 
 <p align="center">
   <img src="assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/backend-shared-components-class-diagram.svg" alt="Backend Shared Components Class Diagram" width="100%">
@@ -2402,43 +2487,118 @@ Las bases de Aggregate, los contratos de eventos, `Result`, `ApplicationError`, 
 
 **Figura: Backend Shared Components Class Diagram. Fuente: elaboración propia en PlantUML.**
 
+[Fuente PlantUML](assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/backend-shared-components-class-diagram.puml)
+
 #### Frontend Shared Kernel Class Diagram
 
-El Shared Kernel del frontend reúne únicamente contratos y capacidades realmente reutilizados por varios bounded contexts. `Weight` y `MeasurementUnit` constituyen el modelo compartido acordado entre Production Management y Quality and Yield Control. `BaseApi`, `BaseApiEndpoint`, los contratos base de recursos y respuestas, el interceptor de autenticación y `ApiErrorHandler` proporcionan la infraestructura común basada en Angular `HttpClient` y RxJS.
-
-El Shared Kernel no es un bounded context y por ello se presenta después de los contextos core, supporting y generic. Su alcance se mantiene reducido para evitar que los modelos particulares de negocio se conviertan en dependencias globales.
+El módulo `shared` reúne el layout, la coordinación de acceso y sesión y las clases base HTTP y de ensamblado. Los tipos `Weight` y `MeasurementUnit` pertenecen al paquete `production-quality-shared-kernel`, usado por Production y Quality.
 
 <p align="center">
-  <img src="assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/frontend-shared-kernel-class-diagram.svg" alt="Frontend Shared Kernel Class Diagram" width="100%">
+  <img src="assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/frontend-shared-kernel-class-diagram.svg" alt="Frontend Shared Modules Class Diagram" width="100%">
 </p>
 
-**Figura: Frontend Shared Kernel Class Diagram. Fuente: elaboración propia en PlantUML.**
+**Figura: Frontend Shared Modules Class Diagram. Fuente: elaboración propia en PlantUML.**
+
+[Fuente PlantUML](assets/Images%20Chapter%204/Software%20Object-Oriented%20Design/Class%20Diagrams/frontend-shared-kernel-class-diagram.puml)
 
 ## 4.8 Database Design
 
-Molinex emplea una base de datos relacional MySQL para soportar un monolito modular con enfoque SaaS multiempresa. El modelo utiliza `rice_mills` como raíz de tenancy: los usuarios acceden a cada molino mediante membresías y los datos de producción, maquinaria y reportes quedan asociados directa o transitivamente con su propietario. El catálogo comercial permanece fuera de esta jerarquía porque puede ser consultado por visitantes que todavía no son clientes.
+El esquema MySQL contiene 20 tablas de siete contextos y 6 claves foráneas físicas. Los diagramas distinguen estas claves de las referencias lógicas validadas por la aplicación. El DDL se generó con los mappings JPA del backend en los perfiles `dev,demo` y se verificó sobre esquemas vacíos de MySQL 8.0.
+
+[SQL consolidado](assets/Images%20Chapter%204/Database%20Design/Database%20Diagrams/molinex-schema.sql)
 
 ### 4.8.1 Database Diagrams
 
+#### Production Management Database Diagram
 
-| Área lógica | Tablas principales | Decisión de diseño |
-|:--|:--|:--|
-| Commercial Engagement | `plans`, `features`, `plan_features`, `plan_conditions`, `commercial_inquiries` | Mantiene el catálogo público y permite asociar opcionalmente una consulta con el plan de interés, sin representar todavía una suscripción activa. |
-| Tenant and Identity Access Management | `rice_mills`, `users`, `mill_memberships`, `roles`, `permissions`, `role_permissions` | Separa la identidad global del usuario de su rol dentro de cada molino y evita mezclar datos de diferentes tenants. |
-| Operational Management | `raw_material_receptions`, `production_batches`, `production_records`, `quality_assessments`, `quality_measurements`, `waste_records`, `quality_deviations`, `machines`, `maintenance_records`, `operational_readings`, `operational_anomalies`, `alerts` | Conserva la trazabilidad desde el molino hasta producción, calidad, activos, mediciones, anomalías y mantenimientos. |
-| Reporting and Analytics | `report_rows`, `report_dimensions`, `report_metrics` | Implementa proyecciones de lectura reconstruibles, asociadas al molino mediante `mill_id`, sin duplicar las tablas transaccionales de origen. |
+Las claves foráneas vinculan la recepción con el lote y el lote con el registro de producción. El alcance del molino se aplica mediante `mill_id`.
 
 <p align="center">
-  <img src="assets/Images%20Chapter%204/Database%20Design/Database%20Diagrams/molinex-database.svg" alt="Molinex Relational Database Diagram" width="100%">
+  <img src="assets/Images%20Chapter%204/Database%20Design/Database%20Diagrams/production-management-database.svg" alt="Production Management Database Diagram" width="100%">
 </p>
 
-**Figura: Molinex Relational Database Diagram. Fuente: elaboración propia en MySQL Workbench.**
+**Figura: Production Management Database Diagram. Fuente: elaboración propia en PlantUML.**
+
+[PlantUML](assets/Images%20Chapter%204/Database%20Design/Database%20Diagrams/production-management-database.puml) · [SQL](assets/Images%20Chapter%204/Database%20Design/Database%20Diagrams/production-management-database.sql)
+
+#### Quality and Yield Control Database Diagram
+
+Las evaluaciones de calidad y sus mediciones se vinculan mediante una clave foránea. Las evaluaciones y las mermas guardan sus referencias a los registros de producción como identificadores validados por la aplicación.
+
+<p align="center">
+  <img src="assets/Images%20Chapter%204/Database%20Design/Database%20Diagrams/quality-yield-control-database.svg" alt="Quality and Yield Control Database Diagram" width="100%">
+</p>
+
+**Figura: Quality and Yield Control Database Diagram. Fuente: elaboración propia en PlantUML.**
+
+[PlantUML](assets/Images%20Chapter%204/Database%20Design/Database%20Diagrams/quality-yield-control-database.puml) · [SQL](assets/Images%20Chapter%204/Database%20Design/Database%20Diagrams/quality-yield-control-database.sql)
+
+#### Asset and Maintenance Management Database Diagram
+
+El esquema guarda el inventario y el historial de mantenimiento. `machine_id` y `mill_id` son referencias que comprueba la aplicación.
+
+<p align="center">
+  <img src="assets/Images%20Chapter%204/Database%20Design/Database%20Diagrams/asset-maintenance-management-database.svg" alt="Asset and Maintenance Management Database Diagram" width="100%">
+</p>
+
+**Figura: Asset and Maintenance Management Database Diagram. Fuente: elaboración propia en PlantUML.**
+
+[PlantUML](assets/Images%20Chapter%204/Database%20Design/Database%20Diagrams/asset-maintenance-management-database.puml) · [SQL](assets/Images%20Chapter%204/Database%20Design/Database%20Diagrams/asset-maintenance-management-database.sql)
+
+#### Operational Intelligence Database Diagram
+
+Las claves foráneas enlazan la anomalía con su lectura y la alerta con su anomalía. Los índices únicos limitan la cantidad de anomalías por lectura y de alertas por anomalía.
+
+<p align="center">
+  <img src="assets/Images%20Chapter%204/Database%20Design/Database%20Diagrams/operational-intelligence-database.svg" alt="Operational Intelligence Database Diagram" width="100%">
+</p>
+
+**Figura: Operational Intelligence Database Diagram. Fuente: elaboración propia en PlantUML.**
+
+[PlantUML](assets/Images%20Chapter%204/Database%20Design/Database%20Diagrams/operational-intelligence-database.puml) · [SQL](assets/Images%20Chapter%204/Database%20Design/Database%20Diagrams/operational-intelligence-database.sql)
+
+#### Commercial Engagement Database Diagram
+
+El esquema almacena consultas comerciales, compras, suscripciones, checkouts y recibos de eventos de pago. Las suscripciones conservan el identificador del molino.
+
+<p align="center">
+  <img src="assets/Images%20Chapter%204/Database%20Design/Database%20Diagrams/commercial-engagement-database.svg" alt="Commercial Engagement Database Diagram" width="100%">
+</p>
+
+**Figura: Commercial Engagement Database Diagram. Fuente: elaboración propia en PlantUML.**
+
+[PlantUML](assets/Images%20Chapter%204/Database%20Design/Database%20Diagrams/commercial-engagement-database.puml) · [SQL](assets/Images%20Chapter%204/Database%20Design/Database%20Diagrams/commercial-engagement-database.sql)
+
+#### Reporting and Analytics Database Diagram
+
+`metric_projections` conserva el molino, el contexto y el Aggregate de origen, además de los valores, las unidades y las dimensiones de cada métrica.
+
+<p align="center">
+  <img src="assets/Images%20Chapter%204/Database%20Design/Database%20Diagrams/reporting-analytics-database.svg" alt="Reporting and Analytics Database Diagram" width="100%">
+</p>
+
+**Figura: Reporting and Analytics Database Diagram. Fuente: elaboración propia en PlantUML.**
+
+[PlantUML](assets/Images%20Chapter%204/Database%20Design/Database%20Diagrams/reporting-analytics-database.puml) · [SQL](assets/Images%20Chapter%204/Database%20Design/Database%20Diagrams/reporting-analytics-database.sql)
+
+#### Identity and Access Management Database Diagram
+
+`users` conserva la cuenta y el perfil. `mills` registra el molino y su propietario. `user_memberships` vincula la cuenta con el rol asignado en cada molino y tiene una clave foránea hacia `users`.
+
+<p align="center">
+  <img src="assets/Images%20Chapter%204/Database%20Design/Database%20Diagrams/identity-access-management-database.svg" alt="Identity and Access Management Database Diagram" width="100%">
+</p>
+
+**Figura: Identity and Access Management Database Diagram. Fuente: elaboración propia en PlantUML.**
+
+[PlantUML](assets/Images%20Chapter%204/Database%20Design/Database%20Diagrams/identity-access-management-database.puml) · [SQL](assets/Images%20Chapter%204/Database%20Design/Database%20Diagrams/identity-access-management-database.sql)
 
 <div style="page-break-after: always;"></div>
 
 # Capítulo V Product Implementation, Validation & Deployment
 
 ## 5.1 Software Configuration Management
+
 
 ### 5.1.1 Software Development Environment Configuration
 
@@ -2497,13 +2657,10 @@ Cada entrega se cierra con un release en cada repositorio: una rama `release/*` 
 
 | Entrega | Repositorio | Tag | Commit del tag | Commit desplegado | Fecha |
 |:--|:--|:--|:--|:--|:--|
-| AV1 | `molinex-report` | `v1.0.0` | `0a4a743` | No aplica | 19-09-2026 |
-| AV1 | `molinex-website` | `release_v0.0.1` | `0db81b0` | `0db81b0` (GitHub Pages) | 18-09-2026 |
 | TB1 | `molinex-report` | `v2.0.0` | `60e5c56` | No aplica | 05-10-2026 |
 | TB1 | `molinex-website` | `Vn1.0.0` | `32dd6e3` | `32dd6e3` (GitHub Pages) | 05-10-2026 |
 | TB1 | `molinex-webapp` | `v0.1.1` | `c3b9416` | `959513a` (Azure Static Web Apps) | 05-10-2026 |
 | TB1 | `molinex-platform-mock` | Sin tag | No aplica | `902c31d` (Azure App Service) | 05-10-2026 |
-| AV2 | `molinex-platform-backend` | [`v1.0.0`](https://github.com/Vanguard-open-source/molinex-platform-backend/releases/tag/v1.0.0) | `9fe637a` | `66e702c` (imagen equivalente al árbol del tag en Azure App Service) | 13-11-2026 |
 
 - Antes de TB1 se publicaron dos releases intermedios: `Vn0.0.2` (`293a289`) en `molinex-website` y `v0.1.0` (`5551944`) en `molinex-webapp`, ambos el 04-10-2026.
 - Los tags de la landing (`release_v0.0.1`, `Vn0.0.2` y `Vn1.0.0`) se documentan tal como existen en GitHub. No siguen el formato `vMAJOR.MINOR.PATCH` definido arriba y se conservan para no alterar releases ya publicados. El siguiente release de la landing usará ese formato.
@@ -2555,6 +2712,7 @@ La Web Application, la RESTful API y la base de datos no forman parte del despli
 ### 5.2.1 Sprint 1
 
 #### 5.2.1.1 Sprint Planning 1
+
 El Sprint 1 abre el desarrollo de Molinex con dos frentes. El primero es la Landing Page, que presenta a los visitantes la propuesta de valor, las funcionalidades, los beneficios y los planes de suscripción Básico, Profesional y Empresarial, y les permite solicitar información comercial (EP-07). El segundo es la gestión de acceso y usuarios (EP-01), base de seguridad sobre la que se construirán los demás módulos de la plataforma.
 
 A continuación se presenta el cuadro resumen del Sprint Planning Meeting, con el Sprint Goal, el velocity establecido y las historias de usuario comprometidas.
@@ -2585,36 +2743,59 @@ A continuación se presenta el cuadro resumen del Sprint Planning Meeting, con e
 
 #### 5.2.1.3 Sprint Backlog 1
 
-La tabla conserva el alcance comprometido durante la planificación y actualiza sus identificadores para mantener la correspondencia con el Product Backlog vigente. El estado de cada Work-Item utiliza exclusivamente los valores definidos en el enunciado: `To-do`, `In-Process`, `To-Review` y `Done`.
+La asignación individual identifica la responsabilidad técnica o de coordinación descrita en la tabla. Los cinco integrantes colaboran en el análisis y revisión documental de las tareas; esa colaboración se distingue de la ejecución personal de cada cambio o prueba.
+
+La tabla conserva el alcance comprometido y los estados declarados por el equipo; utiliza `To-do`, `In-Process`, `To-Review` y `Done`. La revisión documental del 29-11-2026 distingue ese registro de la evidencia disponible en cada entrega. AV1 presentó una Landing Page y un prototipo local: las tareas que describen persistencia, JWT o servicios propios no deben interpretarse como servicios desplegados en Sprint 1. Su implementación posterior se contrasta con Sprint 3 y con la continuidad documentada en Sprint 4. La [matriz de reconciliación](assets/evidence/sprint-reconciliation.md) identifica evidencia, alcance y datos pendientes por flujo.
 
 | Story Id | Story Title | Task Id | Task Title | Task Description | Estimation (Hours) | Assigned To | Status |
-|---|---|---|---|---|---:|---|---|
-| US-01 | Registrar usuario | T-01-01 | Diseñar formulario de registro | Definir la estructura del formulario, los campos requeridos y las validaciones necesarias para el registro de usuarios. | 4 | Casalino Berrocal, Luisa Nhiriel | To-do |
-| US-01 | Registrar usuario | T-01-02 | Implementar API de registro | Desarrollar el endpoint encargado de registrar usuarios y validar los datos recibidos. | 6 | Gallegos De La Cruz, Giovanni Marcelo | To-do |
-| US-01 | Registrar usuario | T-01-03 | Implementar pruebas de registro | Verificar el registro correcto de usuarios y el rechazo de información inválida mediante pruebas de integración. | 4 | Huerta Cardenas, Brayan Benjamin | To-do |
-| US-02 | Iniciar sesión | T-02-01 | Implementar interfaz de login | Construir la interfaz de inicio de sesión y conectar los campos con el proceso de autenticación. | 4 | Jimenez Saavedra, Antony Alexander | To-do |
-| US-02 | Iniciar sesión | T-02-02 | Implementar autenticación JWT | Implementar el mecanismo de autenticación mediante tokens JWT para controlar las sesiones de los usuarios. | 6 | Rivera Rupay, Fabricio Jose | To-do |
-| US-02 | Iniciar sesión | T-02-03 | Implementar validaciones de credenciales | Implementar las validaciones necesarias para credenciales correctas, incorrectas y campos requeridos. | 4 | Casalino Berrocal, Luisa Nhiriel | To-do |
-| US-03 | Gestionar roles y permisos | T-03-01 | Diseñar esquema RBAC | Definir las entidades y relaciones necesarias para gestionar usuarios, roles y permisos. | 4 | Gallegos De La Cruz, Giovanni Marcelo | To-do |
-| US-03 | Gestionar roles y permisos | T-03-02 | Implementar middleware de autorización | Desarrollar el middleware encargado de verificar los permisos asociados al rol del usuario. | 6 | Huerta Cardenas, Brayan Benjamin | To-do |
-| US-03 | Gestionar roles y permisos | T-03-03 | Implementar administración de roles | Desarrollar las operaciones necesarias para consultar y asignar roles a los usuarios. | 6 | Jimenez Saavedra, Antony Alexander | To-do |
-| US-04 | Gestionar perfil | T-04-01 | Implementar vista de perfil | Construir la vista que permita consultar y editar la información del perfil del usuario. | 4 | Rivera Rupay, Fabricio Jose | To-do |
-| US-04 | Gestionar perfil | T-04-02 | Implementar actualización de perfil | Desarrollar el endpoint y las validaciones necesarias para actualizar los datos del perfil. | 4 | Casalino Berrocal, Luisa Nhiriel | To-do |
-| US-31 | Conocer la propuesta de valor | T-31-01 | Implementar sección Hero | Desarrollar la sección principal de la Landing Page con la propuesta de valor de Molinex. | 4 | Gallegos De La Cruz, Giovanni Marcelo | Done |
-| US-32 | Conocer las funcionalidades | T-32-01 | Implementar sección de funcionalidades | Desarrollar la sección destinada a presentar las principales funcionalidades de Molinex. | 4 | Huerta Cardenas, Brayan Benjamin | Done |
-| US-33 | Consultar planes de suscripción | T-33-01 | Implementar tabla de planes | Construir la sección que presenta los planes Básico, Profesional y Empresarial junto con sus características. | 4 | Jimenez Saavedra, Antony Alexander | Done |
-| US-34 | Comparar planes de suscripción | T-34-01 | Implementar comparación de planes | Presentar las características de los planes de manera diferenciada para facilitar su comparación. | 4 | Rivera Rupay, Fabricio Jose | Done |
-| US-35 | Conocer los beneficios de Molinex | T-35-01 | Implementar sección de beneficios | Desarrollar la sección destinada a presentar los principales beneficios de Molinex. | 4 | Casalino Berrocal, Luisa Nhiriel | Done |
-| US-36 | Solicitar información comercial | T-36-01 | Implementar formulario comercial | Desarrollar el formulario, sus campos obligatorios y la validación en el navegador. | 4 | Gallegos De La Cruz, Giovanni Marcelo | Done |
-| US-36 | Solicitar información comercial | T-36-02 | Persistir la solicitud comercial | Conectar el formulario con un servicio que registre la solicitud y confirme su recepción. | 4 | Gallegos De La Cruz, Giovanni Marcelo | To-do |
+|:--|:--|:--|:--|:--|--:|:--|:--|
+| US-01 | Registrar usuario | T-01-01 | Construir formulario administrativo de alta | Contexto: Identity and Access Management. Implementar campos, mensajes y selección de rol y molino; enviar un Command de registro sin asignar roles mediante cambios directos del modelo desde la vista. | 4 | Casalino Berrocal, Luisa Nhiriel | Done |
+| US-01 | Registrar usuario | T-01-02 | Exponer registro de usuarios | Contexto: Identity and Access Management. Implementar adapter de UserRepository, mapeo de persistencia y restricción de correo único; el controller transforma Resources a Commands y delega al servicio de aplicación. | 6 | Gallegos De La Cruz, Giovanni Marcelo | Done |
+| US-01 | Registrar usuario | T-01-03 | Probar registro y unicidad concurrente | Contexto: Identity and Access Management. Comprobar US-01 E1–E5 y la protección del correo único ante altas concurrentes; probar invariantes de User y rechazo sin persistencia parcial. | 4 | Huerta Cardenas, Brayan Benjamin | Done |
+| US-01 | Registrar usuario | T-01-04 | Modelar User y sus invariantes | Contexto: Identity and Access Management. Definir User y Value Objects de correo, perfil y rol permitido; expresar UserRepository y UniqueEmailPolicy. La unicidad global requiere consultar el puerto, no solo validar una instancia. | 4 | Gallegos De La Cruz, Giovanni Marcelo | Done |
+| US-01 | Registrar usuario | T-01-05 | Coordinar RegisterUser | Contexto: Identity and Access Management. Validar permiso y contexto de molino; consultar UniqueEmailPolicy mediante UserRepository, crear User, persistir y registrar UserRegistered. Mantener las reglas de validez en el dominio. | 4 | Rivera Rupay, Fabricio Jose | Done |
+| US-02 | Iniciar sesión | T-02-01 | Implementar interfaz de login | Contexto: Identity and Access Management. Construir el formulario, capturar credenciales y mostrar resultados del caso de uso de autenticación; no colocar la política de acceso únicamente en la vista. | 4 | Jimenez Saavedra, Antony Alexander | Done |
+| US-02 | Iniciar sesión | T-02-02 | Implementar BCrypt y JWT | Contexto: Identity and Access Management. Encapsular hash de contraseña, firma y validación de token detrás de puertos; publicar AuthenticatedPrincipal y claims de acceso sin entregar el Aggregate User a otros contextos. | 6 | Rivera Rupay, Fabricio Jose | Done |
+| US-02 | Iniciar sesión | T-02-03 | Probar aceptación de autenticación | Contexto: Identity and Access Management. Comprobar US-02 E1–E4: sesión válida, credenciales incorrectas, campos incompletos y cuenta inactiva o bloqueada, sin sesión ante rechazo. | 4 | Casalino Berrocal, Luisa Nhiriel | Done |
+| US-02 | Iniciar sesión | T-02-04 | Definir elegibilidad de la cuenta | Contexto: Identity and Access Management. Expresar en User la validez y el estado activo o bloqueado de la cuenta; mantener las políticas del dominio independientes de JWT, HTTP y Spring Security. | 4 | Gallegos De La Cruz, Giovanni Marcelo | Done |
+| US-02 | Iniciar sesión | T-02-05 | Coordinar AuthenticateUser | Contexto: Identity and Access Management. Recuperar User mediante su contrato de repositorio, verificar credenciales con el puerto de seguridad y elegibilidad de la cuenta, y solicitar la sesión mediante el adapter correspondiente. | 4 | Rivera Rupay, Fabricio Jose | Done |
+| US-03 | Gestionar roles y permisos | T-03-01 | Definir rol y reglas de asignación en User | Contexto: Identity and Access Management. Modelar el rol permitido dentro de User y el comportamiento de asignación; conservar roles y perfil dentro de Identity and Access Management, conforme a su modelo local. | 4 | Gallegos De La Cruz, Giovanni Marcelo | Done |
+| US-03 | Gestionar roles y permisos | T-03-02 | Aplicar autorización a rutas y servicios | Contexto: Identity and Access Management. Implementar guards y control de acceso del servidor mediante AuthenticatedPrincipal y permisos vigentes; una restricción visual no sustituye la autorización del servicio. | 6 | Huerta Cardenas, Brayan Benjamin | Done |
+| US-03 | Gestionar roles y permisos | T-03-03 | Coordinar AssignRole | Contexto: Identity and Access Management. Comprobar permiso administrativo y referencias, cargar User por UserRepository, invocar su comportamiento de cambio de rol, persistir y registrar RoleAssigned. | 6 | Jimenez Saavedra, Antony Alexander | Done |
+| US-03 | Gestionar roles y permisos | T-03-04 | Probar autorización y cambio de rol | Contexto: Identity and Access Management. Comprobar US-03 E1–E4: asignación válida, aplicación de permisos modificados, operación sin autorización y referencias inexistentes. | 4 | Casalino Berrocal, Luisa Nhiriel | Done |
+| US-03 | Gestionar roles y permisos | T-03-05 | Construir administración de roles | Contexto: Identity and Access Management. Mostrar usuario y rol vigente, enviar el Command de asignación y actualizar la vista con el resultado; no editar directamente las propiedades internas del Aggregate. | 4 | Jimenez Saavedra, Antony Alexander | Done |
+| US-04 | Gestionar perfil | T-04-01 | Implementar vista del perfil propio | Contexto: Identity and Access Management. Construir la vista que permita consultar y editar la información del perfil del usuario. | 4 | Rivera Rupay, Fabricio Jose | Done |
+| US-04 | Gestionar perfil | T-04-02 | Exponer consulta y edición del perfil | Contexto: Identity and Access Management. Transformar Resources de perfil a comandos y consultas; delegar al servicio de aplicación y mapear errores, sin ejecutar reglas de negocio dentro del controller. | 4 | Casalino Berrocal, Luisa Nhiriel | Done |
+| US-04 | Gestionar perfil | T-04-03 | Probar edición autorizada del perfil | Contexto: Identity and Access Management. Comprobar US-04 E1–E3: persistencia de cambios válidos, rechazo de datos inválidos y bloqueo de cambios de rol, permisos o perfiles ajenos. | 4 | Huerta Cardenas, Brayan Benjamin | Done |
+| US-04 | Gestionar perfil | T-04-04 | Proteger cambios del perfil en User | Contexto: Identity and Access Management. Implementar comportamiento de edición de los campos permitidos del perfil y Value Objects válidos; no habilitar cambios de rol ni de permisos mediante esta operación. | 4 | Casalino Berrocal, Luisa Nhiriel | Done |
+| US-04 | Gestionar perfil | T-04-05 | Coordinar UpdateUserProfile | Contexto: Identity and Access Management. Resolver al usuario autenticado, cargar su propio User mediante el repositorio, ejecutar el cambio autorizado y persistir; registrar UserProfileUpdated. | 4 | Rivera Rupay, Fabricio Jose | Done |
+| US-31 | Conocer la propuesta de valor | T-31-01 | Implementar sección Hero | Contexto: Commercial Engagement. Desarrollar la sección principal de la Landing Page con la propuesta de valor de Molinex. | 4 | Gallegos De La Cruz, Giovanni Marcelo | Done |
+| US-31 | Conocer la propuesta de valor | T-31-02 | Definir estructura y contenido del Hero | Contexto: Commercial Engagement. Organizar el encabezado semántico, texto de propuesta de valor, recurso visual y CTA con su destino de navegación. | 4 | Gallegos De La Cruz, Giovanni Marcelo | Done |
+| US-31 | Conocer la propuesta de valor | T-31-03 | Verificar Hero y navegación adaptable | Contexto: Commercial Engagement. Revisar legibilidad, visualización móvil y escritorio, navegación por teclado y destino del CTA; corregir incidencias y registrar la revisión. | 4 | Gallegos De La Cruz, Giovanni Marcelo | Done |
+| US-32 | Conocer las funcionalidades | T-32-01 | Implementar sección de funcionalidades | Contexto: Commercial Engagement. Desarrollar la sección destinada a presentar las principales funcionalidades de Molinex. | 4 | Huerta Cardenas, Brayan Benjamin | Done |
+| US-32 | Conocer las funcionalidades | T-32-02 | Estructurar componentes de funcionalidades | Contexto: Commercial Engagement. Definir componentes reutilizables, títulos, iconos y textos que relacionen cada funcionalidad con su módulo de Molinex. | 4 | Huerta Cardenas, Brayan Benjamin | Done |
+| US-32 | Conocer las funcionalidades | T-32-03 | Verificar funcionalidades y presentación | Contexto: Commercial Engagement. Comprobar consistencia con el alcance del producto, distribución móvil y escritorio, etiquetas y enlaces de la sección; registrar correcciones. | 4 | Huerta Cardenas, Brayan Benjamin | Done |
+| US-33 | Consultar planes de suscripción | T-33-01 | Implementar tabla de planes | Contexto: Commercial Engagement. Construir la sección que presenta los planes Básico, Profesional y Empresarial junto con sus características. | 4 | Jimenez Saavedra, Antony Alexander | Done |
+| US-33 | Consultar planes de suscripción | T-33-02 | Modelar catálogo de planes | Contexto: Commercial Engagement. Definir la estructura de datos y los atributos de los planes Básico, Profesional y Empresarial, con sus características y CTA. Plan permanece como modelo de lectura: esta historia no contrata, cobra ni activa una suscripción. | 4 | Jimenez Saavedra, Antony Alexander | Done |
+| US-33 | Consultar planes de suscripción | T-33-03 | Verificar catálogo y selección de plan | Contexto: Commercial Engagement. Comprobar que cada plan muestre sus características correctas y que su CTA dirija al contacto correspondiente en móvil y escritorio. | 4 | Jimenez Saavedra, Antony Alexander | Done |
+| US-34 | Comparar planes de suscripción | T-34-01 | Implementar comparación de planes | Contexto: Commercial Engagement. Presentar las características de los planes de manera diferenciada para facilitar su comparación. | 4 | Rivera Rupay, Fabricio Jose | Done |
+| US-34 | Comparar planes de suscripción | T-34-02 | Construir matriz técnica de comparación | Contexto: Commercial Engagement. Configurar las características comparables y su disponibilidad por plan, reutilizando el catálogo para evitar diferencias entre secciones. Plan permanece como modelo de lectura: esta historia no contrata, cobra ni activa una suscripción. | 4 | Rivera Rupay, Fabricio Jose | Done |
+| US-34 | Comparar planes de suscripción | T-34-03 | Verificar diferencias y acceso a comparación | Contexto: Commercial Engagement. Comprobar correspondencia entre catálogo y matriz, encabezados comprensibles y lectura de las diferencias en pantallas pequeñas. | 4 | Rivera Rupay, Fabricio Jose | Done |
+| US-35 | Conocer los beneficios de Molinex | T-35-01 | Implementar sección de beneficios | Contexto: Commercial Engagement. Desarrollar la sección destinada a presentar los principales beneficios de Molinex. | 4 | Casalino Berrocal, Luisa Nhiriel | Done |
+| US-35 | Conocer los beneficios de Molinex | T-35-02 | Estructurar componentes de beneficios | Contexto: Commercial Engagement. Definir componentes de beneficios por segmento, con textos, iconos y relaciones claras con las capacidades de Molinex. | 4 | Casalino Berrocal, Luisa Nhiriel | Done |
+| US-35 | Conocer los beneficios de Molinex | T-35-03 | Verificar beneficios y accesibilidad visual | Contexto: Commercial Engagement. Revisar contenido, contraste, textos alternativos pertinentes y visualización móvil y escritorio; corregir y registrar incidencias. | 4 | Casalino Berrocal, Luisa Nhiriel | Done |
+| US-36 | Solicitar información comercial | T-36-01 | Implementar formulario comercial | Contexto: Commercial Engagement. Desarrollar el formulario, sus campos obligatorios y la validación en el navegador. | 4 | Gallegos De La Cruz, Giovanni Marcelo | Done |
+| US-36 | Solicitar información comercial | T-36-02 | Conectar envío de solicitud comercial | Contexto: Commercial Engagement. Implementar el adapter HTTP del formulario y el contrato de persistencia de CommercialInquiry; confirmar éxito después del resultado persistido, sin crear User, tenant ni suscripción. | 4 | Gallegos De La Cruz, Giovanni Marcelo | Done |
+| US-36 | Solicitar información comercial | T-36-03 | Probar solicitud comercial y sus límites | Contexto: Commercial Engagement. Comprobar US-36 E1–E4: confirmación solo tras persistir, campos obligatorios, correo inválido y fallo del servicio sin confirmación falsa. | 4 | Huerta Cardenas, Brayan Benjamin | Done |
+| US-36 | Solicitar información comercial | T-36-04 | Modelar CommercialInquiry | Contexto: Commercial Engagement. Definir datos de contacto, correo, mensaje y fecha válidos en CommercialInquiry y sus Value Objects, con contrato CommercialInquiryRepository propio del contexto. | 4 | Gallegos De La Cruz, Giovanni Marcelo | Done |
+| US-36 | Solicitar información comercial | T-36-05 | Coordinar SubmitCommercialInquiry | Contexto: Commercial Engagement. Crear y guardar CommercialInquiry mediante su repositorio y registrar CommercialInquirySubmitted; respetar Separate Ways con IAM y no disparar un alta de cuenta. | 4 | Huerta Cardenas, Brayan Benjamin | Done |
 
-El Sprint Goal se alcanzó parcialmente. La Landing Page entregó la propuesta de valor, funcionalidades, planes, comparación y beneficios; además, incorporó el formulario comercial en el navegador. La persistencia de solicitudes y las historias de Identity and Access Management permanecieron en estado `To-do` y no se presentan como funcionalidades implementadas.
 
-**Captura y enlace al Board:** `https://trello.com/invite/b/6aa9c4fdfc659047df591de0/ATTI907effe44c9315a41519954d192d71f48A54EF45/molinex`
+**Link de Trello:** `https://trello.com/invite/b/6aa9c4fdfc659047df591de0/ATTI907effe44c9315a41519954d192d71f48A54EF45/molinex`
 
 ![Tablero de Trello del Sprint 1 con el Product Backlog y las tareas hechas](assets/Images%20Chapter%205/Sprint%20Backlog%201.png)
 
-**Figura:** Captura histórica del Board al cierre del AV1. La tabla anterior presenta la corrección consolidada para TB1, con los identificadores vigentes y los estados verificados frente a la implementación disponible.
+**Figura:** Captura histórica del Board al cierre del AV1. Los identificadores y estados de la tabla son el registro consolidado del equipo; la captura no acredita por sí sola cada criterio técnico ni permite fechar servicios backend en AV1. Véase la matriz de reconciliación para su correspondencia con evidencias posteriores.
 
 
 #### 5.2.1.4 Development Evidence for Sprint Review
@@ -2660,6 +2841,24 @@ URL pública:
 **Figura:** Primera versión de la Landing Page desplegada mediante GitHub Pages. Fuente: elaboración propia.
 
 #### 5.2.1.8 Team Collaboration Insights during Sprint
+
+##### Contribución de los cinco integrantes a los ocho puntos
+
+La siguiente matriz recoge la contribución documental declarada por el equipo para el Sprint 1. Cada integrante aporta desde su área y participa en la revisión conjunta. Las pruebas, despliegues y resultados conservan el ejecutor y entorno indicados en sus evidencias; esta matriz describe el trabajo sobre el informe.
+
+| Punto del sprint | Luisa | Giovanni | Brayan | Antony | Fabricio |
+| --- | --- | --- | --- | --- | --- |
+| 1 · Planning | Aporta el análisis de personas, experiencia y planificación. | Aporta el análisis de diseño de landing, acceso y consolidación. | Aporta el análisis de requisitos, contenido y diseño de landing. | Aporta el análisis de entrevistas, backlog, planes y evidencias. | Aporta el análisis de arquitectura, configuración y coherencia técnica. |
+| 2 · Líderes y colaboradores | Contribuye desde personas, experiencia y planificación. | Contribuye desde diseño de landing, acceso y consolidación. | Contribuye desde requisitos, contenido y diseño de landing. | Contribuye desde entrevistas, backlog, planes y evidencias. | Contribuye desde arquitectura, configuración y coherencia técnica. |
+| 3 · Backlog | Revisa tareas y criterios de personas, experiencia y planificación. | Revisa tareas y criterios de diseño de landing, acceso y consolidación. | Revisa tareas y criterios de requisitos, contenido y diseño de landing. | Revisa tareas y criterios de entrevistas, backlog, planes y evidencias. | Revisa tareas y criterios de arquitectura, configuración y coherencia técnica. |
+| 4 · Desarrollo | Explica el alcance de personas, experiencia y planificación. | Explica el alcance de diseño de landing, acceso y consolidación. | Explica el alcance de requisitos, contenido y diseño de landing. | Explica el alcance de entrevistas, backlog, planes y evidencias. | Explica el alcance de arquitectura, configuración y coherencia técnica. |
+| 5 · Ejecución | Revisa los resultados documentados de personas, experiencia y planificación. | Revisa los resultados documentados de diseño de landing, acceso y consolidación. | Revisa los resultados documentados de requisitos, contenido y diseño de landing. | Revisa los resultados documentados de entrevistas, backlog, planes y evidencias. | Revisa los resultados documentados de arquitectura, configuración y coherencia técnica. |
+| 6 · Servicios | Revisa los contratos aplicables a personas, experiencia y planificación. | Revisa los contratos aplicables a diseño de landing, acceso y consolidación. | Revisa los contratos aplicables a requisitos, contenido y diseño de landing. | Revisa los contratos aplicables a entrevistas, backlog, planes y evidencias. | Revisa los contratos aplicables a arquitectura, configuración y coherencia técnica. |
+| 7 · Despliegue | Revisa alcance y límites de publicación de personas, experiencia y planificación. | Revisa alcance y límites de publicación de diseño de landing, acceso y consolidación. | Revisa alcance y límites de publicación de requisitos, contenido y diseño de landing. | Revisa alcance y límites de publicación de entrevistas, backlog, planes y evidencias. | Revisa alcance y límites de publicación de arquitectura, configuración y coherencia técnica. |
+| 8 · Colaboración | Describe y revisa el aporte de personas, experiencia y planificación. | Describe y revisa el aporte de diseño de landing, acceso y consolidación. | Describe y revisa el aporte de requisitos, contenido y diseño de landing. | Describe y revisa el aporte de entrevistas, backlog, planes y evidencias. | Describe y revisa el aporte de arquitectura, configuración y coherencia técnica. |
+
+Los nombres completos figuran en [Participación del equipo](#participación-del-equipo). Assigned To conserva al responsable principal de una tarea; la colaboración documental de los demás integrantes queda expresada aquí.
+
 
 Durante el Sprint 1, el equipo utilizó GitHub para organizar el desarrollo colaborativo y registrar la participación de sus integrantes.
 
@@ -2708,29 +2907,55 @@ A continuación se presenta el cuadro resumen del Sprint Planning Meeting, con e
 L = Líder del aspecto, C = Colaborador.
 
 #### 5.2.2.3 Sprint Backlog 2
+
+La asignación individual identifica la responsabilidad técnica o de coordinación descrita en la tabla. Los cinco integrantes colaboran en el análisis y revisión documental de las tareas; esa colaboración se distingue de la ejecución personal de cada cambio o prueba.
+
 El Sprint Product Backlog del Sprint 2 está conformado por las User Stories seleccionadas del Product Backlog para implementar las funcionalidades operativas iniciales de Molinex. Las historias fueron priorizadas considerando su relación con el registro y gestión de información necesaria para las operaciones de un molino de arroz.
 
-Los estados utilizan el vocabulario `To-do`, `In-Process`, `To-Review` y `Done` definido para el Sprint Backlog. Los Work-Items de este sprint se mantienen en `Done` porque las vistas, formularios, recursos de la API simulada, compilación y despliegue cuentan con evidencia en las secciones 5.2.2.4 a 5.2.2.7. En este contexto, `Done` se limita al alcance de integración con JSON Server y no implica que la RESTful API definitiva esté implementada.
+Los estados utilizan `To-do`, `In-Process`, `To-Review` y `Done`. Se conserva el Done declarado para el alcance de JSON Server, con vistas, recursos simulados, compilación y despliegue documentados en 5.2.2.4 a 5.2.2.7. Esta evidencia no certifica reglas de un servidor Java ni todas las variantes de aceptación descritas posteriormente. La [matriz de reconciliación](assets/evidence/sprint-reconciliation.md) separa ese alcance histórico de las pruebas e integración propias de Sprints 3 y 4.
 
 | Story Id | Story Title | Task Id | Task Title | Task Description | Estimation (Hours) | Assigned To | Status |
 |:--|:--|:--|:--|:--|--:|:--|:--|
-| US-05 | Registrar recepción de materia prima | T-05-01 | Diseñar modelo y API de recepción | Definir la entidad de recepción (proveedor, fecha, peso, tipo de arroz) y exponer los endpoints REST para registrarla. | 6 | Gallegos De La Cruz, Giovanni Marcelo | Done |
-| US-05 | Registrar recepción de materia prima | T-05-02 | Crear formulario de recepción | Implementar en el webapp el formulario de registro con validaciones de campos obligatorios. | 4 | Casalino Berrocal, Luisa Nhiriel | Done |
-| US-06 | Registrar lote de materia prima | T-06-01 | Diseñar modelo y API de lote | Crear la entidad de lote asociada a una recepción, con código único, cantidad y estado, y sus endpoints. | 6 | Gallegos De La Cruz, Giovanni Marcelo | Done |
-| US-06 | Registrar lote de materia prima | T-06-02 | Crear vista de registro de lotes | Implementar el formulario y el listado de lotes registrados en el webapp. | 5 | Casalino Berrocal, Luisa Nhiriel | Done |
-| US-07 | Registrar información de producción | T-07-01 | Diseñar modelo y API de producción | Crear la entidad de producción vinculada a lote y maquinaria (cantidad procesada, turno, fecha) con sus endpoints. | 8 | Jimenez Saavedra, Antony Alexander | Done |
-| US-07 | Registrar información de producción | T-07-02 | Crear formulario de producción | Implementar el formulario de registro de producción con selección de lote y maquinaria. | 6 | Rivera Rupay, Fabricio Jose | Done |
-| US-11 | Registrar resultados de calidad | T-11-01 | Diseñar modelo y API de calidad | Definir la entidad de resultados de calidad (humedad, granos quebrados, impurezas) asociada a un lote y sus endpoints. | 6 | Jimenez Saavedra, Antony Alexander | Done |
-| US-11 | Registrar resultados de calidad | T-11-02 | Crear formulario de calidad | Implementar el formulario de registro de resultados de calidad en el webapp. | 5 | Casalino Berrocal, Luisa Nhiriel | Done |
-| US-14 | Registrar y consultar merma | T-14-01 | Diseñar modelo y API de merma | Crear la entidad de merma por proceso y los endpoints de registro y consulta con filtros por fecha y lote. | 6 | Gallegos De La Cruz, Giovanni Marcelo | Done |
-| US-14 | Registrar y consultar merma | T-14-02 | Crear vista de registro y consulta de merma | Implementar el formulario de registro y la tabla de consulta con filtros. | 6 | Huerta Cardenas, Brayan Benjamin | Done |
-| US-17 | Registrar maquinaria | T-17-01 | Diseñar modelo y API de maquinaria | Definir la entidad de maquinaria (nombre, tipo, código, estado) y los endpoints de registro y consulta. | 4 | Huerta Cardenas, Brayan Benjamin | Done |
-| US-17 | Registrar maquinaria | T-17-02 | Crear formulario de maquinaria | Implementar el formulario de registro y la lista de maquinaria en el webapp. | 4 | Rivera Rupay, Fabricio Jose | Done |
-| US-19 | Registrar mantenimiento preventivo | T-19-01 | Diseñar modelo y API de mantenimiento preventivo | Definir la entidad de mantenimiento preventivo (maquinaria, fecha programada, tipo, responsable) y sus endpoints. | 6 | Huerta Cardenas, Brayan Benjamin | Done |
-| US-19 | Registrar mantenimiento preventivo | T-19-02 | Crear formulario de mantenimiento preventivo | Implementar el formulario de programación y registro en el webapp. | 4 | Rivera Rupay, Fabricio Jose | Done |
-| US-20 | Registrar mantenimiento correctivo | T-20-01 | Diseñar modelo y API de mantenimiento correctivo | Crear la entidad de mantenimiento correctivo (falla, causa, acción realizada, tiempo de parada) y sus endpoints. | 6 | Jimenez Saavedra, Antony Alexander | Done |
-| US-20 | Registrar mantenimiento correctivo | T-20-02 | Crear formulario de mantenimiento correctivo | Implementar el formulario de registro de fallas y acciones correctivas en el webapp. | 5 | Gallegos De La Cruz, Giovanni Marcelo | Done |
-| US-05, US-06, US-07, US-11, US-14, US-17, US-19, US-20 | Todas las historias del Sprint 2 | T-QA-01 | Pruebas de integración y validación | Ejecutar pruebas de los endpoints y flujos de registro, y corregir los defectos encontrados. | 8 | Todo el equipo | Done |
+| US-05 | Registrar recepción de materia prima | T-05-01 | Implementar adapter simulado de RawMaterialReception | Contexto: Production Management. Implementar el adapter HTTP/JSON Server que satisface el puerto del contexto para RawMaterialReception, con Resources y assemblers. Mantener las invariantes en el modelo del frontend; el mock no equivale a validación del backend. | 6 | Gallegos De La Cruz, Giovanni Marcelo | Done |
+| US-05 | Registrar recepción de materia prima | T-05-02 | Crear formulario de recepción | Contexto: Production Management. Implementar en el webapp el formulario de registro con validaciones de campos obligatorios. | 4 | Casalino Berrocal, Luisa Nhiriel | Done |
+| US-05 | Registrar recepción de materia prima | T-05-03 | Probar recepción y validaciones | Contexto: Production Management. Verificar el registro de una recepción válida y el rechazo de campos obligatorios o pesos inválidos; comprobar su consulta en JSON Server. | 4 | Gallegos De La Cruz, Giovanni Marcelo | Done |
+| US-05 | Registrar recepción de materia prima | T-05-04 | Modelar RawMaterialReception e invariantes | Contexto: Production Management. Modelar proveedor, procedencia, fecha y Weight válido; exigir cantidad positiva en RawMaterialReception y definir su contrato de repositorio. Utilizar el lenguaje del contexto y contratos independientes de HTTP. | 4 | Gallegos De La Cruz, Giovanni Marcelo | Done |
+| US-05 | Registrar recepción de materia prima | T-05-05 | Coordinar RecordRawMaterialReception | Contexto: Production Management. Implementar el caso de uso RecordRawMaterialReception en el Store/servicio del contexto; comprobar referencias mediante puertos y delegar reglas al modelo y persistencia al adapter simulado. | 4 | Gallegos De La Cruz, Giovanni Marcelo | Done |
+| US-06 | Registrar lote de materia prima | T-06-01 | Implementar adapter simulado de ProductionBatch | Contexto: Production Management. Implementar el adapter HTTP/JSON Server que satisface el puerto del contexto para ProductionBatch, con Resources y assemblers. Mantener las invariantes en el modelo del frontend; el mock no equivale a validación del backend. | 6 | Gallegos De La Cruz, Giovanni Marcelo | Done |
+| US-06 | Registrar lote de materia prima | T-06-02 | Crear vista de registro de lotes | Contexto: Production Management. Implementar el formulario y el listado de lotes registrados en el webapp. | 5 | Casalino Berrocal, Luisa Nhiriel | Done |
+| US-06 | Registrar lote de materia prima | T-06-03 | Probar registro y trazabilidad del lote | Contexto: Production Management. Probar el código único mediante el contrato simulado, recepción existente y referencia por identidad; comprobar creación sin cambios de otros Aggregates. La garantía concurrente del servidor se cubre en la API propia del Sprint 3. | 4 | Casalino Berrocal, Luisa Nhiriel | Done |
+| US-06 | Registrar lote de materia prima | T-06-04 | Modelar ProductionBatch e invariantes | Contexto: Production Management. Modelar código y RawMaterialReceptionId; el lote referencia la recepción por identidad y no contiene el Aggregate RawMaterialReception. Utilizar el lenguaje del contexto y contratos independientes de HTTP. | 4 | Gallegos De La Cruz, Giovanni Marcelo | Done |
+| US-06 | Registrar lote de materia prima | T-06-05 | Coordinar RegisterProductionBatch | Contexto: Production Management. Implementar el caso de uso RegisterProductionBatch en el Store/servicio del contexto; comprobar referencias mediante puertos y delegar reglas al modelo y persistencia al adapter simulado. | 4 | Gallegos De La Cruz, Giovanni Marcelo | Done |
+| US-07 | Registrar información de producción | T-07-01 | Implementar adapter simulado de ProductionRecord | Contexto: Production Management. Implementar el adapter HTTP/JSON Server que satisface el puerto del contexto para ProductionRecord, con Resources y assemblers. Mantener las invariantes en el modelo del frontend; el mock no equivale a validación del backend. | 8 | Jimenez Saavedra, Antony Alexander | Done |
+| US-07 | Registrar información de producción | T-07-02 | Crear formulario de producción | Contexto: Production Management. Construir el formulario de proceso, lote, peso, unidad, fechas y estado; enviar el Command al Store sin modificar el Aggregate desde el componente. | 6 | Rivera Rupay, Fabricio Jose | Done |
+| US-07 | Registrar información de producción | T-07-03 | Probar producción y relaciones | Contexto: Production Management. Comprobar US-07 E1–E6 con lotes existentes e inexistentes, pesos, unidades y fechas inválidas y proceso completado sin fecha final; verificar el contrato simulado. | 4 | Jimenez Saavedra, Antony Alexander | Done |
+| US-07 | Registrar información de producción | T-07-04 | Modelar ProductionRecord e invariantes | Contexto: Production Management. Modelar ProductionDetails y ProductionBatchId estable; proteger peso positivo, unidad admitida, cronología y fecha final cuando el estado es completado. Utilizar el lenguaje del contexto y contratos independientes de HTTP. | 4 | Jimenez Saavedra, Antony Alexander | Done |
+| US-07 | Registrar información de producción | T-07-05 | Coordinar RecordProductionInformation | Contexto: Production Management. Implementar el caso de uso RecordProductionInformation en el Store/servicio del contexto; comprobar referencias mediante puertos y delegar reglas al modelo y persistencia al adapter simulado. | 4 | Jimenez Saavedra, Antony Alexander | Done |
+| US-11 | Registrar resultados de calidad | T-11-01 | Implementar adapter simulado de QualityAssessment | Contexto: Quality and Yield Control. Implementar el adapter HTTP/JSON Server que satisface el puerto del contexto para QualityAssessment, con Resources y assemblers. Mantener las invariantes en el modelo del frontend; el mock no equivale a validación del backend. | 6 | Jimenez Saavedra, Antony Alexander | Done |
+| US-11 | Registrar resultados de calidad | T-11-02 | Crear formulario de calidad | Contexto: Quality and Yield Control. Construir el formulario de calidad ligado al proceso productivo y sus indicadores; si la vista muestra un lote, resolver su trazabilidad mediante el contrato publicado. | 5 | Casalino Berrocal, Luisa Nhiriel | Done |
+| US-11 | Registrar resultados de calidad | T-11-03 | Probar resultados de calidad | Contexto: Quality and Yield Control. Comprobar US-11 E1–E4: valores válidos, porcentaje fuera de rango, campos incompletos y proceso inexistente; verificar ProductionRecordId local y ausencia de importación del Aggregate de Production. | 4 | Casalino Berrocal, Luisa Nhiriel | Done |
+| US-11 | Registrar resultados de calidad | T-11-04 | Modelar QualityAssessment e invariantes | Contexto: Quality and Yield Control. Modelar indicadores de 0 a 100 y fecha obligatoria; referenciar producción mediante ProductionRecordId propio de Quality, sin importar ProductionRecord. Utilizar el lenguaje del contexto y contratos independientes de HTTP. | 4 | Casalino Berrocal, Luisa Nhiriel | Done |
+| US-11 | Registrar resultados de calidad | T-11-05 | Coordinar RecordQualityResults | Contexto: Quality and Yield Control. Implementar el caso de uso RecordQualityResults en el Store/servicio del contexto; comprobar referencias mediante puertos y delegar reglas al modelo y persistencia al adapter simulado. | 4 | Casalino Berrocal, Luisa Nhiriel | Done |
+| US-14 | Registrar y consultar merma | T-14-01 | Implementar adapter simulado de WasteRecord | Contexto: Quality and Yield Control. Implementar el adapter HTTP/JSON Server que satisface el puerto del contexto para WasteRecord, con Resources y assemblers. Mantener las invariantes en el modelo del frontend; el mock no equivale a validación del backend. | 6 | Gallegos De La Cruz, Giovanni Marcelo | Done |
+| US-14 | Registrar y consultar merma | T-14-02 | Crear vista de registro y consulta de merma | Contexto: Quality and Yield Control. Construir registro y consulta de merma por proceso; mostrar cantidad y unidad, y distinguir porcentaje no disponible, merma cero y ausencia de registros. | 6 | Huerta Cardenas, Brayan Benjamin | Done |
+| US-14 | Registrar y consultar merma | T-14-03 | Probar merma y filtros de consulta | Contexto: Quality and Yield Control. Comprobar US-14 E1–E6, incluida base ausente, cero o negativa, unidades incompatibles, merma superior a base y consulta sin registros; verificar vínculo local al proceso. | 4 | Huerta Cardenas, Brayan Benjamin | Done |
+| US-14 | Registrar y consultar merma | T-14-04 | Modelar WasteRecord e invariantes | Contexto: Quality and Yield Control. Modelar merma no negativa y ProductionRecordId local; calcular porcentaje solo con base positiva y unidades compatibles, rechazar merma superior a la base y distinguir ausencia de base de merma cero. Utilizar el lenguaje del contexto y contratos independientes de HTTP. | 4 | Huerta Cardenas, Brayan Benjamin | Done |
+| US-14 | Registrar y consultar merma | T-14-05 | Coordinar RecordProductionWaste | Contexto: Quality and Yield Control. Implementar el caso de uso RecordProductionWaste en el Store/servicio del contexto; comprobar referencias mediante puertos y delegar reglas al modelo y persistencia al adapter simulado. | 4 | Huerta Cardenas, Brayan Benjamin | Done |
+| US-17 | Registrar maquinaria | T-17-01 | Implementar adapter simulado de Machine | Contexto: Asset and Maintenance Management. Implementar el adapter HTTP/JSON Server que satisface el puerto del contexto para Machine, con Resources y assemblers. Mantener las invariantes en el modelo del frontend; el mock no equivale a validación del backend. | 4 | Huerta Cardenas, Brayan Benjamin | Done |
+| US-17 | Registrar maquinaria | T-17-02 | Crear formulario de maquinaria | Contexto: Asset and Maintenance Management. Implementar el formulario de registro y la lista de maquinaria en el webapp. | 4 | Rivera Rupay, Fabricio Jose | Done |
+| US-17 | Registrar maquinaria | T-17-03 | Probar inventario de maquinaria | Contexto: Asset and Maintenance Management. Verificar campos obligatorios, código de maquinaria y consulta del equipo registrado en el listado conectado a JSON Server. | 4 | Rivera Rupay, Fabricio Jose | Done |
+| US-17 | Registrar maquinaria | T-17-04 | Modelar Machine e invariantes | Contexto: Asset and Maintenance Management. Modelar código, nombre, tipo y estado permitido de Machine con Value Objects; no incluir Aggregate Roots de mantenimiento ni de anomalías dentro de la máquina. Utilizar el lenguaje del contexto y contratos independientes de HTTP. | 4 | Huerta Cardenas, Brayan Benjamin | Done |
+| US-17 | Registrar maquinaria | T-17-05 | Coordinar RegisterMachine | Contexto: Asset and Maintenance Management. Implementar el caso de uso RegisterMachine en el Store/servicio del contexto; comprobar referencias mediante puertos y delegar reglas al modelo y persistencia al adapter simulado. | 4 | Huerta Cardenas, Brayan Benjamin | Done |
+| US-19 | Registrar mantenimiento preventivo | T-19-01 | Implementar adapter simulado de MaintenanceRecord preventivo | Contexto: Asset and Maintenance Management. Implementar el adapter HTTP/JSON Server que satisface el puerto del contexto para MaintenanceRecord preventivo, con Resources y assemblers. Mantener las invariantes en el modelo del frontend; el mock no equivale a validación del backend. | 6 | Huerta Cardenas, Brayan Benjamin | Done |
+| US-19 | Registrar mantenimiento preventivo | T-19-02 | Crear formulario de mantenimiento preventivo | Contexto: Asset and Maintenance Management. Implementar el formulario de programación y registro en el webapp. | 4 | Rivera Rupay, Fabricio Jose | Done |
+| US-19 | Registrar mantenimiento preventivo | T-19-03 | Probar mantenimiento preventivo | Contexto: Asset and Maintenance Management. Verificar máquina, fecha, tipo y responsable; comprobar registro y consulta de la intervención preventiva mediante la API simulada. | 4 | Huerta Cardenas, Brayan Benjamin | Done |
+| US-19 | Registrar mantenimiento preventivo | T-19-04 | Modelar MaintenanceRecord preventivo e invariantes | Contexto: Asset and Maintenance Management. Definir el comportamiento preventivo de MaintenanceRecord, MachineId y datos obligatorios; conservar Machine y MaintenanceRecord como Aggregates separados. Utilizar el lenguaje del contexto y contratos independientes de HTTP. | 4 | Huerta Cardenas, Brayan Benjamin | Done |
+| US-19 | Registrar mantenimiento preventivo | T-19-05 | Coordinar RecordPreventiveMaintenance | Contexto: Asset and Maintenance Management. Implementar el caso de uso RecordPreventiveMaintenance en el Store/servicio del contexto; comprobar referencias mediante puertos y delegar reglas al modelo y persistencia al adapter simulado. | 4 | Huerta Cardenas, Brayan Benjamin | Done |
+| US-20 | Registrar mantenimiento correctivo | T-20-01 | Implementar adapter simulado de MaintenanceRecord correctivo | Contexto: Asset and Maintenance Management. Implementar el adapter HTTP/JSON Server que satisface el puerto del contexto para MaintenanceRecord correctivo, con Resources y assemblers. Mantener las invariantes en el modelo del frontend; el mock no equivale a validación del backend. | 6 | Jimenez Saavedra, Antony Alexander | Done |
+| US-20 | Registrar mantenimiento correctivo | T-20-02 | Crear formulario de mantenimiento correctivo | Contexto: Asset and Maintenance Management. Implementar el formulario de registro de fallas y acciones correctivas en el webapp. | 5 | Gallegos De La Cruz, Giovanni Marcelo | Done |
+| US-20 | Registrar mantenimiento correctivo | T-20-03 | Probar mantenimiento correctivo | Contexto: Asset and Maintenance Management. Verificar falla, causa, acción y tiempo de parada, asociación a maquinaria y recuperación de la intervención correctiva en JSON Server. | 4 | Jimenez Saavedra, Antony Alexander | Done |
+| US-20 | Registrar mantenimiento correctivo | T-20-04 | Modelar MaintenanceRecord correctivo e invariantes | Contexto: Asset and Maintenance Management. Extender MaintenanceRecord con detalles correctivos válidos y MachineId; una AnomalyReference, si se informa, es local e informativa y no importa OperationalAnomaly. Utilizar el lenguaje del contexto y contratos independientes de HTTP. | 4 | Jimenez Saavedra, Antony Alexander | Done |
+| US-20 | Registrar mantenimiento correctivo | T-20-05 | Coordinar RecordCorrectiveMaintenance | Contexto: Asset and Maintenance Management. Implementar el caso de uso RecordCorrectiveMaintenance en el Store/servicio del contexto; comprobar referencias mediante puertos y delegar reglas al modelo y persistencia al adapter simulado. | 4 | Jimenez Saavedra, Antony Alexander | Done |
 
 ![Tablero de Trello del Sprint 2](assets/Images%20Chapter%205/Sprint%202/5.2.2.3-01-trello-sprint-2-board.png)
 
@@ -2870,14 +3095,33 @@ El archivo `public/staticwebapp.config.json` define la regla `navigationFallback
 
 #### 5.2.2.8 Team Collaboration Insights during Sprint
 
+##### Contribución de los cinco integrantes a los ocho puntos
+
+La siguiente matriz recoge la contribución documental declarada por el equipo para el Sprint 2. Cada integrante aporta desde su área y participa en la revisión conjunta. Las pruebas, despliegues y resultados conservan el ejecutor y entorno indicados en sus evidencias; esta matriz describe el trabajo sobre el informe.
+
+| Punto del sprint | Luisa | Giovanni | Brayan | Antony | Fabricio |
+| --- | --- | --- | --- | --- | --- |
+| 1 · Planning | Aporta el análisis de calidad, merma y formularios. | Aporta el análisis de producción y coordinación de integración. | Aporta el análisis de historias de usuario y tareas técnicas. | Aporta el análisis de maquinaria, mantenimiento y endpoints. | Aporta el análisis de base compartida, API simulada e integración. |
+| 2 · Líderes y colaboradores | Contribuye desde calidad, merma y formularios. | Contribuye desde producción y coordinación de integración. | Contribuye desde historias de usuario y tareas técnicas. | Contribuye desde maquinaria, mantenimiento y endpoints. | Contribuye desde base compartida, API simulada e integración. |
+| 3 · Backlog | Revisa tareas y criterios de calidad, merma y formularios. | Revisa tareas y criterios de producción y coordinación de integración. | Revisa tareas y criterios de historias de usuario y tareas técnicas. | Revisa tareas y criterios de maquinaria, mantenimiento y endpoints. | Revisa tareas y criterios de base compartida, API simulada e integración. |
+| 4 · Desarrollo | Explica el alcance de calidad, merma y formularios. | Explica el alcance de producción y coordinación de integración. | Explica el alcance de historias de usuario y tareas técnicas. | Explica el alcance de maquinaria, mantenimiento y endpoints. | Explica el alcance de base compartida, API simulada e integración. |
+| 5 · Ejecución | Revisa los resultados documentados de calidad, merma y formularios. | Revisa los resultados documentados de producción y coordinación de integración. | Revisa los resultados documentados de historias de usuario y tareas técnicas. | Revisa los resultados documentados de maquinaria, mantenimiento y endpoints. | Revisa los resultados documentados de base compartida, API simulada e integración. |
+| 6 · Servicios | Revisa los contratos aplicables a calidad, merma y formularios. | Revisa los contratos aplicables a producción y coordinación de integración. | Revisa los contratos aplicables a historias de usuario y tareas técnicas. | Revisa los contratos aplicables a maquinaria, mantenimiento y endpoints. | Revisa los contratos aplicables a base compartida, API simulada e integración. |
+| 7 · Despliegue | Revisa alcance y límites de publicación de calidad, merma y formularios. | Revisa alcance y límites de publicación de producción y coordinación de integración. | Revisa alcance y límites de publicación de historias de usuario y tareas técnicas. | Revisa alcance y límites de publicación de maquinaria, mantenimiento y endpoints. | Revisa alcance y límites de publicación de base compartida, API simulada e integración. |
+| 8 · Colaboración | Describe y revisa el aporte de calidad, merma y formularios. | Describe y revisa el aporte de producción y coordinación de integración. | Describe y revisa el aporte de historias de usuario y tareas técnicas. | Describe y revisa el aporte de maquinaria, mantenimiento y endpoints. | Describe y revisa el aporte de base compartida, API simulada e integración. |
+
+Los nombres completos figuran en [Participación del equipo](#participación-del-equipo). Assigned To conserva al responsable principal de una tarea; la colaboración documental de los demás integrantes queda expresada aquí.
+
+
 Durante el Sprint 2 el equipo mantuvo GitFlow en el repositorio molinex-webapp. Cada responsabilidad se trabajó en una rama `feature/*` creada desde `develop` y se integró mediante un Pull Request. Al 05-10-2026 los 9 Pull Requests del repositorio estaban integrados y no quedaba ninguno abierto. Las ramas `feature/*` se eliminaron después de cada integración, por lo que el historial de cada una se conserva en su Pull Request (sección 5.2.2.4). En el repositorio permanecen las ramas `main` y `develop`.
 
-| Responsable (GitHub) | Pull Requests integrados | Alcance |
+| Integrante / usuario GitHub | Pull Requests integrados | Contribución al sprint y su documentación |
 |:--|:--|:--|
-| Giova2725 | #3 | Módulo Production Management. |
-| lulu22nhiri | #7 | Módulo Quality & Waste Control. |
-| saavedraantony-max | #5, #6 | Módulo Asset & Maintenance y ajuste de sus endpoints. |
-| Fabricio1924 | #1, #2, #4, #8, #9 | Base del repositorio, base compartida con i18n, integración de la API y despliegue. |
+| Giovanni / Giova2725 | #3 | Production Management; coordinación y revisión de los apartados del sprint. |
+| Luisa / lulu22nhiri | #7 | Quality & Waste Control; contenido y revisión de criterios y formularios. |
+| Antony / saavedraantony-max | #5, #6 | Asset & Maintenance, ajuste de endpoints y organización de tareas y evidencias. |
+| Brayan / Brayanjk22 | Sin PR propio identificado en esta tabla | Historias de usuario y tareas técnicas del Sprint 2, con colaboración y revisión conjunta descritas en Student Outcome. |
+| Fabricio / Fabricio1924 | #1, #2, #4, #8, #9 | Base compartida, i18n, integración de API, despliegue y documentación del entorno. |
 
 El gráfico de contribuciones de GitHub registra los commits del repositorio molinex-webapp en la rama `main`, sin contar los commits de merge. La documentación del Sprint 2 en este informe se registra en el repositorio molinex-report mediante la rama `feature/sprint2-report-evidence`.
 
@@ -2891,6 +3135,7 @@ El gráfico de contribuciones de GitHub registra los commits del repositorio mol
 
 ### 5.2.3 Sprint 3
 #### 5.2.3.1 Sprint Planning 3
+
 El Sprint 3 reemplaza la API simulada con JSON Server por la primera versión de los Web Services RESTful de Molinex, implementados con Spring Boot y Spring Data JPA y documentados con OpenAPI/Swagger, e integra la Web Application con ellos. Además, incorpora las historias de consulta de indicadores y de estado de maquinaria, el inicio de sesión y la persistencia de las solicitudes comerciales de la Landing Page.
 
 A continuación se presenta el cuadro resumen del Sprint Planning Meeting, con el Sprint Goal, el velocity establecido y las historias comprometidas.
@@ -2910,6 +3155,7 @@ A continuación se presenta el cuadro resumen del Sprint Planning Meeting, con e
 | **Sum of Story Points** | 24 Story Points (TS-01, TS-02, TS-03, US-02, US-12, US-13, US-18, US-21 y US-36) |
 
 #### 5.2.3.2 Aspect Leaders and Collaborators
+
 Los aspectos del Sprint 3 son los Web Services (producción y calidad; mantenimiento y acceso), la integración de la Web Application, la Landing Page con los videos, y la base de datos con el despliegue.
 
 | Team Member (Last Name, First Name) | GitHub Username | Aspecto 1: Web Services – Producción y calidad (TS-01, TS-02) | Aspecto 2: Web Services – Mantenimiento y acceso (TS-03, US-02) | Aspecto 3: Integración Web Application (US-12, US-13, US-18, US-21) | Aspecto 4: Landing Page y videos (US-36) | Aspecto 5: Base de datos y despliegue |
@@ -2920,44 +3166,56 @@ Los aspectos del Sprint 3 son los Web Services (producción y calidad; mantenimi
 | Jimenez Saavedra, Antony Alexander | saavedraantony-max | C | C| L | C | C |
 | Rivera Rupay, Fabricio Jose | Fabricio1924 | C | C | C | C | L |
 #### 5.2.3.3 Sprint Backlog 3
+
+La asignación individual identifica la responsabilidad técnica o de coordinación descrita en la tabla. Los cinco integrantes colaboran en el análisis y revisión documental de las tareas; esa colaboración se distingue de la ejecución personal de cada cambio o prueba.
+
+Los estados Done se conservan como declaración del equipo. El cierre técnico del backend `v1.0.0` se respalda con las evidencias de 5.2.3.4 a 5.2.3.7; las pruebas H2/MockMvc, las capturas del frontend y la disponibilidad HTTP tienen alcances diferentes. La integración Angular y Landing Page que no estaba acreditada al cierre del 13-11-2026 se documenta con sus commits reales del 29-11-2026 en las evidencias de [desarrollo](#5244-development-evidence-for-sprint-review) y [ejecución](#5245-execution-evidence-for-sprint-review), sin retrotraer su fecha. Véase la [matriz por flujo](assets/evidence/sprint-reconciliation.md).
+
 | Story Id | Story Title | Task Id | Task Title | Task Description | Estimation (Hours) | Assigned To | Status |
-|---|---|---|---|---|---:|---|---|
-| TS-01 | Gestionar recursos de producción mediante API | T-S3-PROD-01 | Implementar persistencia productiva con JPA | Implementar recepción, lote y registro productivo respetando referencias, código único, peso válido y vínculo estable con el lote; retomar los modelos iniciados con mock. | 8 | Gallegos De La Cruz, Giovanni Marcelo | Done |
-| TS-01 | Gestionar recursos de producción mediante API | T-S3-PROD-02 | Implementar endpoints productivos y errores | Crear y consultar recursos y actualizar producción; responder según TS-01 E1–E6, sin cambios parciales ante datos o referencias inválidas. | 8 | Gallegos De La Cruz, Giovanni Marcelo | Done |
-| TS-01 | Gestionar recursos de producción mediante API | T-S3-PROD-03 | Comprobar contrato de producción | Verificar persistencia, consulta, actualización, datos inválidos y recursos/referencias inexistentes; registrar resultados y dependencias de acceso pendientes. | 6 | Huerta Cardenas, Brayan Benjamin | To-Review |
-| TS-02 | Consultar indicadores mediante API | T-S3-IND-01 | Preparar fuentes persistentes de indicadores | Integrar datos reales de producción, calidad y merma necesarios para los indicadores, distinguiendo datos faltantes y cero observado; trazar el trabajo con US-11 y US-14 sin contarlo otra vez. | 8 | Casalino Berrocal, Luisa Nhiriel | Done |
-| TS-02 | Consultar indicadores mediante API | T-S3-IND-02 | Implementar cálculos de indicadores | Documentar y validar con el dominio las fórmulas de rendimiento y composición; implementar cálculos con unidades compatibles y bases válidas. | 6 | Casalino Berrocal, Luisa Nhiriel | Done |
-| TS-02 | Consultar indicadores mediante API | T-S3-IND-03 | Exponer consulta de indicadores y errores | Implementar consulta con parámetros válidos, ausencia de datos y rechazo de parámetros inválidos, según TS-02 E1–E3; E4/E5 dependen de IAM y permanecen diferidos. | 4 | Casalino Berrocal, Luisa Nhiriel | Done |
-| TS-02 | Consultar indicadores mediante API | T-S3-IND-04 | Comprobar escenarios de negocio de indicadores | Registrar resultados TS-02 E1–E3 y declarar E4/E5 pendientes de IAM; no aceptar la historia completa si esos criterios siguen sin cumplirse. | 5 | Huerta Cardenas, Brayan Benjamin | To-Review |
-| TS-03 | Gestionar mantenimiento mediante API | T-S3-MAN-01 | Implementar persistencia de maquinaria y mantenimiento | Implementar entidades y repositorios JPA de maquinaria y mantenimiento; alinear el tratamiento de AnomalyId con la regla de dominio acordada. | 6 | Casalino Berrocal, Luisa Nhiriel | Done |
-| TS-03 | Gestionar mantenimiento mediante API | T-S3-MAN-02 | Implementar servicios de mantenimiento | Registrar y consultar mantenimientos con máquina, tipo, fecha, responsable y descripción; manejar datos inválidos y máquina/intervención inexistente. | 6 | Casalino Berrocal, Luisa Nhiriel | Done |
-| TS-03 | Gestionar mantenimiento mediante API | T-S3-MAN-03 | Comprobar contrato de mantenimiento | Verificar TS-03 E1–E5 sobre la API real y registrar por separado las precondiciones de acceso pendientes hasta implementar IAM. | 5 | Jimenez Saavedra, Antony Alexander | To-Review |
-| US-12 | Consultar indicadores de rendimiento | T-12-01 | Integrar consulta de rendimiento en Angular | Conectar la vista de indicadores con la API Spring Boot y mostrar valor, unidad y periodo o conjunto evaluado. | 6 | Jimenez Saavedra, Antony Alexander | Done |
-| US-12 | Consultar indicadores de rendimiento | T-12-02 | Validar rendimiento no calculable | Comprobar US-12 E1–E3: resultado disponible, ausencia de datos y base no válida; no representar falta de información como 0 %. | 4 | Jimenez Saavedra, Antony Alexander | Done |
-| US-13 | Consultar porcentaje de arroz entero y quebrado | T-13-01 | Integrar composición de arroz por lote | Consultar porcentajes de arroz entero y quebrado del lote seleccionado mediante el servicio propio. | 4 | Jimenez Saavedra, Antony Alexander | Done |
-| US-13 | Consultar porcentaje de arroz entero y quebrado | T-13-02 | Validar consulta de composición | Comprobar US-13 E1–E2 e identificar lotes sin resultados sin mostrar datos ajenos o porcentajes ficticios. | 2 | Jimenez Saavedra, Antony Alexander | Done |
-| US-18 | Consultar estado de maquinaria | T-18-01 | Integrar consulta de estado de maquinaria | Mostrar estado operativo y fecha de actualización del equipo consultado utilizando la API real. | 3 | Jimenez Saavedra, Antony Alexander | Done |
-| US-18 | Consultar estado de maquinaria | T-18-02 | Validar existencia del equipo consultado | Comprobar US-18 E1–E2 y distinguir equipo existente de equipo no encontrado. | 2 | Jimenez Saavedra, Antony Alexander | Done |
-| US-21 | Consultar historial de mantenimiento | T-21-01 | Integrar historial de mantenimiento | Mostrar intervenciones del equipo con tipo, fecha, descripción y responsable desde el servicio propio. | 4 | Jimenez Saavedra, Antony Alexander | Done |
-| US-21 | Consultar historial de mantenimiento | T-21-02 | Validar historial y ausencia de registros | Comprobar US-21 E1–E3: historial con datos, máquina sin intervenciones y máquina inexistente. | 3 | Jimenez Saavedra, Antony Alexander | Done |
-| US-36 | Solicitar información comercial | T-36-02 | Persistir la solicitud comercial | Retomar la tarea pendiente de Sprint 1: guardar solicitudes comerciales válidas mediante servicio propio y confirmar recepción después de la persistencia. | 4 | Gallegos De La Cruz, Giovanni Marcelo | Done |
-| US-36 | Solicitar información comercial | T-S3-COM-01 | Integrar formulario comercial y manejo de fallos | Conectar Landing Page al servicio y comprobar US-36 E1–E4: registro, campos requeridos, correo inválido y fallo sin falsa confirmación. | 4 | Huerta Cardenas, Brayan Benjamin | Done |
-| — | Trabajo transversal AV2 | T-S3-BASE-01 | Configurar proyecto backend y base de datos | Configurar Java, Spring Boot, Spring Data JPA, MySQL, entornos y estructura por bounded contexts; documentar las versiones realmente utilizadas. | 6 | Rivera Rupay, Fabricio Jose | Done |
-| — | Trabajo transversal AV2 | T-S3-BASE-02 | Alinear esquema y reglas de dominio | Revisar diagramas, SQL y entidades; resolver diferencias de campos, referencias y fórmulas antes de validar la primera API. | 6 | Rivera Rupay, Fabricio Jose | Done |
-| — | Trabajo transversal AV2 | T-S3-QA-01 | Trazar escenarios, tareas y evidencias | Relacionar las ocho historias seleccionadas y sus 30 escenarios con pruebas o revisiones; marcar explícitamente las dependencias IAM diferidas. | 3 | Todo el equipo | Done |
-| — | Trabajo transversal AV2 | T-S3-QA-02 | Comprobar integración y corregir defectos | Ejecutar verificaciones apropiadas de dominio, API y flujos Angular del alcance; comprobar inglés/español, accesibilidad, persistencia y errores; documentar resultados reales. | 6 | Todo el equipo | To-Review |
-| TS-01, TS-02, TS-03 | Gestionar recursos de producción mediante API / Consultar indicadores mediante API / Gestionar mantenimiento mediante API | T-S3-DOC-01 | Publicar Swagger/OpenAPI del alcance | Documentar rutas, verbos, parámetros, ejemplos y respuestas reales; publicar Swagger UI y registrar repositorio y commits de documentación. | 4 | Gallegos De La Cruz, Giovanni Marcelo | Done |
-| — | Trabajo transversal AV2 | T-S3-LP-01 | Actualizar Landing Page y CTA | Revalidar contenido, idiomas y visualización móvil; conectar CTA por segmento con las vistas entregadas, sin afirmar disponibilidad de funciones pendientes. | 6 | Huerta Cardenas, Brayan Benjamin | Done |
-| — | Trabajo transversal AV2 | T-S3-LP-02 | Incrustar videos de producto y equipo | Incluir About-the-Product y About-the-Team publicados y comprobar su reproducción desde la Landing Page. | 2 | Huerta Cardenas, Brayan Benjamin | To-do |
-| — | Trabajo transversal AV2 | T-S3-DEP-01 | Desplegar primera API propia y base de datos | Publicar backend real y persistencia, verificar recuperación de registros y documentación accesible; conservar evidencia de configuración y despliegue. | 6 | Rivera Rupay, Fabricio Jose | Done |
-| — | Trabajo transversal AV2 | T-S3-DEP-02 | Desplegar nueva Web Application | Publicar Angular con la URL real de servicios para el alcance y verificar navegación, recarga de rutas e integración. | 3 | Rivera Rupay, Fabricio Jose | Done |
-| — | Trabajo transversal AV2 | T-S3-DEP-03 | Desplegar nueva Landing Page | Publicar cambios AV2 y verificar CTA, formulario, idiomas y videos. | 2 | Huerta Cardenas, Brayan Benjamin | Done |
-| — | Trabajo transversal AV2 | T-S3-VAL-01 | Diseñar validaciones por segmento | Definir tareas, user flows, preguntas y registro de resultados para gerentes, técnicos y operarios usando funciones disponibles. | 3 | Huerta Cardenas, Brayan Benjamin | Done |
-| — | Trabajo transversal AV2 | T-S3-VAL-02 | Realizar entrevistas de validación | Realizar y registrar de 3 a 5 sesiones por cada uno de los tres segmentos; consolidar evidencia, datos, tiempos, capturas y resúmenes reales. | 8 | Todo el equipo | Done |
-| — | Trabajo transversal AV2 | T-S3-VAL-03 | Evaluar heurísticas y registrar mejoras | Aplicar Anexo D con usabilidad, diseño inclusivo y arquitectura de información; registrar severidad 1–4, captura, recomendación y correcciones reales. | 4 | Huerta Cardenas, Brayan Benjamin | In-Process |
-| — | Trabajo transversal AV2 | T-S3-VID-01 | Publicar About-the-Product | Producir MP4 de 1–3 minutos con escenas del producto y una opinión por segmento, al menos una positiva de validación; publicar en Stream y YouTube. | 4 | Todo el equipo | Done |
-| — | Trabajo transversal AV2 | T-S3-VID-02 | Publicar About-the-Team | Registrar sesiones reales, narración y testimonios de los cinco miembros sobre actividades, outcomes y competencias; publicar en Stream y YouTube. | 4 | Todo el equipo | In-Process |
-| — | Trabajo transversal AV2 | T-S3-REP-01 | Consolidar evidencias y documentación AV2 | Actualizar informe, registro de versiones, colaboración, Student Outcome, conclusiones, bibliografía, anexos y materiales de exposición. | 6 | Todo el equipo | To-do |
+|:--|:--|:--|:--|:--|--:|:--|:--|
+| TS-01 | Gestionar recursos de producción mediante API | T-S3-PROD-01 | Persistir Aggregates productivos separados | Contexto: Production Management. Implementar adapters de RawMaterialReceptionRepository, ProductionBatchRepository y ProductionRecordRepository con entidades JPA y mappers separados del dominio; usar IDs Long/BIGINT y restricción de código único. | 8 | Gallegos De La Cruz, Giovanni Marcelo | Done |
+| TS-01 | Gestionar recursos de producción mediante API | T-S3-PROD-02 | Exponer recursos productivos y errores | Contexto: Production Management. Implementar controllers y assemblers que traduzcan Resources a Commands/Queries y errores a HTTP; delegar al servicio de aplicación, sin reglas de producción en controllers. | 4 | Gallegos De La Cruz, Giovanni Marcelo | Done |
+| TS-01 | Gestionar recursos de producción mediante API | T-S3-PROD-03 | Probar invariantes y contrato productivo | Contexto: Production Management. Comprobar TS-01 E1–E6, referencias por ID, código único concurrente y lote estable; probar que una operación no modifica indebidamente varios Aggregates y registrar resultados. | 6 | Huerta Cardenas, Brayan Benjamin | Done |
+| TS-01 | Gestionar recursos de producción mediante API | T-S3-PROD-04 | Implementar RawMaterialReception | Contexto: Production Management. Encapsular proveedor, procedencia, fecha y cantidad recibida válida; reutilizar Weight y MeasurementUnit sin mover reglas particulares al Shared Kernel. | 4 | Gallegos De La Cruz, Giovanni Marcelo | Done |
+| TS-01 | Gestionar recursos de producción mediante API | T-S3-PROD-05 | Implementar ProductionBatch | Contexto: Production Management. Mantener RawMaterialReceptionId como referencia y código válido; definir el contrato de repositorio y la comprobación de unicidad sin cargar el grafo de Aggregates. | 4 | Gallegos De La Cruz, Giovanni Marcelo | Done |
+| TS-01 | Gestionar recursos de producción mediante API | T-S3-PROD-06 | Implementar ProductionRecord | Contexto: Production Management. Encapsular ProductionBatchId y ProductionDetails; proteger peso, unidad, estado y cronología mediante comportamiento del Aggregate y conservar estable el lote de origen. | 4 | Gallegos De La Cruz, Giovanni Marcelo | Done |
+| TS-01 | Gestionar recursos de producción mediante API | T-S3-PROD-07 | Coordinar comandos productivos | Contexto: Production Management. Comprobar acceso y referencias mediante puertos; cargar el Aggregate implicado, invocar comportamiento y persistirlo en su límite transaccional. La comprobación de referencias no convierte varios Aggregates en uno. | 6 | Gallegos De La Cruz, Giovanni Marcelo | Done |
+| TS-01 | Gestionar recursos de producción mediante API | T-S3-PROD-08 | Publicar cambios de producción | Contexto: Production Management. Publicar ProductionInformationRecorded y ProductionInformationUpdated después de persistir correctamente, usando el mecanismo interno del monolito y sin entregar objetos de dominio a Quality. | 4 | Rivera Rupay, Fabricio Jose | Done |
+| TS-02 | Consultar indicadores mediante API | T-S3-IND-01 | Persistir calidad y merma locales | Contexto: Quality and Yield Control. Implementar repositorios y mappers JPA propios de QualityAssessment y WasteRecord. Las fuentes de indicadores son datos del contexto y proyecciones de contratos publicados, sin acceder al repositorio de Production. | 8 | Casalino Berrocal, Luisa Nhiriel | Done |
+| TS-02 | Consultar indicadores mediante API | T-S3-IND-02 | Implementar reglas de cálculo de indicadores | Contexto: Quality and Yield Control. Implementar las fórmulas acordadas de rendimiento y composición mediante comportamiento o Domain Service apropiado; utilizar unidades compatibles y distinguir ausencia de datos de un cero observado. | 6 | Casalino Berrocal, Luisa Nhiriel | Done |
+| TS-02 | Consultar indicadores mediante API | T-S3-IND-03 | Exponer consultas de indicadores | Contexto: Quality and Yield Control. Transformar parámetros a Queries y respuestas a Read Models serializables; mapear resultados a HTTP y aplicar el adapter de acceso IAM para TS-02 E1–E5 sin acoplar los cálculos al token. | 4 | Casalino Berrocal, Luisa Nhiriel | Done |
+| TS-02 | Consultar indicadores mediante API | T-S3-IND-04 | Probar indicadores y aislamiento de contexto | Contexto: Quality and Yield Control. Comprobar TS-02 E1–E5, fórmulas, unidades y datos insuficientes; verificar acceso IAM y que las consultas no importen Aggregates ni repositorios internos de Production. | 5 | Huerta Cardenas, Brayan Benjamin | Done |
+| TS-02 | Consultar indicadores mediante API | T-S3-IND-05 | Implementar QualityAssessment | Contexto: Quality and Yield Control. Proteger porcentajes y fecha; utilizar ProductionRecordId propio de Quality. Definir QualityAssessmentRepository sin dependencias de JPA, HTTP ni clases internas de Production. | 4 | Casalino Berrocal, Luisa Nhiriel | Done |
+| TS-02 | Consultar indicadores mediante API | T-S3-IND-06 | Implementar WasteRecord | Contexto: Quality and Yield Control. Proteger cantidad y base de cálculo conforme a US-14; porcentaje opcional cuando no existe base y rechazo de base inválida. Compartir solo Weight y MeasurementUnit. | 4 | Casalino Berrocal, Luisa Nhiriel | Done |
+| TS-02 | Consultar indicadores mediante API | T-S3-IND-07 | Coordinar consultas y registros de Quality | Contexto: Quality and Yield Control. Orquestar comandos de calidad/merma y Queries de indicadores mediante contratos locales; delegar las invariantes al dominio y devolver modelos de lectura sin modificarlos como Aggregates. | 6 | Casalino Berrocal, Luisa Nhiriel | Done |
+| TS-02 | Consultar indicadores mediante API | T-S3-IND-08 | Integrar referencias de Production mediante ACL | Contexto: Quality and Yield Control. Consultar ProductionContextFacade mediante ExternalProductionService para validar registros y lotes, obtener los registros del lote y traducir los IDs de ProductionRecordSnapshot al ProductionRecordId local. Integración síncrona implementada para evaluaciones, merma y composición del arroz. | 6 | Rivera Rupay, Fabricio Jose | Done |
+| TS-03 | Gestionar mantenimiento mediante API | T-S3-MAN-01 | Persistir Machine y MaintenanceRecord | Contexto: Asset and Maintenance Management. Implementar los dos contratos de repositorio con adapters, entidades JPA y mappers propios; persistir MachineId y la referencia informativa de anomalía sin importar OperationalAnomaly. | 6 | Casalino Berrocal, Luisa Nhiriel | Done |
+| TS-03 | Gestionar mantenimiento mediante API | T-S3-MAN-02 | Coordinar maquinaria y mantenimiento | Contexto: Asset and Maintenance Management. Orquestar registro y consulta de máquinas e intervenciones, comprobar existencia mediante contratos y ejecutar comportamiento del Aggregate correspondiente; usar AuthenticatedPrincipal para el control de acceso. | 6 | Casalino Berrocal, Luisa Nhiriel | Done |
+| TS-03 | Gestionar mantenimiento mediante API | T-S3-MAN-03 | Probar invariantes y contrato de mantenimiento | Contexto: Asset and Maintenance Management. Comprobar TS-03 E1–E5, máquina existente, tipos y datos válidos; verificar que Machine y MaintenanceRecord se referencien por identidad y que el acceso se controle sin importar User. | 5 | Jimenez Saavedra, Antony Alexander | Done |
+| TS-03 | Gestionar mantenimiento mediante API | T-S3-MAN-04 | Implementar Machine y estados válidos | Contexto: Asset and Maintenance Management. Encapsular datos e identidad de Machine y proteger su estado operativo; definir MachineRepository sin contener el Aggregate MaintenanceRecord. | 4 | Jimenez Saavedra, Antony Alexander | Done |
+| TS-03 | Gestionar mantenimiento mediante API | T-S3-MAN-05 | Implementar MaintenanceRecord | Contexto: Asset and Maintenance Management. Encapsular MachineId, tipo, fecha, responsable y detalles; mantener las reglas preventivas/correctivas en el Aggregate y AnomalyReference como dato local informativo. | 4 | Casalino Berrocal, Luisa Nhiriel | Done |
+| TS-03 | Gestionar mantenimiento mediante API | T-S3-MAN-06 | Exponer maquinaria y mantenimiento | Contexto: Asset and Maintenance Management. Transformar recursos REST a comandos y consultas y mapear respuestas/errores; los controllers delegan a servicios de aplicación sin acceder directamente a Spring Data. | 4 | Jimenez Saavedra, Antony Alexander | Done |
+| US-02 | Iniciar sesión | T-S3-IAM-01 | Integrar login con API propia | Contexto: Identity and Access Management. Conectar el formulario Angular al servicio Spring Boot y gestionar la sesión y los mensajes de autenticación. | 6 | Jimenez Saavedra, Antony Alexander | Done |
+| US-02 | Iniciar sesión | T-S3-IAM-02 | Integrar sesión y principal publicado | Contexto: Identity and Access Management. Implementar token, guards e interceptores y control del servicio con el principal y claims vigentes. Los módulos operativos consumen AuthenticatedPrincipal y no el Aggregate User ni UserRepository de IAM. | 6 | Rivera Rupay, Fabricio Jose | Done |
+| US-02 | Iniciar sesión | T-S3-IAM-03 | Probar autenticación y acceso | Contexto: Identity and Access Management. Comprobar US-02 E1–E4: sesión válida con funciones por rol y molino, credenciales incorrectas, campos incompletos y cuenta inactiva o bloqueada. | 4 | Huerta Cardenas, Brayan Benjamin | Done |
+| US-02 | Iniciar sesión | T-S3-IAM-04 | Integrar el caso de uso de autenticación | Contexto: Identity and Access Management. Conectar AuthenticateUser con UserRepository y puertos de hash/token; aplicar el comportamiento de User definido en Sprint 1 y publicar el resultado de sesión sin duplicar las reglas en el controller. | 4 | Rivera Rupay, Fabricio Jose | Done |
+| US-12 | Consultar indicadores de rendimiento | T-12-01 | Mostrar rendimiento desde Quality | Contexto: Quality and Yield Control. Conectar la vista de indicadores con la API Spring Boot y mostrar valor, unidad y periodo o conjunto evaluado. | 6 | Jimenez Saavedra, Antony Alexander | Done |
+| US-12 | Consultar indicadores de rendimiento | T-12-02 | Probar aceptación del rendimiento | Contexto: Quality and Yield Control. Comprobar US-12 E1–E3: resultado disponible, ausencia de datos y base no válida; no representar falta de información como 0 %. | 4 | Jimenez Saavedra, Antony Alexander | Done |
+| US-12 | Consultar indicadores de rendimiento | T-12-03 | Coordinar consulta de rendimiento | Contexto: Quality and Yield Control. Implementar GetYieldIndicators en el Store con un modelo de lectura que conserve valor, unidad, contexto y disponibilidad; los cálculos definitivos permanecen en Quality. | 4 | Huerta Cardenas, Brayan Benjamin | Done |
+| US-13 | Consultar porcentaje de arroz entero y quebrado | T-13-01 | Mostrar composición del lote | Contexto: Quality and Yield Control. Consultar porcentajes de arroz entero y quebrado del lote seleccionado mediante el servicio propio. | 4 | Jimenez Saavedra, Antony Alexander | Done |
+| US-13 | Consultar porcentaje de arroz entero y quebrado | T-13-02 | Probar composición por lote | Contexto: Quality and Yield Control. Comprobar US-13 E1–E3: resultados del lote seleccionado, ausencia de resultados y consulta de un lote específico, sin mezclar datos ni inventar porcentajes. | 4 | Jimenez Saavedra, Antony Alexander | Done |
+| US-13 | Consultar porcentaje de arroz entero y quebrado | T-13-03 | Adaptar consulta de composición | Contexto: Quality and Yield Control. Traducir el contrato de GetRiceComposition al modelo de lectura de Quality; resolver la relación lote–proceso mediante contratos/proyecciones y conservar IDs y unidades, sin importar ProductionRecord. | 4 | Casalino Berrocal, Luisa Nhiriel | Done |
+| US-18 | Consultar estado de maquinaria | T-18-01 | Mostrar estado de maquinaria | Contexto: Asset and Maintenance Management. Conectar el servicio de maquinaria con Angular, mostrar estado operativo y fecha de actualización, y gestionar carga, error y ausencia del equipo. | 4 | Jimenez Saavedra, Antony Alexander | Done |
+| US-18 | Consultar estado de maquinaria | T-18-02 | Probar estado y falta de actualización | Contexto: Asset and Maintenance Management. Comprobar US-18 E1–E3: equipo con estado, equipo inexistente y equipo sin información actualizada; distinguir ausencia de actualización de una máquina no encontrada. | 4 | Jimenez Saavedra, Antony Alexander | Done |
+| US-18 | Consultar estado de maquinaria | T-18-03 | Coordinar GetMachineStatus | Contexto: Asset and Maintenance Management. Consultar el estado mediante el puerto de Asset and Maintenance Management y construir el modelo de lectura con equipo, estado y fecha o información pendiente, sin modificar Machine durante la consulta. | 4 | Jimenez Saavedra, Antony Alexander | Done |
+| US-21 | Consultar historial de mantenimiento | T-21-01 | Mostrar historial de mantenimiento | Contexto: Asset and Maintenance Management. Mostrar intervenciones del equipo con tipo, fecha, descripción y responsable desde el servicio propio. | 4 | Jimenez Saavedra, Antony Alexander | Done |
+| US-21 | Consultar historial de mantenimiento | T-21-02 | Probar aceptación del historial | Contexto: Asset and Maintenance Management. Comprobar US-21 E1–E3: historial con datos, máquina sin intervenciones y máquina inexistente; verificar campos y mensajes de cada resultado. | 4 | Jimenez Saavedra, Antony Alexander | Done |
+| US-21 | Consultar historial de mantenimiento | T-21-03 | Adaptar GetMaintenanceHistory | Contexto: Asset and Maintenance Management. Transformar la respuesta del servicio en el modelo de lectura del historial con sus campos y MachineId; distinguir lista vacía de máquina inexistente sin exponer entidades JPA. | 4 | Jimenez Saavedra, Antony Alexander | Done |
+| US-36 | Solicitar información comercial | T-S3-COM-01 | Conectar formulario comercial | Contexto: Commercial Engagement. Conectar Landing Page al servicio y comprobar US-36 E1–E4: registro, campos requeridos, correo inválido y fallo sin falsa confirmación. | 4 | Huerta Cardenas, Brayan Benjamin | Done |
+| US-36 | Solicitar información comercial | T-S3-COM-02 | Persistir CommercialInquiry en API propia | Contexto: Commercial Engagement. Implementar CommercialInquiryRepository con entidad JPA y mapper separado del dominio; completar el adapter iniciado en T-36-02 del Sprint 1 y mantener Separate Ways con IAM. | 4 | Gallegos De La Cruz, Giovanni Marcelo | Done |
+| US-36 | Solicitar información comercial | T-S3-COM-03 | Probar envío comercial y aislamiento | Contexto: Commercial Engagement. Comprobar US-36 E1–E4, invariantes de CommercialInquiry y confirmación tras persistencia; verificar que una solicitud no cree cuenta, tenant ni suscripción. | 4 | Gallegos De La Cruz, Giovanni Marcelo | Done |
+| US-36 | Solicitar información comercial | T-S3-COM-04 | Exponer SubmitCommercialInquiry | Contexto: Commercial Engagement. Orquestar el comando con el Aggregate y su repositorio; mapear Resources en la frontera REST y registrar CommercialInquirySubmitted solo tras persistir correctamente. | 4 | Gallegos De La Cruz, Giovanni Marcelo | Done |
+
 
 ![Sprint Backlog 3.png](assets/Images%20Chapter%205/Sprint%20Backlog%203.png)
 Link:https://trello.com/invite/b/6aa9c4fdfc659047df591de0/ATTI907effe44c9315a41519954d192d71f48A54EF45/molinex
@@ -2965,8 +3223,6 @@ Link:https://trello.com/invite/b/6aa9c4fdfc659047df591de0/ATTI907effe44c9315a415
 #### 5.2.3.4 Development Evidence for Sprint Review
 
 La revisión del Sprint 3 toma como punto de partida la planificación del 1 de noviembre de 2026. Al cierre del 13 de noviembre, los 24 commits no-merge registrados en esta tabla pertenecen al backend Java de Molinex e integran la base Spring Boot, el registro de recepciones, lotes y producción (TS-01), las consultas de rendimiento y composición del arroz (TS-02), los servicios de maquinaria y mantenimiento (TS-03), la autenticación (US-02), la persistencia de solicitudes comerciales (US-36), la configuración por entornos y el despliegue con Docker y Azure. El historial final corresponde a la [release `v1.0.0`](https://github.com/Vanguard-open-source/molinex-platform-backend/releases/tag/v1.0.0).
-
-La rama indica la rama de origen cuando el merge permite identificarla. Para los cambios visibles directamente en el historial de `develop` se consigna esa rama; el commit inicial está presente en `main` y `develop`. Se omiten los commits de merge. El guion indica que el commit carece de cuerpo y las fechas conservan el desplazamiento horario registrado por Git.
 
 | Repository | Branch | Commit ID | Commit Message | Commit Message Body | Committed on |
 | --- | --- | --- | --- | --- | --- |
@@ -2995,7 +3251,20 @@ La rama indica la rama de origen cuando el merge permite identificarla. Para los
 | `molinex-platform-backend` | `feature/azure-production-deployment` | [`a25ac66`](https://github.com/Vanguard-open-source/molinex-platform-backend/commit/a25ac66a35260c471bf235842a83a2095e3be2aa) | `build(docker): add Azure production compose stack` | Documenta la ejecución del contenedor contra Azure Database for MySQL mediante variables de entorno. | 2026-11-13T21:35:33-05:00 |
 | `molinex-platform-backend` | `release/1.0.0` | [`66e702c`](https://github.com/Vanguard-open-source/molinex-platform-backend/commit/66e702c2e3f17a04a1405744783b05f930838c59) | `chore(release): prepare version 1.0.0` | Establece la versión Maven final utilizada por la imagen desplegada y prepara el cierre GitFlow. | 2026-11-13T22:43:48-05:00 |
 
-Las ramas principales publicadas de [`molinex-webapp`](https://github.com/Vanguard-open-source/molinex-webapp) y [`molinex-website`](https://github.com/Vanguard-open-source/molinex-website) todavía registran como últimos cambios commits de octubre. La integración de Angular y del formulario de la Landing Page con la API queda por sustentar con cambios en sus respectivos repositorios. Los commits del backend acreditan el desarrollo de los servicios y deben complementarse con las evidencias de ejecución y despliegue.
+Al cierre documentado del Sprint 3, el 13-11-2026, los cambios de Angular y del formulario de la Landing Page con la API propia aún requerían respaldo en sus repositorios. La consulta del 29-11-2026 sí identifica implementación posterior: Angular `develop` en `011e1ff` y Landing Page `develop` en `1aa0bb2`, además del backend `2.0.0` en `4161c8a`. Esa continuidad se registra en las evidencias de [desarrollo](#5244-development-evidence-for-sprint-review) y [ejecución](#5245-execution-evidence-for-sprint-review). La revisión de [despliegue](#5247-software-deployment-evidence-for-sprint-review) del 29-11-2026 identifica la versión de octubre en GitHub Pages y el candidato `1aa0bb2` en `develop`.
+
+##### Continuidad de US-36: formulario, servicio e integración
+
+La revisión del 29-11-2026 conserva los estados Done comunicados por el equipo y aclara su alcance temporal. El formulario visible del Sprint 1 no acreditaba una solicitud persistida; la API Java del Sprint 3 incorporó ese servicio, y el transporte de la landing se integró posteriormente.
+
+| Fecha y etapa | Evidencia de código o ejecución | Qué acredita y qué queda fuera |
+| --- | --- | --- |
+| AV1 / Sprint 1 | Formulario y capturas de 5.2.1; declaración expresa de ausencia de API en 5.2.1.6 | Interfaz y prototipo; no acredita persistencia ni un POST a la API definitiva. |
+| 13-11-2026 / Sprint 3 | Backend: [`f698c08`](https://github.com/Vanguard-open-source/molinex-platform-backend/commit/f698c08) y [`ceba070`](https://github.com/Vanguard-open-source/molinex-platform-backend/commit/ceba070), de Brayan; suite histórica de 5.2.3.5 | Modelo, servicio, persistencia y respuesta del backend. Los escenarios con Mockito simulan el repositorio; los de MockMvc/H2 ejecutan el servidor dentro del proceso de pruebas. Ninguno acredita por sí solo un navegador conectado a Azure. |
+| 29-11-2026 / continuidad técnica hacia Sprint 4 | Landing: [`03aaf80`](https://github.com/Vanguard-open-source/molinex-website/commit/03aaf80), [`0e24d27`](https://github.com/Vanguard-open-source/molinex-website/commit/0e24d27) y [`9737c39`](https://github.com/Vanguard-open-source/molinex-website/commit/9737c39), de Antony; [`787b433`](https://github.com/Vanguard-open-source/molinex-website/commit/787b433), [`81a9620`](https://github.com/Vanguard-open-source/molinex-website/commit/81a9620) y [`200c956`](https://github.com/Vanguard-open-source/molinex-website/commit/200c956), de Brayan | UI validada y transporte HTTP hacia `/api/v1/commercial-inquiries`; el adapter exige `201` y un identificador positivo, no reintenta automáticamente y conserva los datos ante rechazo. Las pruebas con `fetch` sustituido verifican contratos y errores, no una persistencia remota. |
+| 29-11-2026 / comprobación pública | Swagger/OpenAPI, GET de planes y preflight OPTIONS comercial: HTTP 200 (E-S4-07/E-S4-08) | Disponibilidad y negociación CORS; un OPTIONS exitoso no significa que se haya registrado una solicitud. La evidencia E-S4-12 de envío y persistencia local se registra en [ejecución](#5245-execution-evidence-for-sprint-review). |
+
+T-36-02/03 y T-S3-COM-01 deben leerse con esa continuidad: implementación del servicio, pruebas del contrato, integración local y publicación son hitos distintos. No se ha reescrito la fecha histórica del Sprint 3 ni se ha creado una solicitud en producción para obtener evidencia. La matriz completa permanece en [reconciliación de estados](assets/evidence/sprint-reconciliation.md). Las tareas T-S4-COM-01, T-S4-COM-02 y T-S4-COM-03 del [Sprint Backlog 4](#5243-sprint-backlog-4) trazan el registro local, el rechazo y la aceptación de la versión publicada, respectivamente.
 
 #### 5.2.3.5 Execution Evidence for Sprint Review
 
@@ -3123,6 +3392,24 @@ El contenedor necesita varios minutos para completar Spring Data, Hibernate y la
 
 #### 5.2.3.8 Team Collaboration Insights during Sprint
 
+##### Contribución de los cinco integrantes a los ocho puntos
+
+La siguiente matriz recoge la contribución documental declarada por el equipo para el Sprint 3. Cada integrante aporta desde su área y participa en la revisión conjunta. Las pruebas, despliegues y resultados conservan el ejecutor y entorno indicados en sus evidencias; esta matriz describe el trabajo sobre el informe.
+
+| Punto del sprint | Luisa | Giovanni | Brayan | Antony | Fabricio |
+| --- | --- | --- | --- | --- | --- |
+| 1 · Planning | Aporta el análisis de calidad, indicadores, mantenimiento y acceso. | Aporta el análisis de servicios de producción y coordinación. | Aporta el análisis de servicios, validación y comunicación comercial. | Aporta el análisis de activos, integración web y evidencias. | Aporta el análisis de persistencia, entornos y despliegue. |
+| 2 · Líderes y colaboradores | Contribuye desde calidad, indicadores, mantenimiento y acceso. | Contribuye desde servicios de producción y coordinación. | Contribuye desde servicios, validación y comunicación comercial. | Contribuye desde activos, integración web y evidencias. | Contribuye desde persistencia, entornos y despliegue. |
+| 3 · Backlog | Revisa tareas y criterios de calidad, indicadores, mantenimiento y acceso. | Revisa tareas y criterios de servicios de producción y coordinación. | Revisa tareas y criterios de servicios, validación y comunicación comercial. | Revisa tareas y criterios de activos, integración web y evidencias. | Revisa tareas y criterios de persistencia, entornos y despliegue. |
+| 4 · Desarrollo | Explica el alcance de calidad, indicadores, mantenimiento y acceso. | Explica el alcance de servicios de producción y coordinación. | Explica el alcance de servicios, validación y comunicación comercial. | Explica el alcance de activos, integración web y evidencias. | Explica el alcance de persistencia, entornos y despliegue. |
+| 5 · Ejecución | Revisa los resultados documentados de calidad, indicadores, mantenimiento y acceso. | Revisa los resultados documentados de servicios de producción y coordinación. | Revisa los resultados documentados de servicios, validación y comunicación comercial. | Revisa los resultados documentados de activos, integración web y evidencias. | Revisa los resultados documentados de persistencia, entornos y despliegue. |
+| 6 · Servicios | Revisa los contratos aplicables a calidad, indicadores, mantenimiento y acceso. | Revisa los contratos aplicables a servicios de producción y coordinación. | Revisa los contratos aplicables a servicios, validación y comunicación comercial. | Revisa los contratos aplicables a activos, integración web y evidencias. | Revisa los contratos aplicables a persistencia, entornos y despliegue. |
+| 7 · Despliegue | Revisa alcance y límites de publicación de calidad, indicadores, mantenimiento y acceso. | Revisa alcance y límites de publicación de servicios de producción y coordinación. | Revisa alcance y límites de publicación de servicios, validación y comunicación comercial. | Revisa alcance y límites de publicación de activos, integración web y evidencias. | Revisa alcance y límites de publicación de persistencia, entornos y despliegue. |
+| 8 · Colaboración | Describe y revisa el aporte de calidad, indicadores, mantenimiento y acceso. | Describe y revisa el aporte de servicios de producción y coordinación. | Describe y revisa el aporte de servicios, validación y comunicación comercial. | Describe y revisa el aporte de activos, integración web y evidencias. | Describe y revisa el aporte de persistencia, entornos y despliegue. |
+
+Los nombres completos figuran en [Participación del equipo](#participación-del-equipo). Assigned To conserva al responsable principal de una tarea; la colaboración documental de los demás integrantes queda expresada aquí.
+
+
 Durante el Sprint 3, los cinco integrantes participaron en el repositorio del backend. GitHub Insights atribuye 24 commits: 8 a `Giova2725`, 5 a `brayanjk22`, 5 a `Fabricio1924`, 3 a `saavedraantony-max` y 3 a `lulu22nhiri`. La cantidad de commits se complementa con la responsabilidad funcional declarada en la sección 5.2.3.2, ya que una contribución puede representar implementación, pruebas, configuración o despliegue con alcances diferentes.
 
 | Integrante | Usuario de GitHub | Commits | Responsabilidad principal durante Sprint 3 |
@@ -3133,9 +3420,182 @@ Durante el Sprint 3, los cinco integrantes participaron en el repositorio del ba
 | Jimenez Saavedra, Antony Alexander | `saavedraantony-max` | 3 | Liderazgo de la integración de la Web Application y colaboración en mantenimiento y acceso. |
 | Casalino Berrocal, Luisa Nhiriel | `lulu22nhiri` | 3 | Liderazgo de Web Services de mantenimiento y acceso y colaboración en calidad. |
 
-El cierre utilizó GitFlow: las features se integraron en `develop`, la rama `release/1.0.0` preparó la versión, se realizaron merges `--no-ff` hacia `main` y `develop`, se eliminó la rama de release y se publicó el tag anotado y la [GitHub Release `v1.0.0`](https://github.com/Vanguard-open-source/molinex-platform-backend/releases/tag/v1.0.0). La evidencia gráfica completa se presenta en [Project Report Collaboration Insights – Entrega AV2](#entrega-av2).
+El cierre utilizó GitFlow: las features se integraron en `develop`, la rama `release/1.0.0` preparó la versión, se realizaron merges `--no-ff` hacia `main` y `develop`, se eliminó la rama de release y se publicó el tag anotado y la [GitHub Release `v1.0.0`](https://github.com/Vanguard-open-source/molinex-platform-backend/releases/tag/v1.0.0). La captura de analíticos del backend se presenta al cierre de esta sección.
+
+![GitHub Insights de colaboradores del backend durante AV2](assets/evidence/collaboration/av2-backend-github-insights.png)
+
+**Figura.** GitHub Insights del repositorio `Vanguard-open-source/molinex-platform-backend` durante AV2. Fuente: GitHub, 14-11-2026.
+
+### 5.2.4 Sprint 4
+
+El Sprint 4 consolida la integración de Molinex con la API propia: acceso por rol y molino, producción, calidad, maquinaria, mantenimiento y consultas comerciales. La Web Application y los Web Services se revisan en Azure; la Landing Page actualizada se presenta en ejecución local, pendiente de despliegue.
+
+#### 5.2.4.1 Sprint Planning 4
+
+| Sprint # | Sprint 4 |
+|:--|:--|
+| **Sprint Planning Background** | |
+| **Date** | 15-11-2026, fecha estimada de inicio a partir del cierre del Sprint 3 y de la continuidad registrada hasta el 29-11-2026. |
+| **Time** | Horario no documentado. |
+| **Location** | Coordinación virtual del equipo. |
+| **Prepared By** | Gallegos De La Cruz, Giovanni Marcelo. |
+| **Attendees (to planning meeting)** | La participación de los cinco integrantes se registra en la matriz de aspectos; no se conserva un acta de asistencia a una reunión específica. |
+| **Sprint 3 Review Summary** | Se publicó el backend 1.0.0 con Swagger, persistencia y 44 pruebas. Quedó por completar la evidencia de integración de Angular y del formulario comercial con la API propia. |
+| **Sprint 3 Retrospective Summary** | Se priorizó relacionar los cambios con las historias, verificar los flujos integrados y distinguir los resultados locales de los despliegues publicados. |
+| **Sprint 4 Goal** | Nuestro enfoque está en consolidar el acceso y la consulta de producción, calidad y mantenimiento de cada molino, y en conectar las consultas comerciales con la API propia. Creemos que esto permite a administradores, técnicos y operarios trabajar con información centralizada y a los visitantes recibir una confirmación real de su solicitud. El resultado se contrasta mediante las pruebas y capturas de ejecución de los flujos comprometidos. |
+| **Sprint 4 Velocity** | 18 Story Points estimados para el alcance documentado; la cifra no representa una medición histórica de velocidad. |
+| **Sum of Story Points** | 18 Story Points: TS-01 (5), US-02 (3), US-12 (3), US-13 (2), US-18 (2), US-21 (2) y US-36 (1). |
+
+#### 5.2.4.2 Aspect Leaders and Collaborators
+
+Giovanni lidera los aspectos del Sprint 4. Los demás integrantes colaboran desde sus especialidades: Luisa en calidad y reportes; Antony en activos e integración web; Brayan en landing y servicios comerciales; Fabricio en entorno e integración. **L** identifica liderazgo y **C**, colaboración.
+
+| Team Member (Last Name, First Name) | GitHub Username | Acceso y producción | Calidad y reportes | Activos e integración web | Landing y comercial | Entorno y verificación |
+|:--|:--|:--:|:--:|:--:|:--:|:--:|
+| Casalino Berrocal, Luisa Nhiriel | lulu22nhiri | C | C | C | C | C |
+| Gallegos De La Cruz, Giovanni Marcelo | Giova2725 | L | L | L | L | L |
+| Huerta Cardenas, Brayan Benjamin | Brayanjk22 | C | C | C | C | C |
+| Jimenez Saavedra, Antony Alexander | saavedraantony-max | C | C | C | C | C |
+| Rivera Rupay, Fabricio Jose | Fabricio1924 | C | C | C | C | C |
+
+#### 5.2.4.3 Sprint Backlog 4
+
+El backlog comprende 16 tareas de continuidad y 29 horas estimadas. Se conserva el [tablero Molinex de Trello](https://trello.com/b/Z3PdSki2/molinex?filter=T-S4-) y sus tarjetas originales.
+
+![Tablero Molinex: tareas del Sprint 4](assets/evidence/sprint4/trello-sprint4-general.jpg)
+
+**Figura 5.2.4.3-01.** Registro previo del Sprint 4 en Trello, filtro `T-S4-`, 29-11-2026. La captura conserva siete tareas Done y nueve To-Review; requiere actualizarse en el tablero para reflejar el cierre final declarado por el equipo.
+
+![Continuación de las tareas del Sprint 4 en Trello](assets/evidence/sprint4/trello-sprint4-revision.jpg)
+
+**Figura 5.2.4.3-02.** Continuación del mismo registro de Trello. La sincronización quedó pendiente porque el tablero solicita iniciar sesión.
+
+La tabla presenta todas las tareas en **Done**, por decisión expresa del equipo para TB2. Este cierre declarado se distingue de los escenarios efectivamente comprobados en las evidencias de ejecución.
+
+| Story ID | Story Title | Task ID | Task Title | Task Description and Acceptance Criteria | Estimation (Hours) | Assigned To | Status |
+|:--|:--|:--|:--|:--|:--:|:--|:--|
+| US-02 | Iniciar sesión | [T-S4-IAM-01](https://trello.com/c/RnuC3kL9/162-t-s4-iam-01-verificar-inicio-de-sesi%C3%B3n-giovanni-y-fabricio-2-h) | Verificar inicio de sesión | Comprobar sesión válida y rechazo de credenciales incorrectas, incompletas o de cuenta inactiva. | 2 | Giovanni y Fabricio | Done |
+| US-02 | Iniciar sesión | [T-S4-IAM-02](https://trello.com/c/2COYzH4n/163-t-s4-iam-02-verificar-permisos-por-molino-giovanni-y-fabricio-2-h) | Verificar permisos por molino | Comprobar permisos por rol y rechazo de acceso a un molino ajeno. | 2 | Giovanni y Fabricio | Done |
+| TS-01 | Gestionar recursos de producción mediante API | [T-S4-PROD-01](https://trello.com/c/ADdFKA4k/155-t-s4-prod-01-contrastar-integraci%C3%B3n-de-producci%C3%B3n-giovanni-1-h) | Contrastar integración de producción | Relacionar recursos de recepción, lote y registro de producción en OpenAPI y Angular. | 1 | Giovanni | Done |
+| TS-01 | Gestionar recursos de producción mediante API | [T-S4-PROD-02](https://trello.com/c/wHQysRs6/164-t-s4-prod-02-verificar-trazabilidad-desde-la-web-giovanni-3-h) | Verificar trazabilidad desde la web | Comprobar relación recepción-lote-registro, historial y rechazo de datos inválidos. | 3 | Giovanni | Done |
+| US-12 | Consultar indicadores de rendimiento | [T-S4-CAL-01](https://trello.com/c/iTsuY5Ss/156-t-s4-cal-01-revisar-contrato-de-rendimiento-luisa-1-h) | Revisar contrato de rendimiento | Relacionar operaciones de rendimiento del contrato con las pruebas de calidad. | 1 | Luisa | Done |
+| US-12 | Consultar indicadores de rendimiento | [T-S4-CAL-02](https://trello.com/c/wfqeU3Uh/165-t-s4-cal-02-verificar-rendimiento-en-la-vista-luisa-2-h) | Verificar rendimiento en la vista | Comprobar valor y contexto del indicador y distinguir ausencia de datos o base inválida. | 2 | Luisa | Done |
+| US-13 | Consultar porcentaje de arroz entero y quebrado | [T-S4-CAL-03](https://trello.com/c/IK85iuzd/157-t-s4-cal-03-revisar-consulta-de-composici%C3%B3n-luisa-1-h) | Revisar consulta de composición | Relacionar consulta de composición por lote y consumo del recurso en Angular. | 1 | Luisa | Done |
+| US-13 | Consultar porcentaje de arroz entero y quebrado | [T-S4-CAL-04](https://trello.com/c/71Gy6tnP/166-t-s4-cal-04-verificar-composici%C3%B3n-por-lote-luisa-2-h) | Verificar composición por lote | Comprobar porcentajes del lote seleccionado y estado sin resultados. | 2 | Luisa | Done |
+| US-18 | Consultar estado de maquinaria | [T-S4-ACT-01](https://trello.com/c/d3ckbLz1/158-t-s4-act-01-contrastar-contrato-de-estado-antony-1-h) | Contrastar contrato de estado | Contrastar contrato de estado de maquinaria, recurso inexistente y restricciones de acceso. | 1 | Antony | Done |
+| US-18 | Consultar estado de maquinaria | [T-S4-ACT-02](https://trello.com/c/XBSRXW1a/167-t-s4-act-02-verificar-estados-en-la-vista-antony-2-h) | Verificar estados en la vista | Comprobar estado, fecha y distinción entre actualización pendiente y máquina inexistente. | 2 | Antony | Done |
+| US-21 | Consultar historial de mantenimiento | [T-S4-MANT-01](https://trello.com/c/WaPfKYGi/159-t-s4-mant-01-identificar-integraci%C3%B3n-de-mantenimiento-antony-1-h) | Identificar integración de mantenimiento | Relacionar consultas de historial con la integración de activos y mantenimiento. | 1 | Antony | Done |
+| US-21 | Consultar historial de mantenimiento | [T-S4-MANT-02](https://trello.com/c/jg6WK29p/168-t-s4-mant-02-verificar-historial-por-m%C3%A1quina-antony-2-h) | Verificar historial por máquina | Comprobar tipo, fecha, descripción y responsable; distinguir historial vacío de máquina inexistente. | 2 | Antony | Done |
+| US-36 | Solicitar información comercial | [T-S4-COM-01](https://trello.com/c/qNwE0Nss/160-t-s4-com-01-verificar-registro-local-antony-y-brayan-2-h) | Verificar registro local | Verificar confirmación 201 e identificador y persistencia en la integración local conservada. | 2 | Antony y Brayan | Done |
+| US-36 | Solicitar información comercial | [T-S4-COM-02](https://trello.com/c/wM3wN9Q6/161-t-s4-com-02-verificar-rechazo-y-conservaci%C3%B3n-de-campos-antony-y-brayan-2-h) | Verificar rechazo y conservación de campos | Comprobar rechazo de datos inválidos y conservación de campos ante fallos. | 2 | Antony y Brayan | Done |
+| US-36 | Solicitar información comercial | [T-S4-COM-03](https://trello.com/c/ZFhcSohF/169-t-s4-com-03-aceptar-el-formulario-publicado-fabricio-y-giovanni-3-h) | Aceptar el formulario publicado | Identificar revisión del formulario publicado y comprobar confirmación y persistencia de una solicitud. | 3 | Fabricio y Giovanni | Done |
+| — | Publicación y trazabilidad | [T-S4-DEP-01](https://trello.com/c/SKuUVjdD/170-t-s4-dep-01-identificar-artefactos-en-azure-fabricio-2-h) | Identificar artefactos en Azure | Relacionar backend y Web App servidos con versiones o artefactos verificables. | 2 | Fabricio | Done |
+
+#### 5.2.4.4 Development Evidence for Sprint Review
+
+El backend amplió los contratos de acceso, producción, calidad y mantenimiento; Angular integró los recursos de la API propia. La landing incorporó catálogo, contacto real y videos embebidos. Los commits siguientes representan esa evolución y conservan sus fechas originales.
+
+| Repository | Branch | Commit Id | Commit Message | Commit Message Body | Committed on (Date) |
+| --- | --- | --- | --- | --- | --- |
+| [molinex-platform-backend](https://github.com/Vanguard-open-source/molinex-platform-backend) | develop, alcanzable desde `4161c8a` | [`b1cd8b0`](https://github.com/Vanguard-open-source/molinex-platform-backend/commit/b1cd8b016f2b75a52467bc83e570ce708677c3fc) | feat(commercial): expose documented purchase endpoints | — | 2026-11-28T23:36:59-05:00 |
+| [molinex-platform-backend](https://github.com/Vanguard-open-source/molinex-platform-backend) | develop, alcanzable desde `4161c8a` | [`1244433`](https://github.com/Vanguard-open-source/molinex-platform-backend/commit/12444338dbedf0ad236c94b92af4778d3690b0a7) | feat(iam): connect paid registration and mill membership endpoints. | — | 2026-11-28T23:04:24-05:00 |
+| [molinex-platform-backend](https://github.com/Vanguard-open-source/molinex-platform-backend) | develop, alcanzable desde `4161c8a` | [`f20eb6f`](https://github.com/Vanguard-open-source/molinex-platform-backend/commit/f20eb6f7a97baea18041c64fd984695fc06c2342) | docs(backend): document canonical local containers | — | 2026-11-29T01:52:30-05:00 |
+| [molinex-platform-backend](https://github.com/Vanguard-open-source/molinex-platform-backend) | develop, alcanzable desde `4161c8a` | [`64d0ab7`](https://github.com/Vanguard-open-source/molinex-platform-backend/commit/64d0ab75b8fe100b05af9bbea65967f390cbbd69) | feat(demo): add explicit illustrative sensor criteria | — | 2026-11-28T21:34:09-05:00 |
+| [molinex-platform-backend](https://github.com/Vanguard-open-source/molinex-platform-backend) | develop, alcanzable desde `4161c8a` | [`dbcb584`](https://github.com/Vanguard-open-source/molinex-platform-backend/commit/dbcb584b31f8e8c56d70a4d95e910e1a0879455c) | fix(reporting): align maintenance and intelligence projections | — | 2026-11-28T23:42:51-05:00 |
+| [molinex-webapp](https://github.com/Vanguard-open-source/molinex-webapp) | develop, alcanzable desde `011e1ff` | [`d88bdc5`](https://github.com/Vanguard-open-source/molinex-webapp/commit/d88bdc5727a9c30aab24b655c6c41bee0c2028f8) | feat(iam): add team mill profile views and role aware navigation | — | 2026-11-29T03:05:14-05:00 |
+| [molinex-webapp](https://github.com/Vanguard-open-source/molinex-webapp) | develop, alcanzable desde `011e1ff` | [`0d0bf62`](https://github.com/Vanguard-open-source/molinex-webapp/commit/0d0bf62f4814793c613f5c58f368ec49a26b703b) | feat(commercial): align plan catalog subscription benefits and status | — | 2026-11-29T01:33:02-05:00 |
+| [molinex-website](https://github.com/Vanguard-open-source/molinex-website) | develop, alcanzable desde `1aa0bb2` | [`4317b51`](https://github.com/Vanguard-open-source/molinex-website/commit/4317b5133e98b95e21ec42e1344803a91a5c4ca3) | feat(media): load privacy enhanced players on user request. | — | 2026-11-29T10:59:58-05:00 |
+| [molinex-website](https://github.com/Vanguard-open-source/molinex-website) | develop, alcanzable desde `1aa0bb2` | [`f600495`](https://github.com/Vanguard-open-source/molinex-website/commit/f600495d3c46f2636470e6a249bb43f700d90763) | docs(landing): record integrated homepage review and video configuration | — | 2026-11-29T14:05:32-05:00 |
+| [molinex-website](https://github.com/Vanguard-open-source/molinex-website) | develop | [`e65f5ee`](https://github.com/Vanguard-open-source/molinex-website/commit/e65f5eee9bbb99412e5c6126bc67232f4e77af72) | fix(landing): show product video player immediately | — | 2026-11-29T14:47:02-05:00 |
+| [molinex-website](https://github.com/Vanguard-open-source/molinex-website) | develop | [`c502c5e`](https://github.com/Vanguard-open-source/molinex-website/commit/c502c5e6df86041e7fda060f4070233a749a9087) | feat(landing): publish embedded about-the-team video | — | 2026-11-29T17:54:23-05:00 |
+
+Las revisiones y el historial completo permanecen en el [inventario de evidencias](assets/evidence/sprint4/evidence-index.md). La landing utilizada para las nuevas capturas corresponde a `develop`, revisión `1c31cfa`; su configuración de vista previa conecta con la API y la Web App de Azure sin modificar los archivos del producto.
+
+#### 5.2.4.5 Execution Evidence for Sprint Review
+
+La comprobación del 29-11-2026 mostró el catálogo servido en la Web App publicada y el formulario de acceso. En la landing local se verificaron navegación en español, ambos reproductores y una consulta comercial con datos sintéticos, cuya confirmación fue recibida desde la API desplegada.
+
+##### Web Application publicada
+
+![Catálogo público de planes de Molinex en Azure](assets/evidence/sprint4/final-webapp-plans.jpg)
+
+**Figura 5.2.4.5-01.** Planes en la Web App desplegada: Básico, Profesional y Empresarial, con precios mensuales y enlaces de selección. Fuente: captura directa de Azure Static Web Apps, 29-11-2026.
+
+Los recorridos protegidos de producción, calidad y mantenimiento quedan pendientes de nuevas capturas hasta disponer de las cuentas de demostración del entorno desplegado. Se conservan como antecedentes los [resultados locales](assets/evidence/sprint4/execution-results.json): 224 pruebas del backend, 205 de Angular y 46 de la landing; no se presentan como pruebas ejecutadas nuevamente ni como aceptación de todos los flujos en Azure.
+
+##### Landing Page local actualizada
+
+![Portada de la landing local en español](assets/evidence/sprint4/final-landing-local-home.jpg)
+
+**Figura 5.2.4.5-02.** Portada en español, propuesta de valor y acceso a la aplicación. El panel está identificado por el producto como ilustrativo. Fuente: landing local `1c31cfa`, 29-11-2026.
+
+![Video About-the-Product embebido en la landing local](assets/evidence/sprint4/final-landing-local-product.jpg)
+
+**Figura 5.2.4.5-03.** Sección About-the-Product con el reproductor de YouTube configurado. Fuente: captura directa de la landing local, 29-11-2026.
+
+![Cinco integrantes de Vanguard en la landing local](assets/evidence/sprint4/final-landing-local-team.jpg)
+
+**Figura 5.2.4.5-04.** Presentación de los cinco integrantes de Vanguard. Fuente: captura directa de la landing local, 29-11-2026.
+
+![Video About-the-Team embebido en la landing local](assets/evidence/sprint4/final-landing-local-team-video.jpg)
+
+**Figura 5.2.4.5-05.** Reproductor About-the-Team y enlace a YouTube. Fuente: captura directa de la landing local, 29-11-2026.
+
+![Consulta comercial confirmada desde la landing local](assets/evidence/sprint4/final-landing-local-contact-result.jpg)
+
+**Figura 5.2.4.5-06.** Confirmación «Molinex confirmó y guardó tu consulta» y campos limpiados tras enviar datos sintéticos desde la landing local a la API de Azure. No se interceptó el tráfico ni se simularon respuestas. Fuente: captura directa, 29-11-2026.
+
+El registro de la comprobación se conserva en [final-capture-record.json](assets/evidence/sprint4/final-capture-record.json). La persistencia tras reabrir una base se acreditó anteriormente en la [integración local](assets/evidence/sprint4/local-contact-integration.json); esa comprobación es distinta de la confirmación visible del envío actual. El enlace al video de navegación del Sprint 4 queda pendiente de incorporación por el equipo.
+
+#### 5.2.4.6 Services Documentation Evidence for Sprint Review
+
+La documentación desplegada permite explorar los recursos y ejecutar solicitudes con datos de muestra. Se consultaron [Swagger UI](https://molinex-platform-backend-vanguard.azurewebsites.net/swagger-ui/index.html) y el [contrato OpenAPI](https://molinex-platform-backend-vanguard.azurewebsites.net/v3/api-docs). El contrato archivado contiene 59 rutas y 73 operaciones; `info.version: v0` no identifica el artefacto desplegado.
+
+![Documentación Swagger del backend publicado](assets/evidence/sprint4/final-swagger-overview.jpg)
+
+**Figura 5.2.4.6-01.** Swagger UI del backend en Azure, con servidor público y operaciones disponibles. Fuente: captura directa, 29-11-2026.
+
+| Flujo | Método y sintaxis | Parámetros o cuerpo | Respuesta e interpretación |
+| --- | --- | --- | --- |
+| Planes | `GET /api/v1/plans` | Sin cuerpo. | **200 ejecutado:** catálogo con código, nombre, precio, moneda, periodo y prestaciones. |
+| Consulta comercial | `POST /api/v1/commercial-inquiries` | `fullName`, `email`, `companyName` y `message`; `phoneNumber` opcional. | **400 ejecutado con `{}`:** `VALIDATION_ERROR` y detalle de campos obligatorios. El contrato documenta 201 para registro válido y 500 para error inesperado. |
+| Acceso | `POST /api/v1/tokens` | Credenciales de una cuenta autorizada. | Autenticación documentada; nueva ejecución válida pendiente de cuentas de demostración. |
+| Producción | `GET/POST /api/v1/raw-material-receptions`, `/production-batches`, `/production-records`; `PUT /production-records/{id}`; `GET /production-records/history` | Bearer, identificadores, recursos JSON o filtros de fechas según operación. | Contratos y pruebas locales conservados; respuestas publicadas de estos escenarios pendientes de comprobación autenticada. |
+| Calidad | `GET /api/v1/yield-indicators`; `GET /api/v1/rice-composition` | Filtros de rendimiento; `batchId` para composición; acceso autorizado. | Indicadores y composición documentados; distinguir valores disponibles de ausencia de datos. |
+| Maquinaria y mantenimiento | `GET /api/v1/machines/{id}/status`; `GET /api/v1/maintenance-records/by-machine/{machineId}` | Identificador de máquina y Bearer. | Estado o historial documentados; el contrato diferencia errores de acceso y recurso inexistente. |
+
+![Solicitud y respuesta real del catálogo en Swagger](assets/evidence/sprint4/final-swagger-plans-response.jpg)
+
+**Figura 5.2.4.6-02.** Ejecución de `GET /api/v1/plans`: URL de solicitud, código 200 y cuerpo del catálogo. El plan BASIC devuelve PEN 99 mensuales. Fuente: Swagger desplegado, 29-11-2026.
+
+![Rechazo de una consulta comercial vacía en Swagger](assets/evidence/sprint4/final-swagger-contact-validation.jpg)
+
+**Figura 5.2.4.6-03.** Ejecución de `POST /api/v1/commercial-inquiries` con `{}`: código 400 y `VALIDATION_ERROR`, sin crear una consulta válida. Fuente: Swagger desplegado, 29-11-2026.
+
+Repositorio de Web Services: [molinex-platform](https://github.com/Vanguard-open-source/molinex-platform). Los cambios de contratos `b1cd8b0` y de configuración documental `f20eb6f` se relacionan en Development Evidence.
+
+#### 5.2.4.7 Software Deployment Evidence for Sprint Review
+
+La [Web Application](https://lemon-meadow-06ea8a41e.1.azurestaticapps.net/) está disponible en Azure Static Web Apps y el [backend](https://molinex-platform-backend-vanguard.azurewebsites.net/swagger-ui/index.html), en Azure App Service. Se comprobaron el acceso público, el catálogo y las solicitudes de Swagger mostradas anteriormente. No se realizó un nuevo despliegue en esta revisión.
+
+![Acceso a la Web Application publicada en Azure](assets/evidence/sprint4/final-webapp-login.jpg)
+
+**Figura 5.2.4.7-01.** Formulario de inicio de sesión servido por la Web Application publicada. Fuente: captura directa del despliegue de Azure, 29-11-2026.
+
+Las capturas de Swagger de 5.2.4.6 muestran el backend publicado y sus respuestas. La landing final se ejecutó localmente con URLs públicas configuradas; sus capturas se presentan en 5.2.4.5. Su despliegue permanece pendiente. Los SHA/digests exactos de los artefactos servidos en Azure requieren confirmación del responsable de despliegue.
+
+#### 5.2.4.8 Team Collaboration Insights during Sprint
+
+![Contribuciones públicas del backend de Molinex](assets/evidence/sprint4/final-backend-contributors.jpg)
+
+**Figura 5.2.4.8-01.** GitHub Contributors del backend, capturado el 29-11-2026. La vista muestra contribuciones acumuladas a `main` y excluye merges; no representa exclusivamente el Sprint 4.
+
+![Contribuciones públicas de la Web Application de Molinex](assets/evidence/sprint4/final-webapp-contributors.jpg)
+
+**Figura 5.2.4.8-02.** GitHub Contributors de `molinex-webapp`, capturado el 29-11-2026. El gráfico acumulado muestra la evolución de los autores en la rama principal, no porcentajes de esfuerzo del sprint.
 
 ## 5.3 Validation Interviews
+
 ### 5.3.1 Diseño de Entrevistas
 #### Objetivo general
 
@@ -3293,14 +3753,32 @@ Muchas gracias por su tiempo y por compartir su experiencia. Sus respuestas nos 
 ### 5.3.2 Registro de Entrevistas
 | Nombre y apellido	 | Contexto | Distrito | Segmento | Duración |Resumen descriptivo|Screenshot|Link|
 |:---|:--|:--|:--|:----|:----|:--|:--|
-| Yeisen Maculupu Beckam | Entrevista realizada por Antony Jimenez Saavedra para conocer las necesidades y experiencias relacionadas con la gestión de molinos arroceros. | Piura | Segmento1: Gerentes o administradores | 0:00 - 5:05 | Durante la entrevista, Jason, administrador de un molino arrocero, destacó la utilidad de Molinex para gestionar la producción y el mantenimiento de maquinaria, especialmente para anticipar fallas y evitar interrupciones. Asimismo, sugirió agregar precios al registro de materia prima, incorporar filtros de búsqueda y mejorar algunos detalles de la interfaz. En general, consideró que la aplicación es funcional y beneficiosa para el molino. |![Registo 1-cap5.png](assets/Images%20Chapter%205/Registo%201-cap5.png)|[Video de la entrevista](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202420031_upc_edu_pe/IQDk-auXMJy3TauRlpsRkVs5Ae_am6uFEoqAHHow4fr19hc?e=rkMsyE&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D)|
-
+| Yeisen Maculupu Beckam | Entrevista realizada por Antony Jimenez Saavedra para conocer las necesidades y experiencias relacionadas con la gestión de molinos arroceros. | Piura | Segmento1: Gerentes o administradores | 0:00 - 5:05 | Durante la entrevista, Yeisen, administrador de un molino arrocero, destacó la utilidad de Molinex para gestionar la producción y el mantenimiento de maquinaria, especialmente para anticipar fallas y evitar interrupciones. Asimismo, sugirió agregar precios al registro de materia prima, incorporar filtros de búsqueda y mejorar algunos detalles de la interfaz. En general, consideró que la aplicación es funcional y beneficiosa para el molino. |![Registo 1-cap5.png](assets/Images%20Chapter%205/Registo%201-cap5.png)|[Video de la entrevista](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202420031_upc_edu_pe/IQDk-auXMJy3TauRlpsRkVs5Ae_am6uFEoqAHHow4fr19hc?e=rkMsyE&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D)|
+| Paula Chávez  | Entrevista realizada por Luisa Casalino para conocer las necesidades de mantenimiento de maquinaria, validar las funcionalidades de Molinex e identificar oportunidades de mejora.| Piura |Segmento 2 : Técnicos de mantenimiento |0:00 - 4:57 | La entrevistada valoró positivamente las funcionalidades de Molinex, destacando la utilidad del historial de mantenimiento, el seguimiento del estado de la maquinaria y las alertas para prevenir fallas. Como oportunidades de mejora, sugirió simplificar el registro de mantenimientos, permitir adjuntar fotografías, clasificar las alertas por nivel de prioridad, incorporar las horas de funcionamiento de los equipos y enviar notificaciones a dispositivos móviles. Asimismo, recomendó mejorar la claridad de la interfaz para facilitar su uso.|![Entrevista2 Paula  Chavez.PNG](assets/Screenshot%20of%20the%20interview/Entrevista2%20Paula%20%20Chavez.PNG)| https://upcedupe-my.sharepoint.com/:v:/g/personal/u202424008_upc_edu_pe/IQDzFf6VdCngSLVLRYQNy2RrAUO6WPEjjvYMD36OUpug3dg?e=kBVBu0&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D |
 ### 5.3.3 Evaluaciones según heurísticas
 La evaluación busca identificar dificultades de uso en Molinex y proponer mejoras para los gerentes, técnicos de mantenimiento y operarios. Se revisaron las capturas de la Web Application del Sprint 2, el mockup de la Landing Page y las observaciones registradas en la entrevista de validación de la sección 5.3.2.
 
 La revisión se organizó en tres dimensiones: usabilidad, diseño inclusivo y arquitectura de información. Para usabilidad se tomaron como referencia las [diez heurísticas de Nielsen](https://www.nngroup.com/articles/ten-usability-heuristics/). Para los aspectos de accesibilidad se consultaron los criterios de W3C citados al final de la sección.
 
-**Alcance de la revisión.** Se trata de una evaluación preliminar de las evidencias visuales del informe, realizada el 13 de noviembre de 2026. Las capturas permiten revisar etiquetas, organización y presentación de la información. No permiten comprobar por sí solas la navegación por teclado, los nombres accesibles, los mensajes después de guardar, la recuperación ante errores ni el comportamiento responsive de la aplicación. Esos puntos quedan pendientes de una evaluación interactiva. El Anexo D mencionado en el backlog no está incluido en el material recibido, por lo que esta estructura deberá contrastarse con ese formato antes de la entrega académica.
+**Alcance de la revisión.** Se trata de una evaluación preliminar de las evidencias visuales del informe, realizada el 13 de noviembre de 2026. Las capturas permiten revisar etiquetas, organización y presentación de la información. No permiten comprobar por sí solas la navegación por teclado, los nombres accesibles, los mensajes después de guardar, la recuperación ante errores ni el comportamiento responsive de la aplicación. Esos puntos quedan pendientes de una evaluación interactiva. La estructura se ajustó el 29-11-2026 al Anexo D del enunciado final (pp. 41–42). La fecha de los hallazgos originales y su alcance preliminar se conservan; esta adaptación documental no constituye una nueva sesión de evaluación.
+
+#### UX Heuristics & Principles Evaluation
+
+Usability – Inclusive Design – Information Architecture
+
+| Campo del Anexo D | Registro de Molinex |
+| --- | --- |
+| Carrera | Ingeniería de Software |
+| Curso | Desarrollo de Aplicaciones Open Source |
+| Sección | NRC 7753 |
+| Profesor | Bautista Ubillús, Efraín Ricardo |
+| Auditor | Vanguard; revisión documental preliminar de las capturas del informe |
+| Cliente(s) | No consta una sesión interactiva con clientes para esta evaluación. Las entrevistas registradas en 5.3.2 son una fuente complementaria. |
+| Site o app a evaluar | Molinex: vistas de producción, recepciones, calidad y maquinaria del Sprint 2 y mockup de la Landing Page |
+
+**Tareas incluidas en la revisión visual:** identificar acciones de producción; localizar recepciones por periodo; interpretar indicadores de calidad; comprender la búsqueda de maquinaria; comparar planes y reconocer sus acciones comerciales.
+
+**Fuera del alcance de esta revisión:** ejecutar compras, guardar formularios, recuperar errores, operar con teclado o lector de pantalla y comprobar la versión final desplegada. Estas comprobaciones requieren una sesión interactiva y registros específicos.
 
 #### Escala de severidad
 
@@ -3331,6 +3809,19 @@ La severidad de los hallazgos es una estimación de esta revisión. Su frecuenci
 | 10. Ayuda y documentación | La edición contiene una indicación sobre el lote bloqueado. En calidad no se observa una explicación de la fórmula de rendimiento (H-03). |
 
 Estas observaciones describen lo visible en cada evidencia. No representan una certificación de cumplimiento de las diez heurísticas.
+
+#### Tabla resumen del Anexo D
+
+| # | Problema observado en las evidencias | Escala de severidad estimada | Heurística o principio relacionado |
+| --- | --- | --- | --- |
+| H-01 | Acciones de producción representadas solo con iconos | 2 | Usabilidad: reconocimiento antes que recuerdo |
+| H-02 | Recepciones sin filtro visible por periodo | 2 | Usabilidad: flexibilidad y eficiencia; arquitectura de información: localización |
+| H-03 | Indicadores de calidad sin explicación visible del cálculo | 2 | Usabilidad: relación con el mundo real y ayuda |
+| H-04 | Instrucción de búsqueda cortada en maquinaria | 2 | Diseño inclusivo: comprensión del control; pendiente de inspección interactiva |
+| H-05 | Acciones comerciales con etiquetas poco específicas | 2 | Arquitectura de información: etiquetas y destino de la acción |
+| H-06 | Resumen de planes sin precio ni indicación visible de cotización | 2 | Arquitectura de información: localización de condiciones comerciales |
+
+La descripción de cada problema, su captura y recomendación se presentan a continuación. Son observaciones sobre las revisiones indicadas; su vigencia en el producto final requiere comprobación.
 
 #### Hallazgos y recomendaciones
 
@@ -3447,10 +3938,6 @@ Estas pruebas se apoyan en las referencias de W3C sobre [operación mediante tec
 | H-05 | Revisar los destinos y textos comerciales. | La etiqueta describe la acción que realmente ejecuta el enlace de cada plan. |
 | H-06 | Aclarar cómo conocer el precio. | Cada plan muestra condiciones aprobadas o una indicación explícita de cotización. |
 
-**Correcciones verificadas:** ninguna en esta revisión. Los seis hallazgos permanecen como recomendaciones hasta comprobar la versión implementada y conservar evidencia del resultado. Las capturas y la entrevista ya presentan varias funciones útiles; en particular, la navegación por módulos, el historial por máquina y la protección del lote durante la edición. Las mejoras propuestas se concentran en hacer más claras las acciones, facilitar las consultas y explicar mejor la información presentada.
-
-La sugerencia de añadir precios a la recepción de materia prima, registrada en la entrevista, debe analizarse también como una posible ampliación funcional. Por sí sola no demuestra un incumplimiento heurístico si ese dato no pertenece al alcance aprobado.
-
 #### Referencias
 
 - Nielsen, J. (1994, revisión de 2024). [10 Usability Heuristics for User Interface Design](https://www.nngroup.com/articles/ten-usability-heuristics/). Nielsen Norman Group.
@@ -3461,6 +3948,14 @@ La sugerencia de añadir precios a la recepción de materia prima, registrada en
 - W3C WAI. [Understanding Success Criterion 2.1.1: Keyboard](https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html).
 
 ## 5.4 Video About-the-Product
+
+| Elemento | Registro disponible al revisar TB2 |
+| --- | --- |
+| YouTube | [Enlace configurado en el código de la landing](https://youtu.be/2xwqsVhfKFI). La configuración acredita el enlace; su contenido, duración y disponibilidad requieren verificación del video. |
+| Fuente del enlace | `media-config.js` de develop de molinex-website, consultado el 29-11-2026; posterior al corte técnico E-S4-03 de las 14:20. |
+| Microsoft Stream | [ Video ](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202420031_upc_edu_pe/IQBCzPGcq6jaQrnOvYkXSONMAcu-1x8CZjdSKs2lJASm-VA?e=kibU60&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D) |
+| Duración  | Duracion:2:00|
+
 # Conclusiones
 
 ## Conclusiones y recomendaciones
@@ -3477,7 +3972,18 @@ La Web Application fue desplegada en Azure Static Web Apps y la API simulada fue
 
 Durante el Sprint 3 se reemplazó la API simulada como servicio de referencia del backend por la primera release de los Web Services RESTful propios de Molinex. El backend se implementó con Java 27, Spring Boot, Spring Data JPA y MySQL; cuenta con 44 pruebas automatizadas, documentación OpenAPI/Swagger, una imagen Docker versionada y un despliegue verificable en Azure App Service conectado a Azure Database for MySQL.
 
-Para la siguiente iteración se recomienda consolidar en los repositorios de la Web Application y la Landing Page la integración con la API `v1.0.0`, alinear en OpenAPI todos los códigos de respuesta con los controladores y ampliar la validación interactiva de accesibilidad y manejo de errores. JSON Server se conserva únicamente como evidencia histórica de la integración realizada en Sprint 2.
+En el Sprint 4 se revisaron el backend 2.0.0, Angular 3.0.0 y el candidato de Landing Page. Los registros locales conservan 224 pruebas aprobadas del backend, 205 de Angular y 46 de la landing, además de la compilación y una integración comercial local con persistencia. El backlog final registra el cierre Done declarado por el equipo; las capturas nuevas y los escenarios protegidos pendientes se identifican en 5.2.4.5. JSON Server permanece como antecedente histórico del Sprint 2.
+
+Respecto a las hipótesis de 1.2.2.3, el código y las pruebas apoyan la viabilidad de indicadores, trazabilidad de lotes y mantenimiento. Las entrevistas registradas aportan observaciones sobre filtros, información de producción y claridad de la interfaz. No se ha medido todavía una reducción de fallas, pérdidas o tiempos operativos, ni una mejora cuantitativa de decisiones; tampoco se acredita captación de clientes o ingresos por disponer de planes y compra en el código. Por ello, esas hipótesis de negocio requieren validación con usuarios y mediciones.
+
+Se recomienda completar las entrevistas por segmento, registrar la aceptación integrada y la identidad de los artefactos desplegados, comprobar las mejoras de usabilidad en la versión final y incorporar los enlaces y registros de los videos ya preparados para TB2. Estas evidencias pendientes de incorporación delimitan el cierre documental del proyecto.
+
+## Video About-the-Team
+| Elemento | Registro disponible al revisar TB2 |
+| --- | --- |
+| Microsoft Stream |[ Video ](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202420031_upc_edu_pe/IQAAs0BTdaAeSbho-cbdYi-HAetOJxOtnpWYN8Pian8S3aE?e=DpYfky&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D) |
+| Duración  | Duracion:8:39|
+![grupo.vanguar.jpeg](assets/team/grupo.vanguar.jpeg)
 
 # Bibliografía
 
@@ -3494,17 +4000,21 @@ Kummer, D. (s. f.). *Git-flow cheatsheet*. https://danielkummer.github.io/git-fl
 Preston-Werner, T. (s. f.). *Semantic Versioning 2.0.0*. https://semver.org/
 
 Springdoc. (s. f.). *springdoc-openapi*. https://springdoc.org/
+Universidad Peruana de Ciencias Aplicadas. (2026). *Enunciado del trabajo final de Desarrollo de Aplicaciones Open Source, periodo 202620, versión ABET 1* [Material del curso]. Requisitos de TB2, p. 34; estructura del informe, pp. 4–8; evaluación heurística, pp. 41–42.
+
+W3C Web Accessibility Initiative. (s. f.). *Understanding WCAG 2.2*. [https://www.w3.org/WAI/WCAG22/Understanding/](https://www.w3.org/WAI/WCAG22/Understanding/).
+
+Nielsen Norman Group. (s. f.). *10 usability heuristics for user interface design*. [https://www.nngroup.com/articles/ten-usability-heuristics/](https://www.nngroup.com/articles/ten-usability-heuristics/).
+
 # Anexos
 
 ## Anexo A. Videos de Exposiciones
 
-En este anexo se incluyen los enlaces a los videos correspondientes a la exposición y demostración del proyecto.
-
-| Entrega | Título | Enlace |
-|:--|:--|:--|
-| AV1 | Video de exposición del proyecto | [Ver video](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202423883_upc_edu_pe/IQDLh1J66Lw1RoPnOHpVs3dTARNjufwCRsGWNBKD6unQxbY?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=fbuUFT) |
-| AV1 | Video de demostración de la Landing Page | [Ver video](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202420031_upc_edu_pe/IQBG3ToqxvMbR7DzQq0B5yLIAU1bxtjN3nuWse2Z3NQ_Ik8?e=exijmP)|
-| AV1 | Video del prototipo en Figma | [Ver video](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202420031_upc_edu_pe/IQAuKZpedDkkTr19h5yiaO6hAbRvnrzfZpqPXLHV-w8nY5E?e=2iIVyT) |
+| Título | Enlace |
+|:--|:--|
+|Video de Exposición|[ Video ](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202420031_upc_edu_pe/IQDzHaDtEkobRIzH3WZG2Q9cAc4BTq0YGfms9XZy_jp8dMs?e=mAMqWk&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D)|
+|Video About-the-Product|[ Video ](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202420031_upc_edu_pe/IQBCzPGcq6jaQrnOvYkXSONMAcu-1x8CZjdSKs2lJASm-VA?e=nzsYzo&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D)|
+|Video About-the-Team|[ Video ](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202420031_upc_edu_pe/IQAAs0BTdaAeSbho-cbdYi-HAetOJxOtnpWYN8Pian8S3aE?e=DpYfky&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D)|
 
 ## Anexo B. Enlaces de despliegue
 
@@ -3516,6 +4026,32 @@ Los siguientes enlaces centralizan los productos y servicios públicos de Moline
 | Frontend Web Application | Azure Static Web Apps | [Abrir Web Application](https://lemon-meadow-06ea8a41e.1.azurestaticapps.net/) | HTTP 200 |
 | Backend RESTful API · Swagger UI | Azure App Service | [Abrir Swagger UI](https://molinex-platform-backend-vanguard.azurewebsites.net/swagger-ui/index.html) | HTTP 200 |
 | Backend RESTful API · OpenAPI 3.1 | Azure App Service | [Abrir documento OpenAPI](https://molinex-platform-backend-vanguard.azurewebsites.net/v3/api-docs) | HTTP 200 |
-| Backend RESTful API · Release | GitHub Releases | [Abrir release v1.0.0](https://github.com/Vanguard-open-source/molinex-platform-backend/releases/tag/v1.0.0) | Publicada y asociada al tag `v1.0.0` |
+| Backend RESTful API · Release | GitHub Releases | [Abrir release v2.0.0](https://github.com/Vanguard-open-source/molinex-platform/releases/tag/v2.0.0) | Publicada y asociada al tag `v2.0.0` |
 
 La raíz del dominio del backend no implementa una página de inicio; para comprobar visualmente el servicio debe utilizarse Swagger UI o una ruta `/api/v1/*` documentada.
+
+## Anexo C. Cuentas de demostración y tarjeta de prueba
+
+### Cuentas con datos de demostración
+
+Las siguientes cuentas corresponden al Molino Santa Isabel y permiten revisar los datos existentes según el rol asignado.
+
+| Usuario | Rol | Correo | Contraseña |
+| --- | --- | --- | --- |
+| Administradora original | ADMINISTRATOR | pruebafinal@gmail.com | `Molinex#Sandbox2026!` |
+| Elena Vargas Salazar | ADMINISTRATOR | elena.vargas@molinosantaisabel.example | `Mx#2026-bbJt6IP9E0kO2nvc-Aa1!` |
+| Carlos Mendoza Ruiz | OPERATOR | carlos.mendoza@molinosantaisabel.example | `Mx#2026-J9wQpzTdODzluQVF-Aa1!` |
+| Valeria Soto Campos | OPERATOR | valeria.soto@molinosantaisabel.example | `Mx#2026-rXPJs2T3K8eS_dJT-Aa1!` |
+| Jorge Huamán Torres | TECHNICIAN | jorge.huaman@molinosantaisabel.example | `Mx#2026-k8sxPhHJon5CENu1-Aa1!` |
+| Daniela Ríos Paredes | TECHNICIAN | daniela.rios@molinosantaisabel.example | `Mx#2026--7wa7x3drVVJSTtp-Aa1!` |
+
+### Tarjeta de prueba de Stripe sandbox
+
+| Dato | Valor |
+| --- | --- |
+| Número de tarjeta | `4242 4242 4242 4242` |
+| CVC | `123` |
+| Mes de vencimiento | `12` |
+| Año de vencimiento | `2034` |
+
+Estos datos corresponden exclusivamente a Stripe sandbox; no se debe utilizar una tarjeta real.

@@ -6,349 +6,379 @@ hide empty members
 skinparam classAttributeIconSize 0
 skinparam shadowing false
 skinparam packageStyle rectangle
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam nodesep 28
+' Selected declarations from the current source; method bodies and framework wiring are omitted.
 
-package "interfaces.rest" #DCEEF8 {
-  class RawMaterialReceptionsController <<REST Controller>> {
-    -#commandService : ProductionCommandService
-    -#queryService : ProductionQueryService
-    +create(resource : CreateRawMaterialReceptionResource) : ResponseEntity
-    +getById(id : Long) : ResponseEntity
-    +getAll() : ResponseEntity
+package "production.interfaces" as P0 #DCEEF8 {
+  ' com/molinex/platform/production/interfaces/acl/ProductionContextFacade.java
+  interface "ProductionContextFacade" as T007 <<ACL>> {
+    +findRecord(id : Long) : Optional<ProductionRecordSnapshot>
+    +findRecords(batchId : Long) : List<ProductionRecordSnapshot>
+    +batchExists(batchId : Long) : boolean
   }
-  class ProductionBatchesController <<REST Controller>> {
-    -#commandService : ProductionCommandService
-    -#queryService : ProductionQueryService
-    +create(resource : CreateProductionBatchResource) : ResponseEntity
-    +getById(id : Long) : ResponseEntity
-    +getAvailable() : ResponseEntity
-  }
-  class ProductionRecordsController <<REST Controller>> {
-    -#commandService : ProductionCommandService
-    -#queryService : ProductionQueryService
-    +create(resource : CreateProductionRecordResource) : ResponseEntity
-    +update(id : Long, resource : UpdateProductionRecordResource) : ResponseEntity
-    +getHistory() : ResponseEntity
-  }
-  record CreateRawMaterialReceptionResource <<Request Resource>> {
-    +receivedAt : Instant
-    +supplier : String
-    +origin : String
-    +quantity : BigDecimal
-    +unit : String
-  }
-  record CreateProductionBatchResource <<Request Resource>> {
-    +code : String
-    +receptionId : Long
-    +registeredAt : Instant
-  }
-  record CreateProductionRecordResource <<Request Resource>> {
-    +batchId : Long
-    +processName : String
-    +processedWeight : BigDecimal
-    +unit : String
-    +startedAt : Instant
-  }
-  record UpdateProductionRecordResource <<Request Resource>> {
-    +processName : String
-    +processedWeight : BigDecimal
-    +unit : String
-    +startedAt : Instant
-    +finishedAt : Instant
-    +status : String
-  }
-  record ProductionResource <<Response Resource>> {
+  ' com/molinex/platform/production/interfaces/acl/ProductionRecordSnapshot.java
+  class "ProductionRecordSnapshot" as T008 <<record / ACL>> {
     +id : Long
-    +referenceId : Long
-    +description : String
+    +batchId : Long
+    +recordedAt : Instant
   }
-  class ProductionResourceAssembler <<Assembler>> {
-    +toCommand(resource : CreateRawMaterialReceptionResource) : RecordRawMaterialReceptionCommand
-    +toCommand(resource : CreateProductionBatchResource) : RegisterProductionBatchCommand
-    +toCommand(resource : CreateProductionRecordResource) : RecordProductionInformationCommand
-    +toCommand(id : Long, resource : UpdateProductionRecordResource) : UpdateProductionInformationCommand
-    +toResource(model : Object) : ProductionResource
+  ' com/molinex/platform/production/interfaces/events/ProductionInformationRecordedIntegrationEvent.java
+  class "ProductionInformationRecordedIntegrationEvent" as T030 <<record / Domain Event>> {
+    +productionRecordId : Long
+  }
+  ' com/molinex/platform/production/interfaces/events/ProductionInformationUpdatedIntegrationEvent.java
+  class "ProductionInformationUpdatedIntegrationEvent" as T031 <<record / Domain Event>> {
+    +productionRecordId : Long
+  }
+  ' com/molinex/platform/production/interfaces/rest/ProductionBatchesController.java
+  class "ProductionBatchesController" as T009 <<REST Controller>> {
+    -commands : ProductionCommandService
+    -queries : ProductionBatchQueryService
+    +create(resource : RegisterProductionBatchResource, acceptLanguage : String) : ResponseEntity<?>
+    +getAll(acceptLanguage : String) : ResponseEntity<?>
+    +getById(id : long, acceptLanguage : String) : ResponseEntity<?>
+    +ProductionBatchesController(commands : ProductionCommandService, queries : ProductionBatchQueryService)
+  }
+  ' com/molinex/platform/production/interfaces/rest/ProductionRecordsController.java
+  class "ProductionRecordsController" as T010 <<REST Controller>> {
+    -commands : ProductionRecordCommandService
+    -queries : ProductionRecordQueryService
+    +create(resource : RecordProductionInformationResource, acceptLanguage : String) : ResponseEntity<?>
+    +update(id : long, resource : UpdateProductionInformationResource, acceptLanguage : String) : ResponseEntity<?>
+    +getAll(batchId : Long, acceptLanguage : String) : ResponseEntity<?>
+    +history(from : Instant, to : Instant, acceptLanguage : String) : ResponseEntity<?>
+    +getById(id : long, acceptLanguage : String) : ResponseEntity<?>
+    +ProductionRecordsController(commands : ProductionRecordCommandService, queries : ProductionRecordQueryService)
+  }
+  ' com/molinex/platform/production/interfaces/rest/RawMaterialReceptionsController.java
+  class "RawMaterialReceptionsController" as T011 <<REST Controller>> {
+    -commands : RawMaterialReceptionCommandService
+    -queries : RawMaterialReceptionQueryService
+    +create(resource : RecordRawMaterialReceptionResource, acceptLanguage : String) : ResponseEntity<?>
+    +getAll(acceptLanguage : String) : ResponseEntity<?>
+    +getById(id : long, acceptLanguage : String) : ResponseEntity<?>
+    +RawMaterialReceptionsController(commands : RawMaterialReceptionCommandService, queries : RawMaterialReceptionQueryService)
   }
 }
 
-package "application" #EAF3F8 {
-  interface ProductionCommandService <<Application Port>> {
-    +handle(command : RecordRawMaterialReceptionCommand) : Result<RawMaterialReceptionId, ApplicationError>
-    +handle(command : RegisterProductionBatchCommand) : Result<ProductionBatchId, ApplicationError>
-    +handle(command : RecordProductionInformationCommand) : Result<ProductionRecordId, ApplicationError>
-    +handle(command : UpdateProductionInformationCommand) : Result<ProductionRecordId, ApplicationError>
+package "production.application" as P1 #EAF3F8 {
+  ' com/molinex/platform/production/application/acl/ProductionContextFacadeImpl.java
+  class "ProductionContextFacadeImpl" as T000 <<ACL>> {
+    -records : ProductionRecordQueryService
+    -batches : ProductionBatchQueryService
+    +findRecord(id : Long) : Optional<ProductionRecordSnapshot>
+    +findRecords(batchId : Long) : List<ProductionRecordSnapshot>
+    +batchExists(batchId : Long) : boolean
+    +ProductionContextFacadeImpl(records : ProductionRecordQueryService, batches : ProductionBatchQueryService)
   }
-  interface ProductionQueryService <<Application Port>> {
-    +handle(query : GetRawMaterialReceptionByIdQuery) : Optional<RawMaterialReception>
-    +handle(query : GetAvailableProductionBatchesQuery) : List<ProductionBatch>
+  ' com/molinex/platform/production/application/commandservices/ProductionCommandService.java
+  interface "ProductionCommandService" as T018 <<Application Service>> {
+    +handle(command : RegisterProductionBatchCommand) : Result<ProductionBatchId,ApplicationError>
+  }
+  ' com/molinex/platform/production/application/commandservices/ProductionRecordCommandService.java
+  interface "ProductionRecordCommandService" as T019 <<Application Service>> {
+    +handle(command : RecordProductionInformationCommand) : Result<ProductionRecordId,ApplicationError>
+    +handle(command : UpdateProductionInformationCommand) : Result<ProductionRecord,ApplicationError>
+  }
+  ' com/molinex/platform/production/application/commandservices/RawMaterialReceptionCommandService.java
+  interface "RawMaterialReceptionCommandService" as T020 <<Application Service>> {
+    +handle(command : RecordRawMaterialReceptionCommand) : Result<RawMaterialReceptionId,ApplicationError>
+  }
+  ' com/molinex/platform/production/application/internal/commandservices/ProductionCommandServiceImpl.java
+  class "ProductionCommandServiceImpl" as T032 <<Application Service>> {
+    -receptions : RawMaterialReceptionRepository
+    -batches : ProductionBatchRepository
+    -transactions : TransactionTemplate
+    +handle(command : RegisterProductionBatchCommand) : Result<ProductionBatchId,ApplicationError>
+    +ProductionCommandServiceImpl(receptions : RawMaterialReceptionRepository, batches : ProductionBatchRepository, transactions : TransactionTemplate)
+  }
+  ' com/molinex/platform/production/application/internal/commandservices/ProductionRecordCommandServiceImpl.java
+  class "ProductionRecordCommandServiceImpl" as T033 <<Application Service>> {
+    -records : ProductionRecordRepository
+    -batches : ProductionBatchRepository
+    +handle(command : RecordProductionInformationCommand) : Result<ProductionRecordId,ApplicationError>
+    +handle(command : UpdateProductionInformationCommand) : Result<ProductionRecord,ApplicationError>
+    +ProductionRecordCommandServiceImpl(records : ProductionRecordRepository, batches : ProductionBatchRepository)
+  }
+  ' com/molinex/platform/production/application/internal/commandservices/RawMaterialReceptionCommandServiceImpl.java
+  class "RawMaterialReceptionCommandServiceImpl" as T034 <<Application Service>> {
+    -repository : RawMaterialReceptionRepository
+    +handle(command : RecordRawMaterialReceptionCommand) : Result<RawMaterialReceptionId,ApplicationError>
+    +RawMaterialReceptionCommandServiceImpl(repository : RawMaterialReceptionRepository)
+  }
+  ' com/molinex/platform/production/application/internal/eventhandlers/ProductionInformationEventHandler.java
+  class "ProductionInformationEventHandler" as T001 <<Event Handler>> {
+    -publisher : ApplicationEventPublisher
+    +onRecorded(event : ProductionInformationRecorded) : void
+    +onUpdated(event : ProductionInformationUpdated) : void
+    +ProductionInformationEventHandler(publisher : ApplicationEventPublisher)
+  }
+  ' com/molinex/platform/production/application/internal/eventhandlers/ProductionMetricsEventHandler.java
+  class "ProductionMetricsEventHandler" as T002 <<Event Handler>> {
+    -records : ProductionRecordRepository
+    -events : ApplicationEventPublisher
+    -currentMill : CurrentMillProvider
+    -mills : MillDirectory
+    -scopes : MillScope
+    -transactions : TransactionTemplate
+    -rebuild : boolean
+    +on(e : ProductionInformationRecorded) : void
+    +on(e : ProductionInformationUpdated) : void
+    +rebuild() : void
+  }
+  ' com/molinex/platform/production/application/internal/queryservices/ProductionBatchQueryServiceImpl.java
+  class "ProductionBatchQueryServiceImpl" as T035 <<Application Service>> {
+    -repository : ProductionBatchRepository
+    +handle(query : GetAllProductionBatchesQuery) : List<ProductionBatch>
+    +handle(query : GetProductionBatchByIdQuery) : Optional<ProductionBatch>
+    +ProductionBatchQueryServiceImpl(repository : ProductionBatchRepository)
+  }
+  ' com/molinex/platform/production/application/internal/queryservices/ProductionRecordQueryServiceImpl.java
+  class "ProductionRecordQueryServiceImpl" as T036 <<Application Service>> {
+    -records : ProductionRecordRepository
+    +handle(query : GetProductionProcessesQuery) : List<ProductionRecord>
     +handle(query : GetProductionHistoryQuery) : List<ProductionRecord>
+    +handle(query : GetProductionRecordByIdQuery) : Optional<ProductionRecord>
+    +ProductionRecordQueryServiceImpl(records : ProductionRecordRepository)
   }
-  class ProductionCommandServiceImpl <<Application Service>> {
-    -#receptionRepository : RawMaterialReceptionRepository
-    -#batchRepository : ProductionBatchRepository
-    -#recordRepository : ProductionRecordRepository
-    -#eventPublisher : DomainEventPublisher
+  ' com/molinex/platform/production/application/internal/queryservices/RawMaterialReceptionQueryServiceImpl.java
+  class "RawMaterialReceptionQueryServiceImpl" as T037 <<Application Service>> {
+    -repository : RawMaterialReceptionRepository
+    +handle(query : GetAllRawMaterialReceptionsQuery) : List<RawMaterialReception>
+    +handle(query : GetRawMaterialReceptionByIdQuery) : Optional<RawMaterialReception>
+    +RawMaterialReceptionQueryServiceImpl(repository : RawMaterialReceptionRepository)
   }
-  class ProductionQueryServiceImpl <<Application Service>> {
-    -#receptionRepository : RawMaterialReceptionRepository
-    -#batchRepository : ProductionBatchRepository
-    -#recordRepository : ProductionRecordRepository
+  ' com/molinex/platform/production/application/queryservices/ProductionBatchQueryService.java
+  interface "ProductionBatchQueryService" as T021 <<Application Service>> {
+    +handle(query : GetAllProductionBatchesQuery) : List<ProductionBatch>
+    +handle(query : GetProductionBatchByIdQuery) : Optional<ProductionBatch>
   }
-  record RecordRawMaterialReceptionCommand <<Command>> {
-    +receivedAt : Instant
-    +supplier : String
-    +origin : String
-    +quantity : BigDecimal
-    +unit : String
+  ' com/molinex/platform/production/application/queryservices/ProductionRecordQueryService.java
+  interface "ProductionRecordQueryService" as T022 <<Application Service>> {
+    +handle(query : GetProductionProcessesQuery) : List<ProductionRecord>
+    +handle(query : GetProductionHistoryQuery) : List<ProductionRecord>
+    +handle(query : GetProductionRecordByIdQuery) : Optional<ProductionRecord>
   }
-  record RegisterProductionBatchCommand <<Command>> {
-    +code : String
-    +receptionId : Long
-    +registeredAt : Instant
+  ' com/molinex/platform/production/application/queryservices/RawMaterialReceptionQueryService.java
+  interface "RawMaterialReceptionQueryService" as T023 <<Application Service>> {
+    +handle(query : GetAllRawMaterialReceptionsQuery) : List<RawMaterialReception>
+    +handle(query : GetRawMaterialReceptionByIdQuery) : Optional<RawMaterialReception>
   }
-  record RecordProductionInformationCommand <<Command>> {
-    +batchId : Long
-    +processName : String
-    +processedWeight : BigDecimal
-    +unit : String
-    +startedAt : Instant
-  }
-  record UpdateProductionInformationCommand <<Command>> {
-    +recordId : Long
-    +processName : String
-    +processedWeight : BigDecimal
-    +unit : String
-    +startedAt : Instant
-    +finishedAt : Instant
-    +status : String
-  }
-  record GetRawMaterialReceptionByIdQuery <<Query>> {
-    +id : Long
-  }
-  record GetAvailableProductionBatchesQuery <<Query>>
-  record GetProductionHistoryQuery <<Query>>
 }
 
-package "domain" #E8F4D4 {
-  class RawMaterialReception <<Aggregate Root>> {
-    -#id : RawMaterialReceptionId
-    -#receivedAt : ReceptionDateTime
-    -#supplier : Supplier
-    -#origin : MaterialOrigin
-    -#quantity : Weight
-    +{static} record(receivedAt, supplier, origin, quantity) : RawMaterialReception
+package "production.domain" as P2 #E8F4D4 {
+  ' com/molinex/platform/production/domain/model/aggregates/ProductionBatch.java
+  class "ProductionBatch" as T012 <<Aggregate Root>> {
+    -id : ProductionBatchId
+    -code : BatchCode
+    -receptionId : RawMaterialReceptionId
+    -registeredAt : BatchRegistrationDateTime
+    +{static} register(code : BatchCode, receptionId : RawMaterialReceptionId, registeredAt : BatchRegistrationDateTime) : ProductionBatch
+    +assignId(id : ProductionBatchId) : void
+    +onCreated() : void
+    +id() : ProductionBatchId
+    +code() : BatchCode
+    +receptionId() : RawMaterialReceptionId
+    +registeredAt() : BatchRegistrationDateTime
   }
-  class ProductionBatch <<Aggregate Root>> {
-    -#id : ProductionBatchId
-    -#code : BatchCode
-    -#receptionId : RawMaterialReceptionId
-    -#registeredAt : BatchRegistrationDateTime
-    +{static} register(code, receptionId, registeredAt) : ProductionBatch
+  ' com/molinex/platform/production/domain/model/aggregates/ProductionRecord.java
+  class "ProductionRecord" as T013 <<Aggregate Root>> {
+    -id : ProductionRecordId
+    -batchId : ProductionBatchId
+    -recordedAt : Instant
+    -details : ProductionDetails
+    +assignId(id : ProductionRecordId) : void
+    +onCreated() : void
+    +updateDetails(batchId : ProductionBatchId, details : ProductionDetails) : void
+    +id() : ProductionRecordId
+    +batchId() : ProductionBatchId
+    +recordedAt() : Instant
+    +details() : ProductionDetails
+    +ProductionRecord(id : ProductionRecordId, batchId : ProductionBatchId, details : ProductionDetails, recordedAt : Instant)
   }
-  class ProductionRecord <<Aggregate Root>> {
-    -#id : ProductionRecordId
-    -#batchId : ProductionBatchId
-    -#details : ProductionDetails
-    -#recordedAt : ProductionRecordDateTime
-    +{static} record(batchId, details, recordedAt) : ProductionRecord
-    +updateDetails(details : ProductionDetails) : void
+  ' com/molinex/platform/production/domain/model/aggregates/RawMaterialReception.java
+  class "RawMaterialReception" as T014 <<Aggregate Root>> {
+    -id : RawMaterialReceptionId
+    -receivedAt : Instant
+    -supplier : Supplier
+    -origin : MaterialOrigin
+    -quantity : Weight
+    +assignId(id : RawMaterialReceptionId) : void
+    +onCreated() : void
+    +getId() : RawMaterialReceptionId
+    +getReceivedAt() : Instant
+    +getSupplier() : Supplier
+    +getOrigin() : MaterialOrigin
+    +getQuantity() : Weight
+    +RawMaterialReception(id : RawMaterialReceptionId, receivedAt : Instant, supplier : Supplier, origin : MaterialOrigin, quantity : Weight)
   }
-  record RawMaterialReceptionId <<Value Object>> {
-    +value : Long
+  ' com/molinex/platform/production/domain/model/events/ProductionBatchRegistered.java
+  class "ProductionBatchRegistered" as T003 <<record / Domain Event>> {
+    +batchId : ProductionBatchId
+    +receptionId : RawMaterialReceptionId
+    +occurredAt : Instant
   }
-  record ProductionBatchId <<Value Object>> {
-    +value : Long
+  ' com/molinex/platform/production/domain/model/events/ProductionInformationRecorded.java
+  class "ProductionInformationRecorded" as T004 <<record / Domain Event>> {
+    +id : Long
   }
-  record ProductionRecordId <<Value Object>> {
-    +value : Long
+  ' com/molinex/platform/production/domain/model/events/ProductionInformationUpdated.java
+  class "ProductionInformationUpdated" as T005 <<record / Domain Event>> {
+    +id : Long
   }
-  record ReceptionDateTime <<Value Object>> {
-    +value : Instant
+  ' com/molinex/platform/production/domain/model/events/RawMaterialReceptionRecorded.java
+  class "RawMaterialReceptionRecorded" as T006 <<record / Domain Event>> {
+    +id : Long
   }
-  record BatchRegistrationDateTime <<Value Object>> {
-    +value : Instant
-  }
-  record ProductionRecordDateTime <<Value Object>> {
-    +value : Instant
-  }
-  record BatchCode <<Value Object>> {
+  ' com/molinex/platform/production/domain/model/valueobjects/BatchCode.java
+  class "BatchCode" as T039 <<record / Value Object>> {
     +value : String
   }
-  record Supplier <<Value Object>> {
-    +name : String
+  ' com/molinex/platform/production/domain/model/valueobjects/BatchRegistrationDateTime.java
+  class "BatchRegistrationDateTime" as T040 <<record / Value Object>> {
+    +value : Instant
   }
-  record MaterialOrigin <<Value Object>> {
+  ' com/molinex/platform/production/domain/model/valueobjects/MaterialOrigin.java
+  class "MaterialOrigin" as T041 <<record / Value Object>> {
     +description : String
   }
-  record ProductionProcessName <<Value Object>> {
-    +value : String
+  ' com/molinex/platform/production/domain/model/valueobjects/ProductionBatchId.java
+  class "ProductionBatchId" as T042 <<record / Value Object>> {
+    +value : Long
   }
-  record ProductionPeriod <<Value Object>> {
-    +startedAt : Instant
-    +finishedAt : Instant
-    +isChronologicallyValid() : boolean
-  }
-  record ProductionDetails <<Value Object>> {
-    +processName : ProductionProcessName
-    +processedWeight : Weight
-    +period : ProductionPeriod
-    +status : ProductionStatus
-  }
-  enum ProductionStatus <<Enumeration>> {
+  ' com/molinex/platform/production/domain/model/valueobjects/ProductionStatus.java
+  enum "ProductionStatus" as T038 <<Value Object>> {
     REGISTERED
     IN_PROGRESS
     COMPLETED
   }
-  interface RawMaterialReceptionRepository <<Repository Port>> {
-    +save(reception : RawMaterialReception) : RawMaterialReception
-    +findById(id : RawMaterialReceptionId) : Optional<RawMaterialReception>
-    +findAll() : List<RawMaterialReception>
-  }
-  interface ProductionBatchRepository <<Repository Port>> {
+  ' com/molinex/platform/production/domain/repositories/ProductionBatchRepository.java
+  interface "ProductionBatchRepository" as T024 <<Repository>> {
     +save(batch : ProductionBatch) : ProductionBatch
     +findById(id : ProductionBatchId) : Optional<ProductionBatch>
     +findAvailable() : List<ProductionBatch>
     +existsByCode(code : BatchCode) : boolean
   }
-  interface ProductionRecordRepository <<Repository Port>> {
+  ' com/molinex/platform/production/domain/repositories/ProductionRecordRepository.java
+  interface "ProductionRecordRepository" as T025 <<Repository>> {
     +save(record : ProductionRecord) : ProductionRecord
     +findById(id : ProductionRecordId) : Optional<ProductionRecord>
-    +findAll() : List<ProductionRecord>
+    +findProcesses(batchId : ProductionBatchId) : List<ProductionRecord>
+    +findHistory(from : Instant, to : Instant) : List<ProductionRecord>
   }
-  record RawMaterialReceptionRecorded <<Domain Event>> {
-    +receptionId : RawMaterialReceptionId
-    +occurredAt : Instant
-  }
-  record ProductionBatchRegistered <<Domain Event>> {
-    +batchId : ProductionBatchId
-    +receptionId : RawMaterialReceptionId
-    +occurredAt : Instant
-  }
-  record ProductionInformationRecorded <<Domain Event>> {
-    +recordId : ProductionRecordId
-    +batchId : ProductionBatchId
-    +occurredAt : Instant
-  }
-  record ProductionInformationUpdated <<Domain Event>> {
-    +recordId : ProductionRecordId
-    +occurredAt : Instant
+  ' com/molinex/platform/production/domain/repositories/RawMaterialReceptionRepository.java
+  interface "RawMaterialReceptionRepository" as T026 <<Repository>> {
+    +existsById(id : RawMaterialReceptionId) : boolean
+    +save(reception : RawMaterialReception) : RawMaterialReception
+    +findAll() : List<RawMaterialReception>
+    +findById(id : RawMaterialReceptionId) : Optional<RawMaterialReception>
   }
 }
 
-package "infrastructure.persistence.jpa" #F0E6FA {
-  class RawMaterialReceptionPersistenceEntity <<JPA Entity>> {
-    -id : Long <<BIGINT>>
-    -receivedAt : Instant
-    -supplier : String
-    -origin : String
-    -quantityValue : BigDecimal
-    -quantityUnit : String
-  }
-  class ProductionBatchPersistenceEntity <<JPA Entity>> {
-    -id : Long <<BIGINT>>
-    -receptionId : Long <<BIGINT FK>>
+package "production.infrastructure" as P3 #F0E6FA {
+  ' com/molinex/platform/production/infrastructure/persistence/jpa/entities/ProductionBatchPersistenceEntity.java
+  class "ProductionBatchPersistenceEntity" as T015 <<JPA Entity>> {
+    -id : Long
     -code : String
+    -reception : RawMaterialReceptionPersistenceEntity
     -registeredAt : Instant
+    +getCode() : String
+    +getReceptionId() : Long
+    +getRegisteredAt() : Instant
+    +ProductionBatchPersistenceEntity(code : String, reception : RawMaterialReceptionPersistenceEntity, registeredAt : Instant)
   }
-  class ProductionRecordPersistenceEntity <<JPA Entity>> {
-    -id : Long <<BIGINT>>
-    -batchId : Long <<BIGINT FK>>
+  ' com/molinex/platform/production/infrastructure/persistence/jpa/entities/ProductionRecordPersistenceEntity.java
+  class "ProductionRecordPersistenceEntity" as T016 <<JPA Entity>> {
+    -id : Long
+    -batch : ProductionBatchPersistenceEntity
+    -recordedAt : Instant
     -processName : String
     -processedWeightValue : BigDecimal
-    -processedWeightUnit : String
+    -processedWeightUnit : MeasurementUnit
     -startedAt : Instant
     -finishedAt : Instant
-    -status : String
+    -status : ProductionStatus
+    +updateDetails(processName : String, weight : BigDecimal, unit : MeasurementUnit, startedAt : Instant, finishedAt : Instant, status : ProductionStatus) : void
+    +getBatchId() : Long
+    +getRecordedAt() : Instant
+    +getProcessName() : String
+    +getProcessedWeightValue() : BigDecimal
+    +getProcessedWeightUnit() : MeasurementUnit
+    +getStartedAt() : Instant
+    +getFinishedAt() : Instant
+    +getStatus() : ProductionStatus
+    +ProductionRecordPersistenceEntity(batch : ProductionBatchPersistenceEntity, recordedAt : Instant)
   }
-  class RawMaterialReceptionPersistenceAssembler <<Data Mapper>> {
-    +toPersistence(domain : RawMaterialReception) : RawMaterialReceptionPersistenceEntity
-    +toDomain(entity : RawMaterialReceptionPersistenceEntity) : RawMaterialReception
+  ' com/molinex/platform/production/infrastructure/persistence/jpa/entities/RawMaterialReceptionPersistenceEntity.java
+  class "RawMaterialReceptionPersistenceEntity" as T017 <<JPA Entity>> {
+    -id : Long
+    -receivedAt : Instant
+    -supplierName : String
+    -originDescription : String
+    -quantityValue : BigDecimal
+    -quantityUnit : String
+    +getReceivedAt() : Instant
+    +setReceivedAt(receivedAt : Instant) : void
+    +getSupplierName() : String
+    +setSupplierName(supplierName : String) : void
+    +getOriginDescription() : String
+    +setOriginDescription(originDescription : String) : void
+    +getQuantityValue() : BigDecimal
+    +setQuantityValue(quantityValue : BigDecimal) : void
+    +getQuantityUnit() : String
+    +setQuantityUnit(quantityUnit : String) : void
   }
-  class ProductionBatchPersistenceAssembler <<Data Mapper>> {
-    +toPersistence(domain : ProductionBatch) : ProductionBatchPersistenceEntity
-    +toDomain(entity : ProductionBatchPersistenceEntity) : ProductionBatch
+  ' com/molinex/platform/production/infrastructure/persistence/jpa/repositories/ProductionBatchPersistenceRepository.java
+  interface "ProductionBatchPersistenceRepository" as T027 <<Repository>> {
+    +existsByCode(code : String) : boolean
   }
-  class ProductionRecordPersistenceAssembler <<Data Mapper>> {
-    +toPersistence(domain : ProductionRecord) : ProductionRecordPersistenceEntity
-    +toDomain(entity : ProductionRecordPersistenceEntity) : ProductionRecord
+  ' com/molinex/platform/production/infrastructure/persistence/jpa/repositories/ProductionRecordPersistenceRepository.java
+  interface "ProductionRecordPersistenceRepository" as T028 <<Repository>> {
+    +findByBatch_IdOrderByIdAsc(batchId : Long) : List<ProductionRecordPersistenceEntity>
+    +findByRecordedAtBetweenOrderByRecordedAtAscIdAsc(from : Instant, to : Instant) : List<ProductionRecordPersistenceEntity>
+    +findByRecordedAtGreaterThanEqualOrderByRecordedAtAscIdAsc(from : Instant) : List<ProductionRecordPersistenceEntity>
+    +findByRecordedAtLessThanEqualOrderByRecordedAtAscIdAsc(to : Instant) : List<ProductionRecordPersistenceEntity>
   }
-  interface RawMaterialReceptionPersistenceRepository <<Spring Data Repository>>
-  interface ProductionBatchPersistenceRepository <<Spring Data Repository>>
-  interface ProductionRecordPersistenceRepository <<Spring Data Repository>>
-  class RawMaterialReceptionRepositoryImpl <<Repository Adapter>>
-  class ProductionBatchRepositoryImpl <<Repository Adapter>>
-  class ProductionRecordRepositoryImpl <<Repository Adapter>>
+  ' com/molinex/platform/production/infrastructure/persistence/jpa/repositories/RawMaterialReceptionPersistenceRepository.java
+  interface "RawMaterialReceptionPersistenceRepository" as T029 <<Repository>> {
+  }
 }
 
-package "shared (reference)" #FFF2CC {
-  abstract class AbstractDomainAggregateRoot <<Shared Base Aggregate>>
-  class DomainEventPublisher <<Shared Component>>
-  class Result <<Shared Result>>
-  class ApplicationError <<Shared Value Object>>
-  class Weight <<Shared Value Object>>
-  enum MeasurementUnit <<Enumeration>> {
-    KILOGRAM
-    METRIC_TON
-  }
-}
-
-RawMaterialReceptionsController ..> ProductionCommandService
-RawMaterialReceptionsController ..> ProductionQueryService
-ProductionBatchesController ..> ProductionCommandService
-ProductionBatchesController ..> ProductionQueryService
-ProductionRecordsController ..> ProductionCommandService
-ProductionRecordsController ..> ProductionQueryService
-RawMaterialReceptionsController ..> ProductionResourceAssembler
-ProductionBatchesController ..> ProductionResourceAssembler
-ProductionRecordsController ..> ProductionResourceAssembler
-ProductionCommandServiceImpl ..|> ProductionCommandService
-ProductionQueryServiceImpl ..|> ProductionQueryService
-ProductionCommandServiceImpl ..> RawMaterialReceptionRepository
-ProductionCommandServiceImpl ..> ProductionBatchRepository
-ProductionCommandServiceImpl ..> ProductionRecordRepository
-ProductionCommandServiceImpl ..> DomainEventPublisher
-ProductionQueryServiceImpl ..> RawMaterialReceptionRepository
-ProductionQueryServiceImpl ..> ProductionBatchRepository
-ProductionQueryServiceImpl ..> ProductionRecordRepository
-RawMaterialReception --|> AbstractDomainAggregateRoot
-ProductionBatch --|> AbstractDomainAggregateRoot
-ProductionRecord --|> AbstractDomainAggregateRoot
-RawMaterialReception *-- RawMaterialReceptionId
-RawMaterialReception *-- ReceptionDateTime
-RawMaterialReception *-- Supplier
-RawMaterialReception *-- MaterialOrigin
-RawMaterialReception *-- Weight
-ProductionBatch *-- ProductionBatchId
-ProductionBatch *-- RawMaterialReceptionId : references by identity
-ProductionBatch *-- BatchCode
-ProductionBatch *-- BatchRegistrationDateTime
-ProductionRecord *-- ProductionRecordId
-ProductionRecord *-- ProductionBatchId : references by identity
-ProductionRecord *-- ProductionDetails
-ProductionRecord *-- ProductionRecordDateTime
-ProductionDetails *-- ProductionProcessName
-ProductionDetails *-- Weight
-ProductionDetails *-- ProductionPeriod
-ProductionDetails --> ProductionStatus
-Weight --> MeasurementUnit
-RawMaterialReception ..> RawMaterialReceptionRecorded : raises
-ProductionBatch ..> ProductionBatchRegistered : raises
-ProductionRecord ..> ProductionInformationRecorded : raises
-ProductionRecord ..> ProductionInformationUpdated : raises
-RawMaterialReceptionRepositoryImpl ..|> RawMaterialReceptionRepository
-ProductionBatchRepositoryImpl ..|> ProductionBatchRepository
-ProductionRecordRepositoryImpl ..|> ProductionRecordRepository
-RawMaterialReceptionRepositoryImpl --> RawMaterialReceptionPersistenceRepository
-ProductionBatchRepositoryImpl --> ProductionBatchPersistenceRepository
-ProductionRecordRepositoryImpl --> ProductionRecordPersistenceRepository
-RawMaterialReceptionRepositoryImpl ..> RawMaterialReceptionPersistenceAssembler
-ProductionBatchRepositoryImpl ..> ProductionBatchPersistenceAssembler
-ProductionRecordRepositoryImpl ..> ProductionRecordPersistenceAssembler
-RawMaterialReceptionPersistenceRepository --|> JpaRepository
-ProductionBatchPersistenceRepository --|> JpaRepository
-ProductionRecordPersistenceRepository --|> JpaRepository
-
-note right of RawMaterialReceptionPersistenceEntity
-  @Id @GeneratedValue
-  Java Long -> MySQL BIGINT
-end note
+T000 ..|> T007
+T032 ..|> T018
+T033 ..|> T019
+T034 ..|> T020
+T035 ..|> T021
+T036 ..|> T022
+T037 ..|> T023
+T000 --> T022
+T000 --> T021
+T002 --> T025
+T003 --> T042
+T009 --> T018
+T009 --> T021
+T010 --> T019
+T010 --> T022
+T011 --> T020
+T011 --> T023
+T012 --> T042
+T012 --> T039
+T012 --> T040
+T013 --> T042
+T014 --> T041
+T016 --> T038
+T032 --> T026
+T032 --> T024
+T033 --> T025
+T033 --> T024
+T034 --> T026
+T035 --> T024
+T036 --> T025
+T037 --> T026
+T001 ..> T004
+T001 ..> T005
+T002 ..> T004
+T002 ..> T005
 @enduml

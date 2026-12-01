@@ -6,207 +6,256 @@ hide empty members
 skinparam classAttributeIconSize 0
 skinparam shadowing false
 skinparam packageStyle rectangle
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam nodesep 28
+' Selected declarations from the current source; method bodies and framework wiring are omitted.
 
-package "Application" #EAF3F8 {
-  class AssetMaintenanceStore <<Angular Signals Store>> {
-    -#assetMaintenanceApi : AssetMaintenanceApi
-    -#machinesSignal : WritableSignal<Machine[]>
-    -#maintenanceRecordsSignal : WritableSignal<MaintenanceRecord[]>
-    +machines : Signal<Machine[]>
-    +maintenanceRecords : Signal<MaintenanceRecord[]>
-    +loading : Signal<boolean>
-    +error : Signal<AssetMaintenanceOperationError?>
-    --
-    +addMachine(machine : Machine) : void
-    +updateMachine(machine : Machine) : void
-    +addMaintenanceRecord(record : MaintenanceRecord) : void
-    +reloadMachines() : void
-    +reloadMaintenance() : void
+package "asset-maintenance-management/presentation" as P0 #DCEEF8 {
+  ' asset-maintenance-management/presentation/views/corrective-maintenance-form/corrective-maintenance-form.ts
+  class "CorrectiveMaintenanceForm" as T002 <<Angular Component>> {
+    #store : AssetMaintenanceStore
+    -session : SessionCoordinator
+    -formBuilder : FormBuilder
+    -router : Router
+    -query : ParamMap
+    #submit() : void
+    #navigateToMaintenance() : void
+  }
+  ' asset-maintenance-management/presentation/views/machine-form/machine-form.ts
+  class "MachineForm" as T003 <<Angular Component>> {
+    #store : AssetMaintenanceStore
+    #statuses : readonly MachineStatus[]
+    -formBuilder : FormBuilder
+    -router : Router
+    #submit() : void
+    #navigateToMachinery() : void
+  }
+  ' asset-maintenance-management/presentation/views/machinery-overview/machinery-overview.ts
+  class "MachineryOverview" as T004 <<Angular Component>> {
+    #store : AssetMaintenanceStore
+    #searchTerm : WritableSignal<string>
+    #filteredMachines : Signal<Machine[]>
+    #updateSearch(event : Event) : void
+  }
+  ' asset-maintenance-management/presentation/views/maintenance-overview/maintenance-overview.ts
+  class "MaintenanceOverview" as T005 <<Angular Component>> {
+    #store : AssetMaintenanceStore
+    -route : ActivatedRoute
+    -router : Router
+    #selectedMachineId : Signal<number | null>
+    #selectedMachine : Signal<Machine | null>
+    #maintenanceRecords : Signal<MaintenanceRecord[]>
+    #preventiveCount : Signal<number>
+    #correctiveCount : Signal<number>
+    #upcomingCount : Signal<number>
+    #coveredMachineCount : Signal<number>
+    #isUpcoming(date : Date) : boolean
+    #updateMachineFilter(machineId : number | null) : void
+  }
+  ' asset-maintenance-management/presentation/views/preventive-maintenance-form/preventive-maintenance-form.ts
+  class "PreventiveMaintenanceForm" as T006 <<Angular Component>> {
+    #store : AssetMaintenanceStore
+    -session : SessionCoordinator
+    -formBuilder : FormBuilder
+    -router : Router
+    #submit() : void
+    #navigateToMaintenance() : void
   }
 }
 
-package "Domain Model" #E8F4D4 {
-  class Machine <<Aggregate Root>> {
-    -#id : MachineId
-    -#code : MachineCode
-    -#name : MachineName
-    -#model : MachineModel
-    -#status : MachineStatus
-    -#statusChangedAt : StatusChangeDateTime
-    --
-    +id : MachineId
-    +code : MachineCode
-    +name : MachineName
-    +model : MachineModel
-    +status : MachineStatus
-    +statusChangedAt : StatusChangeDateTime
-    +{static} register(code, name, model, registeredAt) : Machine
-    +changeStatus(status : MachineStatus, changedAt : StatusChangeDateTime) : void
+package "asset-maintenance-management/application" as P1 #EAF3F8 {
+  ' asset-maintenance-management/application/asset-maintenance.store.ts
+  class "AssetMaintenanceOperation" as T021 <<Type alias>> {
+    'create-machine' | 'create-maintenance' | 'load-machines' | 'load-maintenance'
   }
+  ' asset-maintenance-management/application/asset-maintenance.store.ts
+  class "AssetMaintenanceStore" as T000 <<Angular Signals Store>> {
+    -api : AssetMaintenanceApi
+    -requests : RequestState<AssetMaintenanceOperation>
+    -machines : WritableSignal<Machine[]>
+    +machines : Signal<Machine[]>
+    +machineCount : Signal<number>
+    +machineMap : Signal<Map<number, Machine>>
+    -maintenanceRecords : WritableSignal<MaintenanceRecord[]>
+    +maintenanceRecords : Signal<MaintenanceRecord[]>
+    +loading : Signal<boolean>
+    +failed(...operations : AssetMaintenanceOperation[]) : ApiError | null
+    +countByStatus(status : MachineStatus) : number
+    +codeExists(code : string) : boolean
+    +load() : void
+    +loadMachines() : void
+    +loadMaintenance() : void
+    +addMachine(machine : Machine) : Observable<Machine>
+    +addMaintenanceRecord(record : MaintenanceRecord) : Observable<MaintenanceRecord>
+  }
+}
 
-  class MaintenanceRecord <<Aggregate Root>> {
-    -#id : MaintenanceRecordId
-    -#machineId : MachineId
-    -#type : MaintenanceType
-    -#performedAt : MaintenanceDateTime
-    -#description : MaintenanceDescription
-    -#responsible : TechnicianReference
-    -#anomalyReference : AnomalyReference?
-    -#correctiveDetails : CorrectiveMaintenanceDetails?
-    --
-    +id : MaintenanceRecordId
-    +machineId : MachineId
+package "asset-maintenance-management/domain" as P2 #E8F4D4 {
+  ' asset-maintenance-management/domain/model/corrective-maintenance-details.ts
+  class "CorrectiveMaintenanceDetails" as T007 <<Domain Model>> {
+    -failure : string
+    -cause : string | null
+    -actionTaken : string
+    -downtimeMinutes : number | null
+    +constructor(props : { failure: string; cause: string | null; actionTaken: string; downtimeMinutes: number | null; })
+    +failure : string
+    +cause : string | null
+    +actionTaken : string
+    +downtimeMinutes : number | null
+  }
+  ' asset-maintenance-management/domain/model/machine.entity.ts
+  class "Machine" as T008 <<Domain Model>> {
+    -id : number
+    -code : MachineCode
+    -name : string
+    -model : string
+    -status : MachineStatus
+    -statusChangedAt : Date
+    +constructor(props : { id: number; code: MachineCode; name: string; model: string; status: MachineStatus; statusChangedAt: Date; })
+    +id : number
+    +id(value : number) : void
+    +code : MachineCode
+    +name : string
+    +model : string
+    +status : MachineStatus
+    +statusChangedAt : Date
+  }
+  ' asset-maintenance-management/domain/model/machine-code.ts
+  class "MachineCode" as T009 <<Domain Model>> {
+    -value : string
+    +constructor(value : string)
+    +value : string
+  }
+  ' asset-maintenance-management/domain/model/machine-status.ts
+  class "MachineStatus" as T010 <<Type alias>> {
+    'OPERATIONAL' | 'REQUIRES_ATTENTION' | 'UNDER_MAINTENANCE' | 'OUT_OF_SERVICE'
+  }
+  ' asset-maintenance-management/domain/model/maintenance-description.ts
+  class "MaintenanceDescription" as T011 <<Domain Model>> {
+    -value : string
+    +constructor(value : string)
+    +value : string
+  }
+  ' asset-maintenance-management/domain/model/maintenance-record.entity.ts
+  class "MaintenanceRecord" as T012 <<Domain Model>> {
+    -id : number
+    -machineId : number
+    -type : MaintenanceType
+    -performedAt : Date
+    -description : MaintenanceDescription
+    -responsible : TechnicianReference
+    -anomalyId : number | null
+    -correctiveDetails : CorrectiveMaintenanceDetails | null
+    +id : number
+    +id(value : number) : void
+    +machineId : number
     +type : MaintenanceType
-    +performedAt : MaintenanceDateTime
+    +performedAt : Date
     +description : MaintenanceDescription
     +responsible : TechnicianReference
-    +anomalyReference : AnomalyReference?
-    +correctiveDetails : CorrectiveMaintenanceDetails?
-    +{static} recordPreventive(machineId, performedAt, description, responsible) : MaintenanceRecord
-    +{static} recordCorrective(machineId, performedAt, description, responsible, anomaly, details) : MaintenanceRecord
+    +anomalyId : number | null
+    +correctiveDetails : CorrectiveMaintenanceDetails | null
   }
-
-  class MachineId <<Value Object>> {
-    -#value : number
-    +value : number
+  ' asset-maintenance-management/domain/model/maintenance-type.ts
+  class "MaintenanceType" as T013 <<Type alias>> {
+    'PREVENTIVE' | 'CORRECTIVE'
   }
-  class MaintenanceRecordId <<Value Object>> {
-    -#value : number
-    +value : number
-  }
-  class MachineCode <<Value Object>> {
-    -#value : string
-    +value : string
-  }
-  class MachineName <<Value Object>> {
-    -#value : string
-    +value : string
-  }
-  class MachineModel <<Value Object>> {
-    -#value : string
-    +value : string
-  }
-  class StatusChangeDateTime <<Value Object>> {
-    -#value : Date
-    +value : Date
-  }
-  class MaintenanceDateTime <<Value Object>> {
-    -#value : Date
-    +value : Date
-    +isNotInFuture() : boolean
-  }
-  class MaintenanceDescription <<Value Object>> {
-    -#value : string
-    +value : string
-    +isBlank() : boolean
-  }
-  class TechnicianReference <<Value Object>> {
-    -#principalId : number
-    -#displayName : string
+  ' asset-maintenance-management/domain/model/technician-reference.ts
+  class "TechnicianReference" as T014 <<Domain Model>> {
+    -principalId : number
+    -displayName : string
+    +constructor(principalId : number, displayName : string)
     +principalId : number
     +displayName : string
   }
-  class AnomalyReference <<Value Object>> {
-    -#anomalyId : number
-    +anomalyId : number
-  }
-  class CorrectiveMaintenanceDetails <<Value Object>> {
-    -#failure : string
-    -#cause : string
-    -#actionTaken : string
-    -#downtimeMinutes : number
-    +failure : string
-    +cause : string
-    +actionTaken : string
-    +downtimeMinutes : number
-    +hasValidDowntime() : boolean
-  }
-
-  enum MachineStatus <<Enumeration>> {
-    OPERATIONAL
-    REQUIRES_ATTENTION
-    UNDER_MAINTENANCE
-    OUT_OF_SERVICE
-  }
-  enum MaintenanceType <<Enumeration>> {
-    PREVENTIVE
-    CORRECTIVE
-  }
 }
 
-package "Infrastructure" #F0E6FA {
-  class AssetMaintenanceApi <<Angular HTTP Service>> {
-    -#machinesEndpoint : MachinesApiEndpoint
-    -#maintenanceRecordsEndpoint : MaintenanceRecordsApiEndpoint
-    --
+package "asset-maintenance-management/infrastructure" as P3 #F0E6FA {
+  ' asset-maintenance-management/infrastructure/asset-maintenance-api.ts
+  class "AssetMaintenanceApi" as T001 <<Angular Service>> {
+    -machinesEndpoint : MachinesApiEndpoint
+    -maintenanceRecordsEndpoint : MaintenanceRecordsApiEndpoint
     +getMachines() : Observable<Machine[]>
     +createMachine(machine : Machine) : Observable<Machine>
-    +updateMachine(machine : Machine) : Observable<Machine>
-    +getMaintenanceRecords(machineId : number?) : Observable<MaintenanceRecord[]>
+    +getMaintenanceRecords() : Observable<MaintenanceRecord[]>
     +createMaintenanceRecord(record : MaintenanceRecord) : Observable<MaintenanceRecord>
   }
-
-  class MachineAssembler <<Assembler>> {
+  ' asset-maintenance-management/infrastructure/machine-assembler.ts
+  class "MachineAssembler" as T015 <<Assembler>> {
+    +toEntitiesFromResponse(response : MachinesResponse) : Machine[]
     +toEntityFromResource(resource : MachineResource) : Machine
     +toResourceFromEntity(entity : Machine) : MachineResource
   }
-  class MaintenanceRecordAssembler <<Assembler>> {
-    +toEntityFromResource(resource : MaintenanceRecordResource) : MaintenanceRecord
-    +toResourceFromEntity(entity : MaintenanceRecord) : MaintenanceRecordResource
-  }
-
-  interface MachineResource <<Resource>> {
-    +id : number
+  ' asset-maintenance-management/infrastructure/machines.response.ts
+  interface "MachineResource" as T019 <<HTTP Contract>> {
     +code : string
     +name : string
     +model : string
-    +status : string
+    +status : MachineStatus
     +statusChangedAt : string
   }
-  interface MaintenanceRecordResource <<Resource>> {
-    +id : number
+  ' asset-maintenance-management/infrastructure/machines-api-endpoint.ts
+  class "MachinesApiEndpoint" as T016 {
+    +constructor(http : HttpClient)
+  }
+  ' asset-maintenance-management/infrastructure/machines.response.ts
+  interface "MachinesResponse" as T022 <<HTTP Contract>> {
+    +machines : MachineResource[]
+  }
+  ' asset-maintenance-management/infrastructure/maintenance-record-assembler.ts
+  class "MaintenanceRecordAssembler" as T017 <<Assembler>> {
+    +toEntitiesFromResponse(response : MaintenanceRecordsResponse) : MaintenanceRecord[]
+    +toEntityFromResource(resource : MaintenanceRecordResource) : MaintenanceRecord
+    +toResourceFromEntity(entity : MaintenanceRecord) : MaintenanceRecordResource
+  }
+  ' asset-maintenance-management/infrastructure/maintenance-records.response.ts
+  interface "MaintenanceRecordResource" as T020 <<HTTP Contract>> {
     +machineId : number
-    +type : string
+    +type : MaintenanceType
     +performedAt : string
     +description : string
     +responsiblePrincipalId : number
     +responsibleDisplayName : string
-    +anomalyId : number?
-    +failure : string?
-    +cause : string?
-    +actionTaken : string?
-    +downtimeMinutes : number?
+    +anomalyId : number | null
+    +failure : string | null
+    +cause : string | null
+    +actionTaken : string | null
+    +downtimeMinutes : number | null
+  }
+  ' asset-maintenance-management/infrastructure/maintenance-records-api-endpoint.ts
+  class "MaintenanceRecordsApiEndpoint" as T018 {
+    +constructor(http : HttpClient)
+  }
+  ' asset-maintenance-management/infrastructure/maintenance-records.response.ts
+  interface "MaintenanceRecordsResponse" as T023 <<HTTP Contract>> {
+    +maintenanceRecords : MaintenanceRecordResource[]
   }
 }
 
-package "Shared References" #FFF2CC {
-  abstract class BaseApi <<Shared Infrastructure>>
-  abstract class BaseApiEndpoint <<Shared Infrastructure>>
-}
-
-AssetMaintenanceStore o-- "0..*" Machine : holds
-AssetMaintenanceStore o-- "0..*" MaintenanceRecord : holds
-AssetMaintenanceStore ..> AssetMaintenanceApi : uses
-
-Machine *-- MachineId
-Machine *-- MachineCode
-Machine *-- MachineName
-Machine *-- MachineModel
-Machine --> MachineStatus
-Machine *-- StatusChangeDateTime
-MaintenanceRecord *-- MaintenanceRecordId
-MaintenanceRecord *-- MachineId : references by identity
-MaintenanceRecord --> MaintenanceType
-MaintenanceRecord *-- MaintenanceDateTime
-MaintenanceRecord *-- MaintenanceDescription
-MaintenanceRecord *-- TechnicianReference
-MaintenanceRecord o-- "0..1" AnomalyReference
-MaintenanceRecord o-- "0..1" CorrectiveMaintenanceDetails
-
-AssetMaintenanceApi --|> BaseApi
-AssetMaintenanceApi *-- BaseApiEndpoint : composes one per resource
-MachineAssembler ..> MachineResource : maps
-MachineAssembler ..> Machine : builds
-MaintenanceRecordAssembler ..> MaintenanceRecordResource : maps
-MaintenanceRecordAssembler ..> MaintenanceRecord : builds
+T000 --> T001
+T000 --> T021
+T000 --> T008
+T000 --> T012
+T001 --> T016
+T001 --> T018
+T002 --> T000
+T003 --> T000
+T003 --> T010
+T004 --> T000
+T004 --> T008
+T005 --> T000
+T005 --> T008
+T005 --> T012
+T006 --> T000
+T008 --> T009
+T008 --> T010
+T012 --> T013
+T012 --> T011
+T012 --> T014
+T012 --> T007
+T019 --> T010
+T020 --> T013
+T022 --> T019
+T023 --> T020
 @enduml

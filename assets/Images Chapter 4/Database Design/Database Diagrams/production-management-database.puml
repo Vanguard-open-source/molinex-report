@@ -1,0 +1,72 @@
+@startuml
+left to right direction
+hide circle
+hide methods
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #486581
+skinparam nodesep 40
+skinparam ranksep 65
+skinparam classBorderColor #486581
+skinparam packageBorderColor #8296A8
+title Molinex - Production Management\nDatabase Diagram
+package "Production Management - MySQL" #F7FAFC {
+  ' com/molinex/platform/production/infrastructure/persistence/jpa/entities/ProductionBatchPersistenceEntity.java
+  entity "production_batches" as production_batches <<JPA table>> #DCEEF8 {
+    * created_at : datetime(6)
+    * id : bigint <<PK, AI>>
+    * mill_id : bigint
+    * reception_id : bigint <<FK>>
+    * registered_at : datetime(6)
+    * updated_at : datetime(6)
+    * code : varchar(50)
+    --
+    IDX (reception_id)
+    UQ (mill_id, code)
+  }
+  ' com/molinex/platform/production/infrastructure/persistence/jpa/entities/ProductionRecordPersistenceEntity.java
+  entity "production_records" as production_records <<JPA table>> #DCEEF8 {
+    * processed_weight_value : decimal(18,4)
+    * batch_id : bigint <<FK>>
+    * created_at : datetime(6)
+      finished_at : datetime(6)
+    * id : bigint <<PK, AI>>
+    * mill_id : bigint
+    * recorded_at : datetime(6)
+    * started_at : datetime(6)
+    * updated_at : datetime(6)
+    * process_name : varchar(120)
+    * processed_weight_unit : ENUM('KILOGRAM','METRIC_TON')
+    * status : ENUM('COMPLETED','IN_PROGRESS','REGISTERED')
+    --
+    IDX (batch_id)
+    IDX (recorded_at)
+  }
+  ' com/molinex/platform/production/infrastructure/persistence/jpa/entities/RawMaterialReceptionPersistenceEntity.java
+  entity "raw_material_receptions" as raw_material_receptions <<JPA table>> #DCEEF8 {
+    * quantity_value : decimal(18,4)
+    * created_at : datetime(6)
+    * id : bigint <<PK, AI>>
+    * mill_id : bigint
+    * received_at : datetime(6)
+    * updated_at : datetime(6)
+    * quantity_unit : varchar(30)
+    * supplier_name : varchar(150)
+    * origin_description : varchar(255)
+  }
+}
+raw_material_receptions ||--o{ production_batches : reception_id
+production_batches ||--o{ production_records : batch_id
+legend bottom
+|= Notation |= Meaning |
+| * | NOT NULL |
+| PK / FK | Primary key / foreign key |
+| AI / UQ / IDX | Auto increment / unique index / index |
+| Relationship lines | Physical foreign keys |
+| IDs | mill_id is enforced by the application tenancy scope. |
+endlegend
+@enduml

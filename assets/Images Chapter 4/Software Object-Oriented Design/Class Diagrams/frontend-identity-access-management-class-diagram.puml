@@ -6,231 +6,364 @@ hide empty members
 skinparam classAttributeIconSize 0
 skinparam shadowing false
 skinparam packageStyle rectangle
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam nodesep 28
+' Selected declarations from the current source; method bodies and framework wiring are omitted.
 
-package "Application" #EAF3F8 {
-  class IdentityAccessStore <<Angular Signals Store>> {
-    -#iamApi : IamApi
-    -#tokenStorage : TokenStorage
-    -#currentSessionSignal : WritableSignal<AuthenticatedSession?>
-    -#usersSignal : WritableSignal<User[]>
-    +currentSession : Signal<AuthenticatedSession?>
-    +users : Signal<User[]>
-    +roles : Signal<Role[]>
-    +permissions : Signal<Permission[]>
-    +loading : Signal<boolean>
-    +error : Signal<IdentityAccessOperationError?>
-    --
-    +signIn(command : SignInCommand) : void
-    +signUp(command : SignUpCommand) : void
+package "identity-access-management/presentation" as P0 #DCEEF8 {
+  ' identity-access-management/presentation/components/authentication-section/authentication-section.ts
+  class "AuthenticationSection" as T008 <<Angular Component>> {
+    #store : IamStore
+  }
+  ' identity-access-management/presentation/views/mill-list/mill-list.ts
+  class "MillList" as T009 <<Angular Component>> {
+    #iam : IamStore
+    #store : MillsStore
+    -builder : FormBuilder
+    #selected : WritableSignal<Mill | null>
+    #switching : WritableSignal<boolean>
+    #switchError : WritableSignal<ApiError | null>
+    #created : WritableSignal<string | null>
+    #errorKey : (error: ApiError | null) => string
+    #passwordForm : FormGroup<ɵNonNullableFormControls<{ password: (string | ((control: AbstractControl) => ValidationErrors | null))[]; }>>
+    #millForm : FormGroup<ɵNonNullableFormControls<{ name: (string | ((control: AbstractControl) => ValidationErrors | null)[])[]; companyName: (string | ((control: AbstractControl) => ValidationErrors | null)[])[]; }>>
+    +ngOnInit() : void
+    #choose(mill : Mill) : void
+    #switchMill() : void
+    #createMill(view : FormGroupDirective) : void
+  }
+  ' identity-access-management/presentation/views/profile/profile.ts
+  class "Profile" as T010 <<Angular Component>> {
+    #iam : IamStore
+    #state : RequestState<"load" | "save">
+    #saved : WritableSignal<boolean>
+    #form : FormGroup<ɵNonNullableFormControls<{ fullName: (string | ((control: AbstractControl) => ValidationErrors | null)[])[]; }>>
+    +ngOnInit() : void
+    #load() : void
+    #save() : void
+  }
+  ' identity-access-management/presentation/views/register-mill/register-mill.ts
+  class "RegisterMill" as T011 <<Angular Component>> {
+    -store : IamStore
+    -purchase : PlanPurchaseStore
+    -destroy : DestroyRef
+    #paid : WritableSignal<boolean>
+    -router : Router
+    #submitting : WritableSignal<boolean>
+    #error : WritableSignal<ApiError | null>
+    #errorKey : (error: ApiError | null) => string
+    #submit() : void
+  }
+  ' identity-access-management/presentation/views/sign-in/sign-in.ts
+  class "SignIn" as T012 <<Angular Component>> {
+    -store : IamStore
+    #millsStore : MillsStore
+    -router : Router
+    -route : ActivatedRoute
+    -element : ElementRef<HTMLElement>
+    #error : WritableSignal<ApiError | null>
+    #submitting : WritableSignal<boolean>
+    #choosingMill : WritableSignal<boolean>
+    #reason : string | null
+    #registered : boolean
+    #errorKey : (error: ApiError | null) => string
+    #form : FormGroup<ɵNonNullableFormControls<{ email: (string | ((control: AbstractControl) => ValidationErrors | null)[])[]; password: (string | ((control: AbstractControl) => ValidationErrors | null))[]; }>>
+    #submit(millId : number | null) : void
+  }
+  ' identity-access-management/presentation/views/user-list/user-list.ts
+  class "UserList" as T013 <<Angular Component>> {
+    #iam : IamStore
+    #store : TeamStore
+    -translate : TranslateService
+    -builder : FormBuilder
+    #roles : readonly ["ADMINISTRATOR", "OPERATOR", "TECHNICIAN"]
+    #message : WritableSignal<{ key: string; name: string; } | null>
+    +ngOnInit() : void
+    #register(view : FormGroupDirective) : void
+    #grant(view : FormGroupDirective) : void
+    #changeRole(user : User, role : Role) : void
+    #revoke(user : User) : void
+  }
+}
+
+package "identity-access-management/application" as P1 #EAF3F8 {
+  ' identity-access-management/application/iam.store.ts
+  class "IamStore" as T000 <<Angular Signals Store>> {
+    -api : IamApi
+    -storage : SessionStorage
+    -coordinator : SessionCoordinator
+    -access : AccessCoordinator
+    -reload : SessionReload
+    -session : WritableSignal<AuthenticatedSession | null>
+    +session : Signal<AuthenticatedSession | null>
+    +token : Signal<string | null>
+    +isSignedIn : Signal<boolean>
+    +role : Signal<"ADMINISTRATOR" | "OPERATOR" | "TECHNICIAN" | null>
+    +millId : Signal<number | null>
+    +hasMill : Signal<boolean>
+    -profile : WritableSignal<User | null>
+    +profile : Signal<User | null>
+    +displayName : Signal<string>
+    +notice : WritableSignal<string | null>
+    +hasRole(...roles : Role[]) : boolean
+    +homeRoute() : string
+    +signIn(command : SignInCommand) : Observable<AuthenticatedSession>
+    +selectMill(millId : number, password : string) : Observable<AuthenticatedSession>
+    +registerMillOwner(command : RegisterMillOwnerCommand) : Observable<OwnerRegistration>
+    +loadProfile() : Observable<User>
+    +updateProfile(fullName : string) : Observable<User>
     +signOut() : void
-    +reloadUsers() : void
-    +assignRole(userId : UserId, role : Role) : void
-    +updateProfile(userId : UserId, profile : UserProfile) : void
+    +expire() : void
   }
-
-  class SignInCommand <<Command>> {
-    +email : string
-    +password : string
+  ' identity-access-management/application/mills.store.ts
+  class "MillsStore" as T001 <<Angular Signals Store>> {
+    -api : IamApi
+    -mills : WritableSignal<Mill[]>
+    +mills : Signal<Mill[]>
+    +state : RequestState<"load" | "create">
+    +load() : void
+    +create(command : CreateMillCommand) : Observable<Mill>
   }
-  class SignUpCommand <<Command>> {
-    +email : string
-    +password : string
-    +fullName : string
+  ' identity-access-management/application/team.store.ts
+  class "TeamOperation" as T030 <<Type alias>> {
+    'load' | 'register' | 'change-role' | 'grant' | 'revoke'
   }
-}
-
-package "Domain Model" #E8F4D4 {
-  class User <<Aggregate Root>> {
-    -#id : UserId
-    -#email : EmailAddress
-    -#profile : UserProfile
-    -#role : Role
-    -#status : AccountStatus
-    --
-    +id : UserId
-    +email : EmailAddress
-    +profile : UserProfile
-    +role : Role
-    +status : AccountStatus
-    +assignRole(role : Role) : void
-    +updateProfile(profile : UserProfile) : void
-  }
-
-  class UserId <<Value Object>> {
-    -#value : number
-    +value : number
-  }
-  class EmailAddress <<Value Object>> {
-    -#value : string
-    +value : string
-    +isValid() : boolean
-  }
-  class FullName <<Value Object>> {
-    -#value : string
-    +value : string
-  }
-  class JobTitle <<Value Object>> {
-    -#value : string
-    +value : string
-  }
-  class PhoneNumber <<Value Object>> {
-    -#value : string
-    +value : string
-    +isValid() : boolean
-  }
-  class UserProfile <<Value Object>> {
-    -#fullName : FullName
-    -#jobTitle : JobTitle
-    -#phoneNumber : PhoneNumber
-    +fullName : FullName
-    +jobTitle : JobTitle
-    +phoneNumber : PhoneNumber
-  }
-  class Role <<Value Object>> {
-    -#type : RoleType
-    -#permissions : Permission[]
-    +type : RoleType
-    +permissions : Permission[]
-    +allows(permission : Permission) : boolean
-  }
-  class AuthenticatedSession <<Value Object>> {
-    -#userId : UserId
-    -#token : AccessToken
-    -#role : Role
-    +userId : UserId
-    +token : AccessToken
-    +role : Role
-    +isAuthenticated() : boolean
-  }
-  class AccessToken <<Value Object>> {
-    -#value : string
-    +value : string
-    +isExpired() : boolean
-  }
-
-  enum RoleType <<Enumeration>> {
-    ADMINISTRATOR
-    MAINTENANCE_TECHNICIAN
-    PRODUCTION_OPERATOR
-  }
-  enum Permission <<Enumeration>> {
-    MANAGE_USERS
-    MANAGE_PRODUCTION
-    MANAGE_MAINTENANCE
-    VIEW_OPERATIONAL_INFORMATION
-    VIEW_REPORTS
-  }
-  enum AccountStatus <<Enumeration>> {
-    ACTIVE
-    INACTIVE
-    LOCKED
+  ' identity-access-management/application/team.store.ts
+  class "TeamStore" as T002 <<Angular Signals Store>> {
+    -api : IamApi
+    -users : WritableSignal<User[]>
+    +users : Signal<User[]>
+    +loaded : WritableSignal<boolean>
+    +state : RequestState<TeamOperation>
+    +count : Signal<number>
+    +load() : void
+    +register(command : RegisterUserCommand) : Observable<User>
+    +changeRole(userId : number, role : Role) : Observable<User>
+    +grant(email : string, role : Role) : Observable<unknown>
+    +revoke(userId : number) : Observable<unknown>
   }
 }
 
-package "Infrastructure" #F0E6FA {
-  class IamApi <<Angular HTTP Service>> {
-    -#signInEndpoint : SignInApiEndpoint
-    -#signUpEndpoint : SignUpApiEndpoint
-    -#usersEndpoint : UsersApiEndpoint
-    -#profilesEndpoint : ProfilesApiEndpoint
-    --
-    +signIn(request : SignInRequest) : Observable<AuthenticatedSession>
-    +signUp(request : SignUpRequest) : Observable<User>
-    +getUsers() : Observable<User[]>
-    +assignRole(userId : number, role : string) : Observable<User>
-    +updateProfile(user : User) : Observable<User>
+package "identity-access-management/domain" as P2 #E8F4D4 {
+  ' identity-access-management/domain/model/account-status.ts
+  class "AccountStatus" as T014 <<Type alias>> {
+    'ACTIVE' | 'INACTIVE' | 'LOCKED'
   }
-
-  class SignInAssembler <<Assembler>> {
-    +toRequestFromCommand(command : SignInCommand) : SignInRequest
-    +toSessionFromResource(resource : SignInResource) : AuthenticatedSession
-  }
-  class SignUpAssembler <<Assembler>> {
-    +toRequestFromCommand(command : SignUpCommand) : SignUpRequest
-    +toEntityFromResource(resource : UserResource) : User
-  }
-  class UserAssembler <<Assembler>> {
-    +toEntityFromResource(resource : UserResource) : User
-    +toResourceFromEntity(entity : User) : UserResource
-  }
-
-  interface SignInRequest <<Resource>> {
-    +email : string
-    +password : string
-  }
-  interface SignUpRequest <<Resource>> {
-    +email : string
-    +password : string
-    +fullName : string
-  }
-  interface SignInResource <<Resource>> {
-    +userId : number
+  ' identity-access-management/domain/model/authenticated-session.ts
+  interface "AuthenticatedSession" as T015 <<Domain Model>> {
     +token : string
-    +role : string
-    +permissions : string[]
+    +userId : number
+    +email : string
+    +role : Role | null
+    +millId : number | null
   }
-  interface UserResource <<Resource>> {
+  ' identity-access-management/domain/model/create-mill.command.ts
+  interface "CreateMillCommand" as T016 <<Domain Model>> {
+    +name : string
+    +companyName : string
+  }
+  ' identity-access-management/domain/model/mill.entity.ts
+  class "Mill" as T017 <<Domain Model>> {
+    +constructor(id : number, name : string, companyName : string, role : Role, status : 'ACTIVE' | 'INACTIVE')
+    +id : number
+    +name : string
+    +companyName : string
+    +role : Role
+    +status : 'ACTIVE' | 'INACTIVE'
+  }
+  ' identity-access-management/domain/model/register-mill-owner.command.ts
+  interface "RegisterMillOwnerCommand" as T018 <<Domain Model>> {
+    +purchaseId? : string
+    +purchaseToken? : string
+    +email : string
+    +password : string
+    +fullName : string
+    +millName : string
+    +companyName : string
+  }
+  ' identity-access-management/domain/model/register-user.command.ts
+  interface "RegisterUserCommand" as T019 <<Domain Model>> {
+    +email : string
+    +password : string
+    +fullName : string
+    +role : Role
+  }
+  ' identity-access-management/domain/model/role.ts
+  class "Role" as T020 <<Type alias>> {
+    (typeof ROLES)[number]
+  }
+  ' identity-access-management/domain/model/sign-in.command.ts
+  interface "SignInCommand" as T021 <<Domain Model>> {
+    +email : string
+    +password : string
+    +millId? : number | null
+  }
+  ' identity-access-management/domain/model/user.entity.ts
+  class "User" as T022 <<Domain Model>> {
+    +constructor(id : number, email : string, fullName : string, role : Role | null, status : AccountStatus, millId : number | null)
     +id : number
     +email : string
     +fullName : string
-    +jobTitle : string
-    +phoneNumber : string
-    +role : string
-    +permissions : string[]
-    +status : string
+    +role : Role | null
+    +status : AccountStatus
+    +millId : number | null
+    +displayName : string
   }
+}
 
-  class TokenStorage <<Browser Storage Service>> {
-    +save(token : AccessToken) : void
-    +get() : AccessToken?
+package "identity-access-management/infrastructure" as P3 #F0E6FA {
+  ' identity-access-management/infrastructure/iam-api.ts
+  class "IamApi" as T003 <<Angular Service>> {
+    -signIn : SignInApiEndpoint
+    -users : UsersApiEndpoint
+    -mills : MillsApiEndpoint
+    +signIn(command : SignInCommand) : Observable<AuthenticatedSession>
+    +registerMillOwner(command : RegisterMillOwnerCommand) : Observable<OwnerRegistration>
+    +getOwnProfile() : Observable<User>
+    +updateOwnProfile(fullName : string) : Observable<User>
+    +getUsers() : Observable<User[]>
+    +registerUser(command : RegisterUserCommand) : Observable<User>
+    +changeRole(userId : number, role : Role) : Observable<User>
+    +grantMembership(email : string, role : Role) : Observable<unknown>
+    +revokeMembership(userId : number) : Observable<unknown>
+    +getMills() : Observable<Mill[]>
+    +createMill(command : CreateMillCommand) : Observable<Mill>
+  }
+  ' identity-access-management/infrastructure/mill-assembler.ts
+  class "MillAssembler" as T023 <<Assembler>> {
+    +toEntitiesFromResponse(response : MillsResponse) : Mill[]
+    +toEntityFromResource(resource : MillResource) : Mill
+    +toResourceFromEntity(entity : Mill) : MillResource
+  }
+  ' identity-access-management/infrastructure/mills.response.ts
+  interface "MillResource" as T031 <<HTTP Contract>> {
+    +name : string
+    +companyName : string
+    +role : string
+    +status : 'ACTIVE' | 'INACTIVE'
+  }
+  ' identity-access-management/infrastructure/mills-api-endpoint.ts
+  class "MillsApiEndpoint" as T024 {
+    +constructor(http : HttpClient)
+    +register(command : CreateMillCommand) : Observable<Mill>
+  }
+  ' identity-access-management/infrastructure/mills.response.ts
+  interface "MillsResponse" as T032 <<HTTP Contract>> {
+    +mills : MillResource[]
+  }
+  ' identity-access-management/infrastructure/iam-api.ts
+  interface "OwnerRegistration" as T033 {
+    +userId : number
+    +millId : number
+  }
+  ' identity-access-management/infrastructure/session-storage.ts
+  class "SessionStorage" as T034 <<Angular Service>> {
+    +read() : AuthenticatedSession | null
+    +write(session : AuthenticatedSession) : void
     +clear() : void
   }
-  class AuthenticationGuard <<Angular Router Guard>> {
-    +canActivate() : boolean
+  ' identity-access-management/infrastructure/sign-in-api-endpoint.ts
+  class "SignInApiEndpoint" as T025 {
+    -assembler : SignInAssembler
+    +constructor(http : HttpClient)
+    +http : HttpClient
+    +signIn(command : SignInCommand) : Observable<AuthenticatedSession>
   }
-  class IamInterceptor <<Angular HTTP Interceptor>> {
-    +intercept(request, next) : Observable<HttpEvent>
+  ' identity-access-management/infrastructure/sign-in-assembler.ts
+  class "SignInAssembler" as T026 <<Assembler>> {
+    +toRequest(command : SignInCommand) : Record<string, string | number>
+    +toSession(response : SignInResponse) : AuthenticatedSession
+  }
+  ' identity-access-management/infrastructure/sign-in.response.ts
+  interface "SignInResponse" as T035 <<HTTP Contract>> {
+    +id : number
+    +email : string
+    +role : string | null
+    +token : string
+    +millId : number | null
+  }
+  ' identity-access-management/infrastructure/user-assembler.ts
+  class "UserAssembler" as T027 <<Assembler>> {
+    +toEntitiesFromResponse(response : UsersResponse) : User[]
+    +toEntityFromResource(resource : UserResource) : User
+    +toResourceFromEntity(entity : User) : UserResource
+  }
+  ' identity-access-management/infrastructure/users.response.ts
+  interface "UserResource" as T029 <<HTTP Contract>> {
+    +email : string
+    +fullName : string
+    +role : string | null
+    +status : AccountStatus
+    +millId : number | null
+  }
+  ' identity-access-management/infrastructure/users-api-endpoint.ts
+  class "UsersApiEndpoint" as T028 {
+    +constructor(http : HttpClient)
+    +register(command : RegisterUserCommand) : Observable<User>
+    +changeRole(userId : number, role : Role) : Observable<User>
+    +getOwnProfile() : Observable<User>
+    +updateOwnProfile(fullName : string) : Observable<User>
+  }
+  ' identity-access-management/infrastructure/users.response.ts
+  interface "UsersResponse" as T036 <<HTTP Contract>> {
+    +users : UserResource[]
+  }
+  ' identity-access-management/infrastructure/iam.guard.ts
+  class "iamGuard" as T004 <<Function>> {
+    +contract : CanActivateFn
+  }
+  ' identity-access-management/infrastructure/iam.interceptor.ts
+  class "iamInterceptor" as T005 <<Function>> {
+    +contract : HttpInterceptorFn
+  }
+  ' identity-access-management/infrastructure/mill.guard.ts
+  class "millGuard" as T006 <<Function>> {
+    +contract : CanActivateFn
+  }
+  ' identity-access-management/infrastructure/role.guard.ts
+  class "roleGuard" as T007 <<Function>> {
+    +contract : CanActivateFn
   }
 }
 
-package "Shared References" #FFF2CC {
-  abstract class BaseApi <<Shared Infrastructure>>
-  abstract class BaseApiEndpoint <<Shared Infrastructure>>
-}
-
-IdentityAccessStore o-- "0..*" User : holds
-IdentityAccessStore o-- "0..1" AuthenticatedSession : holds
-IdentityAccessStore ..> IamApi : uses
-IdentityAccessStore ..> TokenStorage : persists session with
-IdentityAccessStore ..> SignInCommand : handles
-IdentityAccessStore ..> SignUpCommand : handles
-
-User *-- UserId
-User *-- EmailAddress
-User *-- UserProfile
-User *-- Role
-User --> AccountStatus
-UserProfile *-- FullName
-UserProfile *-- JobTitle
-UserProfile *-- PhoneNumber
-Role *-- RoleType
-Role *-- "1..*" Permission
-AuthenticatedSession *-- UserId : references by identity
-AuthenticatedSession *-- AccessToken
-AuthenticatedSession *-- Role
-
-IamApi --|> BaseApi
-IamApi *-- BaseApiEndpoint : composes one per resource
-SignInAssembler ..> SignInCommand : maps
-SignInAssembler ..> SignInRequest : builds
-SignInAssembler ..> SignInResource : maps
-SignInAssembler ..> AuthenticatedSession : builds
-SignUpAssembler ..> SignUpCommand : maps
-SignUpAssembler ..> SignUpRequest : builds
-SignUpAssembler ..> UserResource : maps
-SignUpAssembler ..> User : builds
-UserAssembler ..> UserResource : maps
-UserAssembler ..> User : builds
-AuthenticationGuard ..> IdentityAccessStore : checks session in
-IamInterceptor ..> TokenStorage : obtains token from
+T000 --> T003
+T000 --> T034
+T000 --> T015
+T000 --> T022
+T001 --> T003
+T001 --> T017
+T002 --> T003
+T002 --> T022
+T002 --> T030
+T003 --> T025
+T003 --> T028
+T003 --> T024
+T008 --> T000
+T009 --> T000
+T009 --> T001
+T009 --> T017
+T010 --> T000
+T011 --> T000
+T012 --> T000
+T012 --> T001
+T013 --> T000
+T013 --> T002
+T015 --> T020
+T017 --> T020
+T019 --> T020
+T022 --> T020
+T022 --> T014
+T025 --> T026
+T029 --> T014
+T032 --> T031
+T036 --> T029
+T000 ..> T021
+T000 ..> T018
+T001 ..> T016
+T002 ..> T019
+T003 ..> T021
+T003 ..> T018
+T003 ..> T019
+T003 ..> T016
 @enduml

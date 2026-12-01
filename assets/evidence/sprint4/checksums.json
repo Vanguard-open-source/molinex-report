@@ -1,0 +1,20 @@
+{
+  "backend-verify.txt": "78600aaf8fdd0e0fe3e96b16109cf9349740177c70e4b5e906e5234edcd879a4",
+  "collaboration-summary.json": "df7307ace3110d9256ae83d37e75e201d5dd5546458dc39814f16d6e1907dd5a",
+  "contact-360-es.png": "f7333d59b3976cfb9f6d5ffb8bee4abe9126c12a632552437f3255219c06cb24",
+  "evidence-index.md": "a82c9acf6f4fb667b2f827a15bac8f5cfa2034f71bf05d77e8537465a90599ff",
+  "execution-results.json": "0478410cf65da8ddd5bfadeae176d77508197d39d2e4e24f0f9c9973dbf132a2",
+  "gitflow-workflow.md": "76b62dcf2c1ceedd028a198ec74a2ad484d1299f4a32831a8aaaece7e3044cb9",
+  "homepage-links-1440-es.png": "08a904662a520a32558c7bd5d7a8d6b60057692848dc30df111080d270a5d4ea",
+  "landing-verify.txt": "ba9f75354cd84c7d9cf2afe310d575b4379107d07425f8c386bbde4cc58821fd",
+  "local-contact-integration.json": "d0c00f9965572da07392026fde75d4e6e3059d22fa0a04ecd6e0c838ba57ef78",
+  "openapi-public.json": "d3b7281488186a89329ebd2e7d8734b9ae07b8511d08df2a170491cddfe81795",
+  "public-http-checks.json": "d8d3c65667c8bf4044bbb7b94ef1d8fe5b7ae66b73301073ed1f59b03867653c",
+  "public-plans.json": "6694a4858a48a94c306532dc0e893ed65f4f75a0e909913987ebe9c66c9d7634",
+  "source-revisions.json": "42066d9ed1742c72d7f7599762d4a64730ac7aba7a8e1b8130b1e1e951bbb407",
+  "trello-sprint4-general.jpg": "b39cc324eecc5d74d3cc0f9dfa31c7a55cb0f41b8fde4d757f9cb09f6956741a",
+  "trello-sprint4-revision.jpg": "d90c5521f325c966e94ca1f5e80ded7df4808cfcede5601431762d542e986a90",
+  "trello-sprint4.json": "5bfc6858e5f4448b4af0b4210f6d034d11e87cf0c9a2fc5436b1b728fb9f0147",
+  "webapp-build.txt": "7466c6b8f6c5a55415243ef9ade4b11148ebae183315797afb370618031af525",
+  "webapp-tests.txt": "443fd18d9cf11b43385d5e3349068a784296e83ef696041dedade6c3e533c265"
+}

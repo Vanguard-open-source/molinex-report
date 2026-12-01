@@ -1,0 +1,59 @@
+@startuml
+left to right direction
+hide circle
+hide methods
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #486581
+skinparam nodesep 40
+skinparam ranksep 65
+skinparam classBorderColor #486581
+skinparam packageBorderColor #8296A8
+title Molinex - Identity and Access Management\nDatabase Diagram
+package "Identity and Access Management - MySQL" #F7FAFC {
+  ' com/molinex/platform/iam/infrastructure/persistence/jpa/entities/MillPersistenceEntity.java
+  entity "mills" as mills <<JPA table>> #DCEEF8 {
+    * owner_id : int
+    * created_at : datetime(6)
+    * id : bigint <<PK, AI>>
+    * updated_at : datetime(6)
+    * company_name : varchar(150)
+    * name : varchar(150)
+    * status : ENUM('ACTIVE','INACTIVE')
+  }
+  ' com/molinex/platform/iam/infrastructure/persistence/jpa/entities/UserPersistenceEntity.java
+  entity "user_memberships" as user_memberships <<Collection table>> #DCEEF8 {
+    * user_id : int <<FK>>
+    * mill_id : bigint
+    * role : ENUM('ADMINISTRATOR','OPERATOR','TECHNICIAN')
+    --
+    UQ (user_id, mill_id)
+  }
+  ' com/molinex/platform/iam/infrastructure/persistence/jpa/entities/UserPersistenceEntity.java
+  entity "users" as users <<JPA table>> #DCEEF8 {
+    * id : int <<PK, AI>>
+    * created_at : datetime(6)
+    * updated_at : datetime(6)
+    * version : bigint
+    * profile : varchar(150)
+    * email : varchar(254)
+    * credential : varchar(255)
+    * status : ENUM('ACTIVE','INACTIVE','LOCKED')
+    --
+    UQ (email)
+  }
+}
+users ||--o{ user_memberships : user_id
+legend bottom
+|= Notation |= Meaning |
+| * | NOT NULL |
+| PK / FK | Primary key / foreign key |
+| AI / UQ / IDX | Auto increment / unique index / index |
+| Relationship lines | Physical foreign keys |
+| IDs | user_memberships.mill_id and mills.owner_id are application references; only user_id is an FK in user_memberships. |
+endlegend
+@enduml

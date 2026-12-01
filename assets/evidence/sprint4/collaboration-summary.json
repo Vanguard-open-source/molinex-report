@@ -1,0 +1,114 @@
+[
+  {
+    "repository": "molinex-platform-backend",
+    "author": "Fabricio1924",
+    "commits": 13,
+    "window": "2026-11-14 to collection on 2026-11-29",
+    "ref": "4161c8a75e269e2d0c2e9ab3aeca07246df6681c",
+    "excludes_merges": true
+  },
+  {
+    "repository": "molinex-platform-backend",
+    "author": "Giova2725",
+    "commits": 6,
+    "window": "2026-11-14 to collection on 2026-11-29",
+    "ref": "4161c8a75e269e2d0c2e9ab3aeca07246df6681c",
+    "excludes_merges": true
+  },
+  {
+    "repository": "molinex-platform-backend",
+    "author": "brayanjk22",
+    "commits": 8,
+    "window": "2026-11-14 to collection on 2026-11-29",
+    "ref": "4161c8a75e269e2d0c2e9ab3aeca07246df6681c",
+    "excludes_merges": true
+  },
+  {
+    "repository": "molinex-platform-backend",
+    "author": "lulu22nhiri",
+    "commits": 9,
+    "window": "2026-11-14 to collection on 2026-11-29",
+    "ref": "4161c8a75e269e2d0c2e9ab3aeca07246df6681c",
+    "excludes_merges": true
+  },
+  {
+    "repository": "molinex-platform-backend",
+    "author": "saavedraantony-max",
+    "commits": 10,
+    "window": "2026-11-14 to collection on 2026-11-29",
+    "ref": "4161c8a75e269e2d0c2e9ab3aeca07246df6681c",
+    "excludes_merges": true
+  },
+  {
+    "repository": "molinex-webapp",
+    "author": "Fabricio1924",
+    "commits": 12,
+    "window": "2026-11-14 to collection on 2026-11-29",
+    "ref": "011e1ffd8ba8bbe9cdb0e2650ecde80da4385969",
+    "excludes_merges": true
+  },
+  {
+    "repository": "molinex-webapp",
+    "author": "Giova2725",
+    "commits": 35,
+    "window": "2026-11-14 to collection on 2026-11-29",
+    "ref": "011e1ffd8ba8bbe9cdb0e2650ecde80da4385969",
+    "excludes_merges": true
+  },
+  {
+    "repository": "molinex-webapp",
+    "author": "lulu22nhiri",
+    "commits": 31,
+    "window": "2026-11-14 to collection on 2026-11-29",
+    "ref": "011e1ffd8ba8bbe9cdb0e2650ecde80da4385969",
+    "excludes_merges": true
+  },
+  {
+    "repository": "molinex-webapp",
+    "author": "saavedraantony-max",
+    "commits": 32,
+    "window": "2026-11-14 to collection on 2026-11-29",
+    "ref": "011e1ffd8ba8bbe9cdb0e2650ecde80da4385969",
+    "excludes_merges": true
+  },
+  {
+    "repository": "molinex-website",
+    "author": "Fabricio1924",
+    "commits": 9,
+    "window": "2026-11-14 to collection on 2026-11-29",
+    "ref": "1aa0bb21991d1a52319458d10904d2309942585e",
+    "excludes_merges": true
+  },
+  {
+    "repository": "molinex-website",
+    "author": "Giova2725",
+    "commits": 2,
+    "window": "2026-11-14 to collection on 2026-11-29",
+    "ref": "1aa0bb21991d1a52319458d10904d2309942585e",
+    "excludes_merges": true
+  },
+  {
+    "repository": "molinex-website",
+    "author": "brayanjk22",
+    "commits": 9,
+    "window": "2026-11-14 to collection on 2026-11-29",
+    "ref": "1aa0bb21991d1a52319458d10904d2309942585e",
+    "excludes_merges": true
+  },
+  {
+    "repository": "molinex-website",
+    "author": "lulu22nhiri",
+    "commits": 9,
+    "window": "2026-11-14 to collection on 2026-11-29",
+    "ref": "1aa0bb21991d1a52319458d10904d2309942585e",
+    "excludes_merges": true
+  },
+  {
+    "repository": "molinex-website",
+    "author": "saavedraantony-max",
+    "commits": 9,
+    "window": "2026-11-14 to collection on 2026-11-29",
+    "ref": "1aa0bb21991d1a52319458d10904d2309942585e",
+    "excludes_merges": true
+  }
+]

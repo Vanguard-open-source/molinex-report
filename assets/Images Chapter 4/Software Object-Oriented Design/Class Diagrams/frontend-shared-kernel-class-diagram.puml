@@ -1,79 +1,240 @@
 @startuml
-title Molinex Open Source - Frontend Shared Kernel Class Diagram
+title Molinex Open Source - Frontend Shared Modules Class Diagram
 left to right direction
 hide circle
 hide empty members
 skinparam classAttributeIconSize 0
 skinparam shadowing false
 skinparam packageStyle rectangle
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam nodesep 28
+' Selected declarations from the current source; method bodies and framework wiring are omitted.
 
-package "Domain Model" #E8F4D4 {
-  class Weight <<Shared Value Object>> {
-    -#value : number
-    -#unit : MeasurementUnit
-    --
+package "production-quality-shared-kernel/domain" as P0 #E8F4D4 {
+  ' production-quality-shared-kernel/domain/model/measurement-unit.ts
+  class "MeasurementUnit" as T012 <<Type alias>> {
+    'KILOGRAM' | 'METRIC_TON'
+  }
+  ' production-quality-shared-kernel/domain/model/weight.ts
+  class "Weight" as T013 <<Domain Model>> {
+    -value : number
+    -unit : MeasurementUnit
+    +constructor(value : number, unit : MeasurementUnit)
     +value : number
     +unit : MeasurementUnit
-    +{static} create(value : number, unit : MeasurementUnit) : Weight
-    +isPositive() : boolean
-    +isNonNegative() : boolean
-  }
-
-  enum MeasurementUnit <<Enumeration>> {
-    KILOGRAM
-    METRIC_TON
   }
 }
 
-package "Infrastructure" #F0E6FA {
-  abstract class BaseApi <<Base Angular HTTP Service>> {
-    -#http : HttpClient
-    --
-    #httpClient : HttpClient
+package "shared/presentation" as P1 #DCEEF8 {
+  ' shared/presentation/components/async-state/async-state.ts
+  class "AsyncState" as T004 <<Angular Component>> {
+    +loading : InputSignal<boolean>
+    +error : InputSignal<ApiError | null>
+    +empty : InputSignal<boolean>
+    +emptyKey : InputSignal<string>
+    +retryable : InputSignal<boolean>
+    +retry : OutputEmitterRef<void>
+    #errorKey : (error: ApiError | null) => string
   }
-
-  abstract class BaseApiEndpoint<TResource, TId> <<Base HTTP Endpoint>> {
-    -#http : HttpClient
-    -#endpointUrl : string
-    --
-    +getAll() : Observable<TResource[]>
-    +getById(id : TId) : Observable<TResource>
-    +create(resource : TResource) : Observable<TResource>
-    +update(id : TId, resource : TResource) : Observable<TResource>
-    +delete(id : TId) : Observable<void>
+  ' shared/presentation/components/base-form/base-form.ts
+  class "BaseForm" as T027 {
+    #isInvalidControl(form : FormGroup, controlName : string) : boolean
   }
+  ' shared/presentation/components/footer-content/footer-content.ts
+  class "FooterContent" as T005 <<Angular Component>> {
+  }
+  ' shared/presentation/components/language-switcher/language-switcher.ts
+  class "LanguageSwitcher" as T006 <<Angular Component>> {
+    #currentLang : string
+    #languages : readonly string[]
+    -translate : TranslateService
+    #useLanguage(language : string) : void
+  }
+  ' shared/presentation/components/layout/navigation.ts
+  interface "Entry" as T028 {
+    +roles : readonly MillRole[]
+    +features? : readonly PlanFeature[]
+  }
+  ' shared/presentation/components/layout/layout.ts
+  class "Layout" as T007 <<Angular Component>> {
+    #iam : IamStore
+    -access : AccessCoordinator
+    #navigationOpen : WritableSignal<boolean>
+    #options : Signal<NavigationGroup[]>
+    #closeNavigation() : void
+    #toggleNavigation() : void
+  }
+  ' shared/presentation/components/layout/navigation.ts
+  class "MillRole" as T029 <<Type alias>> {
+    'ADMINISTRATOR' | 'OPERATOR' | 'TECHNICIAN'
+  }
+  ' shared/presentation/components/section-overview/section-overview.ts
+  class "SectionOverview" as T008 <<Angular Component>> {
+    +description : InputSignal<string>
+    +icon : InputSignal<string>
+    +title : InputSignal<string>
+  }
+  ' shared/presentation/components/side-navigation/side-navigation.ts
+  interface "NavigationGroup" as T030 {
+    +label : string
+    +items : readonly NavigationItem[]
+  }
+  ' shared/presentation/components/side-navigation/side-navigation.ts
+  interface "NavigationItem" as T031 {
+    +icon : string
+    +label : string
+    +path : string
+  }
+  ' shared/presentation/components/side-navigation/side-navigation.ts
+  class "SideNavigation" as T009 <<Angular Component>> {
+    +navigationGroups : InputSignal<readonly NavigationGroup[]>
+    +navigated : OutputEmitterRef<void>
+  }
+  ' shared/presentation/components/top-bar/top-bar.ts
+  class "TopBar" as T010 <<Angular Component>> {
+    #iam : IamStore
+    -mills : MillsStore
+    +menuToggled : OutputEmitterRef<void>
+    #millName : Signal<string | null>
+    -translate : TranslateService
+    -currentLanguage : Signal<string>
+    #formattedDate : Signal<string>
+  }
+  ' shared/presentation/pipes/local-date.pipe.ts
+  class "LocalDatePipe" as T032 {
+    -translate : TranslateService
+    +transform(value : Date | string | null | undefined, style : 'date' | 'datetime') : string
+  }
+  ' shared/presentation/views/page-not-found/page-not-found.ts
+  class "PageNotFound" as T011 <<Angular Component>> {
+    #invalidPath : string
+    -route : ActivatedRoute
+    -router : Router
+    +ngOnInit() : void
+    #navigateToOverview() : void
+  }
+}
 
-  interface BaseResource<TId> <<Resource Contract>> {
+package "shared/application" as P2 #EAF3F8 {
+  ' shared/application/access-coordinator.ts
+  class "AccessCoordinator" as T000 <<Angular Service>> {
+    -features : WritableSignal<ReadonlySet<PlanFeature> | null>
+    +features : Signal<ReadonlySet<PlanFeature> | null>
+    +setFeatures(features : readonly PlanFeature[] | null) : void
+    +includes(...features : PlanFeature[]) : boolean
+  }
+  ' shared/application/request-state.ts
+  class "RequestState<TOperation extends string>" as T021 {
+    -pending : WritableSignal<number>
+    -failure : WritableSignal<{ operation: TOperation; error: ApiError; } | null>
+    +loading : Signal<boolean>
+    +failure : Signal<{ operation: TOperation; error: ApiError; } | null>
+    +start() : void
+    +succeed() : void
+    +fail(operation : TOperation, error : unknown) : void
+    +clearFailure() : void
+    +failed(...operations : TOperation[]) : ApiError | null
+    +track(operation : TOperation, source : Observable<T>, apply? : (value: T) => void) : Observable<T>
+    +run(operation : TOperation, source : Observable<T>, apply : (value: T) => void) : void
+  }
+  ' shared/application/session-coordinator.ts
+  class "SessionCoordinator" as T001 <<Angular Service>> {
+    -principal : WritableSignal<SessionPrincipal | null>
+    +principal : Signal<SessionPrincipal | null>
+    +setPrincipal(principal : SessionPrincipal | null) : void
+  }
+  ' shared/application/session-coordinator.ts
+  interface "SessionPrincipal" as T022 {
+    +id : number
+    +displayName : string
+    +role : string | null
+  }
+  ' shared/application/session-reload.ts
+  class "SessionReload" as T023 <<Angular Service>> {
+    +restartAt(url : string) : void
+  }
+}
+
+package "shared/domain" as P3 #E8F4D4 {
+  ' shared/domain/model/base-entity.ts
+  interface "BaseEntity<TId extends EntityId = EntityId>" as T014 <<Domain Model>> {
     +id : TId
   }
-  interface BaseResponse <<Response Contract>> {
+  ' shared/domain/model/base-entity.ts
+  class "EntityId" as T015 <<Type alias>> {
+    string | number
+  }
+  ' shared/domain/model/plan-feature.ts
+  class "PlanFeature" as T016 <<Type alias>> {
+  }
+}
+
+package "shared/infrastructure" as P4 #F0E6FA {
+  ' shared/infrastructure/api-error.ts
+  class "ApiError" as T024 {
+    +constructor(message : string, status : number, code : string | null, detail : string | null, details : string | null)
     +status : number
-    +message : string
+    +code : string | null
+    +detail : string | null
+    +details : string | null
+    +explanation : string | null
   }
-
-  class AuthenticationInterceptor <<Angular HTTP Interceptor>> {
-    +intercept(request : HttpRequest, next : HttpHandler) : Observable<HttpEvent>
+  ' shared/infrastructure/base-api.ts
+  abstract class "BaseApi" as T002 <<Angular Service>> {
+    #http : HttpClient
   }
-  class ApiErrorHandler <<Error Mapper>> {
-    +{static} toMessages(error : HttpErrorResponse) : string[]
+  ' shared/infrastructure/base-api-endpoint.ts
+  abstract class "BaseApiEndpoint<TEntity extends BaseEntity, TResource extends BaseResource, TResponse extends BaseResponse, TAssembler extends BaseAssembler<TEntity, TResource, TResponse>>" as T017 {
+    #constructor(http : HttpClient, endpointUrl : string, assembler : TAssembler)
+    #http : HttpClient
+    #endpointUrl : string
+    #assembler : TAssembler
+    +getAll(query : QueryParams) : Observable<TEntity[]>
+    +getById(id : TEntity['id']) : Observable<TEntity>
+    +create(entity : TEntity) : Observable<TEntity>
+    +update(entity : TEntity, id : TEntity['id']) : Observable<TEntity>
+    +delete(id : TEntity['id']) : Observable<void>
+    #toRequestBody(entity : TEntity) : object
+  }
+  ' shared/infrastructure/base-assembler.ts
+  interface "BaseAssembler<TEntity extends BaseEntity, TResource extends BaseResource, TResponse extends BaseResponse>" as T018 <<Assembler>> {
+    +toEntityFromResource(resource : TResource) : TEntity
+    +toResourceFromEntity(entity : TEntity) : TResource
+    +toEntitiesFromResponse(response : TResponse) : TEntity[]
+  }
+  ' shared/infrastructure/base-response.ts
+  interface "BaseResource<TId extends EntityId = EntityId>" as T019 <<HTTP Contract>> {
+    +id : TId
+  }
+  ' shared/infrastructure/base-response.ts
+  interface "BaseResponse" as T020 <<HTTP Contract>> {
+  }
+  ' shared/infrastructure/error-handling-enabled-base-type.ts
+  abstract class "ErrorHandlingEnabledBaseType" as T025 {
+    #handleError(operation : string) : (error: unknown) => Observable<never>
+  }
+  ' shared/infrastructure/query-params.ts
+  class "QueryParams" as T026 <<Type alias>> {
+    Record<string, string | number | boolean | null | undefined>
+  }
+  ' shared/infrastructure/language.interceptor.ts
+  class "languageInterceptor" as T003 <<Function>> {
+    +contract : HttpInterceptorFn
   }
 }
 
-package "Angular and RxJS Types (reference)" #FFF2CC {
-  class HttpClient <<Angular Service>>
-  class HttpRequest <<Angular Type>>
-  class HttpHandler <<Angular Type>>
-  class HttpEvent <<Angular Type>>
-  class HttpErrorResponse <<Angular Type>>
-}
-
-Weight --> MeasurementUnit
-BaseApi ..> HttpClient
-BaseApiEndpoint ..> HttpClient
-BaseApiEndpoint ..> BaseResource : constrains resources
-AuthenticationInterceptor ..> HttpRequest
-AuthenticationInterceptor ..> HttpHandler
-AuthenticationInterceptor ..> HttpEvent
-BaseApi ..> ApiErrorHandler : delegates failures to
-BaseApiEndpoint ..> ApiErrorHandler : delegates failures to
+T017 --|> T025
+T028 --|> T031
+T000 --> T016
+T001 --> T022
+T004 --> T024
+T007 --> T000
+T007 --> T030
+T009 --> T030
+T013 --> T012
+T021 --> T024
+T028 --> T029
+T028 --> T016
+T030 --> T031
 @enduml

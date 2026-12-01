@@ -1,0 +1,156 @@
+[
+  {
+    "evidence_id": "E-S4-07",
+    "checked_at": "2026-11-29T14:20:01.089184-05:00",
+    "method": "GET",
+    "url": "https://molinex-platform-backend-vanguard.azurewebsites.net/swagger-ui/index.html",
+    "request_headers": {},
+    "status": 200,
+    "final_url": "https://molinex-platform-backend-vanguard.azurewebsites.net/swagger-ui/index.html",
+    "content_type": "text/html",
+    "bytes": 734,
+    "sha256": "bb9928afd0ea8c12e124c42fef58fb080f36770389684badb2a4dcf548624eeb",
+    "response_headers": {}
+  },
+  {
+    "evidence_id": "E-S4-07",
+    "checked_at": "2026-11-29T14:20:01.095249-05:00",
+    "method": "GET",
+    "url": "https://molinex-platform-backend-vanguard.azurewebsites.net/v3/api-docs",
+    "request_headers": {},
+    "status": 200,
+    "final_url": "https://molinex-platform-backend-vanguard.azurewebsites.net/v3/api-docs",
+    "content_type": "application/json",
+    "bytes": 170010,
+    "sha256": "2d1fee1d99e7affa0f11cc4a617df4a971bd563481db1509115641641f7d772e",
+    "response_headers": {},
+    "openapi": "3.1.0",
+    "info": {
+      "title": "OpenAPI definition",
+      "version": "v0"
+    },
+    "paths": 59,
+    "operations": 73
+  },
+  {
+    "evidence_id": "E-S4-08",
+    "checked_at": "2026-11-29T14:20:01.096249-05:00",
+    "method": "GET",
+    "url": "https://molinex-platform-backend-vanguard.azurewebsites.net/api/v1/plans",
+    "request_headers": {},
+    "status": 200,
+    "final_url": "https://molinex-platform-backend-vanguard.azurewebsites.net/api/v1/plans",
+    "content_type": "application/json",
+    "bytes": 2831,
+    "sha256": "6694a4858a48a94c306532dc0e893ed65f4f75a0e909913987ebe9c66c9d7634",
+    "response_headers": {}
+  },
+  {
+    "evidence_id": "E-S4-08",
+    "checked_at": "2026-11-29T14:20:01.096249-05:00",
+    "method": "OPTIONS",
+    "url": "https://molinex-platform-backend-vanguard.azurewebsites.net/api/v1/commercial-inquiries",
+    "request_headers": {
+      "Origin": "https://vanguard-open-source.github.io",
+      "Access-Control-Request-Method": "POST",
+      "Access-Control-Request-Headers": "content-type"
+    },
+    "status": 200,
+    "final_url": "https://molinex-platform-backend-vanguard.azurewebsites.net/api/v1/commercial-inquiries",
+    "content_type": null,
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "response_headers": {
+      "Access-Control-Allow-Headers": "content-type",
+      "Access-Control-Allow-Methods": "GET,POST,PUT,DELETE,OPTIONS",
+      "Access-Control-Allow-Origin": "*"
+    }
+  },
+  {
+    "evidence_id": "E-S4-09",
+    "checked_at": "2026-11-29T14:20:01.097251-05:00",
+    "method": "GET",
+    "url": "https://lemon-meadow-06ea8a41e.1.azurestaticapps.net/",
+    "request_headers": {},
+    "status": 200,
+    "final_url": "https://lemon-meadow-06ea8a41e.1.azurestaticapps.net/",
+    "content_type": "text/html",
+    "bytes": 21459,
+    "sha256": "cc3d4233ae648a7ef3379d39491d07c5d5821b232857a9c8a1456a7418a5b7c4",
+    "response_headers": {
+      "ETag": "\"69859680\"",
+      "Last-Modified": "Sun, 29 Nov 2026 13:52:54 GMT"
+    }
+  },
+  {
+    "evidence_id": "E-S4-10",
+    "checked_at": "2026-11-29T14:20:01.097251-05:00",
+    "method": "GET",
+    "url": "https://vanguard-open-source.github.io/molinex-website/",
+    "request_headers": {},
+    "status": 200,
+    "final_url": "https://vanguard-open-source.github.io/molinex-website/",
+    "content_type": "text/html; charset=utf-8",
+    "bytes": 14531,
+    "sha256": "23850025e8a6594135745dec73615d52a8eca1a2b63014331cfdb08988d3a25e",
+    "response_headers": {
+      "Last-Modified": "Mon, 05 Oct 2026 18:18:03 GMT",
+      "Access-Control-Allow-Origin": "*",
+      "ETag": "\"6ac3e9db-38c3\""
+    },
+    "candidate_markers": {
+      "landing-api.js": false,
+      "contact.js": false,
+      "media.js": false,
+      "explore-molinex": false
+    }
+  },
+  {
+    "evidence_id": "E-S4-11",
+    "checked_at": "2026-11-29T14:20:01.098248-05:00",
+    "method": "GET",
+    "url": "https://api.github.com/orgs/Vanguard-open-source/repos?per_page=100",
+    "request_headers": {},
+    "status": 200,
+    "final_url": "https://api.github.com/orgs/Vanguard-open-source/repos?per_page=100",
+    "content_type": "application/json; charset=utf-8",
+    "bytes": 37792,
+    "sha256": "73aab967403392ca2cbd0af09aef35b7336716f9be84762e49108eb99d3e8836",
+    "response_headers": {
+      "ETag": "W/\"ce8a624e364776ce299b1a92a104ff8f48caad49b4ab1c40a1743be6a3230b86\"",
+      "Access-Control-Allow-Origin": "*"
+    },
+    "repositories": [
+      {
+        "name": "molinex-report",
+        "url": "https://github.com/Vanguard-open-source/molinex-report",
+        "default_branch": "main"
+      },
+      {
+        "name": "molinex-website",
+        "url": "https://github.com/Vanguard-open-source/molinex-website",
+        "default_branch": "main"
+      },
+      {
+        "name": "molinex-webapp",
+        "url": "https://github.com/Vanguard-open-source/molinex-webapp",
+        "default_branch": "main"
+      },
+      {
+        "name": "molinex-platform-mock",
+        "url": "https://github.com/Vanguard-open-source/molinex-platform-mock",
+        "default_branch": "main"
+      },
+      {
+        "name": "molinex-platform",
+        "url": "https://github.com/Vanguard-open-source/molinex-platform",
+        "default_branch": "main"
+      },
+      {
+        "name": "java-fundamentals-course-vanguard",
+        "url": "https://github.com/Vanguard-open-source/java-fundamentals-course-vanguard",
+        "default_branch": "main"
+      }
+    ]
+  }
+]

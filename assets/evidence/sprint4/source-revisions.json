@@ -1,0 +1,1397 @@
+{
+  "recorded_at": "2026-11-29T14:20:01.067578-05:00",
+  "timezone": "America/Lima",
+  "window": "2026-11-14 through collection; technical observation window, not confirmed sprint dates",
+  "repositories": [
+    {
+      "repository": "molinex-platform-backend",
+      "ref": "develop",
+      "sha": "4161c8a75e269e2d0c2e9ab3aeca07246df6681c",
+      "main_sha": "4161c8a75e269e2d0c2e9ab3aeca07246df6681c",
+      "date": "2026-11-29T02:58:31-05:00",
+      "tags": [
+        "v2.0.0"
+      ],
+      "commits": [
+        {
+          "sha": "cf62fa2b9d3fa186edc8f62888c4bb56ee504bae",
+          "date": "2026-11-29T02:42:45-05:00",
+          "author": "Fabricio1924",
+          "subject": "chore(release): prepare version 2.0.0",
+          "url": "https://github.com/Vanguard-open-source/molinex-platform-backend/commit/cf62fa2b9d3fa186edc8f62888c4bb56ee504bae"
+        },
+        {
+          "sha": "f20eb6f7a97baea18041c64fd984695fc06c2342",
+          "date": "2026-11-29T01:52:30-05:00",
+          "author": "Fabricio1924",
+          "subject": "docs(backend): document canonical local containers",
+          "url": "https://github.com/Vanguard-open-source/molinex-platform-backend/commit/f20eb6f7a97baea18041c64fd984695fc06c2342"
+        },
+        {
+          "sha": "5640a1a39652a81ef1adadcbe7d5eb3433c6639e",
+          "date": "2026-11-29T01:52:23-05:00",
+          "author": "Fabricio1924",
+          "subject": "build(docker): align canonical local runtime",
+          "url": "https://github.com/Vanguard-open-source/molinex-platform-backend/commit/5640a1a39652a81ef1adadcbe7d5eb3433c6639e"
+        },
+        {
+          "sha": "c5916ec5441f07aadc93de68b0e497f262a1e5d6",
+          "date": "2026-11-29T00:47:27-05:00",
+          "author": "Fabricio1924",
+          "subject": "test(backend): verify integrated release candidate",
+          "url": "https://github.com/Vanguard-open-source/molinex-platform-backend/commit/c5916ec5441f07aadc93de68b0e497f262a1e5d6"
+        },
+        {
+          "sha": "e5ec91ada163516d21f5a6b6038aa77a4efe2771",
+          "date": "2026-11-29T00:43:19-05:00",
+          "author": "Fabricio1924",
+          "subject": "chore(backend): remove obsolete integration helpers",
+          "url": "https://github.com/Vanguard-open-source/molinex-platform-backend/commit/e5ec91ada163516d21f5a6b6038aa77a4efe2771"
+        },
+        {
+          "sha": "b231b6a9a402943d1678da9efc770cdd9e3a33a4",
+          "date": "2026-11-29T00:43:11-05:00",
+          "author": "Fabricio1924",
+          "subject": "docs(backend): document paid onboarding and sandbox setup",
+          "url": "https://github.com/Vanguard-open-source/molinex-platform-backend/commit/b231b6a9a402943d1678da9efc770cdd9e3a33a4"
+        },
+        {
+          "sha": "32676db52ca3585fdb6f57d1f85c410cca9c53af",
+          "date": "2026-11-29T00:43:02-05:00",
+          "author": "Fabricio1924",
+          "subject": "build(docker): align backend container runtime",
+          "url": "https://github.com/Vanguard-open-source/molinex-platform-backend/commit/32676db52ca3585fdb6f57d1f85c410cca9c53af"
+        },
+        {
+          "sha": "637611d6bfced54c63d7ab1117bfabc916311b31",
+          "date": "2026-11-29T00:42:54-05:00",
+          "author": "Fabricio1924",
+          "subject": "chore(config): align local and production runtime examples",
+          "url": "https://github.com/Vanguard-open-source/molinex-platform-backend/commit/637611d6bfced54c63d7ab1117bfabc916311b31"
+        },
+        {
+          "sha": "f937edc0d1ef646736a453db58d2611c79d2c0a3",
+          "date": "2026-11-29T00:39:43-05:00",
+          "author": "Fabricio1924",
+          "subject": "test(payments): cover sandbox purchase payment lifecycle",
+          "url": "https://github.com/Vanguard-open-source/molinex-platform-backend/commit/f937edc0d1ef646736a453db58d2611c79d2c0a3"
+        },
+        {
+          "sha": "f43594b029e99b52b550223ca73298c55fd8a617",
+          "date": "2026-11-29T00:39:28-05:00",
+          "author": "Fabricio1924",
+          "subject": "test(backend): align corrected reference scenarios",
+          "url": "https://github.com/Vanguard-open-source/molinex-platform-backend/commit/f43594b029e99b52b550223ca73298c55fd8a617"
+        },
+        {
+          "sha": "63047536058b4b88efe65ab82d8c8df19937fd9f",
+          "date": "2026-11-29T00:34:47-05:00",
+          "author": "Fabricio1924",
+          "subject": "fix(payments): verify purchase payment notifications idempotently",
+          "url": "https://github.com/Vanguard-open-source/molinex-platform-backend/commit/63047536058b4b88efe65ab82d8c8df19937fd9f"
+        },
+        {
+          "sha": "c54a4254a5fa6fc67742d214b29e93230d516683",
+          "date": "2026-11-29T00:34:36-05:00",
+          "author": "Fabricio1924",
+          "subject": "feat(payments): support purchase checkout metadata",
+          "url": "https://github.com/Vanguard-open-source/molinex-platform-backend/commit/c54a4254a5fa6fc67742d214b29e93230d516683"
+        },
+        {
+          "sha": "fca66a723718bbb04075a2d9a3c86d81c2fe4428",
+          "date": "2026-11-29T00:34:20-05:00",
+          "author": "Fabricio1924",
+          "subject": "fix(backend): align corrected reference dependencies",
+          "url": "https://github.com/Vanguard-open-source/molinex-platform-backend/commit/fca66a723718bbb04075a2d9a3c86d81c2fe4428"
+        },
+        {
+          "sha": "dbcb584b31f8e8c56d70a4d95e910e1a0879455c",
+          "date": "2026-11-28T23:42:51-05:00",
+          "author": "lulu22nhiri",
+          "subject": "fix(reporting): align maintenance and intelligence projections",
+          "url": "https://github.com/Vanguard-open-source/molinex-platform-backend/commit/dbcb584b31f8e8c56d70a4d95e910e1a0879455c"
+        },
+        {
+          "sha": "ce2f37bda2db4453f23408879deb63841625288e",
+          "date": "2026-11-28T23:41:14-05:00",
+          "author": "lulu22nhiri",
+          "subject": "test(reporting): verify projection consistency and mill isolation",
+          "url": "https://github.com/Vanguard-open-source/molinex-platform-backend/commit/ce2f37bda2db4453f23408879deb63841625288e"
+        },
+        {
+          "sha": "bf11f7e5bbc16e621e825103176deb84d06e2c5e",
+          "date": "2026-11-28T23:40:54-05:00",
+          "author": "lulu22nhiri",
+          "subject": "fix(reporting): align production metric projections",
+          "url": "https://github.com/Vanguard-open-source/molinex-platform-backend/commit/bf11f7e5bbc16e621e825103176deb84d06e2c5e"
+        },
+        {
+          "sha": "b1cd8b016f2b75a52467bc83e570ce708677c3fc",
+          "date": "2026-11-28T23:36:59-05:00",
+          "author": "Giova2725",
+          "subject": "feat(commercial): expose documented purchase endpoints",
+          "url": "https://github.com/Vanguard-open-source/molinex-platform-backend/commit/b1cd8b016f2b75a52467bc83e570ce708677c3fc"
+        },
+        {
+          "sha": "2676f5460f41d73369ceb0a4dac20d49b0af1370",
+          "date": "2026-11-28T23:33:42-05:00",
+          "author": "Giova2725",
+          "subject": "feat(commercial): separate purchase command and query services",
+          "url": "https://github.com/Vanguard-open-source/molinex-platform-backend/commit/2676f5460f41d73369ceb0a4dac20d49b0af1370"
+        },
+        {
+          "sha": "fc9830add68a6eb703331094472881f108866240",
+          "date": "2026-11-28T23:26:57-05:00",
+          "author": "Giova2725",
+          "subject": "feat(commercial): model recoverable plan purchases",
+          "url": "https://github.com/Vanguard-open-source/molinex-platform-backend/commit/fc9830add68a6eb703331094472881f108866240"
+        },
+        {
+          "sha": "01279e64ff26b8826befa89b09964c51a1b4b7fb",
+          "date": "2026-11-28T23:23:45-05:00",
+          "author": "Giova2725",
+          "subject": "revert(commercial): undo combined purchase integration",
+          "url": "https://github.com/Vanguard-open-source/molinex-platform-backend/commit/01279e64ff26b8826befa89b09964c51a1b4b7fb"
+        },
+        {
+          "sha": "f04eda00745a568c1d00ed57cf34820bdb128578",
+          "date": "2026-11-28T23:17:22-05:00",
+          "author": "Giova2725",
+          "subject": "feat(commercial): model recoverable plan purchases",
+          "url": "https://github.com/Vanguard-open-source/molinex-platform-backend/commit/f04eda00745a568c1d00ed57cf34820bdb128578"
+        },
+        {
+          "sha": "87f9929752cbe60afe711d51072da852fd15b0e7",
+          "date": "2026-11-28T23:07:10-05:00",
+          "author": "brayanjk22",
+          "subject": "test(iam): verify paid onboarding and mill isolation.",
+          "url": "https://github.com/Vanguard-open-source/molinex-platform-backend/commit/87f9929752cbe60afe711d51072da852fd15b0e7"
+        },
+        {
+          "sha": "12444338dbedf0ad236c94b92af4778d3690b0a7",
+          "date": "2026-11-28T23:04:24-05:00",
+          "author": "brayanjk22",
+          "subject": "feat(iam): connect paid registration and mill membership endpoints.",
+          "url": "https://github.com/Vanguard-open-source/molinex-platform-backend/commit/12444338dbedf0ad236c94b92af4778d3690b0a7"
+        },
+        {
+          "sha": "09ef9731b8604cc152c819f7d2fdbac698e04bf5",
+          "date": "2026-11-28T23:01:42-05:00",
+          "author": "brayanjk22",
+          "subject": "feat(iam): resume paid owner registration safely.",
+          "url": "https://github.com/Vanguard-open-source/molinex-platform-backend/commit/09ef9731b8604cc152c819f7d2fdbac698e04bf5"
+        },
+        {
+          "sha": "e1fe75d1a5ecb2781d8fd49598612089e9aeaf45",
+          "date": "2026-11-28T22:51:36-05:00",
+          "author": "brayanjk22",
+          "subject": "feat(iam): define paid owner registration contracts.",
+          "url": "https://github.com/Vanguard-open-source/molinex-platform-backend/commit/e1fe75d1a5ecb2781d8fd49598612089e9aeaf45"
+        },
+        {
+          "sha": "2275e6ba48b6af2e3ac46f56d8db90be4d364e6d",
+          "date": "2026-11-28T22:36:03-05:00",
+          "author": "brayanjk22",
+          "subject": "feat(api): localize authentication error responses.",
+          "url": "https://github.com/Vanguard-open-source/molinex-platform-backend/commit/2275e6ba48b6af2e3ac46f56d8db90be4d364e6d"
+        },
+        {
+          "sha": "6d4adabc8d431de01caac056920b56c728520320",
+          "date": "2026-11-28T22:29:27-05:00",
+          "author": "brayanjk22",
+          "subject": "fix(api): align token error responses with openapi.",
+          "url": "https://github.com/Vanguard-open-source/molinex-platform-backend/commit/6d4adabc8d431de01caac056920b56c728520320"
+        },
+        {
+          "sha": "bc845fc988ac3af6817d818b36fdd9d2764fb655",
+          "date": "2026-11-28T22:23:44-05:00",
+          "author": "brayanjk22",
+          "subject": "feat(shared): add mill context and tenant resolution.",
+          "url": "https://github.com/Vanguard-open-source/molinex-platform-backend/commit/bc845fc988ac3af6817d818b36fdd9d2764fb655"
+        },
+        {
+          "sha": "5def3c7e8bbf1fbf1d8fbe7ca0a87dc7aa17937f",
+          "date": "2026-11-28T22:15:50-05:00",
+          "author": "brayanjk22",
+          "subject": "refactor(shared): align result and problem response contracts.",
+          "url": "https://github.com/Vanguard-open-source/molinex-platform-backend/commit/5def3c7e8bbf1fbf1d8fbe7ca0a87dc7aa17937f"
+        },
+        {
+          "sha": "2f9d0dbb71d6f52d7a97c1d5ecbafb6cf55fd1f3",
+          "date": "2026-11-28T21:37:12-05:00",
+          "author": "saavedraantony-max",
+          "subject": "test(intelligence): add reproducible local verification tools",
+          "url": "https://github.com/Vanguard-open-source/molinex-platform-backend/commit/2f9d0dbb71d6f52d7a97c1d5ecbafb6cf55fd1f3"
+        },
+        {
+          "sha": "64d0ab75b8fe100b05af9bbea65967f390cbbd69",
+          "date": "2026-11-28T21:34:09-05:00",
+          "author": "saavedraantony-max",
+          "subject": "feat(demo): add explicit illustrative sensor criteria",
+          "url": "https://github.com/Vanguard-open-source/molinex-platform-backend/commit/64d0ab75b8fe100b05af9bbea65967f390cbbd69"
+        },
+        {
+          "sha": "24c4cbd2f53f1b5fe2834083d8d1ff25e5dfa0f8",
+          "date": "2026-11-28T21:34:08-05:00",
+          "author": "saavedraantony-max",
+          "subject": "feat(intelligence): add optional http notification adapter",
+          "url": "https://github.com/Vanguard-open-source/molinex-platform-backend/commit/24c4cbd2f53f1b5fe2834083d8d1ff25e5dfa0f8"
+        },
+        {
+          "sha": "6175da5a5b3828f473d0a93d345e8a5131112515",
+          "date": "2026-11-28T21:31:11-05:00",
+          "author": "saavedraantony-max",
+          "subject": "feat(intelligence): preserve alert lifecycle and recommendations",
+          "url": "https://github.com/Vanguard-open-source/molinex-platform-backend/commit/6175da5a5b3828f473d0a93d345e8a5131112515"
+        },
+        {
+          "sha": "c07646f3f068fbccde24d16d9980e66916b9eb52",
+          "date": "2026-11-28T21:31:10-05:00",
+          "author": "saavedraantony-max",
+          "subject": "feat(intelligence): add reading and anomaly evaluation domain",
+          "url": "https://github.com/Vanguard-open-source/molinex-platform-backend/commit/c07646f3f068fbccde24d16d9980e66916b9eb52"
+        },
+        {
+          "sha": "fcf43531f4f13b2207af0080f60bbcd3ffa2d4e9",
+          "date": "2026-11-28T21:31:10-05:00",
+          "author": "saavedraantony-max",
+          "subject": "test(assets): verify machine and maintenance api contracts",
+          "url": "https://github.com/Vanguard-open-source/molinex-platform-backend/commit/fcf43531f4f13b2207af0080f60bbcd3ffa2d4e9"
+        },
+        {
+          "sha": "77af3e6ced0d89c9664164ad78b8d584d443eb45",
+          "date": "2026-11-28T21:27:56-05:00",
+          "author": "saavedraantony-max",
+          "subject": "docs(assets): document api responses and integration dependencies",
+          "url": "https://github.com/Vanguard-open-source/molinex-platform-backend/commit/77af3e6ced0d89c9664164ad78b8d584d443eb45"
+        },
+        {
+          "sha": "ceb98ad2ed047da028c866bf32d9e116616c4207",
+          "date": "2026-11-28T21:27:56-05:00",
+          "author": "saavedraantony-max",
+          "subject": "fix(assets): preserve readable validation errors before shared i18n",
+          "url": "https://github.com/Vanguard-open-source/molinex-platform-backend/commit/ceb98ad2ed047da028c866bf32d9e116616c4207"
+        },
+        {
+          "sha": "ee0c59b08812f342faa48971950015eec25c474f",
+          "date": "2026-11-28T21:26:16-05:00",
+          "author": "saavedraantony-max",
+          "subject": "fix(assets): align maintenance commands and invariants",
+          "url": "https://github.com/Vanguard-open-source/molinex-platform-backend/commit/ee0c59b08812f342faa48971950015eec25c474f"
+        },
+        {
+          "sha": "885c08bcdaae13f7cb071c942b09d7f9acde0559",
+          "date": "2026-11-28T21:24:18-05:00",
+          "author": "saavedraantony-max",
+          "subject": "fix(assets): enforce machine domain invariants",
+          "url": "https://github.com/Vanguard-open-source/molinex-platform-backend/commit/885c08bcdaae13f7cb071c942b09d7f9acde0559"
+        },
+        {
+          "sha": "27fb9ec38ed53c89137f30dae0ed61076c6861b7",
+          "date": "2026-11-28T21:00:43-05:00",
+          "author": "lulu22nhiri",
+          "subject": "docs(reporting): complete report response schemas",
+          "url": "https://github.com/Vanguard-open-source/molinex-platform-backend/commit/27fb9ec38ed53c89137f30dae0ed61076c6861b7"
+        },
+        {
+          "sha": "f89301638e7ab695ae83b4f444d9638a882a4d8b",
+          "date": "2026-11-28T20:55:53-05:00",
+          "author": "lulu22nhiri",
+          "subject": "fix(reporting): align summary and trend queries",
+          "url": "https://github.com/Vanguard-open-source/molinex-platform-backend/commit/f89301638e7ab695ae83b4f444d9638a882a4d8b"
+        },
+        {
+          "sha": "8a11c0a80bb2064230eafd70cfd1b5492ef4b51d",
+          "date": "2026-11-28T20:19:13-05:00",
+          "author": "lulu22nhiri",
+          "subject": "test(quality): cover assessment waste and tenant access",
+          "url": "https://github.com/Vanguard-open-source/molinex-platform-backend/commit/8a11c0a80bb2064230eafd70cfd1b5492ef4b51d"
+        },
+        {
+          "sha": "a6b9868e0b73084c14a6e6c3de194b4a69b47937",
+          "date": "2026-11-28T20:19:05-05:00",
+          "author": "lulu22nhiri",
+          "subject": "docs(quality): complete assessment and waste api contracts",
+          "url": "https://github.com/Vanguard-open-source/molinex-platform-backend/commit/a6b9868e0b73084c14a6e6c3de194b4a69b47937"
+        },
+        {
+          "sha": "3b841c8c006ef3effc3c9e87af3b35a314eb435c",
+          "date": "2026-11-28T20:18:21-05:00",
+          "author": "lulu22nhiri",
+          "subject": "fix(quality): align waste registration and source references",
+          "url": "https://github.com/Vanguard-open-source/molinex-platform-backend/commit/3b841c8c006ef3effc3c9e87af3b35a314eb435c"
+        },
+        {
+          "sha": "7e116a5000b61bd0ebaf9bf467dbe9c040410da7",
+          "date": "2026-11-28T20:18:19-05:00",
+          "author": "lulu22nhiri",
+          "subject": "fix(quality): enforce assessment measurement invariants",
+          "url": "https://github.com/Vanguard-open-source/molinex-platform-backend/commit/7e116a5000b61bd0ebaf9bf467dbe9c040410da7"
+        },
+        {
+          "sha": "60a73ce4a8d8c48f963d643d0f0131d719bd0d11",
+          "date": "2026-11-23T20:40:21-05:00",
+          "author": "Giova2725",
+          "subject": "Actualizar README.md",
+          "url": "https://github.com/Vanguard-open-source/molinex-platform-backend/commit/60a73ce4a8d8c48f963d643d0f0131d719bd0d11"
+        }
+      ]
+    },
+    {
+      "repository": "molinex-webapp",
+      "ref": "develop",
+      "sha": "011e1ffd8ba8bbe9cdb0e2650ecde80da4385969",
+      "main_sha": "efe644fc291f90bda6b560602e9ff2febb270a83",
+      "date": "2026-11-29T13:09:25-05:00",
+      "tags": [],
+      "commits": [
+        {
+          "sha": "c8e2749662f3b8f4280f7dcead6e5ea3b7eefaf7",
+          "date": "2026-11-29T08:50:12-05:00",
+          "author": "Fabricio1924",
+          "subject": "fix(iam): show progress while opening mill",
+          "url": "https://github.com/Vanguard-open-source/molinex-webapp/commit/c8e2749662f3b8f4280f7dcead6e5ea3b7eefaf7"
+        },
+        {
+          "sha": "c3a325afa1edb3690d9fead2bc9a267d2ffaa1ca",
+          "date": "2026-11-29T07:46:20-05:00",
+          "author": "Fabricio1924",
+          "subject": "chore(release): prepare version 3.0.0 candidate",
+          "url": "https://github.com/Vanguard-open-source/molinex-webapp/commit/c3a325afa1edb3690d9fead2bc9a267d2ffaa1ca"
+        },
+        {
+          "sha": "e2edf3e177f81793965a2b3b9a7ace39644171cf",
+          "date": "2026-11-29T07:45:49-05:00",
+          "author": "Fabricio1924",
+          "subject": "docs(release): remove incomplete acceptance checklist",
+          "url": "https://github.com/Vanguard-open-source/molinex-webapp/commit/e2edf3e177f81793965a2b3b9a7ace39644171cf"
+        },
+        {
+          "sha": "04fa0344d05b8cf3e22e3d7e0f80eb71a07af6eb",
+          "date": "2026-11-29T07:30:28-05:00",
+          "author": "Fabricio1924",
+          "subject": "feat(navigation): direct visitors to the plan catalog",
+          "url": "https://github.com/Vanguard-open-source/molinex-webapp/commit/04fa0344d05b8cf3e22e3d7e0f80eb71a07af6eb"
+        },
+        {
+          "sha": "2c219873469374816957a3d5326adef3050f8bb4",
+          "date": "2026-11-29T05:59:22-05:00",
+          "author": "Fabricio1924",
+          "subject": "feat(purchase): present recovery file as a secondary option",
+          "url": "https://github.com/Vanguard-open-source/molinex-webapp/commit/2c219873469374816957a3d5326adef3050f8bb4"
+        },
+        {
+          "sha": "e4d656e0a3a6c2efdbc5423b00118eed57db159c",
+          "date": "2026-11-29T05:00:38-05:00",
+          "author": "Fabricio1924",
+          "subject": "docs(release): record integrated payment role and mill acceptance checks",
+          "url": "https://github.com/Vanguard-open-source/molinex-webapp/commit/e4d656e0a3a6c2efdbc5423b00118eed57db159c"
+        },
+        {
+          "sha": "0f38216f368285ef1be22d761cbb7938ac9cf8e3",
+          "date": "2026-11-29T04:59:40-05:00",
+          "author": "Fabricio1924",
+          "subject": "test(config): reject localhost and mock urls in release validation",
+          "url": "https://github.com/Vanguard-open-source/molinex-webapp/commit/0f38216f368285ef1be22d761cbb7938ac9cf8e3"
+        },
+        {
+          "sha": "16b602f2f2a6c7236941d3b1ef402bb238be34e3",
+          "date": "2026-11-29T04:58:09-05:00",
+          "author": "Fabricio1924",
+          "subject": "chore(release): reconcile changelog without downgrading existing versions",
+          "url": "https://github.com/Vanguard-open-source/molinex-webapp/commit/16b602f2f2a6c7236941d3b1ef402bb238be34e3"
+        },
+        {
+          "sha": "083e315bcd4a8481508590399ae796ba46ea2198",
+          "date": "2026-11-29T04:57:36-05:00",
+          "author": "Fabricio1924",
+          "subject": "docs(frontend): document real api setup without mock credentials",
+          "url": "https://github.com/Vanguard-open-source/molinex-webapp/commit/083e315bcd4a8481508590399ae796ba46ea2198"
+        },
+        {
+          "sha": "b5619053466af0e3e3d40d7912e07f29c89fc1f0",
+          "date": "2026-11-29T04:56:51-05:00",
+          "author": "Fabricio1924",
+          "subject": "build(ci): verify frontend tests and production bundle in pull requests",
+          "url": "https://github.com/Vanguard-open-source/molinex-webapp/commit/b5619053466af0e3e3d40d7912e07f29c89fc1f0"
+        },
+        {
+          "sha": "1e71dc60f13b5cb2148418b66d5598b2d166cab4",
+          "date": "2026-11-29T04:54:20-05:00",
+          "author": "Fabricio1924",
+          "subject": "chore(config): connect production frontend to verified backend url",
+          "url": "https://github.com/Vanguard-open-source/molinex-webapp/commit/1e71dc60f13b5cb2148418b66d5598b2d166cab4"
+        },
+        {
+          "sha": "8142f4dd48f53f9f134e981f57568adae808a5ce",
+          "date": "2026-11-29T04:51:27-05:00",
+          "author": "Fabricio1924",
+          "subject": "chore(frontend): remove json server and preserve release metadata",
+          "url": "https://github.com/Vanguard-open-source/molinex-webapp/commit/8142f4dd48f53f9f134e981f57568adae808a5ce"
+        },
+        {
+          "sha": "dff46f2a00d545f68da752d51172a5e78814f34a",
+          "date": "2026-11-29T04:25:02-05:00",
+          "author": "Giova2725",
+          "subject": "fix(build): separate IAM test fixtures from application sources",
+          "url": "https://github.com/Vanguard-open-source/molinex-webapp/commit/dff46f2a00d545f68da752d51172a5e78814f34a"
+        },
+        {
+          "sha": "c79cb5c3456386786c4e2c30973d37efa74ec224",
+          "date": "2026-11-29T04:25:02-05:00",
+          "author": "Giova2725",
+          "subject": "test(production): refresh overview after a successful process update",
+          "url": "https://github.com/Vanguard-open-source/molinex-webapp/commit/c79cb5c3456386786c4e2c30973d37efa74ec224"
+        },
+        {
+          "sha": "ed21475a442369a0f1163dc58ed4a1eece6e5c22",
+          "date": "2026-11-29T04:25:01-05:00",
+          "author": "Giova2725",
+          "subject": "test(production): preserve entered batch data after api rejection",
+          "url": "https://github.com/Vanguard-open-source/molinex-webapp/commit/ed21475a442369a0f1163dc58ed4a1eece6e5c22"
+        },
+        {
+          "sha": "fb214d06d7337762bc4b2fa52070502f2d06db2a",
+          "date": "2026-11-29T04:25:00-05:00",
+          "author": "Giova2725",
+          "subject": "test(production): prevent duplicate reception submissions",
+          "url": "https://github.com/Vanguard-open-source/molinex-webapp/commit/fb214d06d7337762bc4b2fa52070502f2d06db2a"
+        },
+        {
+          "sha": "7e058912bf226604db0f86ba3dede50d09d43588",
+          "date": "2026-11-29T04:25:00-05:00",
+          "author": "Giova2725",
+          "subject": "fix(production): preserve history filters and cancel superseded queries",
+          "url": "https://github.com/Vanguard-open-source/molinex-webapp/commit/7e058912bf226604db0f86ba3dede50d09d43588"
+        },
+        {
+          "sha": "ced4c9a8c7a92e4dcc1beef0a9c6ec4e1992caa0",
+          "date": "2026-11-29T04:21:11-05:00",
+          "author": "Giova2725",
+          "subject": "test(commercial): recover failed checkout without granting plan access",
+          "url": "https://github.com/Vanguard-open-source/molinex-webapp/commit/ced4c9a8c7a92e4dcc1beef0a9c6ec4e1992caa0"
+        },
+        {
+          "sha": "ae02099a5cd8e87f63ae48cedba12406ff2a2f75",
+          "date": "2026-11-29T04:21:11-05:00",
+          "author": "Giova2725",
+          "subject": "test(commercial): keep pending payment until backend confirmation",
+          "url": "https://github.com/Vanguard-open-source/molinex-webapp/commit/ae02099a5cd8e87f63ae48cedba12406ff2a2f75"
+        },
+        {
+          "sha": "5f023c1a668267ea5e78de13419fa7d09dd05d40",
+          "date": "2026-11-29T04:21:11-05:00",
+          "author": "Giova2725",
+          "subject": "fix(commercial): reject invalid recovery files without losing purchase state",
+          "url": "https://github.com/Vanguard-open-source/molinex-webapp/commit/5f023c1a668267ea5e78de13419fa7d09dd05d40"
+        },
+        {
+          "sha": "2c8b8a16a2f088e0b860e40417707478cb4e38b6",
+          "date": "2026-11-29T04:21:10-05:00",
+          "author": "Giova2725",
+          "subject": "test(commercial): resume purchase after reload without a second checkout",
+          "url": "https://github.com/Vanguard-open-source/molinex-webapp/commit/2c8b8a16a2f088e0b860e40417707478cb4e38b6"
+        },
+        {
+          "sha": "8136535bb54396b381ec40d9131ccec8c6380482",
+          "date": "2026-11-29T04:19:08-05:00",
+          "author": "Giova2725",
+          "subject": "test(iam): verify paid registration resumes without a second account",
+          "url": "https://github.com/Vanguard-open-source/molinex-webapp/commit/8136535bb54396b381ec40d9131ccec8c6380482"
+        },
+        {
+          "sha": "64146ccbb6a3a83dee73d9433280ae95b73e70f4",
+          "date": "2026-11-29T04:19:08-05:00",
+          "author": "Giova2725",
+          "subject": "test(iam): verify failed login does not retain previous access",
+          "url": "https://github.com/Vanguard-open-source/molinex-webapp/commit/64146ccbb6a3a83dee73d9433280ae95b73e70f4"
+        },
+        {
+          "sha": "947a5818a8582563b4b3267048b5972364f2f5fd",
+          "date": "2026-11-29T04:19:08-05:00",
+          "author": "Giova2725",
+          "subject": "test(iam): preserve safe navigation after authentication expiry",
+          "url": "https://github.com/Vanguard-open-source/molinex-webapp/commit/947a5818a8582563b4b3267048b5972364f2f5fd"
+        },
+        {
+          "sha": "d456ca416c3ca8c8530b541d68a1bdb712cd930b",
+          "date": "2026-11-29T04:19:08-05:00",
+          "author": "Giova2725",
+          "subject": "fix(iam): discard tenant data and late responses after logout",
+          "url": "https://github.com/Vanguard-open-source/molinex-webapp/commit/d456ca416c3ca8c8530b541d68a1bdb712cd930b"
+        },
+        {
+          "sha": "03673f4eac98d7a3736cce26133b66ccffc5ac6e",
+          "date": "2026-11-29T04:19:07-05:00",
+          "author": "Giova2725",
+          "subject": "fix(iam): ignore stale failures after replacing a mill session",
+          "url": "https://github.com/Vanguard-open-source/molinex-webapp/commit/03673f4eac98d7a3736cce26133b66ccffc5ac6e"
+        },
+        {
+          "sha": "f3589a746e13dc073286424ce0695a8073dc01f1",
+          "date": "2026-11-29T04:15:06-05:00",
+          "author": "Giova2725",
+          "subject": "feat(production): refresh traceability history and overview after writes",
+          "url": "https://github.com/Vanguard-open-source/molinex-webapp/commit/f3589a746e13dc073286424ce0695a8073dc01f1"
+        },
+        {
+          "sha": "e26fbd2908e794bf8c5073f5192e6fc2cfc666a7",
+          "date": "2026-11-29T04:15:06-05:00",
+          "author": "Giova2725",
+          "subject": "fix(production): align batch and process forms with real api",
+          "url": "https://github.com/Vanguard-open-source/molinex-webapp/commit/e26fbd2908e794bf8c5073f5192e6fc2cfc666a7"
+        },
+        {
+          "sha": "edf708b93ee2ad24c2c365d42ad138e61627df16",
+          "date": "2026-11-29T04:15:05-05:00",
+          "author": "Giova2725",
+          "subject": "fix(production): validate reception forms against backend rules",
+          "url": "https://github.com/Vanguard-open-source/molinex-webapp/commit/edf708b93ee2ad24c2c365d42ad138e61627df16"
+        },
+        {
+          "sha": "57fa8a6c2170cf1e7dffac6337e2d730c1c714ea",
+          "date": "2026-11-29T04:12:40-05:00",
+          "author": "Giova2725",
+          "subject": "refactor(production): coordinate real production state and errors",
+          "url": "https://github.com/Vanguard-open-source/molinex-webapp/commit/57fa8a6c2170cf1e7dffac6337e2d730c1c714ea"
+        },
+        {
+          "sha": "3b2b6605bc281e361f78eae58a9ed2a11740b1bc",
+          "date": "2026-11-29T04:11:55-05:00",
+          "author": "Giova2725",
+          "subject": "fix(production): preserve immutable fields when updating records",
+          "url": "https://github.com/Vanguard-open-source/molinex-webapp/commit/3b2b6605bc281e361f78eae58a9ed2a11740b1bc"
+        },
+        {
+          "sha": "2c5eb1799683e0b11f21ce99f500bbc051faafbb",
+          "date": "2026-11-29T04:11:54-05:00",
+          "author": "Giova2725",
+          "subject": "fix(production): query real production history with date filters",
+          "url": "https://github.com/Vanguard-open-source/molinex-webapp/commit/2c5eb1799683e0b11f21ce99f500bbc051faafbb"
+        },
+        {
+          "sha": "eb1aa6483026e9224eed5a9ea94c597a7da2ab4d",
+          "date": "2026-11-29T04:10:31-05:00",
+          "author": "Giova2725",
+          "subject": "feat(iam): connect recoverable paid onboarding to sign in",
+          "url": "https://github.com/Vanguard-open-source/molinex-webapp/commit/eb1aa6483026e9224eed5a9ea94c597a7da2ab4d"
+        },
+        {
+          "sha": "97ab454c27bc216009338f5fec99fe0e8433716b",
+          "date": "2026-11-29T04:10:31-05:00",
+          "author": "Giova2725",
+          "subject": "feat(iam): register administrator and mill after confirmed payment",
+          "url": "https://github.com/Vanguard-open-source/molinex-webapp/commit/97ab454c27bc216009338f5fec99fe0e8433716b"
+        },
+        {
+          "sha": "cdc83c2a5ba4171eb9521e8349e6bba8f9c58e10",
+          "date": "2026-11-29T04:10:31-05:00",
+          "author": "Giova2725",
+          "subject": "feat(iam): model paid owner registration request",
+          "url": "https://github.com/Vanguard-open-source/molinex-webapp/commit/cdc83c2a5ba4171eb9521e8349e6bba8f9c58e10"
+        },
+        {
+          "sha": "0231561bf5fa5b90230dda20e804eee0a6efe75d",
+          "date": "2026-11-29T04:02:46-05:00",
+          "author": "Giova2725",
+          "subject": "feat(commercial): add payment confirmation and recovery screens",
+          "url": "https://github.com/Vanguard-open-source/molinex-webapp/commit/0231561bf5fa5b90230dda20e804eee0a6efe75d"
+        },
+        {
+          "sha": "2399c937dcef59733e6c86fafeedd61146b3a2af",
+          "date": "2026-11-29T04:02:46-05:00",
+          "author": "Giova2725",
+          "subject": "feat(commercial): persist recoverable purchase state and checkout actions",
+          "url": "https://github.com/Vanguard-open-source/molinex-webapp/commit/2399c937dcef59733e6c86fafeedd61146b3a2af"
+        },
+        {
+          "sha": "8e559c90165facaab35a957d2509ad01b4bd627c",
+          "date": "2026-11-29T04:02:46-05:00",
+          "author": "Giova2725",
+          "subject": "feat(commercial): add purchase contracts and recovery api",
+          "url": "https://github.com/Vanguard-open-source/molinex-webapp/commit/8e559c90165facaab35a957d2509ad01b4bd627c"
+        },
+        {
+          "sha": "f68915b9515c787881f5f8bc67c7fffa8d4c6303",
+          "date": "2026-11-29T03:59:20-05:00",
+          "author": "Giova2725",
+          "subject": "feat(app): coordinate session access and protected routes",
+          "url": "https://github.com/Vanguard-open-source/molinex-webapp/commit/f68915b9515c787881f5f8bc67c7fffa8d4c6303"
+        },
+        {
+          "sha": "552332e904dad56170b91ba7bc7553839b38359d",
+          "date": "2026-11-29T03:59:20-05:00",
+          "author": "Giova2725",
+          "subject": "feat(iam): guard routes by session mill role and plan",
+          "url": "https://github.com/Vanguard-open-source/molinex-webapp/commit/552332e904dad56170b91ba7bc7553839b38359d"
+        },
+        {
+          "sha": "9cc18561e28e9d93ecfd887fba3cfd5cfd2ec046",
+          "date": "2026-11-29T03:59:19-05:00",
+          "author": "Giova2725",
+          "subject": "fix(iam): scope bearer interception to protected api requests",
+          "url": "https://github.com/Vanguard-open-source/molinex-webapp/commit/9cc18561e28e9d93ecfd887fba3cfd5cfd2ec046"
+        },
+        {
+          "sha": "541cc956ea472f11e94e138ac16dc20e49960e06",
+          "date": "2026-11-29T03:55:00-05:00",
+          "author": "Giova2725",
+          "subject": "feat(iam): persist scoped session and refresh profile",
+          "url": "https://github.com/Vanguard-open-source/molinex-webapp/commit/541cc956ea472f11e94e138ac16dc20e49960e06"
+        },
+        {
+          "sha": "a650a23dadc8930e8c1d5f6609e5f1e521025256",
+          "date": "2026-11-29T03:55:00-05:00",
+          "author": "Giova2725",
+          "subject": "feat(iam): connect authentication to real token endpoint",
+          "url": "https://github.com/Vanguard-open-source/molinex-webapp/commit/a650a23dadc8930e8c1d5f6609e5f1e521025256"
+        },
+        {
+          "sha": "f9ee4f4fa17ac2305aa0b88cfa26d7852d83d073",
+          "date": "2026-11-29T03:55:00-05:00",
+          "author": "Giova2725",
+          "subject": "feat(iam): align account role and session contracts",
+          "url": "https://github.com/Vanguard-open-source/molinex-webapp/commit/f9ee4f4fa17ac2305aa0b88cfa26d7852d83d073"
+        },
+        {
+          "sha": "567322dd57e365a927658969835431c4dc134adc",
+          "date": "2026-11-29T03:46:50-05:00",
+          "author": "Giova2725",
+          "subject": "refactor(shared): align base endpoints with real api responses",
+          "url": "https://github.com/Vanguard-open-source/molinex-webapp/commit/567322dd57e365a927658969835431c4dc134adc"
+        },
+        {
+          "sha": "9880c144b3d92b6d5a54980bbca3e92a417f7ad3",
+          "date": "2026-11-29T03:46:40-05:00",
+          "author": "Giova2725",
+          "subject": "fix(shared): preserve backend problem details in api errors",
+          "url": "https://github.com/Vanguard-open-source/molinex-webapp/commit/9880c144b3d92b6d5a54980bbca3e92a417f7ad3"
+        },
+        {
+          "sha": "df549740ad460b81bf4e67857ac89180e7168c02",
+          "date": "2026-11-29T03:46:22-05:00",
+          "author": "Giova2725",
+          "subject": "refactor(shared): align api url and query parameter helpers",
+          "url": "https://github.com/Vanguard-open-source/molinex-webapp/commit/df549740ad460b81bf4e67857ac89180e7168c02"
+        },
+        {
+          "sha": "7f192ab221835b8ffcd23b6a266d3fa8371ddfc2",
+          "date": "2026-11-29T03:17:29-05:00",
+          "author": "saavedraantony-max",
+          "subject": "test(navigation): hide unavailable plan features after a mill change",
+          "url": "https://github.com/Vanguard-open-source/molinex-webapp/commit/7f192ab221835b8ffcd23b6a266d3fa8371ddfc2"
+        },
+        {
+          "sha": "82ba08c25ae198454c1e3f8ca59ec6234f1f4308",
+          "date": "2026-11-29T03:15:57-05:00",
+          "author": "saavedraantony-max",
+          "subject": "test(iam): reject canceled mill selection without changing active context",
+          "url": "https://github.com/Vanguard-open-source/molinex-webapp/commit/82ba08c25ae198454c1e3f8ca59ec6234f1f4308"
+        },
+        {
+          "sha": "5539535b621aff9a3ab45d7e72ad250d5912ed32",
+          "date": "2026-11-29T03:15:21-05:00",
+          "author": "saavedraantony-max",
+          "subject": "test(iam): refresh membership list after grant and revoke",
+          "url": "https://github.com/Vanguard-open-source/molinex-webapp/commit/5539535b621aff9a3ab45d7e72ad250d5912ed32"
+        },
+        {
+          "sha": "c690c9e75d2c14180ff97fa17045bd4314916fb6",
+          "date": "2026-11-29T03:14:47-05:00",
+          "author": "saavedraantony-max",
+          "subject": "test(iam): prevent staff from opening team administration actions",
+          "url": "https://github.com/Vanguard-open-source/molinex-webapp/commit/c690c9e75d2c14180ff97fa17045bd4314916fb6"
+        },
+        {
+          "sha": "13d7ee631940afc50f0f53474e7b9072b4cae965",
+          "date": "2026-11-29T03:12:51-05:00",
+          "author": "saavedraantony-max",
+          "subject": "test(assets): prevent duplicate machine registration while pending",
+          "url": "https://github.com/Vanguard-open-source/molinex-webapp/commit/13d7ee631940afc50f0f53474e7b9072b4cae965"
+        },
+        {
+          "sha": "996c92818d5adf213b3b536ed7a555de93367330",
+          "date": "2026-11-29T03:12:04-05:00",
+          "author": "saavedraantony-max",
+          "subject": "test(assets): preserve corrective maintenance input after api rejection",
+          "url": "https://github.com/Vanguard-open-source/molinex-webapp/commit/996c92818d5adf213b3b536ed7a555de93367330"
+        },
+        {
+          "sha": "0a647729dfd145cabd191ab718e373e525c06129",
+          "date": "2026-11-29T03:11:17-05:00",
+          "author": "saavedraantony-max",
+          "subject": "test(assets): submit preventive maintenance with the authenticated principal",
+          "url": "https://github.com/Vanguard-open-source/molinex-webapp/commit/0a647729dfd145cabd191ab718e373e525c06129"
+        },
+        {
+          "sha": "eadcec335762864a88736c2e32a82dbf63d3245b",
+          "date": "2026-11-29T03:08:57-05:00",
+          "author": "saavedraantony-max",
+          "subject": "test(intelligence): avoid stale recommendations after anomaly resolution",
+          "url": "https://github.com/Vanguard-open-source/molinex-webapp/commit/eadcec335762864a88736c2e32a82dbf63d3245b"
+        },
+        {
+          "sha": "30c2b6a8c5a227066e619367061cc507562335b8",
+          "date": "2026-11-29T03:08:04-05:00",
+          "author": "saavedraantony-max",
+          "subject": "test(intelligence): keep machine filters after reading request failures",
+          "url": "https://github.com/Vanguard-open-source/molinex-webapp/commit/30c2b6a8c5a227066e619367061cc507562335b8"
+        },
+        {
+          "sha": "514e16ba54bb6abc20a5c6e1677512db60e4ac3c",
+          "date": "2026-11-29T03:07:29-05:00",
+          "author": "saavedraantony-max",
+          "subject": "test(intelligence): preserve alert state when closure is rejected",
+          "url": "https://github.com/Vanguard-open-source/molinex-webapp/commit/514e16ba54bb6abc20a5c6e1677512db60e4ac3c"
+        },
+        {
+          "sha": "366d7dd40a88e7bedc318518a0fd53747841c416",
+          "date": "2026-11-29T03:06:56-05:00",
+          "author": "saavedraantony-max",
+          "subject": "test(intelligence): refresh anomaly history after acknowledgement",
+          "url": "https://github.com/Vanguard-open-source/molinex-webapp/commit/366d7dd40a88e7bedc318518a0fd53747841c416"
+        },
+        {
+          "sha": "d88bdc5727a9c30aab24b655c6c41bee0c2028f8",
+          "date": "2026-11-29T03:05:14-05:00",
+          "author": "saavedraantony-max",
+          "subject": "feat(iam): add team mill profile views and role aware navigation",
+          "url": "https://github.com/Vanguard-open-source/molinex-webapp/commit/d88bdc5727a9c30aab24b655c6c41bee0c2028f8"
+        },
+        {
+          "sha": "0347c30e5a6e419c00257f455ef477d4fb1641bd",
+          "date": "2026-11-29T03:00:57-05:00",
+          "author": "saavedraantony-max",
+          "subject": "feat(iam): manage team membership and selected mill state",
+          "url": "https://github.com/Vanguard-open-source/molinex-webapp/commit/0347c30e5a6e419c00257f455ef477d4fb1641bd"
+        },
+        {
+          "sha": "33b2251381b3a07560638570f3720cd7f247f139",
+          "date": "2026-11-29T02:59:46-05:00",
+          "author": "saavedraantony-max",
+          "subject": "feat(iam): add mill and membership api models and assemblers",
+          "url": "https://github.com/Vanguard-open-source/molinex-webapp/commit/33b2251381b3a07560638570f3720cd7f247f139"
+        },
+        {
+          "sha": "18a9904bf719566c80d30918160b853d265c33e2",
+          "date": "2026-11-29T02:55:23-05:00",
+          "author": "saavedraantony-max",
+          "subject": "feat(intelligence): add alert recommendation routes and store tests",
+          "url": "https://github.com/Vanguard-open-source/molinex-webapp/commit/18a9904bf719566c80d30918160b853d265c33e2"
+        },
+        {
+          "sha": "fa17d2817eb944d7c23e86c223e58d0656677786",
+          "date": "2026-11-29T02:50:28-05:00",
+          "author": "saavedraantony-max",
+          "subject": "feat(intelligence): add anomaly history and status actions",
+          "url": "https://github.com/Vanguard-open-source/molinex-webapp/commit/fa17d2817eb944d7c23e86c223e58d0656677786"
+        },
+        {
+          "sha": "60d032046177430b6079f42594f48bbf72316eb8",
+          "date": "2026-11-29T02:48:53-05:00",
+          "author": "saavedraantony-max",
+          "subject": "feat(intelligence): add machine filtered reading views",
+          "url": "https://github.com/Vanguard-open-source/molinex-webapp/commit/60d032046177430b6079f42594f48bbf72316eb8"
+        },
+        {
+          "sha": "9ab3676436d15e90d710aa732d8203ab6f44c1ef",
+          "date": "2026-11-29T02:43:16-05:00",
+          "author": "saavedraantony-max",
+          "subject": "feat(intelligence): add alert api and intelligence state coordination",
+          "url": "https://github.com/Vanguard-open-source/molinex-webapp/commit/9ab3676436d15e90d710aa732d8203ab6f44c1ef"
+        },
+        {
+          "sha": "3e6f3ef33f99f1663c8c907d23d3a52143780606",
+          "date": "2026-11-29T02:40:42-05:00",
+          "author": "saavedraantony-max",
+          "subject": "feat(intelligence): add anomaly queries and lifecycle endpoints",
+          "url": "https://github.com/Vanguard-open-source/molinex-webapp/commit/3e6f3ef33f99f1663c8c907d23d3a52143780606"
+        },
+        {
+          "sha": "3f10a031a9d2c253aa89d366b0875b60b912b021",
+          "date": "2026-11-29T02:38:22-05:00",
+          "author": "saavedraantony-max",
+          "subject": "feat(intelligence): add reading endpoints and response assemblers",
+          "url": "https://github.com/Vanguard-open-source/molinex-webapp/commit/3f10a031a9d2c253aa89d366b0875b60b912b021"
+        },
+        {
+          "sha": "d451ee7c032a38b0397fd5f437fb881726a0350f",
+          "date": "2026-11-29T02:34:43-05:00",
+          "author": "saavedraantony-max",
+          "subject": "feat(intelligence): model maintenance recommendations and priorities",
+          "url": "https://github.com/Vanguard-open-source/molinex-webapp/commit/d451ee7c032a38b0397fd5f437fb881726a0350f"
+        },
+        {
+          "sha": "eb20f482ee04adf3386a759f2bc1b90747286f18",
+          "date": "2026-11-29T02:34:42-05:00",
+          "author": "saavedraantony-max",
+          "subject": "feat(intelligence): model anomaly and alert lifecycle values",
+          "url": "https://github.com/Vanguard-open-source/molinex-webapp/commit/eb20f482ee04adf3386a759f2bc1b90747286f18"
+        },
+        {
+          "sha": "01d91daa494a0debcb8703d93147bd3c44942417",
+          "date": "2026-11-29T02:34:02-05:00",
+          "author": "saavedraantony-max",
+          "subject": "feat(intelligence): model readings and machine references",
+          "url": "https://github.com/Vanguard-open-source/molinex-webapp/commit/01d91daa494a0debcb8703d93147bd3c44942417"
+        },
+        {
+          "sha": "da2955016a351db5d15486305dd0a7d8d78c680b",
+          "date": "2026-11-29T02:30:39-05:00",
+          "author": "saavedraantony-max",
+          "subject": "feat(assets): display maintenance history with reliable loading states",
+          "url": "https://github.com/Vanguard-open-source/molinex-webapp/commit/da2955016a351db5d15486305dd0a7d8d78c680b"
+        },
+        {
+          "sha": "1e9a0db45d7b82d3d7dabf7913851947569ca334",
+          "date": "2026-11-29T02:29:42-05:00",
+          "author": "saavedraantony-max",
+          "subject": "feat(assets): refresh machinery overview and status after registration",
+          "url": "https://github.com/Vanguard-open-source/molinex-webapp/commit/1e9a0db45d7b82d3d7dabf7913851947569ca334"
+        },
+        {
+          "sha": "47a634ce78a25dacf18ab18ac4ceca65ac75a9bc",
+          "date": "2026-11-29T02:28:13-05:00",
+          "author": "saavedraantony-max",
+          "subject": "refactor(assets): manage real machinery and maintenance request state",
+          "url": "https://github.com/Vanguard-open-source/molinex-webapp/commit/47a634ce78a25dacf18ab18ac4ceca65ac75a9bc"
+        },
+        {
+          "sha": "23a08a4e9e4294ae2e3f1416277fc17c40a3c5c5",
+          "date": "2026-11-29T02:22:24-05:00",
+          "author": "saavedraantony-max",
+          "subject": "fix(assets): align corrective maintenance form with anomaly references",
+          "url": "https://github.com/Vanguard-open-source/molinex-webapp/commit/23a08a4e9e4294ae2e3f1416277fc17c40a3c5c5"
+        },
+        {
+          "sha": "78d7f75e912508a6a63cb44b30a8f3ab61d98e4a",
+          "date": "2026-11-29T02:21:24-05:00",
+          "author": "saavedraantony-max",
+          "subject": "fix(assets): align preventive maintenance form with real data",
+          "url": "https://github.com/Vanguard-open-source/molinex-webapp/commit/78d7f75e912508a6a63cb44b30a8f3ab61d98e4a"
+        },
+        {
+          "sha": "4aa6f508c321347af95bc1f59531d7cccaaffbe1",
+          "date": "2026-11-29T02:20:08-05:00",
+          "author": "saavedraantony-max",
+          "subject": "fix(assets): align machine registration form with backend constraints",
+          "url": "https://github.com/Vanguard-open-source/molinex-webapp/commit/4aa6f508c321347af95bc1f59531d7cccaaffbe1"
+        },
+        {
+          "sha": "58dc09939ad739731a86b5883e84e3873e4fc4b9",
+          "date": "2026-11-29T02:13:35-05:00",
+          "author": "saavedraantony-max",
+          "subject": "test(assets): cover nullable maintenance and responsible references",
+          "url": "https://github.com/Vanguard-open-source/molinex-webapp/commit/58dc09939ad739731a86b5883e84e3873e4fc4b9"
+        },
+        {
+          "sha": "2f989d4e9d95c5143477790b82475fca1a33ffb8",
+          "date": "2026-11-29T02:11:36-05:00",
+          "author": "saavedraantony-max",
+          "subject": "fix(assets): map corrective maintenance details from real api",
+          "url": "https://github.com/Vanguard-open-source/molinex-webapp/commit/2f989d4e9d95c5143477790b82475fca1a33ffb8"
+        },
+        {
+          "sha": "48957f891cc1b0349bfd21c5a1ec61e29e7f0f48",
+          "date": "2026-11-29T02:10:38-05:00",
+          "author": "saavedraantony-max",
+          "subject": "fix(assets): align machine code and maintenance description rules",
+          "url": "https://github.com/Vanguard-open-source/molinex-webapp/commit/48957f891cc1b0349bfd21c5a1ec61e29e7f0f48"
+        },
+        {
+          "sha": "df1828dad934e579014d0deee8c84feee8a6f88f",
+          "date": "2026-11-29T01:54:42-05:00",
+          "author": "lulu22nhiri",
+          "subject": "test(shared): preserve local date input across timezone conversion",
+          "url": "https://github.com/Vanguard-open-source/molinex-webapp/commit/df1828dad934e579014d0deee8c84feee8a6f88f"
+        },
+        {
+          "sha": "6e183bbea8a4e12a271ec242986619cdfd152074",
+          "date": "2026-11-29T01:53:56-05:00",
+          "author": "lulu22nhiri",
+          "subject": "test(i18n): translate new api failure states in both languages",
+          "url": "https://github.com/Vanguard-open-source/molinex-webapp/commit/6e183bbea8a4e12a271ec242986619cdfd152074"
+        },
+        {
+          "sha": "3a9d5e0c7d055b3c00e276e591a42b44d07223ad",
+          "date": "2026-11-29T01:53:17-05:00",
+          "author": "lulu22nhiri",
+          "subject": "test(i18n): preserve selected language across a session reload",
+          "url": "https://github.com/Vanguard-open-source/molinex-webapp/commit/3a9d5e0c7d055b3c00e276e591a42b44d07223ad"
+        },
+        {
+          "sha": "e3f987d5c34b01320d3486fabbe86ecf4f7988eb",
+          "date": "2026-11-29T01:50:41-05:00",
+          "author": "lulu22nhiri",
+          "subject": "test(reporting): preserve chart units and timestamp ordering",
+          "url": "https://github.com/Vanguard-open-source/molinex-webapp/commit/e3f987d5c34b01320d3486fabbe86ecf4f7988eb"
+        },
+        {
+          "sha": "77da7e286c0c2ee89c90cbd9817fa61f1fbc80fb",
+          "date": "2026-11-29T01:49:57-05:00",
+          "author": "lulu22nhiri",
+          "subject": "test(reporting): reject stale responses after period changes",
+          "url": "https://github.com/Vanguard-open-source/molinex-webapp/commit/77da7e286c0c2ee89c90cbd9817fa61f1fbc80fb"
+        },
+        {
+          "sha": "c57c21425eb95a219ee5eb960449db21f0e7005f",
+          "date": "2026-11-29T01:49:05-05:00",
+          "author": "lulu22nhiri",
+          "subject": "test(reporting): render empty mill reports without invented metrics",
+          "url": "https://github.com/Vanguard-open-source/molinex-webapp/commit/c57c21425eb95a219ee5eb960449db21f0e7005f"
+        },
+        {
+          "sha": "7241d1d5a9fd65204d8d53b9787b8ae5fce7a119",
+          "date": "2026-11-29T01:48:18-05:00",
+          "author": "lulu22nhiri",
+          "subject": "test(reporting): retain report period across summary and detail views",
+          "url": "https://github.com/Vanguard-open-source/molinex-webapp/commit/7241d1d5a9fd65204d8d53b9787b8ae5fce7a119"
+        },
+        {
+          "sha": "37e2ed1cb8719835f0265fad3be248769d00cfd3",
+          "date": "2026-11-29T01:43:52-05:00",
+          "author": "lulu22nhiri",
+          "subject": "test(quality): prevent duplicate waste registration after submission",
+          "url": "https://github.com/Vanguard-open-source/molinex-webapp/commit/37e2ed1cb8719835f0265fad3be248769d00cfd3"
+        },
+        {
+          "sha": "498ca14c516588c192df6f766e0bd51ec772ba5b",
+          "date": "2026-11-29T01:42:43-05:00",
+          "author": "lulu22nhiri",
+          "subject": "test(quality): retain assessment input after validation rejection",
+          "url": "https://github.com/Vanguard-open-source/molinex-webapp/commit/498ca14c516588c192df6f766e0bd51ec772ba5b"
+        },
+        {
+          "sha": "8052ecac0e5f7b7cfd4d337de1c5ee857825c8f0",
+          "date": "2026-11-29T01:41:40-05:00",
+          "author": "lulu22nhiri",
+          "subject": "test(quality): preserve backend composition sources without averaging",
+          "url": "https://github.com/Vanguard-open-source/molinex-webapp/commit/8052ecac0e5f7b7cfd4d337de1c5ee857825c8f0"
+        },
+        {
+          "sha": "8fd0fd42491260f2ab055447fff06892c58427b4",
+          "date": "2026-11-29T01:41:12-05:00",
+          "author": "lulu22nhiri",
+          "subject": "test(quality): distinguish unavailable indicators from zero yield",
+          "url": "https://github.com/Vanguard-open-source/molinex-webapp/commit/8fd0fd42491260f2ab055447fff06892c58427b4"
+        },
+        {
+          "sha": "f0e5a739ee5b317cb8ecc5ac350ebde1135c67e4",
+          "date": "2026-11-29T01:34:42-05:00",
+          "author": "lulu22nhiri",
+          "subject": "refactor(shared): centralize request feedback and local date handling",
+          "url": "https://github.com/Vanguard-open-source/molinex-webapp/commit/f0e5a739ee5b317cb8ecc5ac350ebde1135c67e4"
+        },
+        {
+          "sha": "0d0bf62f4814793c613f5c58f368ec49a26b703b",
+          "date": "2026-11-29T01:33:02-05:00",
+          "author": "lulu22nhiri",
+          "subject": "feat(commercial): align plan catalog subscription benefits and status",
+          "url": "https://github.com/Vanguard-open-source/molinex-webapp/commit/0d0bf62f4814793c613f5c58f368ec49a26b703b"
+        },
+        {
+          "sha": "c4c83fb31b51438731f559726a47871ac741a3cd",
+          "date": "2026-11-29T01:27:49-05:00",
+          "author": "lulu22nhiri",
+          "subject": "feat(reporting): add trend views routes and report utility tests",
+          "url": "https://github.com/Vanguard-open-source/molinex-webapp/commit/c4c83fb31b51438731f559726a47871ac741a3cd"
+        },
+        {
+          "sha": "576d40184851172b5368253670414fe26826848e",
+          "date": "2026-11-29T01:26:47-05:00",
+          "author": "lulu22nhiri",
+          "subject": "feat(reporting): add summary and detailed report views",
+          "url": "https://github.com/Vanguard-open-source/molinex-webapp/commit/576d40184851172b5368253670414fe26826848e"
+        },
+        {
+          "sha": "e5790af00debff4eb40b23942dac03e9420e1fc4",
+          "date": "2026-11-29T01:25:59-05:00",
+          "author": "lulu22nhiri",
+          "subject": "feat(reporting): add period header and accessible trend chart",
+          "url": "https://github.com/Vanguard-open-source/molinex-webapp/commit/e5790af00debff4eb40b23942dac03e9420e1fc4"
+        },
+        {
+          "sha": "9b0349e95d1a2d7254bfc31430af354412b6b0e6",
+          "date": "2026-11-29T01:22:35-05:00",
+          "author": "lulu22nhiri",
+          "subject": "feat(reporting): manage report filters loading and failures",
+          "url": "https://github.com/Vanguard-open-source/molinex-webapp/commit/9b0349e95d1a2d7254bfc31430af354412b6b0e6"
+        },
+        {
+          "sha": "84261532063b782a36f8401d9f0cb0919f89cdf0",
+          "date": "2026-11-29T01:21:08-05:00",
+          "author": "lulu22nhiri",
+          "subject": "feat(reporting): assemble timestamped trend responses",
+          "url": "https://github.com/Vanguard-open-source/molinex-webapp/commit/84261532063b782a36f8401d9f0cb0919f89cdf0"
+        },
+        {
+          "sha": "e1a2cf3d2c3c9a00659417c6879f5f3f07f40381",
+          "date": "2026-11-29T01:20:49-05:00",
+          "author": "lulu22nhiri",
+          "subject": "feat(reporting): query summary reports and trends from backend",
+          "url": "https://github.com/Vanguard-open-source/molinex-webapp/commit/e1a2cf3d2c3c9a00659417c6879f5f3f07f40381"
+        },
+        {
+          "sha": "ec18eadeef916f65e49f9c91ea3afdf178418849",
+          "date": "2026-11-29T01:17:39-05:00",
+          "author": "lulu22nhiri",
+          "subject": "feat(reporting): model operational trends and time series",
+          "url": "https://github.com/Vanguard-open-source/molinex-webapp/commit/ec18eadeef916f65e49f9c91ea3afdf178418849"
+        },
+        {
+          "sha": "891a8b14241eb667b458f319aa946cd323e5676f",
+          "date": "2026-11-29T01:16:58-05:00",
+          "author": "lulu22nhiri",
+          "subject": "feat(reporting): model category reports and metric values",
+          "url": "https://github.com/Vanguard-open-source/molinex-webapp/commit/891a8b14241eb667b458f319aa946cd323e5676f"
+        },
+        {
+          "sha": "fdf0e5083b9c4b03ea325fd92e4aec90391effb5",
+          "date": "2026-11-29T01:16:33-05:00",
+          "author": "lulu22nhiri",
+          "subject": "feat(reporting): define report periods and summary contracts",
+          "url": "https://github.com/Vanguard-open-source/molinex-webapp/commit/fdf0e5083b9c4b03ea325fd92e4aec90391effb5"
+        },
+        {
+          "sha": "811317d044212d6f3236715a4614d11610d7ca1c",
+          "date": "2026-11-29T01:12:09-05:00",
+          "author": "lulu22nhiri",
+          "subject": "feat(quality): integrate insight routes and translated indicator labels",
+          "url": "https://github.com/Vanguard-open-source/molinex-webapp/commit/811317d044212d6f3236715a4614d11610d7ca1c"
+        },
+        {
+          "sha": "85f119ec8f5ff05c4da8d9fbef3537ca0d9fcbcc",
+          "date": "2026-11-29T01:11:15-05:00",
+          "author": "lulu22nhiri",
+          "subject": "feat(quality): display yield indicators with availability reasons",
+          "url": "https://github.com/Vanguard-open-source/molinex-webapp/commit/85f119ec8f5ff05c4da8d9fbef3537ca0d9fcbcc"
+        },
+        {
+          "sha": "bc2ee457ebeb60268782c8653ef1ceebc3a597c8",
+          "date": "2026-11-29T01:10:22-05:00",
+          "author": "lulu22nhiri",
+          "subject": "feat(quality): display rice composition for selected batch",
+          "url": "https://github.com/Vanguard-open-source/molinex-webapp/commit/bc2ee457ebeb60268782c8653ef1ceebc3a597c8"
+        },
+        {
+          "sha": "2634909e9a4cd2dc46465ef7b935edbb193e62f1",
+          "date": "2026-11-29T01:05:12-05:00",
+          "author": "lulu22nhiri",
+          "subject": "feat(quality): refresh assessment and waste overviews from real data",
+          "url": "https://github.com/Vanguard-open-source/molinex-webapp/commit/2634909e9a4cd2dc46465ef7b935edbb193e62f1"
+        },
+        {
+          "sha": "e7f708e8fb5d10ba66c08861728ac68b0b2137d2",
+          "date": "2026-11-29T01:04:03-05:00",
+          "author": "lulu22nhiri",
+          "subject": "fix(quality): validate waste registration and request feedback",
+          "url": "https://github.com/Vanguard-open-source/molinex-webapp/commit/e7f708e8fb5d10ba66c08861728ac68b0b2137d2"
+        },
+        {
+          "sha": "396d86d687eb93cbee8c6b31e681904fed9eb285",
+          "date": "2026-11-29T01:03:31-05:00",
+          "author": "lulu22nhiri",
+          "subject": "fix(quality): validate assessment input and production references",
+          "url": "https://github.com/Vanguard-open-source/molinex-webapp/commit/396d86d687eb93cbee8c6b31e681904fed9eb285"
+        },
+        {
+          "sha": "bf861bb7482482773d61eb1ed12c32be62556859",
+          "date": "2026-11-29T00:49:45-05:00",
+          "author": "lulu22nhiri",
+          "subject": "feat(quality): assemble backend quality insights without invented values",
+          "url": "https://github.com/Vanguard-open-source/molinex-webapp/commit/bf861bb7482482773d61eb1ed12c32be62556859"
+        },
+        {
+          "sha": "d5c1fd115ca6cde1049339fed1fbd9bf1380b357",
+          "date": "2026-11-29T00:48:51-05:00",
+          "author": "lulu22nhiri",
+          "subject": "fix(quality): align waste resources with real api responses",
+          "url": "https://github.com/Vanguard-open-source/molinex-webapp/commit/d5c1fd115ca6cde1049339fed1fbd9bf1380b357"
+        },
+        {
+          "sha": "c487ce3264eff295344599d49d213878e2ced8b3",
+          "date": "2026-11-29T00:48:25-05:00",
+          "author": "lulu22nhiri",
+          "subject": "feat(quality): add batch composition and yield contracts",
+          "url": "https://github.com/Vanguard-open-source/molinex-webapp/commit/c487ce3264eff295344599d49d213878e2ced8b3"
+        }
+      ]
+    },
+    {
+      "repository": "molinex-website",
+      "ref": "develop",
+      "sha": "1aa0bb21991d1a52319458d10904d2309942585e",
+      "main_sha": "32dd6e3898872048ac4696925b589f55ecbaffa9",
+      "date": "2026-11-29T14:06:07-05:00",
+      "tags": [],
+      "commits": [
+        {
+          "sha": "f600495d3c46f2636470e6a249bb43f700d90763",
+          "date": "2026-11-29T14:05:32-05:00",
+          "author": "Giova2725",
+          "subject": "docs(landing): record integrated homepage review and video configuration",
+          "url": "https://github.com/Vanguard-open-source/molinex-website/commit/f600495d3c46f2636470e6a249bb43f700d90763"
+        },
+        {
+          "sha": "876234576172de07cb6f23b0f6bf0b9054323961",
+          "date": "2026-11-29T14:05:32-05:00",
+          "author": "Giova2725",
+          "subject": "feat(landing): surface product team and plan sections on home",
+          "url": "https://github.com/Vanguard-open-source/molinex-website/commit/876234576172de07cb6f23b0f6bf0b9054323961"
+        },
+        {
+          "sha": "996c55a1fd18404810d59d3f50a963d9e67bcd0e",
+          "date": "2026-11-29T13:48:34-05:00",
+          "author": "Fabricio1924",
+          "subject": "docs(release): record verified landing acceptance evidence",
+          "url": "https://github.com/Vanguard-open-source/molinex-website/commit/996c55a1fd18404810d59d3f50a963d9e67bcd0e"
+        },
+        {
+          "sha": "b42d05ee5a73dbe10fc0baa844c8853d08505434",
+          "date": "2026-11-29T13:42:58-05:00",
+          "author": "Fabricio1924",
+          "subject": "build(landing): add repeatable page verification commands",
+          "url": "https://github.com/Vanguard-open-source/molinex-website/commit/b42d05ee5a73dbe10fc0baa844c8853d08505434"
+        },
+        {
+          "sha": "b3e5c3aafcd6522754f53d7e9dbbac32d76f3ffc",
+          "date": "2026-11-29T13:40:03-05:00",
+          "author": "Fabricio1924",
+          "subject": "docs(landing): document local preview and real api setup",
+          "url": "https://github.com/Vanguard-open-source/molinex-website/commit/b3e5c3aafcd6522754f53d7e9dbbac32d76f3ffc"
+        },
+        {
+          "sha": "a745492339787f2373d7f5b2750d9a72f816d7f6",
+          "date": "2026-11-29T13:37:50-05:00",
+          "author": "Fabricio1924",
+          "subject": "test(landing): verify anchors images and external links",
+          "url": "https://github.com/Vanguard-open-source/molinex-website/commit/a745492339787f2373d7f5b2750d9a72f816d7f6"
+        },
+        {
+          "sha": "37e7cf68965cc37ffda3462d1ca3e020863b2c66",
+          "date": "2026-11-29T13:37:02-05:00",
+          "author": "Fabricio1924",
+          "subject": "fix(landing): replace obsolete demo copy and align public disclaimers",
+          "url": "https://github.com/Vanguard-open-source/molinex-website/commit/37e7cf68965cc37ffda3462d1ca3e020863b2c66"
+        },
+        {
+          "sha": "2eb06804a805a8e979ab22d6b08fb766fb8f2754",
+          "date": "2026-11-29T13:36:02-05:00",
+          "author": "Fabricio1924",
+          "subject": "fix(i18n): preserve all page sections when switching language",
+          "url": "https://github.com/Vanguard-open-source/molinex-website/commit/2eb06804a805a8e979ab22d6b08fb766fb8f2754"
+        },
+        {
+          "sha": "793e5509303443e081a043c743565d543efd5945",
+          "date": "2026-11-29T13:31:39-05:00",
+          "author": "Fabricio1924",
+          "subject": "test(navigation): verify visitor and existing account entry routes",
+          "url": "https://github.com/Vanguard-open-source/molinex-website/commit/793e5509303443e081a043c743565d543efd5945"
+        },
+        {
+          "sha": "afb42fb9fd110d55927362051a20ec35c5625b21",
+          "date": "2026-11-29T13:30:57-05:00",
+          "author": "Fabricio1924",
+          "subject": "fix(navigation): preserve selected plan in purchase links",
+          "url": "https://github.com/Vanguard-open-source/molinex-website/commit/afb42fb9fd110d55927362051a20ec35c5625b21"
+        },
+        {
+          "sha": "ed9be0c8170c92b431e68b5bbc3ca51a714cfe03",
+          "date": "2026-11-29T13:30:13-05:00",
+          "author": "Fabricio1924",
+          "subject": "fix(navigation): send application entry links to public plans",
+          "url": "https://github.com/Vanguard-open-source/molinex-website/commit/ed9be0c8170c92b431e68b5bbc3ca51a714cfe03"
+        },
+        {
+          "sha": "fa75b627a239ce4e178c5b6ec08e5b43316f3b76",
+          "date": "2026-11-29T11:01:27-05:00",
+          "author": "brayanjk22",
+          "subject": "test(media): reject invalid youtube ids and keep empty sources inert.",
+          "url": "https://github.com/Vanguard-open-source/molinex-website/commit/fa75b627a239ce4e178c5b6ec08e5b43316f3b76"
+        },
+        {
+          "sha": "4317b5133e98b95e21ec42e1344803a91a5c4ca3",
+          "date": "2026-11-29T10:59:58-05:00",
+          "author": "brayanjk22",
+          "subject": "feat(media): load privacy enhanced players on user request.",
+          "url": "https://github.com/Vanguard-open-source/molinex-website/commit/4317b5133e98b95e21ec42e1344803a91a5c4ca3"
+        },
+        {
+          "sha": "37336aed3a443d98a247c0d656ea468aa7701a29",
+          "date": "2026-11-29T10:59:29-05:00",
+          "author": "brayanjk22",
+          "subject": "feat(media): add reusable youtube video configuration.",
+          "url": "https://github.com/Vanguard-open-source/molinex-website/commit/37336aed3a443d98a247c0d656ea468aa7701a29"
+        },
+        {
+          "sha": "200c956fde5b6e900162fd3c9d7d8fd2cca1b779",
+          "date": "2026-11-29T10:57:32-05:00",
+          "author": "brayanjk22",
+          "subject": "test(api): cover inquiry validation timeout and malformed responses.",
+          "url": "https://github.com/Vanguard-open-source/molinex-website/commit/200c956fde5b6e900162fd3c9d7d8fd2cca1b779"
+        },
+        {
+          "sha": "81a9620e8aa3ebb416884c0fc2bf0c2a61f97718",
+          "date": "2026-11-29T10:56:53-05:00",
+          "author": "brayanjk22",
+          "subject": "fix(api): require server confirmation and preserve backend errors.",
+          "url": "https://github.com/Vanguard-open-source/molinex-website/commit/81a9620e8aa3ebb416884c0fc2bf0c2a61f97718"
+        },
+        {
+          "sha": "787b433d92fed23bb73e9fb377a99a1e8da3b373",
+          "date": "2026-11-29T10:56:08-05:00",
+          "author": "brayanjk22",
+          "subject": "feat(api): send inquiries through real commercial endpoint.",
+          "url": "https://github.com/Vanguard-open-source/molinex-website/commit/787b433d92fed23bb73e9fb377a99a1e8da3b373"
+        },
+        {
+          "sha": "1fd094917171508360a0d2d40f1e33fe891d93fe",
+          "date": "2026-11-29T10:55:32-05:00",
+          "author": "brayanjk22",
+          "subject": "test(config): verify startup fallback and invalid url handling.",
+          "url": "https://github.com/Vanguard-open-source/molinex-website/commit/1fd094917171508360a0d2d40f1e33fe891d93fe"
+        },
+        {
+          "sha": "aa9c4cd9b7f3e603c87beff62691a1a7f06bec80",
+          "date": "2026-11-29T10:55:00-05:00",
+          "author": "brayanjk22",
+          "subject": "fix(config): validate public urls and separate local settings.",
+          "url": "https://github.com/Vanguard-open-source/molinex-website/commit/aa9c4cd9b7f3e603c87beff62691a1a7f06bec80"
+        },
+        {
+          "sha": "5b0666c42cc4dcfa979406938b0287d07531a93f",
+          "date": "2026-11-29T10:54:32-05:00",
+          "author": "brayanjk22",
+          "subject": "refactor(config): centralize public api and application urls.",
+          "url": "https://github.com/Vanguard-open-source/molinex-website/commit/5b0666c42cc4dcfa979406938b0287d07531a93f"
+        },
+        {
+          "sha": "d4627cc3a8f3a1d55fadffb87af6fb860bbc88e1",
+          "date": "2026-11-29T10:48:46-05:00",
+          "author": "saavedraantony-max",
+          "subject": "test(landing): verify mobile layout and reduced motion",
+          "url": "https://github.com/Vanguard-open-source/molinex-website/commit/d4627cc3a8f3a1d55fadffb87af6fb860bbc88e1"
+        },
+        {
+          "sha": "dca23109e3210a5b64f8235c229f05aa202f2f5a",
+          "date": "2026-11-29T10:41:26-05:00",
+          "author": "saavedraantony-max",
+          "subject": "fix(a11y): improve section focus and media control labels",
+          "url": "https://github.com/Vanguard-open-source/molinex-website/commit/dca23109e3210a5b64f8235c229f05aa202f2f5a"
+        },
+        {
+          "sha": "d11c4d53c1821bdbb4d75d2c34d8956ad6401111",
+          "date": "2026-11-29T10:41:00-05:00",
+          "author": "saavedraantony-max",
+          "subject": "style(landing): adapt video and team layouts for mobile",
+          "url": "https://github.com/Vanguard-open-source/molinex-website/commit/d11c4d53c1821bdbb4d75d2c34d8956ad6401111"
+        },
+        {
+          "sha": "554d7439515e7a6f87163bd7b3796c38c79bc68a",
+          "date": "2026-11-29T10:40:04-05:00",
+          "author": "saavedraantony-max",
+          "subject": "test(team): verify missing video and keyboard interaction",
+          "url": "https://github.com/Vanguard-open-source/molinex-website/commit/554d7439515e7a6f87163bd7b3796c38c79bc68a"
+        },
+        {
+          "sha": "f113a53dabad653dfacedfe1a2a11bc317c41285",
+          "date": "2026-11-29T10:40:04-05:00",
+          "author": "saavedraantony-max",
+          "subject": "feat(team): add configurable about the team video section",
+          "url": "https://github.com/Vanguard-open-source/molinex-website/commit/f113a53dabad653dfacedfe1a2a11bc317c41285"
+        },
+        {
+          "sha": "4899602071c3ffaa987f473723564e2523fae158",
+          "date": "2026-11-29T10:39:05-05:00",
+          "author": "saavedraantony-max",
+          "subject": "feat(team): present the five Vanguard members",
+          "url": "https://github.com/Vanguard-open-source/molinex-website/commit/4899602071c3ffaa987f473723564e2523fae158"
+        },
+        {
+          "sha": "9737c39ee2ff6840d27154435ed76cb93092fb96",
+          "date": "2026-11-29T10:36:16-05:00",
+          "author": "saavedraantony-max",
+          "subject": "test(contact): verify confirmed success and rejection feedback",
+          "url": "https://github.com/Vanguard-open-source/molinex-website/commit/9737c39ee2ff6840d27154435ed76cb93092fb96"
+        },
+        {
+          "sha": "0e24d27f266ec89cb642ee2c4541269ffdf9c0c8",
+          "date": "2026-11-29T10:36:16-05:00",
+          "author": "saavedraantony-max",
+          "subject": "fix(contact): preserve inquiry data and prevent duplicate submissions",
+          "url": "https://github.com/Vanguard-open-source/molinex-website/commit/0e24d27f266ec89cb642ee2c4541269ffdf9c0c8"
+        },
+        {
+          "sha": "03aaf805b0a8a0ccb22fe385e137f9d121be9691",
+          "date": "2026-11-29T10:35:29-05:00",
+          "author": "saavedraantony-max",
+          "subject": "feat(contact): add company and validated inquiry fields",
+          "url": "https://github.com/Vanguard-open-source/molinex-website/commit/03aaf805b0a8a0ccb22fe385e137f9d121be9691"
+        },
+        {
+          "sha": "246a2d6fb803cd4343201205a51043903bc92877",
+          "date": "2026-11-29T10:20:54-05:00",
+          "author": "lulu22nhiri",
+          "subject": "test(media): verify product video availability and accessible links",
+          "url": "https://github.com/Vanguard-open-source/molinex-website/commit/246a2d6fb803cd4343201205a51043903bc92877"
+        },
+        {
+          "sha": "9b49602678df18d0dcf16a95cb202847f97c4b80",
+          "date": "2026-11-29T10:19:35-05:00",
+          "author": "lulu22nhiri",
+          "subject": "feat(media): connect product video to configurable YouTube source",
+          "url": "https://github.com/Vanguard-open-source/molinex-website/commit/9b49602678df18d0dcf16a95cb202847f97c4b80"
+        },
+        {
+          "sha": "90b85acd7ccb03c60e4f5e7893bd11e8954a86bf",
+          "date": "2026-11-29T10:18:16-05:00",
+          "author": "lulu22nhiri",
+          "subject": "feat(media): add product video section and poster",
+          "url": "https://github.com/Vanguard-open-source/molinex-website/commit/90b85acd7ccb03c60e4f5e7893bd11e8954a86bf"
+        },
+        {
+          "sha": "7902ff73f41289f59483213bd83f70cb3dee75a0",
+          "date": "2026-11-29T10:11:16-05:00",
+          "author": "lulu22nhiri",
+          "subject": "test(plans): verify localization and stale catalog responses",
+          "url": "https://github.com/Vanguard-open-source/molinex-website/commit/7902ff73f41289f59483213bd83f70cb3dee75a0"
+        },
+        {
+          "sha": "f9bbb1d73b76019fc2221d7f8444b2ffb4f47ac0",
+          "date": "2026-11-29T10:10:35-05:00",
+          "author": "lulu22nhiri",
+          "subject": "feat(plans): display included benefits and unavailable catalog states",
+          "url": "https://github.com/Vanguard-open-source/molinex-website/commit/f9bbb1d73b76019fc2221d7f8444b2ffb4f47ac0"
+        },
+        {
+          "sha": "9a7cc159fbc875f879c85b443397b5ccf8d2ede2",
+          "date": "2026-11-29T10:09:04-05:00",
+          "author": "lulu22nhiri",
+          "subject": "feat(plans): render server plan prices and billing periods",
+          "url": "https://github.com/Vanguard-open-source/molinex-website/commit/9a7cc159fbc875f879c85b443397b5ccf8d2ede2"
+        },
+        {
+          "sha": "259e626836a91ab208d1cdd4f728e8290f2d5efb",
+          "date": "2026-11-29T09:49:44-05:00",
+          "author": "lulu22nhiri",
+          "subject": "feat(landing): align product benefits in English and Spanish",
+          "url": "https://github.com/Vanguard-open-source/molinex-website/commit/259e626836a91ab208d1cdd4f728e8290f2d5efb"
+        },
+        {
+          "sha": "ba1948788cb0987d57a69a3a26c00f92892de7a5",
+          "date": "2026-11-29T09:49:07-05:00",
+          "author": "lulu22nhiri",
+          "subject": "feat(landing): explain administrator operator and technician benefits",
+          "url": "https://github.com/Vanguard-open-source/molinex-website/commit/ba1948788cb0987d57a69a3a26c00f92892de7a5"
+        },
+        {
+          "sha": "9aca8cfb84dd0ae8632498876b107372a11659b5",
+          "date": "2026-11-29T09:48:32-05:00",
+          "author": "lulu22nhiri",
+          "subject": "feat(landing): prioritize core product capabilities",
+          "url": "https://github.com/Vanguard-open-source/molinex-website/commit/9aca8cfb84dd0ae8632498876b107372a11659b5"
+        }
+      ]
+    }
+  ]
+}
