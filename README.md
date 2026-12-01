@@ -343,6 +343,7 @@ Cada integrante contribuye a la revisión de los demás apartados desde su área
 - [Anexos](#anexos)
 - [Anexo A. Videos de Exposiciones](#anexo-a-videos-de-exposiciones)
 - [Anexo B. Enlaces de despliegue](#anexo-b-enlaces-de-despliegue)
+- [Anexo C. Cuentas de demostración y tarjeta de prueba](#anexo-c-cuentas-de-demostración-y-tarjeta-de-prueba)
 
 <div style="page-break-after: always;"></div>
 
@@ -4032,3 +4033,29 @@ Los siguientes enlaces centralizan los productos y servicios públicos de Moline
 | Backend RESTful API · Release | GitHub Releases | [Abrir release v2.0.0](https://github.com/Vanguard-open-source/molinex-platform/releases/tag/v2.0.0) | Publicada y asociada al tag `v2.0.0` |
 
 La raíz del dominio del backend no implementa una página de inicio; para comprobar visualmente el servicio debe utilizarse Swagger UI o una ruta `/api/v1/*` documentada.
+
+## Anexo C. Cuentas de demostración y tarjeta de prueba
+
+### Cuentas con datos de demostración
+
+Las siguientes cuentas corresponden al Molino Santa Isabel y permiten revisar los datos existentes según el rol asignado.
+
+| Usuario | Rol | Correo | Contraseña |
+| --- | --- | --- | --- |
+| Administradora original | ADMINISTRATOR | pruebafinal@gmail.com | `Molinex#Sandbox2026!` |
+| Elena Vargas Salazar | ADMINISTRATOR | elena.vargas@molinosantaisabel.example | `Mx#2026-bbJt6IP9E0kO2nvc-Aa1!` |
+| Carlos Mendoza Ruiz | OPERATOR | carlos.mendoza@molinosantaisabel.example | `Mx#2026-J9wQpzTdODzluQVF-Aa1!` |
+| Valeria Soto Campos | OPERATOR | valeria.soto@molinosantaisabel.example | `Mx#2026-rXPJs2T3K8eS_dJT-Aa1!` |
+| Jorge Huamán Torres | TECHNICIAN | jorge.huaman@molinosantaisabel.example | `Mx#2026-k8sxPhHJon5CENu1-Aa1!` |
+| Daniela Ríos Paredes | TECHNICIAN | daniela.rios@molinosantaisabel.example | `Mx#2026--7wa7x3drVVJSTtp-Aa1!` |
+
+### Tarjeta de prueba de Stripe sandbox
+
+| Dato | Valor |
+| --- | --- |
+| Número de tarjeta | `4242 4242 4242 4242` |
+| CVC | `123` |
+| Mes de vencimiento | `12` |
+| Año de vencimiento | `2034` |
+
+Estos datos corresponden exclusivamente a Stripe sandbox; no se debe utilizar una tarjeta real.
