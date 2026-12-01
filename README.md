@@ -38,10 +38,6 @@ Proyecto<br>
     <td style="border: none; text-align: left;">Gallegos De La Cruz, Giovanni Marcelo</td>
   </tr>
   <tr style="border: none;">
-    <td style="border: none; text-align: left; padding-right: 30px;">u20241e550</td>
-    <td style="border: none; text-align: left;">Huerta Cardenas, Brayan Benjamin</td>
-  </tr>
-  <tr style="border: none;">
     <td style="border: none; text-align: left; padding-right: 30px;">u202420031</td>
     <td style="border: none; text-align: left;">Jimenez Saavedra, Antony Alexander</td>
   </tr>
